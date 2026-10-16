@@ -212,29 +212,13 @@ export default function CustomerFormScreen() {
         };
         const res = await apiClient.post('/api/pppoe/users', pppoePayload);
         
-        if (res.data.message && res.data.message.includes('approval')) {
-            showAlert({ title: t('common.info'), message: res.data.message, type: 'info', onConfirm: () => navigation.goBack() });
-            return;
-        }
-
-        if (['staff', 'agent', 'technician'].includes(user?.role)) {
-            await apiClient.post('/api/registrations', {
-                type: 'register',
-                username: formData.username,
-                name: formData.name,
-                password: formData.password,
-                profile: formData.profile,
-                service: 'pppoe',
-                address: formData.address,
-                phone: formData.phone,
-                email: formData.email,
-                identityNumber: formData.identityNumber,
-                coordinates: formData.coordinates,
-                comment: formData.comment,
-                agentId: formData.agentId || user.id,
-                technicianId: formData.technicianId
+        if ((res.data?.message && res.data.message.includes('approval')) || ['staff', 'agent', 'partner'].includes(user?.role)) {
+            showAlert({
+              title: t('common.info'),
+              message: res.data?.message || t('messages.editRequestSubmitted') || 'Pendaftaran masuk ke antrean persetujuan',
+              type: 'info',
+              onConfirm: () => navigation.goBack()
             });
-            showAlert({ title: t('common.info'), message: t('messages.editRequestSubmitted') || 'Pendaftaran masuk ke antrean persetujuan', type: 'info', onConfirm: () => navigation.goBack() });
             return;
         }
 

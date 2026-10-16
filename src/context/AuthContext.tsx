@@ -1,7 +1,7 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CONFIG } from '../api/config';
-import apiClient from '../api/client';
+import apiClient, { updateApiBaseUrl } from '../api/client';
 
 interface AuthContextType {
   user: any;
@@ -24,6 +24,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const loadStoredAuth = async () => {
     try {
+      const savedUrl = await AsyncStorage.getItem(CONFIG.SERVER_URL_KEY);
+      if (savedUrl) {
+        updateApiBaseUrl(savedUrl);
+      }
+
       const storedToken = await AsyncStorage.getItem(CONFIG.TOKEN_KEY);
       const storedUser = await AsyncStorage.getItem(CONFIG.USER_KEY);
       

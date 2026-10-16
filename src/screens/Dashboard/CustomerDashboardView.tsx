@@ -40,6 +40,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useNavigation } from '@react-navigation/native';
 import apiClient from '../../api/client';
+import { billingService } from '../../services/billingService';
 import { Linking } from 'react-native';
 import { useLanguage } from '../../context/LanguageContext';
 import { resolveUrl } from '../../utils/url';
@@ -139,7 +140,8 @@ export default function CustomerDashboardView() {
 
     setUpdatingWifi(true);
     try {
-      await apiClient.post(`/api/genieacs/devices/${device.id}/wifi`, {
+      await apiClient.post('/api/genieacs/wifi', {
+        deviceId: device._id || device.id,
         ssid: ssid,
         password: password
       });
@@ -151,6 +153,38 @@ export default function CustomerDashboardView() {
       Alert.alert(t('common.error'), e.response?.data?.error || t('dashboard.wifiUpdateError'));
     } finally {
       setUpdatingWifi(false);
+    }
+  };
+
+  const handlePayNow = async () => {
+    const invoiceNumber = stats?.billing?.invoice;
+    const amount = stats?.billing?.amount;
+    if (!invoiceNumber || !amount) {
+      Alert.alert(
+        t('dashboard.payNow'),
+        t('dashboard.payNowInstructions') || 'Silakan hubungi admin atau gunakan fitur pembayaran otomatis (jika tersedia).',
+        [{ text: 'OK' }]
+      );
+      return;
+    }
+
+    try {
+      const res = await billingService.initiateGatewayPayment(invoiceNumber, Number(amount));
+      if (res?.redirect_url) {
+        await Linking.openURL(res.redirect_url);
+      } else {
+        Alert.alert(
+          t('dashboard.payNow'),
+          t('dashboard.payNowInstructions') || 'Silakan hubungi admin atau gunakan fitur pembayaran otomatis (jika tersedia).',
+          [{ text: 'OK' }]
+        );
+      }
+    } catch (e: any) {
+      Alert.alert(
+        t('dashboard.payNow'),
+        e?.response?.data?.error || t('dashboard.payNowInstructions') || 'Silakan hubungi admin atau gunakan fitur pembayaran otomatis (jika tersedia).',
+        [{ text: 'OK' }]
+      );
     }
   };
 
@@ -318,13 +352,7 @@ export default function CustomerDashboardView() {
                   {stats?.billing?.status === 'unpaid' ? (
                     <TouchableOpacity 
                       style={styles.payNowButton}
-                      onPress={() => {
-                          Alert.alert(
-                            t('dashboard.payNow'),
-                            t('dashboard.payNowInstructions') || 'Silakan hubungi admin atau gunakan fitur pembayaran otomatis (jika tersedia).',
-                            [{ text: 'OK' }]
-                          );
-                      }}
+                      onPress={handlePayNow}
                     >
                       <Text style={styles.payNowText}>{t('dashboard.payNow') || 'Bayar Sekarang'}</Text>
                     </TouchableOpacity>

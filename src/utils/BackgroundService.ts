@@ -2,7 +2,8 @@ import * as BackgroundFetch from 'expo-background-fetch';
 import * as TaskManager from 'expo-task-manager';
 import * as Notifications from 'expo-notifications';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import apiClient from '../api/client';
+import apiClient, { updateApiBaseUrl } from '../api/client';
+import { CONFIG } from '../api/config';
 
 const BACKGROUND_NOTIFICATION_TASK = 'BACKGROUND_NOTIFICATION_TASK';
 const LAST_NOTIFICATION_ID_KEY = 'last_notification_id';
@@ -10,8 +11,11 @@ const LAST_NOTIFICATION_ID_KEY = 'last_notification_id';
 // Define the task
 TaskManager.defineTask(BACKGROUND_NOTIFICATION_TASK, async () => {
   try {
-    const token = await AsyncStorage.getItem('userToken');
+    const token = await AsyncStorage.getItem(CONFIG.TOKEN_KEY);
     if (!token) return BackgroundFetch.BackgroundFetchResult.NoData;
+
+    const savedUrl = await AsyncStorage.getItem(CONFIG.SERVER_URL_KEY);
+    if (savedUrl) updateApiBaseUrl(savedUrl);
 
     // Check latest notifications
     const response = await apiClient.get('/api/notifications?limit=1');

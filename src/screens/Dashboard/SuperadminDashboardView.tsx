@@ -252,7 +252,7 @@ export default function SuperadminDashboardView() {
           
           {/* Overlapping Avatar */}
           <View style={[styles.avatarContainer, { bottom: -(avatarSize / 2), left: 24 }]}>
-             <TouchableOpacity onPress={() => navigation.navigate('ProfileTab')} style={{ ...styles.avatarTouch, width: avatarSize, height: avatarSize, borderRadius: avatarSize / 2 }}>
+             <TouchableOpacity onPress={() => navigation.navigate('Profile')} style={{ ...styles.avatarTouch, width: avatarSize, height: avatarSize, borderRadius: avatarSize / 2 }}>
                {user?.avatar ? (
                   <Image source={{ uri: resolveUrl(user.avatar) }} style={styles.avatarImage} />
                ) : (

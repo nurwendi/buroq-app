@@ -112,7 +112,7 @@ export default function ProfileScreen() {
             <Text style={styles.sectionTitle}>{t('profile.settings')}</Text>
             <TouchableOpacity 
               style={styles.menuItem}
-              onPress={() => navigation.navigate('SettingsTab')}
+              onPress={() => navigation.navigate('Settings')}
             >
               <View style={[styles.menuIcon, { backgroundColor: '#eff6ff' }]}>
                 <User size={20} color="#2563eb" />
@@ -123,12 +123,12 @@ export default function ProfileScreen() {
           </View>
         )}
 
-        <TouchableOpacity style={styles.logoutBtn} onPress={logout}>
+        <TouchableOpacity style={styles.logoutBtn} onPress={handleLogout}>
           <LogOut size={20} color={COLORS.error} />
           <Text style={styles.logoutText}>{t('common.logout')}</Text>
         </TouchableOpacity>
 
-        <Text style={styles.version}>{t('appSettings.version')} 1.0.6</Text>
+        <Text style={styles.version}>{t('appSettings.version')} 1.0.8 (Build 12)</Text>
       </ScrollView>
     </View>
   );

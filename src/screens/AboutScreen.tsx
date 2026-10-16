@@ -35,7 +35,7 @@ export default function AboutScreen() {
             />
           </View>
           <Text style={styles.appName}>Buroq Manager</Text>
-          <Text style={styles.appVersion}>Versi 1.0.6 (Build 7)</Text>
+          <Text style={styles.appVersion}>Versi 1.0.8 (Build 12)</Text>
         </View>
 
         <View style={styles.section}>

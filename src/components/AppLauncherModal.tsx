@@ -41,7 +41,7 @@ export default function AppLauncherModal({ visible, onClose }: Props) {
     { name: 'Dashboard', icon: Home, nav: 'Home', roles: ['superadmin', 'admin', 'manager', 'partner', 'viewer', 'customer', 'staff', 'technician'] },
     { name: 'Tagihan', icon: CreditCard, nav: 'BillingTab', roles: ['admin', 'manager', 'partner', 'staff', 'technician'] },
     { name: 'Laporan', icon: Activity, nav: 'FinancialReport', roles: ['superadmin', 'admin'] },
-    { name: 'Pelanggan', icon: Users, nav: 'UsersTab', roles: ['admin', 'manager', 'partner', 'viewer', 'staff', 'technician'] },
+    { name: 'Pelanggan', icon: Users, nav: 'CustomerList', roles: ['admin', 'manager', 'partner', 'viewer', 'staff', 'technician'] },
     { name: 'Semua User', icon: Globe, nav: 'AllUsers', roles: ['superadmin', 'admin'] },
     { name: 'Profile PPPoE', icon: Server, nav: 'PppoeProfiles', roles: ['admin', 'manager', 'superadmin'] },
     { name: 'Router Management', icon: Server, nav: 'NAT', roles: ['admin', 'manager', 'superadmin'] },

@@ -242,6 +242,8 @@ export default function PaymentFormScreen() {
       } else {
         showAlert({ title: t('billing.printingFailed'), message: errorMsg || t('billing.printReceiptError'), type: 'error' });
       }
+    } finally {
+      setLoading(false);
     }
   };
 

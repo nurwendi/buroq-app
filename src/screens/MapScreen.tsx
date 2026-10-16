@@ -7,7 +7,18 @@ import { useLanguage } from '../context/LanguageContext';
 import { customerService } from '../services/customerService';
 import { pppoeService } from '../services/pppoeService';
 import apiClient from '../api/client';
-import COLORS from '../constants/colors';
+import { COLORS } from '../constants/theme';
+
+const escapeHtml = (value: any): string =>
+  String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .replace(/`/g, '&#96;')
+    .replace(/\$/g, '&#36;')
+    .replace(/\\/g, '&#92;');
 
 export default function MapScreen({ navigation }: any) {
   const { t } = useLanguage();
@@ -20,9 +31,9 @@ export default function MapScreen({ navigation }: any) {
     setError('');
     try {
       const [customersData, activeData, devicesData] = await Promise.all([
-        customerService.getCustomers(false),
+        customerService.getMapCustomers(),
         pppoeService.getActiveConnections().catch(() => []),
-        apiClient.get('/genieacs/devices').catch(() => ({ data: [] }))
+        apiClient.get('/api/genieacs/devices').catch(() => ({ data: [] }))
       ]);
 
       const activeMap = new Map((activeData || []).map((conn: any) => [String(conn.name || "").toLowerCase(), conn]));
@@ -80,7 +91,12 @@ export default function MapScreen({ navigation }: any) {
                 if (statusColor === 'orange') badgeClass = 'bg-orange-100 text-orange-700';
 
                 const rxPower = c.username ? (acsMap[String(c.username || "").toLowerCase()] || '-') : '-';
-                const rxDisplay = rxPower !== '-' ? `${rxPower} dBm` : '-';
+                const safeName = escapeHtml(c.name || '-');
+                const safeUsername = escapeHtml(c.username || '-');
+                const safePhone = escapeHtml(c.phone || '-');
+                const safeAddress = escapeHtml(c.address || '-');
+                const safeRxPower = escapeHtml(rxPower);
+                const rxDisplay = rxPower !== '-' ? `${safeRxPower} dBm` : '-';
                 
                 const markerHtml = `
                   <div class="relative flex items-center justify-center w-10 h-10">
@@ -94,11 +110,11 @@ export default function MapScreen({ navigation }: any) {
 
                 const popupHtml = `
                   <div class="popup-container">
-                    <h3>${c.name} | ${c.username}</h3>
+                    <h3>${safeName} | ${safeUsername}</h3>
                     <div class="popup-content">
-                      <p><strong>No. HP:</strong> ${c.phone || '-'}</p>
+                      <p><strong>No. HP:</strong> ${safePhone}</p>
                       <p><strong>Redaman:</strong> ${rxDisplay}</p>
-                      <p><strong>Alamat:</strong> ${c.address || '-'}</p>
+                      <p><strong>Alamat:</strong> ${safeAddress}</p>
                       <p class="status-row">
                         <strong>Status:</strong>
                         <span class="status-badge ${badgeClass}">${statusText}</span>
@@ -110,13 +126,13 @@ export default function MapScreen({ navigation }: any) {
                 markers.push(`
                   var customIcon = L.divIcon({
                     className: 'custom-leaflet-marker-wrapper',
-                    html: \`${markerHtml}\`,
+                    html: ${JSON.stringify(markerHtml)},
                     iconSize: [40, 40],
                     iconAnchor: [20, 40],
                     popupAnchor: [0, -40]
                   });
                   var marker = L.marker([${lat}, ${lng}], {icon: customIcon})
-                   .bindPopup(\`${popupHtml}\`);
+                   .bindPopup(${JSON.stringify(popupHtml)});
                   markersGroup.addLayer(marker);
                 `);
 

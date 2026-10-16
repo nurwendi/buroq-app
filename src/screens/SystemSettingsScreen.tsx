@@ -29,6 +29,22 @@ import GradientHeader from '../components/GradientHeader';
 import { resolveUrl } from '../utils/url';
 import { COLORS } from '../constants/theme';
 
+const InputField = ({ label, value, onChangeText, placeholder, keyboardType = 'default', secureTextEntry = false, multiline = false }: any) => (
+  <View style={styles.inputGroup}>
+    <Text style={styles.label}>{label}</Text>
+    <TextInput
+      style={[styles.input, multiline && styles.textArea]}
+      value={value}
+      onChangeText={onChangeText}
+      placeholder={placeholder}
+      keyboardType={keyboardType}
+      secureTextEntry={secureTextEntry}
+      multiline={multiline}
+      placeholderTextColor={COLORS.slate[400]}
+    />
+  </View>
+);
+
 export default function SystemSettingsScreen() {
   const navigation = useNavigation();
   const { t } = useLanguage();
@@ -87,22 +103,6 @@ export default function SystemSettingsScreen() {
       </View>
     );
   }
-
-  const InputField = ({ label, value, onChangeText, placeholder, keyboardType = 'default', secureTextEntry = false, multiline = false }: any) => (
-    <View style={styles.inputGroup}>
-      <Text style={styles.label}>{label}</Text>
-      <TextInput
-        style={[styles.input, multiline && styles.textArea]}
-        value={value}
-        onChangeText={onChangeText}
-        placeholder={placeholder}
-        keyboardType={keyboardType}
-        secureTextEntry={secureTextEntry}
-        multiline={multiline}
-        placeholderTextColor={COLORS.slate[400]}
-      />
-    </View>
-  );
 
   return (
     <View style={styles.container}>

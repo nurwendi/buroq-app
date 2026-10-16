@@ -247,7 +247,7 @@ export default function AdminDashboardView() {
           
           {/* Overlapping Avatar */}
           <View style={[styles.avatarContainer, { bottom: -(avatarSize / 2), alignSelf: 'center' }]}>
-             <TouchableOpacity onPress={() => navigation.navigate('ProfileTab')} style={{ ...styles.avatarTouch, width: avatarSize, height: avatarSize, borderRadius: avatarSize / 2 }}>
+             <TouchableOpacity onPress={() => navigation.navigate('Profile')} style={{ ...styles.avatarTouch, width: avatarSize, height: avatarSize, borderRadius: avatarSize / 2 }}>
                {user?.avatar ? (
                   <Image source={{ uri: resolveUrl(user.avatar) }} style={styles.avatarImage} />
                ) : (

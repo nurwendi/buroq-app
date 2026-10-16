@@ -47,6 +47,7 @@ export default function MainStack() {
       <Stack.Screen name="CustomerForm" component={CustomerFormScreen} />
       <Stack.Screen name="BillingTab" component={BillingScreen} />
       <Stack.Screen name="SettingsTab" component={SettingsScreen} />
+      <Stack.Screen name="Settings" component={SettingsScreen} />
       <Stack.Screen name="SystemUsers" component={SystemUsersScreen} />
       <Stack.Screen name="AllUsers" component={AllUsersScreen} />
       <Stack.Screen name="NAT" component={NATScreen} />
