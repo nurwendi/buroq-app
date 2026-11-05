@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import Svg, { Circle, G } from 'react-native-svg';
 import { COLORS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 
 // ─── Props ────────────────────────────────────────────────────────────────────
 
@@ -70,6 +71,20 @@ function PulseDot({ color }: { color: string }) {
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default function DonutChart({
+  segments,
+  size = 200,
+  strokeWidth = 26,
+  centerLabel,
+  centerValue,
+  darkBackground,
+  onPress,
+}: DonutChartProps) {
+  const { isDark } = useTheme();
+  const isDarkBg = darkBackground !== undefined ? darkBackground : isDark;
+  return _DonutChartInner({ segments, size, strokeWidth, centerLabel, centerValue, darkBackground: isDarkBg, onPress });
+}
+
+function _DonutChartInner({
   segments,
   size = 140,
   strokeWidth = 22,

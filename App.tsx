@@ -1,17 +1,19 @@
 import React, { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider } from './src/context/AuthContext';
 import { LanguageProvider } from './src/context/LanguageContext';
 import { AlertProvider } from './src/context/AlertContext';
+import { ThemeProvider, useTheme } from './src/context/ThemeContext';
 import Navigation from './src/navigation';
 import { requestInitialPermissions } from './src/utils/permissions';
 import { useAuth } from './src/context/AuthContext';
 import { usePushNotifications } from './src/hooks/usePushNotifications';
 import apiClient from './src/api/client';
 import { registerBackgroundNotificationTask } from './src/utils/BackgroundService';
+import { AppUpdateChecker } from './src/components/AppUpdateChecker';
 
 const PushTokenHandler = () => {
   const { user, token } = useAuth();
@@ -27,6 +29,32 @@ const PushTokenHandler = () => {
   return null;
 };
 
+const ThemedNavigationContainer = () => {
+  const { isDark, colors } = useTheme();
+
+  const baseTheme = isDark ? DarkTheme : DefaultTheme;
+  const customNavigationTheme = {
+    ...baseTheme,
+    dark: isDark,
+    colors: {
+      ...baseTheme.colors,
+      background: colors.background,
+      card: colors.card,
+      text: colors.text,
+      border: colors.border,
+      primary: colors.primary,
+      notification: colors.accent,
+    },
+  };
+
+  return (
+    <NavigationContainer theme={customNavigationTheme}>
+      <Navigation />
+      <StatusBar style={isDark ? 'light' : 'dark'} />
+    </NavigationContainer>
+  );
+};
+
 export default function App() {
   useEffect(() => {
     requestInitialPermissions();
@@ -36,17 +64,17 @@ export default function App() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <AuthProvider>
-          <LanguageProvider>
-            <AlertProvider>
-              <PushTokenHandler />
-              <NavigationContainer>
-                <Navigation />
-                <StatusBar style="auto" />
-              </NavigationContainer>
-            </AlertProvider>
-          </LanguageProvider>
-        </AuthProvider>
+        <ThemeProvider>
+          <AuthProvider>
+            <LanguageProvider>
+              <AlertProvider>
+                <PushTokenHandler />
+                <AppUpdateChecker appId="manager" />
+                <ThemedNavigationContainer />
+              </AlertProvider>
+            </LanguageProvider>
+          </AuthProvider>
+        </ThemeProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

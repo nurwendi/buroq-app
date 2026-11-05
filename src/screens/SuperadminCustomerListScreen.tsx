@@ -5,25 +5,23 @@ import {
   Text, 
   FlatList, 
   TextInput, 
-  TouchableOpacity, 
   ActivityIndicator, 
-  RefreshControl,
-  StatusBar,
-  Image
+  RefreshControl, 
+  StatusBar 
 } from 'react-native';
-import { Search, Users, User, ChevronRight, Shield } from 'lucide-react-native';
-import apiClient from '../api/client';
+import { Search, Users } from 'lucide-react-native';
 import { customerService } from '../services/customerService';
 import { Customer } from '../api/models';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 import GradientHeader from '../components/GradientHeader';
-import { COLORS } from '../constants/theme';
-import { resolveUrl } from '../utils/url';
 import { pppoeService } from '../services/pppoeService';
 import CustomerItem from '../components/CustomerItem';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 
 export default function SuperadminCustomerListScreen({ navigation }: any) {
   const { t } = useLanguage();
+  const { colors, isDark } = useTheme();
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [filteredCustomers, setFilteredCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(true);
@@ -86,11 +84,9 @@ export default function SuperadminCustomerListScreen({ navigation }: any) {
     setRefreshing(false);
   };
 
-  // Removed renderCustomerItem as we use CustomerItem component now
-
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
+    <CyberGlowBackground>
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} translucent backgroundColor="transparent" />
       
       <GradientHeader 
         title={t('dashboard.allCustomers') || 'Semua Pelanggan'} 
@@ -98,21 +94,21 @@ export default function SuperadminCustomerListScreen({ navigation }: any) {
       />
 
       <View style={styles.searchSection}>
-        <View style={styles.searchBar}>
-          <Search size={20} color={COLORS.slate[400]} />
+        <View style={[styles.searchBar, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border }]}>
+          <Search size={18} color={isDark ? '#cbd5e1' : colors.textSecondary} />
           <TextInput
-            style={styles.searchInput}
+            style={[styles.searchInput, { color: colors.text }]}
             placeholder={t('users.searchPlaceholder')}
             value={searchQuery}
             onChangeText={setSearchQuery}
-            placeholderTextColor={COLORS.slate[400]}
+            placeholderTextColor={isDark ? '#64748b' : '#94a3b8'}
           />
         </View>
       </View>
 
       {loading ? (
         <View style={styles.loadingWrapper}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color="#d946ef" />
         </View>
       ) : (
         <FlatList
@@ -126,144 +122,58 @@ export default function SuperadminCustomerListScreen({ navigation }: any) {
           )}
           ListEmptyComponent={
             <View style={styles.emptyWrapper}>
-              <Users size={64} color={COLORS.slate[200]} />
-              <Text style={styles.emptyText}>{t('users.notFound')}</Text>
+              <Users size={56} color={isDark ? '#64748b' : colors.textSecondary} />
+              <Text style={[styles.emptyText, { color: colors.textSecondary }]}>{t('users.notFound')}</Text>
             </View>
           }
           refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[COLORS.primary]} />
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#d946ef" />
           }
           contentContainerStyle={styles.listPadding}
           showsVerticalScrollIndicator={false}
         />
       )}
-    </View>
+    </CyberGlowBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  searchSection: {
+    paddingHorizontal: 16,
+    paddingTop: 10,
+    paddingBottom: 6,
+  },
+  searchBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 18,
+    paddingHorizontal: 14,
+    height: 48,
+    borderWidth: 1,
+  },
+  searchInput: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    marginLeft: 10,
+    fontSize: 14,
+    fontWeight: '600',
   },
   loadingWrapper: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  searchSection: {
-    paddingHorizontal: 20,
-    paddingVertical: 16,
-    backgroundColor: '#ffffff',
-    borderBottomWidth: 1,
-    borderBottomColor: '#f1f5f9',
-  },
-  searchBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#f1f5f9',
-    borderRadius: 16,
-    paddingHorizontal: 16,
-    height: 52,
-  },
-  searchInput: {
-    flex: 1,
-    marginLeft: 12,
-    fontSize: 15,
-    fontWeight: '600',
-    color: COLORS.slate[900],
-  },
   listPadding: {
-    padding: 20,
+    padding: 16,
     paddingBottom: 40,
   },
-  customerCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: '#ffffff',
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 12,
-    borderWidth: 1,
-    borderColor: '#f1f5f9',
-  },
-  cardLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
-  avatarWrapper: {
-    marginRight: 16,
-  },
-  avatar: {
-    width: 60,
-    height: 60,
-    borderRadius: 12,
-    backgroundColor: '#f8fafc',
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#f1f5f9',
-    overflow: 'hidden',
-  },
-  avatarImage: {
-    width: '100%',
-    height: '100%',
-  },
-  customerInfo: {
-    flex: 1,
-    justifyContent: 'center',
-  },
-  customerName: {
-    fontSize: 16,
-    fontWeight: '900',
-    color: '#0f172a',
-    marginBottom: 2,
-  },
-  idRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 6,
-  },
-  idLabel: {
-    fontSize: 12,
-    color: COLORS.slate[400],
-    fontWeight: '700',
-  },
-  idText: {
-    fontSize: 12,
-    color: COLORS.slate[600],
-    fontWeight: '800',
-  },
-  ownerBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: COLORS.primary + '10',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 8,
-    alignSelf: 'flex-start',
-  },
-  ownerText: {
-    fontSize: 10,
-    fontWeight: '800',
-    color: COLORS.primary,
-    textTransform: 'uppercase',
-  },
-  cardRight: {
-    marginLeft: 10,
-  },
   emptyWrapper: {
-    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 100,
+    paddingVertical: 70,
   },
   emptyText: {
-    marginTop: 16,
-    fontSize: 16,
-    color: COLORS.slate[400],
+    marginTop: 14,
+    fontSize: 15,
     fontWeight: '700',
-  },
+  }
 });

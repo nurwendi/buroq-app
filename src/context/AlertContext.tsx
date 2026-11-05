@@ -1,13 +1,15 @@
 import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
-import GlassAlert, { AlertType } from '../components/GlassAlert';
+import GlassAlert, { AlertType, AlertButton } from '../components/GlassAlert';
+import { useTheme } from './ThemeContext';
 
-interface AlertConfig {
+export interface AlertConfig {
   title: string;
   message: string;
   type: AlertType;
   confirmText?: string;
   onConfirm?: () => void;
-  buttons?: { text: string; onPress: () => void; style?: 'default' | 'cancel' | 'destructive' }[];
+  buttons?: AlertButton[];
+  theme?: 'light' | 'dark' | 'auto';
 }
 
 interface AlertContextData {
@@ -26,11 +28,13 @@ export const useAlert = () => {
 };
 
 export const AlertProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const { isDark } = useTheme();
   const [visible, setVisible] = useState(false);
   const [config, setConfig] = useState<AlertConfig>({
     title: '',
     message: '',
     type: 'info',
+    theme: 'auto',
   });
 
   const showAlert = useCallback((newConfig: AlertConfig) => {
@@ -41,6 +45,11 @@ export const AlertProvider: React.FC<{ children: ReactNode }> = ({ children }) =
   const hideAlert = useCallback(() => {
     setVisible(false);
   }, []);
+
+  // Determine effective theme: if explicitly set in config, use that, else use app theme
+  const effectiveTheme: 'light' | 'dark' = config.theme && config.theme !== 'auto'
+    ? config.theme
+    : (isDark ? 'dark' : 'light');
 
   return (
     <AlertContext.Provider value={{ showAlert, hideAlert }}>
@@ -53,6 +62,7 @@ export const AlertProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         confirmText={config.confirmText}
         onConfirm={config.onConfirm}
         buttons={config.buttons}
+        theme={effectiveTheme}
         onClose={hideAlert}
       />
     </AlertContext.Provider>

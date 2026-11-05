@@ -49,8 +49,11 @@ import apiClient from '../api/client';
 import GradientHeader from '../components/GradientHeader';
 import { resolveUrl } from '../utils/url';
 import { COLORS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 
 export default function NATScreen() {
+  const { isDark, colors } = useTheme();
   const { user } = useAuth();
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
@@ -413,7 +416,7 @@ export default function NATScreen() {
   );
 
   return (
-    <View style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
       <GradientHeader 
         title={t('nat.title')}
@@ -597,7 +600,7 @@ export default function NATScreen() {
           </KeyboardAvoidingView>
         </View>
       </Modal>
-    </View>
+    </CyberGlowBackground>
   );
 }
 

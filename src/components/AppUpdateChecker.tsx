@@ -1,0 +1,258 @@
+import React, { useEffect, useState } from 'react';
+import {
+  Modal,
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Linking,
+  ActivityIndicator,
+  Platform,
+} from 'react-native';
+import * as Application from 'expo-application';
+import { Download, Sparkles, X } from 'lucide-react-native';
+import apiClient from '../api/client';
+import { useTheme } from '../context/ThemeContext';
+
+interface UpdateInfo {
+  appId: string;
+  appName: string;
+  version: string;
+  versionCode: number;
+  downloadUrl: string;
+  fileName: string;
+  releaseNotes: string;
+  forceUpdate?: boolean;
+}
+
+export const AppUpdateChecker: React.FC<{ appId?: string }> = ({ appId = 'manager' }) => {
+  const { colors, isDark } = useTheme();
+  const [updateInfo, setUpdateInfo] = useState<UpdateInfo | null>(null);
+  const [modalVisible, setModalVisible] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+
+  useEffect(() => {
+    // Hanya periksa pembaruan di platform Android
+    if (Platform.OS !== 'android') return;
+
+    let isMounted = true;
+
+    const checkForUpdate = async () => {
+      try {
+        const currentVersionCode = parseInt(
+          String(Application.nativeBuildVersion || '1'),
+          10
+        );
+
+        const res = await apiClient.get<UpdateInfo>(`/api/app-version?appId=${appId}`);
+        if (!isMounted || !res.data) return;
+
+        const serverInfo = res.data;
+        if (serverInfo.versionCode > currentVersionCode) {
+          setUpdateInfo(serverInfo);
+          setModalVisible(true);
+        }
+      } catch (err) {
+        // Abaikan jika offline / server belum siap
+      }
+    };
+
+    // Cek sesaat setelah app terbuka
+    const timer = setTimeout(checkForUpdate, 2000);
+
+    return () => {
+      isMounted = false;
+      clearTimeout(timer);
+    };
+  }, [appId]);
+
+  const handleDownloadAndInstall = async () => {
+    if (!updateInfo?.downloadUrl) return;
+    try {
+      setDownloading(true);
+      await Linking.openURL(updateInfo.downloadUrl);
+    } catch (e) {
+      console.warn('Gagal membuka URL update:', e);
+    } finally {
+      setDownloading(false);
+      if (!updateInfo?.forceUpdate) {
+        setModalVisible(false);
+      }
+    }
+  };
+
+  if (!modalVisible || !updateInfo) return null;
+
+  return (
+    <Modal
+      transparent
+      animationType="fade"
+      visible={modalVisible}
+      onRequestClose={() => {
+        if (!updateInfo.forceUpdate) setModalVisible(false);
+      }}
+    >
+      <View style={styles.overlay}>
+        <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1 }]}>
+          {/* Header Icon */}
+          <View style={[styles.iconCircle, { backgroundColor: isDark ? colors.surface : '#eef2ff' }]}>
+            <Sparkles size={32} color="#4f46e5" />
+          </View>
+
+          {/* Close button jika bukan force update */}
+          {!updateInfo.forceUpdate && (
+            <TouchableOpacity
+              style={styles.closeBtn}
+              onPress={() => setModalVisible(false)}
+            >
+              <X size={20} color="#6b7280" />
+            </TouchableOpacity>
+          )}
+
+          <Text style={[styles.title, { color: colors.text }]}>Pembaruan Tersedia</Text>
+          <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
+            Versi baru <Text style={styles.boldVersion}>v{updateInfo.version}</Text> sudah siap diinstall untuk {updateInfo.appName}.
+          </Text>
+
+          {/* Release Notes */}
+          <View style={[styles.notesBox, { backgroundColor: isDark ? colors.surface : '#f9fafb', borderColor: colors.border }]}>
+            <Text style={[styles.notesLabel, { color: colors.text }]}>Yang Baru:</Text>
+            <Text style={[styles.notesText, { color: colors.textSecondary }]}>{updateInfo.releaseNotes}</Text>
+          </View>
+
+          {/* Action Button */}
+          <TouchableOpacity
+            style={styles.updateButton}
+            onPress={handleDownloadAndInstall}
+            disabled={downloading}
+          >
+            {downloading ? (
+              <ActivityIndicator color="#ffffff" size="small" />
+            ) : (
+              <>
+                <Download size={20} color="#ffffff" style={{ marginRight: 8 }} />
+                <Text style={styles.updateButtonText}>Unduh & Pasang Sekarang</Text>
+              </>
+            )}
+          </TouchableOpacity>
+
+          {!updateInfo.forceUpdate && (
+            <TouchableOpacity
+              style={styles.laterButton}
+              onPress={() => setModalVisible(false)}
+            >
+              <Text style={[styles.laterButtonText, { color: colors.textSecondary }]}>Nanti Saja</Text>
+            </TouchableOpacity>
+          )}
+        </View>
+      </View>
+    </Modal>
+  );
+};
+
+const styles = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.65)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 24,
+  },
+  card: {
+    backgroundColor: '#ffffff',
+    borderRadius: 28,
+    padding: 24,
+    width: '100%',
+    maxWidth: 380,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.25,
+    shadowRadius: 20,
+    elevation: 10,
+    position: 'relative',
+  },
+  closeBtn: {
+    position: 'absolute',
+    top: 16,
+    right: 16,
+    padding: 8,
+  },
+  iconCircle: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: '#eef2ff',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: '800',
+    color: '#111827',
+    marginBottom: 6,
+    textAlign: 'center',
+  },
+  subtitle: {
+    fontSize: 13,
+    color: '#4b5563',
+    textAlign: 'center',
+    marginBottom: 16,
+    lineHeight: 18,
+  },
+  boldVersion: {
+    fontWeight: '700',
+    color: '#4f46e5',
+  },
+  notesBox: {
+    backgroundColor: '#f9fafb',
+    borderRadius: 16,
+    padding: 14,
+    width: '100%',
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: '#e5e7eb',
+  },
+  notesLabel: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#374151',
+    marginBottom: 4,
+  },
+  notesText: {
+    fontSize: 12,
+    color: '#6b7280',
+    lineHeight: 17,
+  },
+  updateButton: {
+    flexDirection: 'row',
+    backgroundColor: '#4f46e5',
+    paddingVertical: 14,
+    paddingHorizontal: 24,
+    borderRadius: 18,
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: '#4f46e5',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  updateButtonText: {
+    color: '#ffffff',
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  laterButton: {
+    marginTop: 12,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+  },
+  laterButtonText: {
+    color: '#9ca3af',
+    fontSize: 13,
+    fontWeight: '600',
+  },
+});

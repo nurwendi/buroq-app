@@ -17,10 +17,13 @@ import { useNavigation } from '@react-navigation/native';
 import apiClient from '../api/client';
 import GradientHeader from '../components/GradientHeader';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 
 export default function ChangePasswordScreen() {
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
+  const { isDark, colors } = useTheme();
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
     currentPassword: '',
@@ -62,7 +65,7 @@ export default function ChangePasswordScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <StatusBar barStyle="light-content" />
       <GradientHeader 
         title={t('auth.changePassword') || 'Ganti Password'} 
@@ -79,25 +82,25 @@ export default function ChangePasswordScreen() {
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-          <View style={styles.infoCard}>
+          <View style={[styles.infoCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#eff6ff', borderColor: isDark ? 'rgba(59, 130, 246, 0.3)' : '#bfdbfe' }]}>
             <View style={styles.iconCircle}>
               <ShieldCheck size={24} color="#2563eb" />
             </View>
             <View style={styles.infoTextContainer}>
-              <Text style={styles.infoTitle}>{t('auth.secureAccount') || 'Amankan Akun'}</Text>
-              <Text style={styles.infoText}>
+              <Text style={[styles.infoTitle, { color: colors.text }]}>{t('auth.secureAccount') || 'Amankan Akun'}</Text>
+              <Text style={[styles.infoText, { color: isDark ? '#94a3b8' : '#1e40af' }]}>
                 {t('auth.passwordInstructions') || 'Gunakan password yang kuat dan unik untuk menjaga keamanan akun Anda.'}
               </Text>
             </View>
           </View>
 
-          <View style={styles.formCard}>
+          <View style={[styles.formCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9' }]}>
             <View style={styles.formGroup}>
-              <Text style={styles.label}>{t('auth.currentPassword') || 'Password Saat Ini'}</Text>
-              <View style={styles.inputWrapper}>
+              <Text style={[styles.label, { color: colors.text }]}>{t('auth.currentPassword') || 'Password Saat Ini'}</Text>
+              <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0' }]}>
                 <Key size={20} color="#94a3b8" style={styles.inputIcon} />
                 <TextInput
-                  style={styles.input}
+                  style={[styles.input, { color: colors.text }]}
                   value={form.currentPassword}
                   onChangeText={(text) => setForm({ ...form, currentPassword: text })}
                   secureTextEntry
@@ -110,11 +113,11 @@ export default function ChangePasswordScreen() {
             <View style={styles.divider} />
 
             <View style={styles.formGroup}>
-              <Text style={styles.label}>{t('auth.newPassword') || 'Password Baru'}</Text>
-              <View style={styles.inputWrapper}>
+              <Text style={[styles.label, { color: colors.text }]}>{t('auth.newPassword') || 'Password Baru'}</Text>
+              <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0' }]}>
                 <Lock size={20} color="#94a3b8" style={styles.inputIcon} />
                 <TextInput
-                  style={styles.input}
+                  style={[styles.input, { color: colors.text }]}
                   value={form.newPassword}
                   onChangeText={(text) => setForm({ ...form, newPassword: text })}
                   secureTextEntry
@@ -127,11 +130,11 @@ export default function ChangePasswordScreen() {
             <View style={styles.divider} />
 
             <View style={styles.formGroup}>
-              <Text style={styles.label}>{t('auth.confirmNewPassword') || 'Konfirmasi Password Baru'}</Text>
-              <View style={styles.inputWrapper}>
+              <Text style={[styles.label, { color: colors.text }]}>{t('auth.confirmNewPassword') || 'Konfirmasi Password Baru'}</Text>
+              <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0' }]}>
                 <Lock size={20} color="#94a3b8" style={styles.inputIcon} />
                 <TextInput
-                  style={styles.input}
+                  style={[styles.input, { color: colors.text }]}
                   value={form.confirmPassword}
                   onChangeText={(text) => setForm({ ...form, confirmPassword: text })}
                   secureTextEntry
@@ -157,7 +160,7 @@ export default function ChangePasswordScreen() {
           </TouchableOpacity>
         </ScrollView>
       </KeyboardAvoidingView>
-    </View>
+    </CyberGlowBackground>
   );
 }
 

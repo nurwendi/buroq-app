@@ -21,11 +21,14 @@ import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import GradientHeader from '../components/GradientHeader';
 import { COLORS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 
 export default function TicketDetailScreen() {
+  const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
   const ticketId = route.params?.ticketId;
@@ -166,7 +169,7 @@ export default function TicketDetailScreen() {
   const FOOTER_HEIGHT = 64 + insets.bottom;
 
   return (
-    <View style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
 
       <GradientHeader
@@ -286,7 +289,7 @@ export default function TicketDetailScreen() {
           )}
         </View>
       )}
-    </View>
+    </CyberGlowBackground>
   );
 }
 

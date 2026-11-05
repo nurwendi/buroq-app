@@ -5,727 +5,508 @@ import {
   Text, 
   ScrollView, 
   RefreshControl, 
-  TouchableOpacity,
-  Dimensions,
-  ActivityIndicator,
-  Platform,
-  Image,
-  StatusBar,
-  ImageBackground
+  ActivityIndicator, 
+  Image, 
+  StatusBar 
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { 
-  TrendingUp, 
   CreditCard, 
-  Bell,
-  Clock,
-  ArrowUpRight,
-  PlusCircle,
-  Users,
-  UserPlus,
-  ClipboardCheck,
-  Settings,
-  ChevronRight,
-  Activity,
-  LogOut,
-  FileText,
-  WifiOff,
-  DollarSign,
-  AlertCircle,
-  Wallet,
-  BadgeDollarSign,
-  Wifi,
-  HelpCircle,
-  Map
+  Users, 
+  UserPlus, 
+  ClipboardCheck, 
+  Settings, 
+  ChevronRight, 
+  LogOut, 
+  ArrowUpRight, 
+  HelpCircle, 
+  Map, 
+  Bell 
 } from 'lucide-react-native';
 import DonutChart from '../../components/DonutChart';
 import FinancialWidget from '../../components/FinancialWidget';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 import { useNavigation } from '@react-navigation/native';
 import apiClient from '../../api/client';
 import StatCard from '../../components/StatCard';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAlert } from '../../context/AlertContext';
 import { resolveUrl } from '../../utils/url';
-import { LinearGradient } from 'expo-linear-gradient';
-
-const { width } = Dimensions.get('window');
+import CyberGlowBackground from '../../components/CyberGlowBackground';
+import NeonPill from '../../components/NeonPill';
+import GlassCard from '../../components/GlassCard';
+import AnimatedPressable from '../../components/AnimatedPressable';
 
 export default function StaffDashboardView() {
-  const navigation = useNavigation<any>();
   const { user, logout } = useAuth();
+  const { isDark, colors } = useTheme();
   const { t, language } = useLanguage();
   const { showAlert } = useAlert();
+  const navigation = useNavigation<any>();
   const insets = useSafeAreaInsets();
   const [refreshing, setRefreshing] = useState(false);
   const [stats, setStats] = useState({
-    totalRevenue: 0,
-    thisMonthRevenue: 0,
+    totalCustomers: 0,
+    activeCustomers: 0,
+    monthlyRevenue: 0,
+    pppoeActive: 0,
+    pppoeOffline: 0,
     grossRevenue: 0,
     netRevenue: 0,
     staffCommission: 0,
-    activeCustomers: 0,
-    todaysRevenue: 0,
-    pendingCount: 0,
-    pendingPayments: [] as any[],
     totalUnpaid: 0,
-    transactions: [] as any[],
-    recentTransactions: [] as any[],
-    pppoeActive: 0,
-    pppoeOffline: 0,
-    totalCustomers: 0,
+    pendingPaymentsCount: 0,
     pendingRegistrationsCount: 0,
-    pendingPaymentsCount: 0
+    recentTransactions: [] as any[]
   });
-  const [onlineCount, setOnlineCount] = useState(0);
   const [loadingStats, setLoadingStats] = useState(true);
-  const [dashboardBgUrl, setDashboardBgUrl] = useState('');
-  const [loginBgUrl, setLoginBgUrl] = useState('');
-  
 
   const fetchStats = async () => {
     try {
       setLoadingStats(true);
-      // Gunakan admin/stats + billing/stats + reports/financial sebagai cadangan data
-      // Gunakan .catch() untuk menghindari kegagalan total jika salah satu API 500
-      const [statsRes, billingRes, reportRes] = await Promise.all([
-        apiClient.get('/api/admin/stats').catch(() => ({ data: {} })),
-        apiClient.get('/api/billing/stats').catch(() => ({ data: {} })),
-        apiClient.get(`/api/reports/financial?month=${new Date().getMonth()}&year=${new Date().getFullYear()}`).catch(() => ({ data: {} }))
+      const [dashRes, billRes] = await Promise.allSettled([
+        apiClient.get('/api/dashboard/stats'),
+        apiClient.get('/api/billing/stats'),
       ]);
-      
-      const statsData   = statsRes.data   || {};
-      const billingData = billingRes.data || {};
-      const reportData  = reportRes.data  || {};
 
-      // Use null-coalescing (??) for numeric fields so that a real 0 is not
-      // skipped in favour of the next fallback (|| treats 0 as falsy).
-      const totalCustomers = statsData.totalCustomers ?? billingData.totalCustomers ?? 0;
-      const pppoeActive    = statsData.pppoeActive    ?? 0;
-      const pppoeOffline   = statsData.pppoeOffline   ?? Math.max(0, totalCustomers - pppoeActive);
+      const dashData   = dashRes.status === 'fulfilled' ? dashRes.value.data : {};
+      const billingData = billRes.status === 'fulfilled' ? billRes.value.data : {};
+
+      const totalCustomers = dashData.totalCustomers ?? 0;
+      const pppoeActive  = dashData.pppoeActive  ?? 0;
+      const pppoeOffline = dashData.pppoeOffline ?? Math.max(0, totalCustomers - pppoeActive);
 
       setStats({
-        ...statsData,
-        // Financials — billing/stats is most reliable (scoped per role)
-        grossRevenue:    billingData.grossRevenue    ?? statsData.grossRevenue    ?? reportData?.summary?.totalRevenue     ?? 0,
-        netRevenue:      billingData.netRevenue      ?? statsData.netRevenue      ?? reportData?.summary?.netIncome        ?? 0,
-        staffCommission: billingData.staffCommission ?? statsData.staffCommission ?? reportData?.summary?.totalCommissions ?? 0,
-        totalUnpaid:     billingData.totalUnpaid     ?? statsData.totalUnpaid     ?? reportData?.summary?.totalUnpaid      ?? 0,
-        recentTransactions: billingData.recentTransactions || statsData.recentTransactions || [],
-
-        // Pending approvals
-        pendingRegistrationsCount: statsData.pendingRegistrationsCount ?? 0,
-        pendingPaymentsCount:      statsData.pendingPaymentsCount      ?? 0,
-        pendingCount:              statsData.pendingCount              ?? 0,
-
-        // Customer status (DonutChart)
+        ...dashData,
+        grossRevenue:    billingData.grossRevenue    ?? dashData.grossRevenue    ?? 0,
+        netRevenue:      billingData.netRevenue      ?? dashData.netRevenue      ?? 0,
+        staffCommission: billingData.staffCommission ?? dashData.staffCommission ?? 0,
+        totalUnpaid:     billingData.totalUnpaid     ?? dashData.totalUnpaid     ?? 0,
+        recentTransactions: billingData.recentTransactions || dashData.recentTransactions || [],
+        pendingRegistrationsCount: dashData.pendingRegistrationsCount ?? 0,
+        pendingPaymentsCount:      billingData.pendingCount ?? dashData.pendingPaymentsCount ?? 0,
         totalCustomers,
         pppoeActive,
         pppoeOffline,
       });
-
-      setOnlineCount(pppoeActive);
     } catch (e: any) {
       console.error('Failed to fetch staff stats', e);
-      showAlert({
-        title: t('common.error') || 'Error',
-        message: e.response?.data?.error || t('common.fetchError') || 'Failed to fetch dashboard statistics.',
-        type: 'error'
-      });
     } finally {
       setLoadingStats(false);
     }
   };
 
-  const fetchSettings = async () => {
-    try {
-      const res = await apiClient.get('/api/app-settings');
-      if (res.data.dashboardBgUrl) setDashboardBgUrl(res.data.dashboardBgUrl);
-      if (res.data.loginBgUrl) setLoginBgUrl(res.data.loginBgUrl);
-    } catch (e) {
-      console.log('Failed to fetch settings');
-    }
-  };
-
   useEffect(() => {
     fetchStats();
-    fetchSettings();
   }, []);
 
   const onRefresh = async () => {
     setRefreshing(true);
     await fetchStats();
-    await fetchSettings();
     setRefreshing(false);
   };
 
-  const getPendingInfo = (item: any) => {
-    if (item.type === 'payment') return t('dashboard.paymentPending');
-    if (item.type === 'registration') {
-      if (item.subType === 'edit') return t('dashboard.editPending');
-      return t('dashboard.registrationPending');
-    }
-    return t('dashboard.waitingPayment');
-  };
-
-  const getPendingIcon = (item: any) => {
-    if (item.type === 'registration') return UserPlus;
-    return Clock;
-  };
-
-  const headerHeight = insets.top + 120;
-  const avatarSize = 70;
-
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
-      
-      {/* Absolute Transparent Background */}
-      <View style={StyleSheet.absoluteFill}>
-        {loginBgUrl ? (
-          <ImageBackground
-            source={{ uri: resolveUrl(loginBgUrl) }}
-            style={{ flex: 1 }}
-            resizeMode="cover"
-          >
-            {/* Lighter overlay to act as a transparent elegant background */}
-            <View style={{ ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(255, 255, 255, 0.92)' }} />
-          </ImageBackground>
-        ) : (
-          <View style={{ flex: 1, backgroundColor: '#f8fafc' }} />
-        )}
+    <CyberGlowBackground>
+      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} translucent backgroundColor="transparent" />
+
+      {/* Cyber-Aurora Top Navbar */}
+      <View style={[styles.topNavBar, { paddingTop: insets.top + 8 }]}>
+        <AnimatedPressable
+          style={[
+            styles.circleButton,
+            {
+              backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
+              borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border,
+            }
+          ]}
+          onPress={() => navigation.navigate('Profile')}
+        >
+          {user?.avatar ? (
+            <Image source={{ uri: resolveUrl(user.avatar) }} style={styles.avatarMini} />
+          ) : (
+            <Text style={{ fontSize: 16, fontWeight: '900', color: isDark ? '#ffffff' : colors.text }}>
+              {(user?.fullName || user?.username || 'S').charAt(0).toUpperCase()}
+            </Text>
+          )}
+        </AnimatedPressable>
+
+        <View style={styles.navTitleBox}>
+          <Text style={[styles.navSubtitle, { color: isDark ? '#c026d3' : colors.primary }]}>
+            STAFF / TEKNISI
+          </Text>
+          <Text style={[styles.navTitle, { color: colors.text }]} numberOfLines={1}>
+            {user?.fullName || user?.username}
+          </Text>
+        </View>
+
+        <AnimatedPressable
+          style={[
+            styles.circleButton,
+            {
+              backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
+              borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border,
+            }
+          ]}
+          onPress={() => navigation.navigate('Notification')}
+        >
+          <Bell size={18} color={isDark ? '#e2e8f0' : colors.text} />
+        </AnimatedPressable>
       </View>
 
       <ScrollView 
         style={styles.fullScrollView}
-        contentContainerStyle={{ paddingBottom: 40 }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#ffffff" />}
+        contentContainerStyle={{ paddingBottom: 60 }}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#d946ef" />}
         showsVerticalScrollIndicator={false}
-        bounces={false}
       >
-        {/* Custom Header Section */}
-        <View style={[styles.customHeaderContainer, { height: headerHeight }]}>
-          {dashboardBgUrl ? (
-             <ImageBackground source={{ uri: resolveUrl(dashboardBgUrl) }} style={styles.headerBg} resizeMode="cover">
-                <View style={styles.headerOverlay} />
-             </ImageBackground>
-          ) : (
-             <View style={[styles.headerBg, { backgroundColor: '#3b82f6' }]} />
-          )}
-          
-          <View style={[styles.headerContent, { paddingTop: insets.top + 10 }]}>
-             <TouchableOpacity style={[styles.iconButton, { opacity: 0 }]} disabled>
-                <Bell size={20} color="transparent" />
-             </TouchableOpacity>
-             <View style={{ alignItems: 'center', flex: 1 }}>
-                <Text style={styles.welcomeText}>{t('dashboard.welcome')}</Text>
-                <Text style={styles.userNameText} numberOfLines={1}>{user?.fullName || user?.username}</Text>
-             </View>
-             <TouchableOpacity style={styles.iconButton} onPress={() => navigation.navigate('Notification')}>
-                <Bell size={20} color="#ffffff" />
-             </TouchableOpacity>
-          </View>
-          
-          {/* Overlapping Avatar */}
-          <View style={[styles.avatarContainer, { bottom: -(avatarSize / 2), alignSelf: 'center' }]}>
-             <TouchableOpacity onPress={() => navigation.navigate('Profile')} style={{ ...styles.avatarTouch, width: avatarSize, height: avatarSize, borderRadius: avatarSize / 2 }}>
-               {user?.avatar ? (
-                  <Image source={{ uri: resolveUrl(user.avatar) }} style={styles.avatarImage} />
-               ) : (
-                  <View style={styles.avatarPlaceholder}>
-                     <Text style={[styles.avatarInitial, { fontSize: avatarSize * 0.4 }]}>
-                        {(user?.fullName || user?.username || 'U').charAt(0).toUpperCase()}
-                     </Text>
-                  </View>
-               )}
-             </TouchableOpacity>
-          </View>
+        {/* Pills row */}
+        <View style={styles.pillsContainer}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.pillsScroll}>
+            <NeonPill
+              label="Pelanggan"
+              active={true}
+              badge={stats.totalCustomers}
+              onPress={() => navigation.navigate('CustomerList', { filter: 'all' })}
+              gradientColors={['#d946ef', '#7c3aed']}
+            />
+            <NeonPill
+              label="Online"
+              badge={stats.pppoeActive}
+              onPress={() => navigation.navigate('CustomerList', { filter: 'online' })}
+            />
+            <NeonPill
+              label="Offline"
+              badge={stats.pppoeOffline}
+              onPress={() => navigation.navigate('CustomerList', { filter: 'offline' })}
+            />
+            <NeonPill
+              label="Peta Pelanggan"
+              icon={Map}
+              onPress={() => navigation.navigate('MapScreen')}
+            />
+          </ScrollView>
         </View>
 
-        {/* Padding Top to accommodate half the avatar height plus spacing */}
         <View style={styles.bodyContent}>
+          {/* Customer Status Donut Chart */}
+          <GlassCard
+            interactive
+            onPress={() => navigation.navigate('CustomerList', { filter: 'all' })}
+            borderGlowColor={isDark ? 'rgba(217, 70, 239, 0.35)' : undefined}
+            style={styles.chartCardWrapper}
+          >
+            <View style={styles.chartHeaderRow}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <Users size={18} color={isDark ? '#d946ef' : colors.primary} />
+                <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('dashboard.customerStatus')}</Text>
+              </View>
+              <Text style={{ fontSize: 12, color: isDark ? '#d946ef' : colors.primary, fontWeight: '800' }}>
+                {t('dashboard.seeAll') || 'Detail'}
+              </Text>
+            </View>
 
-
-           {/* Section: Customer Status — Donut Chart */}
-           <TouchableOpacity 
-             activeOpacity={0.9} 
-             onPress={() => navigation.navigate('CustomerList', { filter: 'all' })}
-             style={styles.section}
-           >
-             <LinearGradient
-               colors={['#0f172a', '#1e293b', '#0f172a']}
-               start={{ x: 0, y: 0 }}
-               end={{ x: 1, y: 1 }}
-               style={[styles.chartCard, { borderWidth: 1, borderColor: '#334155' }]}
-             >
-               <View style={{ position: 'absolute', top: 16, left: 16 }}>
-                 <Text style={[styles.sectionTitle, { color: '#ffffff', fontWeight: 'bold' }]}>{t('dashboard.customerStatus')}</Text>
-               </View>
-               <View style={styles.chartBgIcon}>
-                 <Users size={110} color="rgba(255,255,255,0.03)" strokeWidth={1.5} />
-               </View>
-               <DonutChart
-                 size={150}
-                 strokeWidth={24}
-                 centerValue={stats?.totalCustomers || 0}
-                 centerLabel={t('users.all') || 'Semua'}
-                 darkBackground
-                 segments={[
-                   { value: stats?.pppoeActive  || 0, color: '#34d399', label: t('dashboard.pppoeActive')  || 'Online' },
-                   { value: stats?.pppoeOffline || 0, color: '#f87171', label: t('dashboard.pppoeOffline') || 'Offline' },
-                 ]}
-               />
-             </LinearGradient>
-           </TouchableOpacity>
-
-          {/* Section: Financial Widget & Pending Stats */}
-          <View style={styles.section}>
-            <View style={{ gap: 12 }}>
-              <FinancialWidget
-                grossRevenue={stats?.grossRevenue || 0}
-                commission={stats?.staffCommission || 0}
-                netRevenue={stats?.netRevenue || 0}
-                totalUnpaid={stats?.totalUnpaid || 0}
-                commissionLabel={t('financial.myCommission') || 'Komisi Saya'}
-                title={t('financial.thisMonth') || 'Keuangan Bulan Ini'}
-                grossLabel={t('financial.grossRevenue') || 'Total Pendapatan'}
-                netLabel={t('financial.netRevenue') || 'Net Income'}
-                unpaidLabel={t('financial.unpaid') || 'Belum Bayar'}
+            <View style={{ alignItems: 'center', marginVertical: 8 }}>
+              <DonutChart
+                size={160}
+                strokeWidth={24}
+                centerValue={stats?.totalCustomers || 0}
+                centerLabel={t('users.all') || 'Semua'}
+                darkBackground={isDark}
+                segments={[
+                  { value: stats?.pppoeActive  || 0, color: '#34d399', label: t('dashboard.pppoeActive')  || 'Online' },
+                  { value: stats?.pppoeOffline || 0, color: '#f87171', label: t('dashboard.pppoeOffline') || 'Offline' },
+                ]}
               />
+            </View>
+          </GlassCard>
 
-              <View style={{ flexDirection: 'row', gap: 10 }}>
+          {/* Financial Widget & Pending Stats */}
+          <View style={styles.cardSpacing}>
+            <FinancialWidget
+              grossRevenue={stats?.grossRevenue || 0}
+              commission={stats?.staffCommission || 0}
+              netRevenue={stats?.netRevenue || 0}
+              totalUnpaid={stats?.totalUnpaid || 0}
+              commissionLabel={t('financial.myCommission') || 'Komisi Saya'}
+              title={t('financial.thisMonth') || 'Keuangan Bulan Ini'}
+              grossLabel={t('financial.grossRevenue') || 'Total Pendapatan'}
+              netLabel={t('financial.netRevenue') || 'Net Income'}
+              unpaidLabel={t('financial.unpaid') || 'Belum Bayar'}
+            />
+
+            {((stats?.pendingRegistrationsCount || 0) > 0 || (stats?.pendingPaymentsCount || 0) > 0) && (
+              <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
                 {(stats?.pendingRegistrationsCount || 0) > 0 && (
-                  <TouchableOpacity style={{ flex: 1 }} onPress={() => navigation.navigate('PendingRegistrations')}>
+                  <View style={{ flex: 1 }}>
                     <StatCard
                       title={t('dashboard.pendingApproval') || 'Persetujuan'}
                       value={stats?.pendingRegistrationsCount || 0}
                       icon={UserPlus}
-                      color="orange"
+                      color="#f59e0b"
                       subtitle={t('dashboard.awaitingValidation') || 'Menunggu Validasi'}
+                      onPress={() => navigation.navigate('PendingRegistrations')}
                     />
-                  </TouchableOpacity>
+                  </View>
                 )}
                 {(stats?.pendingPaymentsCount || 0) > 0 && (
-                  <TouchableOpacity style={{ flex: 1 }} onPress={() => navigation.navigate('UnpaidBills')}>
+                  <View style={{ flex: 1 }}>
                     <StatCard
                       title={t('dashboard.pendingPayments') || 'Tagihan'}
                       value={stats?.pendingPaymentsCount || 0}
                       icon={CreditCard}
-                      color="blue"
+                      color="#3b82f6"
                       subtitle={t('dashboard.invoicesWaiting') || 'Menunggu Bayar'}
+                      onPress={() => navigation.navigate('UnpaidBills')}
                     />
-                  </TouchableOpacity>
+                  </View>
                 )}
               </View>
-            </View>
+            )}
           </View>
 
-          {/* Section: Main Menu — Icon Grid */}
-          <View style={styles.section}>
+          {/* Main Menu Grid with AnimatedPressable */}
+          <View style={styles.cardSpacing}>
             <View style={styles.sectionHeader}>
-              <Text style={styles.sectionTitle}>{t('dashboard.mainMenu')}</Text>
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('dashboard.mainMenu')}</Text>
             </View>
             <View style={styles.menuGrid}>
-              <TouchableOpacity style={styles.gridItem} onPress={() => navigation.navigate('CustomerForm', { mode: 'add' })}>
+              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('CustomerForm', { mode: 'add' })}>
                 <View style={[styles.gridIconBox, { backgroundColor: '#10b981' }]}>
-                  <UserPlus size={26} color="#ffffff" />
+                  <UserPlus size={24} color="#ffffff" />
                 </View>
-                <Text style={styles.gridLabel} numberOfLines={2}>{t('users.addUser')}</Text>
-              </TouchableOpacity>
+                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('users.addUser')}</Text>
+              </AnimatedPressable>
 
-              <TouchableOpacity style={styles.gridItem} onPress={() => navigation.navigate('CustomerList')}>
+              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('CustomerList')}>
                 <View style={[styles.gridIconBox, { backgroundColor: '#6366f1' }]}>
-                  <Users size={26} color="#ffffff" />
+                  <Users size={24} color="#ffffff" />
                 </View>
-                <Text style={styles.gridLabel} numberOfLines={2}>{t('sidebar.users') || 'Pelanggan'}</Text>
-              </TouchableOpacity>
+                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('sidebar.users') || 'Pelanggan'}</Text>
+              </AnimatedPressable>
 
-              {/* Peta Pelanggan */}
-              <TouchableOpacity style={styles.gridItem} onPress={() => navigation.navigate('MapScreen')}>
-                <View style={[styles.gridIconBox, { backgroundColor: '#3b82f6' }]}>
-                  <Map size={26} color="#ffffff" />
+              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('MapScreen')}>
+                <View style={[styles.gridIconBox, { backgroundColor: '#0284c7' }]}>
+                  <Map size={24} color="#ffffff" />
                 </View>
-                <Text style={styles.gridLabel} numberOfLines={2}>{t('dashboard.customerMap') || 'Peta Pelanggan'}</Text>
-              </TouchableOpacity>
+                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('dashboard.customerMap') || 'Peta'}</Text>
+              </AnimatedPressable>
 
-              {/* Persetujuan */}
-              <TouchableOpacity style={styles.gridItem} onPress={() => navigation.navigate('PendingRegistrations')}>
+              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('PendingRegistrations')}>
                 <View style={[styles.gridIconBox, { backgroundColor: '#f59e0b' }]}>
-                  <ClipboardCheck size={26} color="#ffffff" />
+                  <ClipboardCheck size={24} color="#ffffff" />
                 </View>
-                <Text style={styles.gridLabel} numberOfLines={2}>{t('sidebar.approvals') || 'Persetujuan'}</Text>
-              </TouchableOpacity>
+                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('sidebar.approvals') || 'Persetujuan'}</Text>
+              </AnimatedPressable>
 
-              <TouchableOpacity style={styles.gridItem} onPress={() => navigation.navigate('BillingTab')}>
-                <View style={[styles.gridIconBox, { backgroundColor: '#f59e0b' }]}>
-                  <CreditCard size={26} color="#ffffff" />
+              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('BillingTab')}>
+                <View style={[styles.gridIconBox, { backgroundColor: '#ea580c' }]}>
+                  <CreditCard size={24} color="#ffffff" />
                 </View>
-                <Text style={styles.gridLabel} numberOfLines={2}>{t('sidebar.billing')}</Text>
-              </TouchableOpacity>
+                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('sidebar.billing')}</Text>
+              </AnimatedPressable>
 
-              {/* Tiket Komplain */}
-              <TouchableOpacity style={styles.gridItem} onPress={() => navigation.navigate('Ticket')}>
+              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('Ticket')}>
                 <View style={[styles.gridIconBox, { backgroundColor: '#db2777' }]}>
-                  <HelpCircle size={26} color="#ffffff" />
+                  <HelpCircle size={24} color="#ffffff" />
                 </View>
-                <Text style={styles.gridLabel} numberOfLines={2}>Tiket Komplain</Text>
-              </TouchableOpacity>
+                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>Tiket</Text>
+              </AnimatedPressable>
             </View>
           </View>
 
-          {/* Router Status section removed for staff role per request */}
-
-          {/* Section: Recent Transactions — sama persis dengan web */}
-          <View style={styles.section}>
-            <View style={[styles.sectionHeader, { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }]}>
-               <View>
-                 <Text style={styles.sectionTitle}>{t('dashboard.recentInvoices') || 'Invoice Terbaru'}</Text>
-                 <Text style={styles.sectionSubtitle}>{t('dashboard.latestPaid') || 'Transaksi terbayar terakhir'}</Text>
-               </View>
-               <TouchableOpacity onPress={() => navigation.navigate('FinancialReport')}>
-                 <Text style={styles.seeAll}>{t('dashboard.seeAll')} <ChevronRight size={14} color="#2563eb" /></Text>
-               </TouchableOpacity>
+          {/* Recent Invoices */}
+          <GlassCard style={styles.cardSpacing}>
+            <View style={styles.sectionHeaderBetween}>
+              <View>
+                <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('dashboard.recentInvoices') || 'Invoice Terbaru'}</Text>
+                <Text style={[styles.sectionSubtitle, { color: colors.textSecondary }]}>{t('dashboard.latestPaid') || 'Transaksi terbayar terakhir'}</Text>
+              </View>
+              <AnimatedPressable onPress={() => navigation.navigate('FinancialReport')}>
+                <Text style={{ fontSize: 12, color: isDark ? '#d946ef' : colors.primary, fontWeight: '800' }}>
+                  {t('dashboard.seeAll') || 'Semua'}
+                </Text>
+              </AnimatedPressable>
             </View>
-            
-            <View style={styles.glassCard}>
-              {(stats?.recentTransactions || []).length > 0 ? (
-                (stats.recentTransactions).slice(0, 5).map((item: any) => (
-                  <View key={item.id} style={styles.transactionItem}>
-                    <View style={styles.txAvatarCircle}>
-                      <Text style={styles.txAvatarText}>
-                        {item.customerName ? String(item.customerName).charAt(0).toUpperCase() : '?'}
+
+            {(stats?.recentTransactions || []).length > 0 ? (
+              stats.recentTransactions.slice(0, 5).map((item: any) => (
+                <View key={item.id} style={[styles.transactionItem, { borderBottomColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)' }]}>
+                  <View style={[styles.txAvatarCircle, { backgroundColor: isDark ? 'rgba(217, 70, 239, 0.18)' : '#eff6ff' }]}>
+                    <Text style={[styles.txAvatarText, { color: isDark ? '#d946ef' : colors.primary }]}>
+                      {item.customerName ? String(item.customerName).charAt(0).toUpperCase() : '?'}
+                    </Text>
+                  </View>
+                  <View style={{ flex: 1, minWidth: 0, marginHorizontal: 10 }}>
+                    <Text style={[styles.transactionCustomerName, { color: colors.text }]} numberOfLines={1}>{item.customerName}</Text>
+                    {item.invoiceNumber && (
+                      <Text style={[styles.txInvoiceNumber, { color: colors.textSecondary }]}>
+                        {item.invoiceNumber}
                       </Text>
-                    </View>
-                    <View style={{ flex: 1, minWidth: 0 }}>
-                      <Text style={styles.customerName} numberOfLines={1}>{item.customerName}</Text>
-                      {item.invoiceNumber && (
-                        <Text style={styles.txInvoiceNumber}>
-                          {item.invoiceNumber}
-                          {item.notes ? ` • ${item.notes}` : ''}
-                        </Text>
-                      )}
-                      <View style={styles.txMethodRow}>
-                        <ArrowUpRight size={10} color="#10b981" />
-                        <Text style={styles.txMethodText}>{(item.method || 'CASH').toUpperCase()}</Text>
-                      </View>
-                    </View>
-                    <View style={{ alignItems: 'flex-end' }}>
-                      <Text style={styles.transactionAmount}>Rp {(item.amount || 0).toLocaleString('id-ID')}</Text>
-                      <Text style={styles.transactionDate}>
-                        {new Date(item.date).toLocaleDateString(language === 'id' ? 'id-ID' : 'en-US', { day: 'numeric', month: 'short' })}
-                      </Text>
+                    )}
+                    <View style={styles.txMethodRow}>
+                      <ArrowUpRight size={11} color="#10b981" />
+                      <Text style={[styles.txMethodText, { color: isDark ? '#34d399' : '#059669' }]}>{(item.method || 'CASH').toUpperCase()}</Text>
                     </View>
                   </View>
-                ))
-              ) : (
-                  <Text style={styles.noData}>{t('dashboard.noRecentTransactions')}</Text>
-              )}
-            </View>
+                  <View style={{ alignItems: 'flex-end' }}>
+                    <Text style={[styles.transactionAmount, { color: isDark ? '#34d399' : '#059669', backgroundColor: isDark ? 'rgba(16, 185, 129, 0.15)' : '#ecfdf5' }]}>
+                      Rp {(item.amount || 0).toLocaleString('id-ID')}
+                    </Text>
+                    <Text style={[styles.transactionDate, { color: colors.textSecondary }]}>
+                      {new Date(item.date).toLocaleDateString(language === 'id' ? 'id-ID' : 'en-US', { day: 'numeric', month: 'short' })}
+                    </Text>
+                  </View>
+                </View>
+              ))
+            ) : (
+              <Text style={[styles.noData, { color: colors.textSecondary }]}>{t('dashboard.noRecentTransactions') || 'Belum ada transaksi'}</Text>
+            )}
+          </GlassCard>
+
+          {/* Settings & Logout */}
+          <View style={{ gap: 10, marginTop: 4 }}>
+            <GlassCard
+              interactive
+              onPress={() => navigation.navigate('SettingsTab')}
+            >
+              <View style={styles.listRow}>
+                <View style={[styles.menuListIconWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)' }]}>
+                  <Settings size={20} color={isDark ? '#e2e8f0' : colors.text} />
+                </View>
+                <View style={{ flex: 1, marginLeft: 12 }}>
+                  <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('sidebar.settings')}</Text>
+                  <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('dashboard.accountSettingsPrefs')}</Text>
+                </View>
+                <ChevronRight size={18} color={isDark ? '#94a3b8' : '#64748b'} />
+              </View>
+            </GlassCard>
+
+            <GlassCard
+              interactive
+              borderGlowColor="rgba(239, 68, 68, 0.3)"
+              onPress={() => {
+                showAlert({
+                  title: t('profile.logoutConfirmTitle'),
+                  message: t('profile.logoutConfirmMsg'),
+                  type: 'warning',
+                  confirmText: t('profile.logoutBtn'),
+                  onConfirm: () => logout()
+                });
+              }}
+            >
+              <View style={styles.listRow}>
+                <View style={[styles.menuListIconWrapper, { backgroundColor: 'rgba(239, 68, 68, 0.15)' }]}>
+                  <LogOut size={20} color="#ef4444" />
+                </View>
+                <View style={{ flex: 1, marginLeft: 12 }}>
+                  <Text style={[styles.menuListTitle, { color: '#ef4444' }]}>{t('common.logout') || 'Keluar'}</Text>
+                  <Text style={[styles.menuListSubtitle, { color: isDark ? '#f87171' : '#dc2626' }]}>{t('dashboard.endSessionNow')}</Text>
+                </View>
+                <ChevronRight size={18} color="#ef4444" />
+              </View>
+            </GlassCard>
           </View>
-
-          {/* Settings & Logout (Paling Bawah) */}
-          <View style={{ marginTop: 10, paddingBottom: 40, gap: 12 }}>
-            <TouchableOpacity style={[styles.menuListItem, { borderLeftColor: '#64748b' }]} onPress={() => navigation.navigate('SettingsTab')}>
-               <View style={[styles.menuListIconWrapper, { backgroundColor: '#f1f5f9' }]}>
-                  <Settings size={22} color="#64748b" />
-               </View>
-               <View style={styles.menuListTextWrapper}>
-                  <Text style={styles.menuListTitle}>{t('sidebar.settings')}</Text>
-                  <Text style={styles.menuListSubtitle}>{t('dashboard.accountSettingsPrefs')}</Text>
-               </View>
-               <ChevronRight size={20} color="#cbd5e1" />
-            </TouchableOpacity>
-
-            <TouchableOpacity style={[styles.menuListItem, { borderLeftColor: '#ef4444' }]} onPress={() => logout()}>
-               <View style={[styles.menuListIconWrapper, { backgroundColor: '#ef444415' }]}>
-                  <LogOut size={22} color={'#ef4444'} />
-               </View>
-               <View style={styles.menuListTextWrapper}>
-                  <Text style={styles.menuListTitle}>{t('common.logout') || 'Keluar'}</Text>
-                  <Text style={styles.menuListSubtitle}>{t('dashboard.endSessionNow')}</Text>
-               </View>
-               <ChevronRight size={20} color="#cbd5e1" />
-            </TouchableOpacity>
-          </View>
-
         </View>
-       </ScrollView>
+      </ScrollView>
 
-       {loadingStats && !refreshing && (
-         <View style={styles.loadingOverlay}>
-            <ActivityIndicator size="large" color={'#3b82f6'} />
-            <Text style={styles.loadingText}>{t('common.loading')}</Text>
-         </View>
-       )}
-     </View>
+      {loadingStats && !refreshing && (
+        <View style={styles.loadingOverlay}>
+          <ActivityIndicator size="large" color="#d946ef" />
+          <Text style={[styles.loadingText, { color: isDark ? '#e2e8f0' : colors.text }]}>{t('common.loading')}</Text>
+        </View>
+      )}
+    </CyberGlowBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
   fullScrollView: {
-    width: '100%',
     flex: 1,
   },
-  customHeaderContainer: {
-    width: '100%',
-    position: 'relative',
-    // borderBottomRightRadius: 30,
-    // borderBottomLeftRadius: 30,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.15,
-        shadowRadius: 12,
-      },
-      android: {
-        elevation: 6,
-      },
-    }),
-  },
-  headerBg: {
-    ...StyleSheet.absoluteFillObject,
-    // borderBottomRightRadius: 30,
-    // borderBottomLeftRadius: 30,
-    overflow: 'hidden',
-  },
-  headerOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(15, 23, 42, 0.4)',
-  },
-  headerContent: {
-    paddingHorizontal: 24,
+  topNavBar: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 18,
+    paddingBottom: 10,
     zIndex: 10,
   },
-  welcomeText: {
-    fontSize: 14,
-    color: 'rgba(255, 255, 255, 0.85)',
-    fontWeight: '600',
-    marginBottom: 4,
-  },
-  userNameText: {
-    fontSize: 22,
-    fontWeight: '900',
-    color: '#ffffff',
-    letterSpacing: -0.5,
-  },
-  iconButton: {
+  circleButton: {
     width: 44,
     height: 44,
-    borderRadius: 12,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
-    justifyContent: 'center',
+    borderRadius: 22,
     alignItems: 'center',
+    justifyContent: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.3)',
   },
-  avatarContainer: {
-    position: 'absolute',
-    zIndex: 20,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 6 },
-        shadowOpacity: 0.2,
-        shadowRadius: 8,
-      },
-      android: {
-        elevation: 8,
-      },
-    }),
+  avatarMini: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
   },
-  avatarTouch: {
-    borderWidth: 4,
-    borderColor: '#ffffff',
-    backgroundColor: '#f8fafc',
-    overflow: 'hidden',
-  },
-  avatarImage: {
-    width: '100%',
-    height: '100%',
-  },
-  avatarPlaceholder: {
-    width: '100%',
-    height: '100%',
-    backgroundColor: '#3b82f6',
-    justifyContent: 'center',
+  navTitleBox: {
+    flex: 1,
     alignItems: 'center',
+    marginHorizontal: 10,
   },
-  avatarInitial: {
+  navSubtitle: {
+    fontSize: 9,
+    fontWeight: '800',
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
+  },
+  navTitle: {
+    fontSize: 17,
     fontWeight: '900',
-    color: '#ffffff',
+    letterSpacing: -0.3,
+  },
+  pillsContainer: {
+    marginBottom: 14,
+  },
+  pillsScroll: {
+    paddingHorizontal: 18,
+    paddingVertical: 4,
+    gap: 8,
   },
   bodyContent: {
-    paddingHorizontal: 20,
-    paddingTop: 55, // Account for half avatar size plus extra margin
+    paddingHorizontal: 18,
   },
-  section: {
-    marginBottom: 28,
+  cardSpacing: {
+    marginBottom: 14,
+  },
+  chartCardWrapper: {
+    marginBottom: 14,
+    padding: 20,
+    position: 'relative',
+    overflow: 'hidden',
+  },
+  chartHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 8,
   },
   sectionHeader: {
-    marginBottom: 16,
-    paddingHorizontal: 4,
+    marginBottom: 10,
+    paddingHorizontal: 2,
+  },
+  sectionHeaderBetween: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
   },
   sectionTitle: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '800',
-    color: '#1e293b',
-    letterSpacing: -0.3,
+    letterSpacing: -0.2,
   },
-  seeAll: {
-    fontSize: 13,
-    color: '#2563eb',
-    fontWeight: '700',
-  },
-  statsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    gap: 12,
-    marginBottom: 20,
-  },
-  menuList: {
-    gap: 12,
-  },
-  menuListItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-    padding: 16,
-    borderRadius: 12,
-    borderLeftWidth: 5,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.5)',
-    borderTopColor: 'rgba(241, 245, 249, 0.6)',
-    borderRightColor: 'rgba(241, 245, 249, 0.6)',
-    borderBottomColor: 'rgba(241, 245, 249, 0.6)',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.04,
-        shadowRadius: 10,
-      },
-      android: {
-        elevation: 2,
-      },
-    }),
-  },
-  menuListIconWrapper: {
-    width: 48,
-    height: 48,
-    borderRadius: 16,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 16,
-  },
-  menuListTextWrapper: {
-    flex: 1,
-    justifyContent: 'center',
-  },
-  menuListTitle: {
-    fontSize: 16,
-    fontWeight: '800',
-    color: '#0f172a',
-    marginBottom: 4,
-  },
-  menuListSubtitle: {
-    fontSize: 13,
-    color: '#64748b',
+  sectionSubtitle: {
+    fontSize: 11,
     fontWeight: '500',
-  },
-  glassCard: {
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-    borderRadius: 12,
-    padding: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.5)',
-    borderTopColor: 'rgba(241, 245, 249, 0.6)',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.04,
-        shadowRadius: 12,
-      },
-      android: {
-        elevation: 2,
-      },
-    }),
-  },
-  transactionItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 14,
-    borderRadius: 16,
-    marginBottom: 4,
-  },
-  transactionLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
-  },
-  transactionIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    backgroundColor: '#f0fdf4',
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#dcfce7',
-  },
-  customerName: {
-    fontSize: 14,
-    fontWeight: '800',
-    color: '#0f172a',
-    letterSpacing: -0.3,
-  },
-  transactionDate: {
-    fontSize: 12,
-    color: '#94a3b8',
-    fontWeight: '600',
     marginTop: 2,
-  },
-  transactionAmount: {
-    fontSize: 14,
-    fontWeight: '900',
-    color: '#10b981',
-    backgroundColor: '#f8fafc',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 8,
-  },
-  noData: {
-    padding: 32,
-    textAlign: 'center',
-    color: '#cbd5e1',
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  chartCard: {
-    borderRadius: 12,
-    padding: 24,
-    alignItems: 'center',
-    overflow: 'hidden',
-    position: 'relative',
-    ...Platform.select({
-      ios: { shadowColor: '#0ea5e9', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.35, shadowRadius: 16 },
-      android: { elevation: 10 },
-    }),
-  },
-  chartBgIcon: {
-    position: 'absolute',
-    right: -10,
-    bottom: -10,
-    opacity: 1,
   },
   menuGrid: {
     flexDirection: 'row',
@@ -735,173 +516,107 @@ const styles = StyleSheet.create({
   gridItem: {
     width: '22%',
     alignItems: 'center',
-    gap: 8,
+    gap: 6,
   },
   gridIconBox: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
+    width: 58,
+    height: 58,
+    borderRadius: 29,
     justifyContent: 'center',
     alignItems: 'center',
-    borderWidth: 0,
-    borderColor: 'transparent',
-    ...Platform.select({
-      ios: { shadowColor: '#0ea5e9', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.3, shadowRadius: 12 },
-      android: { elevation: 6 },
-    }),
+    shadowColor: '#c026d3',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 4,
   },
   gridLabel: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#334155',
     textAlign: 'center',
-    letterSpacing: -0.2,
   },
-  loadingOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(255, 255, 255, 0.7)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 1000,
-  },
-  loadingText: {
-    marginTop: 12,
-    color: '#475569',
-    fontWeight: '600',
-    fontSize: 14,
-  },
-
-  // ── Router Status Card ─────────────────────
-  routerCard: {
-    backgroundColor: '#ffffff',
-    borderRadius: 16,
-    padding: 16,
-    gap: 14,
-    ...Platform.select({
-      ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.07, shadowRadius: 8 },
-      android: { elevation: 3 },
-    }),
-  },
-  routerCardHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-  },
-  routerCardLeft: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 10,
-    flex: 1,
-  },
-  routerIconBox: {
-    width: 38,
-    height: 38,
-    borderRadius: 10,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  routerName: {
-    fontSize: 14,
-    fontWeight: '800',
-    color: '#1e293b',
-    letterSpacing: -0.3,
-  },
-  routerIdentity: {
-    fontSize: 10,
-    fontWeight: '700',
-    color: '#2563eb',
-    backgroundColor: '#eff6ff',
-    paddingHorizontal: 5,
-    paddingVertical: 2,
-    borderRadius: 4,
-    alignSelf: 'flex-start',
-    marginTop: 2,
-  },
-  routerHost: {
-    fontSize: 10,
-    color: '#94a3b8',
-    fontFamily: 'monospace',
-    marginTop: 2,
-  },
-  routerBadge: {
+  transactionItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 12,
-  },
-  routerBadgeText: {
-    fontSize: 9,
-    fontWeight: '800',
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-  },
-  barLabelRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 5,
-  },
-  barLabel: {
-    fontSize: 9,
-    fontWeight: '700',
-    color: '#64748b',
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-  },
-  barValue: {
-    fontSize: 10,
-    fontWeight: '800',
-  },
-  barTrack: {
-    height: 6,
-    backgroundColor: '#f1f5f9',
-    borderRadius: 3,
-    overflow: 'hidden',
-  },
-  barFill: {
-    height: '100%',
-    borderRadius: 3,
-  },
-
-  // ── Transaction List ─────────────────────
-  sectionSubtitle: {
-    fontSize: 11,
-    color: '#94a3b8',
-    fontWeight: '500',
-    marginTop: 2,
+    paddingVertical: 12,
+    borderBottomWidth: 1,
   },
   txAvatarCircle: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    backgroundColor: '#eff6ff',
+    width: 38,
+    height: 38,
+    borderRadius: 19,
     justifyContent: 'center',
     alignItems: 'center',
   },
   txAvatarText: {
     fontSize: 15,
     fontWeight: '800',
-    color: '#2563eb',
+  },
+  transactionCustomerName: {
+    fontSize: 13,
+    fontWeight: '800',
   },
   txInvoiceNumber: {
-    fontSize: 9,
-    fontFamily: 'monospace',
-    color: '#94a3b8',
-    marginTop: 2,
+    fontSize: 10,
+    marginTop: 1,
   },
   txMethodRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 3,
-    marginTop: 3,
+    marginTop: 2,
   },
   txMethodText: {
     fontSize: 9,
+    fontWeight: '800',
+  },
+  transactionAmount: {
+    fontSize: 13,
+    fontWeight: '800',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 8,
+  },
+  transactionDate: {
+    fontSize: 11,
+    fontWeight: '500',
+    marginTop: 3,
+  },
+  noData: {
+    padding: 24,
+    textAlign: 'center',
+    fontSize: 13,
+  },
+  listRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  menuListIconWrapper: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  menuListTitle: {
+    fontSize: 14,
+    fontWeight: '800',
+  },
+  menuListSubtitle: {
+    fontSize: 11,
+    fontWeight: '500',
+    marginTop: 2,
+  },
+  loadingOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(7, 8, 20, 0.75)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 1000,
+  },
+  loadingText: {
+    marginTop: 10,
     fontWeight: '700',
-    color: '#64748b',
-    textTransform: 'uppercase',
-    letterSpacing: 0.4,
+    fontSize: 13,
   },
 });

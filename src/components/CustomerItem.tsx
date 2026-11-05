@@ -1,10 +1,11 @@
 import React from 'react';
-import { StyleSheet, View, Text, TouchableOpacity, Image, Platform } from 'react-native';
-import { User, ChevronRight, Clock, Shield, Globe, HardDrive, Banknote, HelpCircle } from 'lucide-react-native';
+import { StyleSheet, View, Text, Image, Platform } from 'react-native';
+import { User, ChevronRight, Clock, Shield, Globe, HardDrive, Banknote } from 'lucide-react-native';
 import { resolveUrl } from '../utils/url';
-import { COLORS } from '../constants/theme';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 import { formatBytes } from '../utils/format';
+import AnimatedPressable from './AnimatedPressable';
 
 interface CustomerItemProps {
   customer: any;
@@ -13,132 +14,135 @@ interface CustomerItemProps {
 
 export default function CustomerItem({ customer, onPress }: CustomerItemProps) {
   const { t } = useLanguage();
-  const isOnline = customer.isOnline; 
+  const { colors, isDark } = useTheme();
+  const isOnline = !!customer.isOnline; 
   const hasDifferentUsername = customer.name && customer.username && customer.name.toLowerCase() !== customer.username.toLowerCase();
 
   return (
-    <TouchableOpacity 
+    <AnimatedPressable 
       style={[
         styles.container, 
+        { 
+          backgroundColor: isDark ? 'rgba(18, 22, 42, 0.72)' : colors.card, 
+          borderColor: customer.isIsolir 
+            ? 'rgba(239, 68, 68, 0.45)' 
+            : isDark 
+            ? 'rgba(255, 255, 255, 0.12)' 
+            : colors.border 
+        },
         customer.isIsolir && styles.isolirContainer
       ]} 
       onPress={onPress} 
-      activeOpacity={0.7}
     >
       <View style={styles.topRow}>
         <View style={styles.left}>
           <View style={styles.avatarContainer}>
-            <View style={styles.avatar}>
+            <View style={[styles.avatar, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.slate[100], borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border }]}>
               {customer.avatar ? (
                 <Image 
                   source={{ uri: resolveUrl(customer.avatar) }} 
                   style={styles.avatarImage} 
                 />
               ) : (
-                <User size={24} color={COLORS.slate[400]} />
+                <User size={22} color={isDark ? '#e2e8f0' : colors.textSecondary} />
               )}
             </View>
-            <View style={[styles.statusIndicator, { backgroundColor: isOnline ? COLORS.success : COLORS.slate[300] }]} />
+            <View style={[styles.statusIndicator, { backgroundColor: isOnline ? '#10b981' : (isDark ? '#64748b' : '#94a3b8'), borderColor: isDark ? '#101426' : colors.card }]} />
           </View>
           <View style={styles.info}>
             <View style={styles.nameRow}>
-               <Text style={styles.name} numberOfLines={1}>{customer.name || customer.username}</Text>
+               <Text style={[styles.name, { color: colors.text }]} numberOfLines={1}>{customer.name || customer.username}</Text>
                {customer.isIsolir && (
                  <View style={styles.isolirBadge}>
                    <Text style={styles.isolirBadgeText}>ISOLIR</Text>
                  </View>
                )}
             </View>
-            
             {hasDifferentUsername && (
-              <Text style={styles.username} numberOfLines={1}>@{customer.username}</Text>
+              <Text style={[styles.username, { color: colors.textSecondary }]} numberOfLines={1}>@{customer.username}</Text>
             )}
-
+            
             <View style={styles.detailsRow}>
-               <View style={styles.profileBadge}>
-                 <Shield size={10} color={COLORS.primary} style={{ marginRight: 4 }} />
-                 <Text style={styles.profileText}>{customer.profileName || '-'}</Text>
-               </View>
-               <View style={styles.idBadge}>
-                 <Text style={styles.idText}>ID: {customer.customerId || '-'}</Text>
-               </View>
+              {customer.profile && (
+                <View style={[styles.profileBadge, { backgroundColor: isDark ? 'rgba(192, 38, 211, 0.15)' : 'rgba(37, 99, 235, 0.12)', borderColor: isDark ? 'rgba(217, 70, 239, 0.3)' : 'rgba(37, 99, 235, 0.2)' }]}>
+                  <Globe size={10} color={isDark ? '#d946ef' : colors.primary} style={{ marginRight: 4 }} />
+                  <Text style={[styles.profileText, { color: isDark ? '#d946ef' : colors.primary }]}>{customer.profile}</Text>
+                </View>
+              )}
+              {customer.customer_id && (
+                <View style={[styles.idBadge, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.slate[50], borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : colors.border }]}>
+                  <Text style={[styles.idText, { color: colors.textSecondary }]}>ID: {customer.customer_id}</Text>
+                </View>
+              )}
             </View>
           </View>
         </View>
+
         <View style={styles.right}>
-          <View style={styles.arrowIcon}>
-            <ChevronRight size={18} color={COLORS.slate[400]} />
+          <View style={[styles.arrowIcon, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.slate[100] }]}>
+            <ChevronRight size={16} color={isDark ? '#cbd5e1' : colors.textSecondary} />
           </View>
         </View>
       </View>
 
-      {/* Progress / Usage / Billing Row */}
-      <View style={styles.statsRow}>
-        <View style={styles.statItem}>
-          <Text style={styles.statLabel}>{t('users.totalUsage') || 'Total Usage'}</Text>
-          <Text style={styles.statValue}>
-            {customer.usage ? formatBytes((customer.usage.tx || 0) + (customer.usage.rx || 0)) : '-'}
-          </Text>
-        </View>
-        <View style={styles.statItem}>
-          <Text style={styles.statLabel}>{t('financial.unpaid') || 'Tagihan'}</Text>
-          <Text style={[styles.statValue, (customer.totalUnpaid > 0) ? { color: COLORS.error } : { color: COLORS.success }]}>
-            {(customer.totalUnpaid > 0) ? `Rp ${customer.totalUnpaid.toLocaleString()}` : (t('dashboard.paid') || 'Lunas')}
-          </Text>
-        </View>
-        {(customer.agentName || customer.technicianName) && (
-          <View style={[styles.statItem, { flex: 1.5 }]}>
-            <Text style={styles.statLabel}>{t('users.staff') || 'Staf / Agen'}</Text>
-            <Text style={styles.statValue} numberOfLines={1}>
-              {customer.agentName || customer.technicianName || '-'}
+      <View style={[styles.statusFooter, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.03)' : colors.slate[50], borderTopColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]}>
+         <View style={styles.statusItem}>
+            <Clock size={12} color={colors.textSecondary} style={{ marginRight: 4 }} />
+            <Text style={[styles.statusFooterText, { color: colors.textSecondary }]}>
+               {isOnline ? (customer.uptime || 'Online') : (customer.last_logout ? `Offline: ${customer.last_logout}` : 'Offline')}
             </Text>
-          </View>
-        )}
+         </View>
+         {customer.ip && (
+            <View style={styles.statusItem}>
+               <Shield size={12} color={colors.textSecondary} style={{ marginRight: 4 }} />
+               <Text style={[styles.statusFooterText, { color: colors.textSecondary }]}>{customer.ip}</Text>
+            </View>
+         )}
       </View>
 
-      {/* Online Status Bar */}
-      {isOnline && (
-        <View style={styles.statusFooter}>
-          <View style={styles.statusItem}>
-            <Globe size={12} color={COLORS.success} style={{ marginRight: 4 }} />
-            <Text style={styles.statusFooterText}>{customer.ipAddress || 'Connected'}</Text>
-          </View>
-          {customer.uptime && (
-            <View style={styles.statusItem}>
-              <Clock size={12} color={COLORS.slate[400]} style={{ marginRight: 4 }} />
-              <Text style={styles.statusFooterText}>{customer.uptime}</Text>
-            </View>
-          )}
+      {(customer.upload_bytes !== undefined || customer.download_bytes !== undefined || customer.nominal) && (
+        <View style={[styles.statsRow, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.03)' : colors.slate[50] }]}>
+           <View style={styles.statItem}>
+              <Text style={[styles.statLabel, { color: colors.textSecondary }]}>DOWNLOAD</Text>
+              <Text style={[styles.statValue, { color: colors.text }]}>{formatBytes(customer.download_bytes || 0)}</Text>
+           </View>
+           <View style={styles.statItem}>
+              <Text style={[styles.statLabel, { color: colors.textSecondary }]}>UPLOAD</Text>
+              <Text style={[styles.statValue, { color: colors.text }]}>{formatBytes(customer.upload_bytes || 0)}</Text>
+           </View>
+           {customer.nominal && (
+             <View style={styles.statItem}>
+                <Text style={[styles.statLabel, { color: colors.textSecondary }]}>TAGIHAN</Text>
+                <Text style={[styles.statValue, { color: '#ef4444' }]}>Rp {Number(customer.nominal).toLocaleString('id-ID')}</Text>
+             </View>
+           )}
         </View>
       )}
-    </TouchableOpacity>
+    </AnimatedPressable>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: COLORS.white,
-    borderRadius: 12,
-    marginHorizontal: 16,
-    marginBottom: 12,
+    borderRadius: 22,
     borderWidth: 1,
-    borderColor: COLORS.slate[100],
+    marginBottom: 12,
     overflow: 'hidden',
     ...Platform.select({
       ios: {
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.05,
+        shadowOpacity: 0.08,
         shadowRadius: 10,
       },
       android: {
-        elevation: 2,
+        elevation: 3,
       },
     }),
   },
   isolirContainer: {
-    borderColor: 'rgba(239, 68, 68, 0.2)',
-    borderWidth: 1.5,
+    borderLeftWidth: 4,
+    borderLeftColor: '#ef4444',
   },
   topRow: {
     flexDirection: 'row',
@@ -156,14 +160,12 @@ const styles = StyleSheet.create({
     marginRight: 14,
   },
   avatar: {
-    width: 52,
-    height: 52,
-    borderRadius: 16,
-    backgroundColor: COLORS.slate[50],
-    borderWidth: 1,
-    borderColor: COLORS.slate[100],
+    width: 46,
+    height: 46,
+    borderRadius: 23,
     justifyContent: 'center',
     alignItems: 'center',
+    borderWidth: 1,
     overflow: 'hidden',
   },
   avatarImage: {
@@ -172,13 +174,12 @@ const styles = StyleSheet.create({
   },
   statusIndicator: {
     position: 'absolute',
-    bottom: -1,
-    right: -1,
-    width: 14,
-    height: 14,
-    borderRadius: 7,
+    bottom: 0,
+    right: 0,
+    width: 13,
+    height: 13,
+    borderRadius: 6.5,
     borderWidth: 2,
-    borderColor: COLORS.white,
   },
   info: {
     flex: 1,
@@ -186,23 +187,20 @@ const styles = StyleSheet.create({
   nameRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 2,
   },
   name: {
     fontSize: 15,
     fontWeight: '800',
-    color: COLORS.slate[900],
     letterSpacing: -0.3,
     flexShrink: 1,
   },
   username: {
     fontSize: 12,
     fontWeight: '600',
-    color: COLORS.slate[400],
     marginBottom: 6,
   },
   isolirBadge: {
-    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+    backgroundColor: 'rgba(239, 68, 68, 0.15)',
     paddingHorizontal: 6,
     paddingVertical: 1,
     borderRadius: 6,
@@ -211,49 +209,43 @@ const styles = StyleSheet.create({
   isolirBadgeText: {
     fontSize: 9,
     fontWeight: '900',
-    color: COLORS.error,
+    color: '#ef4444',
   },
   detailsRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+    marginTop: 2,
   },
   profileBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.primaryLight,
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 8,
     borderWidth: 0.5,
-    borderColor: 'rgba(37, 99, 235, 0.1)',
   },
   profileText: {
     fontSize: 10,
     fontWeight: '700',
-    color: COLORS.primary,
   },
   idBadge: {
-    backgroundColor: COLORS.slate[50],
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 8,
     borderWidth: 0.5,
-    borderColor: COLORS.slate[200],
   },
   idText: {
     fontSize: 10,
     fontWeight: '700',
-    color: COLORS.slate[500],
   },
   right: {
     paddingLeft: 8,
   },
   arrowIcon: {
-    width: 28,
-    height: 28,
-    borderRadius: 10,
-    backgroundColor: COLORS.slate[50],
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -262,9 +254,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 8,
-    backgroundColor: COLORS.slate[50],
     borderTopWidth: 1,
-    borderTopColor: COLORS.slate[100],
     gap: 16,
   },
   statusItem: {
@@ -274,12 +264,11 @@ const styles = StyleSheet.create({
   statusFooterText: {
     fontSize: 10,
     fontWeight: '700',
-    color: COLORS.slate[600],
   },
   statsRow: {
     flexDirection: 'row',
     paddingHorizontal: 16,
-    paddingBottom: 16,
+    paddingBottom: 12,
     gap: 12,
   },
   statItem: {
@@ -288,14 +277,11 @@ const styles = StyleSheet.create({
   statLabel: {
     fontSize: 9,
     fontWeight: '700',
-    color: COLORS.slate[400],
     textTransform: 'uppercase',
     marginBottom: 2,
   },
   statValue: {
     fontSize: 12,
     fontWeight: '800',
-    color: COLORS.slate[700],
   }
 });
-

@@ -21,11 +21,14 @@ import { useAlert } from '../context/AlertContext';
 import GradientHeader from '../components/GradientHeader';
 import { resolveUrl } from '../utils/url';
 import { COLORS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 
 type TargetType = 'all' | 'customers' | 'staff' | 'specific';
 type NotificationType = 'info' | 'success' | 'alert' | 'error';
 
 export default function BroadcastScreen() {
+  const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
   const { user } = useAuth();
   const { t } = useLanguage();
@@ -97,7 +100,7 @@ export default function BroadcastScreen() {
   };
 
   return (
-    <View style={styles.safeArea}>
+    <CyberGlowBackground style={styles.safeArea}>
       <GradientHeader 
         title={t('broadcast.title')}
         role={role.toUpperCase()}
@@ -110,7 +113,7 @@ export default function BroadcastScreen() {
       >
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           <View style={styles.section}>
-            <Text style={styles.label}>{t('broadcast.targetRecipient')}</Text>
+            <Text style={[styles.label, { color: colors.text }]}>{t('broadcast.targetRecipient')}</Text>
             <View style={styles.targetGrid}>
               {getTargetOptions().map((opt) => (
                 <TouchableOpacity 
@@ -128,9 +131,9 @@ export default function BroadcastScreen() {
 
           {targetType === 'specific' && (
             <View style={styles.section}>
-              <Text style={styles.label}>{t('broadcast.targetUsername')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('broadcast.targetUsername')}</Text>
               <TextInput
-                style={styles.input}
+                style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                 placeholder={t('broadcast.usernamePlaceholder')}
                 value={targetUsername}
                 onChangeText={setTargetUsername}
@@ -140,7 +143,7 @@ export default function BroadcastScreen() {
           )}
 
           <View style={styles.section}>
-            <Text style={styles.label}>{t('broadcast.notifType')}</Text>
+            <Text style={[styles.label, { color: colors.text }]}>{t('broadcast.notifType')}</Text>
             <View style={styles.typeGrid}>
               {[
                 { id: 'info', color: COLORS.primary, icon: Info },
@@ -166,9 +169,9 @@ export default function BroadcastScreen() {
           </View>
 
           <View style={styles.section}>
-            <Text style={styles.label}>{t('broadcast.notifTitle')}</Text>
+            <Text style={[styles.label, { color: colors.text }]}>{t('broadcast.notifTitle')}</Text>
             <TextInput
-              style={styles.input}
+              style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
               placeholder={t('broadcast.notifTitlePlaceholder')}
               value={title}
               onChangeText={setTitle}
@@ -176,7 +179,7 @@ export default function BroadcastScreen() {
           </View>
 
           <View style={styles.section}>
-            <Text style={styles.label}>{t('broadcast.messageContent')}</Text>
+            <Text style={[styles.label, { color: colors.text }]}>{t('broadcast.messageContent')}</Text>
             <TextInput
               style={[styles.input, styles.textArea]}
               placeholder={t('broadcast.messagePlaceholder')}
@@ -205,7 +208,7 @@ export default function BroadcastScreen() {
           
         </ScrollView>
       </KeyboardAvoidingView>
-    </View>
+    </CyberGlowBackground>
   );
 }
 

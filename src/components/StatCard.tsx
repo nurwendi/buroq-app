@@ -1,8 +1,10 @@
 import React from 'react';
 import { View, Text, StyleSheet, Dimensions, Platform } from 'react-native';
 import { LucideIcon } from 'lucide-react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { BlurView } from 'expo-blur';
-import { COLORS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
+import AnimatedPressable from './AnimatedPressable';
 
 interface StatCardProps {
   title: string;
@@ -12,43 +14,91 @@ interface StatCardProps {
   subtitle?: string;
   isPrimary?: boolean;
   isCurrency?: boolean;
+  onPress?: () => void;
 }
 
 const { width } = Dimensions.get('window');
 
-export default function StatCard({ title, value, icon: Icon, color, subtitle, isPrimary, isCurrency }: StatCardProps) {
+export default function StatCard({ 
+  title, 
+  value, 
+  icon: Icon, 
+  color, 
+  subtitle, 
+  isPrimary, 
+  isCurrency,
+  onPress 
+}: StatCardProps) {
+  const { colors, isDark } = useTheme();
+
   const displayValue = isCurrency && typeof value === 'number'
     ? `Rp ${value.toLocaleString()}`
     : value;
 
-  const CardContent = (
-    <View style={[styles.cardInner, isPrimary && { backgroundColor: COLORS.primary }]}>
+  const content = (
+    <View style={styles.cardInner}>
       <View style={styles.header}>
         <View style={[
           styles.iconContainer, 
-          { backgroundColor: isPrimary ? 'rgba(255,255,255,0.2)' : `${color}20`, 
-            borderColor: isPrimary ? 'rgba(255,255,255,0.3)' : `${color}30` }
+          { 
+            backgroundColor: isPrimary ? 'rgba(255,255,255,0.2)' : `${color}20`, 
+            borderColor: isPrimary ? 'rgba(255,255,255,0.3)' : `${color}30` 
+          }
         ]}>
-          <Icon size={22} color={isPrimary ? '#ffffff' : color} />
+          <Icon size={20} color={isPrimary ? '#ffffff' : color} />
         </View>
-        <Text style={[styles.title, isPrimary && { color: 'rgba(255,255,255,0.8)' }]} numberOfLines={1}>{title}</Text>
+        <Text 
+          style={[
+            styles.title, 
+            { color: isPrimary ? 'rgba(255,255,255,0.85)' : colors.textSecondary }
+          ]} 
+          numberOfLines={1}
+        >
+          {title}
+        </Text>
       </View>
-      <Text style={[styles.value, isPrimary && { color: '#ffffff' }]}>{displayValue}</Text>
-      {subtitle && <Text style={[styles.subtitle, isPrimary && { color: 'rgba(255,255,255,0.7)' }]}>{subtitle}</Text>}
+      <Text style={[styles.value, { color: isPrimary ? '#ffffff' : colors.text }]}>{displayValue}</Text>
+      {subtitle && (
+        <Text style={[styles.subtitle, { color: isPrimary ? 'rgba(255,255,255,0.75)' : colors.textMuted }]}>
+          {subtitle}
+        </Text>
+      )}
     </View>
   );
 
+  const cardStyle = [
+    styles.cardContainer,
+    {
+      borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border,
+      backgroundColor: isDark ? 'rgba(16, 20, 38, 0.70)' : colors.card,
+    },
+    isPrimary && isDark && styles.primaryGlow
+  ];
+
+  const body = isPrimary ? (
+    <LinearGradient
+      colors={['#c026d3', '#7c3aed']}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
+      style={styles.primaryGradient}
+    >
+      {content}
+    </LinearGradient>
+  ) : (
+    content
+  );
+
+  if (onPress) {
+    return (
+      <AnimatedPressable onPress={onPress} style={cardStyle}>
+        {body}
+      </AnimatedPressable>
+    );
+  }
+
   return (
-    <View style={styles.cardContainer}>
-      {Platform.OS === 'ios' ? (
-        <BlurView intensity={20} tint="light" style={styles.blurWrapper}>
-          {CardContent}
-        </BlurView>
-      ) : (
-        <View style={styles.androidGlass}>
-          {CardContent}
-        </View>
-      )}
+    <View style={cardStyle}>
+      {body}
     </View>
   );
 }
@@ -56,16 +106,14 @@ export default function StatCard({ title, value, icon: Icon, color, subtitle, is
 const styles = StyleSheet.create({
   cardContainer: {
     width: '100%',
-    borderRadius: 12,
+    borderRadius: 22,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: COLORS.white,
     ...Platform.select({
       ios: {
-        shadowColor: COLORS.black,
+        shadowColor: '#000',
         shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.05,
+        shadowOpacity: 0.08,
         shadowRadius: 10,
       },
       android: {
@@ -73,49 +121,44 @@ const styles = StyleSheet.create({
       },
     }),
   },
-  blurWrapper: {
+  primaryGradient: {
     width: '100%',
   },
-  androidGlass: {
-    backgroundColor: COLORS.white,
-    width: '100%',
+  primaryGlow: {
+    borderColor: 'rgba(217, 70, 239, 0.35)',
+    shadowColor: '#c026d3',
+    shadowOpacity: 0.3,
   },
   cardInner: {
-    padding: 20,
+    padding: 16,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 14,
+    marginBottom: 10,
   },
   iconContainer: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
+    width: 38,
+    height: 38,
+    borderRadius: 19,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
     borderWidth: 1,
   },
   title: {
-    fontSize: 11,
-    fontWeight: '800',
-    color: COLORS.slate[500],
+    fontSize: 13,
+    fontWeight: '600',
     flex: 1,
-    textTransform: 'uppercase',
-    letterSpacing: 1.2,
   },
   value: {
-    fontSize: 26,
-    fontWeight: '900',
-    color: COLORS.slate[900],
-    letterSpacing: -1,
+    fontSize: 22,
+    fontWeight: '800',
+    letterSpacing: -0.5,
   },
   subtitle: {
     fontSize: 12,
-    color: COLORS.slate[400],
-    marginTop: 6,
-    fontWeight: '600',
+    marginTop: 4,
+    fontWeight: '500',
   },
 });
-

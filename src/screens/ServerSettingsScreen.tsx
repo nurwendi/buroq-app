@@ -13,12 +13,15 @@ import {
 } from 'react-native';
 import { ArrowLeft, Globe, Save, RefreshCw } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { updateApiBaseUrl } from '../api/client';
 import { useAlert } from '../context/AlertContext';
 import { CONFIG } from '../api/config';
 
 export default function ServerSettingsScreen() {
+  const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
   const { showAlert } = useAlert();
   const [loading, setLoading] = useState(true);
@@ -92,7 +95,7 @@ export default function ServerSettingsScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
           <ArrowLeft size={24} color="#1e293b" />
@@ -114,9 +117,9 @@ export default function ServerSettingsScreen() {
         </View>
 
         <View style={styles.formGroup}>
-          <Text style={styles.label}>API Base URL</Text>
+          <Text style={[styles.label, { color: colors.text }]}>API Base URL</Text>
           <TextInput
-            style={styles.input}
+            style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
             value={baseUrl}
             onChangeText={setBaseUrl}
             placeholder="https://api.example.com"
@@ -144,7 +147,7 @@ export default function ServerSettingsScreen() {
           )}
         </TouchableOpacity>
       </ScrollView>
-    </SafeAreaView>
+    </CyberGlowBackground>
   );
 }
 

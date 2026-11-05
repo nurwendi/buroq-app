@@ -4,22 +4,25 @@ import {
   Text,
   StyleSheet,
   FlatList,
-  TouchableOpacity,
   ActivityIndicator,
   RefreshControl,
   TextInput,
-  Platform,
   StatusBar
 } from 'react-native';
-import { Search, CreditCard, ChevronRight, AlertCircle, Clock, Banknote, FileText } from 'lucide-react-native';
+import { Search, CreditCard, ChevronRight, Clock, Banknote, FileText } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
 import apiClient from '../api/client';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 import GradientHeader from '../components/GradientHeader';
+import CyberGlowBackground from '../components/CyberGlowBackground';
+import GlassCard from '../components/GlassCard';
+import AnimatedPressable from '../components/AnimatedPressable';
 
 export default function UnpaidBillsScreen() {
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
+  const { colors, isDark } = useTheme();
   const [bills, setBills] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -62,62 +65,65 @@ export default function UnpaidBillsScreen() {
   };
 
   const renderItem = ({ item }: { item: any }) => (
-    <TouchableOpacity 
-      style={styles.billCard}
+    <GlassCard
+      interactive
+      borderGlowColor={isDark ? 'rgba(239, 68, 68, 0.35)' : undefined}
       onPress={() => navigation.navigate('PaymentForm', { 
         username: item.username,
         amount: item.amount,
         month: item.month,
         year: item.year
       })}
+      style={styles.cardSpacing}
     >
-      <View style={styles.billIcon}>
-        <Banknote size={24} color="#2563eb" />
-      </View>
-      <View style={styles.billInfo}>
-        <View style={styles.billHeader}>
-          <Text style={styles.username}>{item.username}</Text>
-          <Text style={styles.amount}>Rp {item.amount.toLocaleString()}</Text>
+      <View style={styles.cardInner}>
+        <View style={[styles.billIcon, { backgroundColor: isDark ? 'rgba(239, 68, 68, 0.18)' : '#fee2e2' }]}>
+          <Banknote size={22} color="#ef4444" />
         </View>
-        <View style={styles.invoiceRow}>
-          <Text style={styles.invoiceLabel}>{t('billing.invoice')}: </Text>
-          <Text style={styles.invoice}>{item.invoiceNumber}</Text>
-        </View>
-        <View style={styles.periodRow}>
-          <View style={styles.periodBadge}>
-            <Clock size={12} color="#64748b" />
-            <Text style={styles.periodText}>{getMonthName(item.month)} {item.year}</Text>
+        <View style={styles.billInfo}>
+          <View style={styles.billHeader}>
+            <Text style={[styles.username, { color: colors.text }]}>{item.username}</Text>
+            <Text style={[styles.amount, { color: '#ef4444' }]}>Rp {item.amount.toLocaleString()}</Text>
+          </View>
+          <View style={styles.invoiceRow}>
+            <Text style={[styles.invoiceLabel, { color: colors.textSecondary }]}>{t('billing.invoice')}: </Text>
+            <Text style={[styles.invoice, { color: isDark ? '#cbd5e1' : colors.text }]}>{item.invoiceNumber}</Text>
+          </View>
+          <View style={styles.periodRow}>
+            <View style={[styles.periodBadge, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.slate[100], borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : colors.border }]}>
+              <Clock size={11} color={colors.textSecondary} />
+              <Text style={[styles.periodText, { color: colors.textSecondary }]}>{getMonthName(item.month)} {item.year}</Text>
+            </View>
           </View>
         </View>
+        <ChevronRight size={18} color={isDark ? '#cbd5e1' : colors.textSecondary} />
       </View>
-      <View style={styles.arrowContainer}>
-        <ChevronRight size={18} color="#94a3b8" />
-      </View>
-    </TouchableOpacity>
+    </GlassCard>
   );
 
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle="light-content" />
+    <CyberGlowBackground>
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} translucent backgroundColor="transparent" />
       <GradientHeader 
         title={t('billing.unpaidBills')} 
         onBackPress={() => navigation.goBack()}
         rightElement={
-          <TouchableOpacity onPress={() => navigation.navigate('PaymentHistory', { name: t('billing.history') })} style={{
-            width: 44, height: 44, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.2)', justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)'
-          }}>
-            <FileText size={22} color="#ffffff" />
-          </TouchableOpacity>
+          <AnimatedPressable 
+            onPress={() => navigation.navigate('PaymentHistory', { name: t('billing.history') })} 
+            style={[styles.historyCircleBtn, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)', borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border }]}
+          >
+            <FileText size={18} color={isDark ? '#e2e8f0' : colors.text} />
+          </AnimatedPressable>
         }
       />
 
-      <View style={styles.searchContainer}>
-        <View style={styles.searchBar}>
-          <Search size={20} color="#94a3b8" />
+      <View style={styles.searchSection}>
+        <View style={[styles.searchBar, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border }]}>
+          <Search size={18} color={isDark ? '#cbd5e1' : colors.textSecondary} />
           <TextInput
-            style={styles.searchInput}
+            style={[styles.searchInput, { color: colors.text }]}
             placeholder={t('billing.searchInvoicePlaceholder')}
-            placeholderTextColor="#94a3b8"
+            placeholderTextColor={isDark ? '#64748b' : '#94a3b8'}
             value={searchQuery}
             onChangeText={setSearchQuery}
           />
@@ -126,7 +132,7 @@ export default function UnpaidBillsScreen() {
 
       {loading ? (
         <View style={styles.center}>
-          <ActivityIndicator size="large" color="#2563eb" />
+          <ActivityIndicator size="large" color="#d946ef" />
         </View>
       ) : (
         <FlatList
@@ -136,91 +142,63 @@ export default function UnpaidBillsScreen() {
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
           refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#2563eb']} />
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#d946ef" />
           }
           ListEmptyComponent={
             <View style={styles.emptyState}>
-              <View style={styles.emptyIconContainer}>
-                <CreditCard size={48} color="#2563eb" />
-              </View>
-              <Text style={styles.emptyTitle}>{t('billing.noBills')}</Text>
-              <Text style={styles.emptyDesc}>{t('billing.noBillsDesc')}</Text>
+              <CreditCard size={48} color={isDark ? '#64748b' : colors.textSecondary} />
+              <Text style={[styles.emptyTitle, { color: colors.text }]}>{t('billing.noBills')}</Text>
+              <Text style={[styles.emptyDesc, { color: colors.textSecondary }]}>{t('billing.noBillsDesc')}</Text>
             </View>
           }
         />
       )}
-    </View>
+    </CyberGlowBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#ffffff',
+  historyCircleBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
   },
-  searchContainer: {
-    padding: 20,
-    backgroundColor: '#ffffff',
+  searchSection: {
+    paddingHorizontal: 16,
+    paddingTop: 10,
+    paddingBottom: 6,
   },
   searchBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#f8fafc',
-    borderRadius: 12,
-    paddingHorizontal: 16,
-    height: 56,
-    borderWidth: 1.5,
-    borderColor: '#f1f5f9',
+    borderRadius: 18,
+    paddingHorizontal: 14,
+    height: 48,
+    borderWidth: 1,
   },
   searchInput: {
     flex: 1,
-    marginLeft: 12,
-    fontSize: 15,
-    fontWeight: '700',
-    color: '#0f172a',
+    marginLeft: 10,
+    fontSize: 14,
+    fontWeight: '600',
   },
-  center: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+  cardSpacing: {
+    marginBottom: 10,
   },
-  listContent: {
-    padding: 20,
-    paddingTop: 0,
-    paddingBottom: 40,
-    flexGrow: 1,
-  },
-  billCard: {
-    backgroundColor: '#ffffff',
-    borderRadius: 32,
-    padding: 20,
+  cardInner: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 16,
-    borderWidth: 1,
-    borderColor: '#f1f5f9',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 8 },
-        shadowOpacity: 0.04,
-        shadowRadius: 16,
-      },
-      android: {
-        elevation: 2,
-      },
-    }),
   },
   billIcon: {
-    width: 56,
-    height: 56,
-    borderRadius: 18,
-    backgroundColor: '#eff6ff',
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 16,
-    borderWidth: 1,
-    borderColor: '#dbeafe',
+    marginRight: 14,
   },
   billInfo: {
     flex: 1,
@@ -228,93 +206,68 @@ const styles = StyleSheet.create({
   billHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     marginBottom: 4,
   },
   username: {
-    fontSize: 16,
-    fontWeight: '900',
-    color: '#0f172a',
-    letterSpacing: -0.3,
+    fontSize: 14,
+    fontWeight: '800',
   },
   amount: {
-    fontSize: 15,
-    fontWeight: '900',
-    color: '#ef4444',
+    fontSize: 14,
+    fontWeight: '800',
   },
   invoiceRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 10,
+    marginBottom: 4,
   },
   invoiceLabel: {
-    fontSize: 12,
-    color: '#94a3b8',
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    fontSize: 11,
+    fontWeight: '600',
   },
   invoice: {
-    fontSize: 12,
-    color: '#64748b',
-    fontWeight: '800',
+    fontSize: 11,
+    fontWeight: '700',
   },
   periodRow: {
     flexDirection: 'row',
-    alignItems: 'center',
   },
   periodBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#f1f5f9',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 10,
-    gap: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 8,
+    borderWidth: 0.5,
+    gap: 4,
   },
   periodText: {
-    fontSize: 11,
-    color: '#64748b',
-    fontWeight: '800',
-    textTransform: 'uppercase',
+    fontSize: 10,
+    fontWeight: '700',
   },
-  arrowContainer: {
-    width: 32,
-    height: 32,
-    borderRadius: 12,
-    backgroundColor: '#f8fafc',
+  center: {
+    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    marginLeft: 10,
+  },
+  listContent: {
+    padding: 16,
+    paddingBottom: 40,
+    flexGrow: 1,
   },
   emptyState: {
-    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingTop: 80,
-  },
-  emptyIconContainer: {
-    width: 100,
-    height: 100,
-    borderRadius: 40,
-    backgroundColor: '#eff6ff',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 24,
+    paddingVertical: 70,
   },
   emptyTitle: {
-    fontSize: 22,
-    fontWeight: '900',
-    color: '#0f172a',
-    marginBottom: 8,
-    letterSpacing: -0.5,
+    fontSize: 16,
+    fontWeight: '800',
+    marginTop: 14,
   },
   emptyDesc: {
-    fontSize: 15,
-    color: '#64748b',
-    fontWeight: '600',
-    textAlign: 'center',
-    paddingHorizontal: 40,
-    lineHeight: 22,
-  },
+    fontSize: 13,
+    marginTop: 4,
+  }
 });

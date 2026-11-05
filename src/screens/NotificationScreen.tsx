@@ -30,9 +30,12 @@ import apiClient from '../api/client';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import GradientHeader from '../components/GradientHeader';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 import { resolveUrl } from '../utils/url';
 
 export default function NotificationScreen() {
+  const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
   const { user } = useAuth();
@@ -130,7 +133,7 @@ export default function NotificationScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
       <GradientHeader 
         title={t('notifications.title')}
@@ -147,11 +150,11 @@ export default function NotificationScreen() {
         }
       />
 
-      <View style={styles.filtersWrapper}>
-        <View style={styles.searchContainer}>
+      <View style={[styles.filtersWrapper, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.6)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
+        <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f1f5f9' }]}>
           <Search size={18} color="#94a3b8" />
           <TextInput
-            style={styles.searchInput}
+            style={[styles.searchInput, { color: colors.text }]}
             placeholder={t('notifications.searchPlaceholder')}
             value={searchTerm}
             onChangeText={setSearchTerm}
@@ -228,11 +231,11 @@ export default function NotificationScreen() {
                   </View>
                 </View>
 
-                <Text style={styles.message} numberOfLines={isExpanded ? undefined : 3}>
+                <Text style={[styles.message, { color: isDark ? '#cbd5e1' : '#64748b' }]} numberOfLines={isExpanded ? undefined : 3}>
                   {n.notification?.message}
                 </Text>
 
-                <View style={styles.cardFooter}>
+                <View style={[styles.cardFooter, { borderTopColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
                   <View style={styles.senderBox}>
                     {n.notification?.sender?.avatar ? (
                       <View style={styles.avatarMini} /> // No Image for now to avoid issues, placeholder
@@ -261,7 +264,7 @@ export default function NotificationScreen() {
           })}
         </ScrollView>
       )}
-    </View>
+    </CyberGlowBackground>
   );
 }
 

@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, Dimensions, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { PieChart } from 'react-native-gifted-charts';
 import { Users } from 'lucide-react-native';
+import { useTheme } from '../context/ThemeContext';
 
 interface PppoePieChartProps {
   active: number;
@@ -12,6 +13,7 @@ interface PppoePieChartProps {
 }
 
 export default function PppoePieChart({ active, offline, total, loading = false, onPress }: PppoePieChartProps) {
+  const { colors, isDark } = useTheme();
   // Ensure we have numbers
   const activeNum = Math.max(0, Number(active) || 0);
   const offlineNum = Math.max(0, Number(offline) || 0);
@@ -39,12 +41,12 @@ export default function PppoePieChart({ active, offline, total, loading = false,
     <TouchableOpacity 
       activeOpacity={0.9} 
       onPress={onPress}
-      style={styles.container}
+      style={[styles.container, { backgroundColor: colors.card, borderColor: colors.border }]}
     >
       <View style={styles.header}>
         <View style={styles.headerLeft}>
-          <Text style={styles.title}>PELANGGAN PPPOE</Text>
-          <Text style={styles.subtitle}>Status Koneksi Real-time</Text>
+          <Text style={[styles.title, { color: colors.text }]}>PELANGGAN PPPOE</Text>
+          <Text style={[styles.subtitle, { color: colors.textSecondary }]}>Status Koneksi Real-time</Text>
         </View>
         <View style={styles.iconContainer}>
           <Users size={18} color="#2563eb" />
@@ -61,11 +63,11 @@ export default function PppoePieChart({ active, offline, total, loading = false,
               radius={80}
               innerRadius={60}
               data={data}
-              innerCircleColor={'#ffffff'}
+              innerCircleColor={colors.card}
               centerLabelComponent={() => (
                 <View style={styles.centerLabel}>
-                  <Text style={styles.centerValue}>{totalNum}</Text>
-                  <Text style={styles.centerText}>TOTAL</Text>
+                  <Text style={[styles.centerValue, { color: colors.text }]}>{totalNum}</Text>
+                  <Text style={[styles.centerText, { color: colors.textSecondary }]}>TOTAL</Text>
                 </View>
               )}
               backgroundColor="transparent"
@@ -74,14 +76,14 @@ export default function PppoePieChart({ active, offline, total, loading = false,
         )}
       </View>
 
-      <View style={styles.legendContainer}>
+      <View style={[styles.legendContainer, { borderTopColor: colors.border }]}>
         <View style={styles.legendItem}>
           <View style={[styles.statusDot, { backgroundColor: '#10b981' }]} />
           <View style={styles.legendInfo}>
             <Text style={styles.legendLabel}>ONLINE</Text>
             <View style={styles.legendValueRow}>
-              <Text style={styles.legendValue}>{activeNum}</Text>
-              <Text style={styles.legendUnit}>User</Text>
+              <Text style={[styles.legendValue, { color: colors.text }]}>{activeNum}</Text>
+              <Text style={[styles.legendUnit, { color: colors.textSecondary }]}>User</Text>
             </View>
           </View>
         </View>
@@ -91,8 +93,8 @@ export default function PppoePieChart({ active, offline, total, loading = false,
           <View style={styles.legendInfo}>
             <Text style={styles.legendLabel}>OFFLINE</Text>
             <View style={styles.legendValueRow}>
-              <Text style={styles.legendValue}>{offlineNum}</Text>
-              <Text style={styles.legendUnit}>User</Text>
+              <Text style={[styles.legendValue, { color: colors.text }]}>{offlineNum}</Text>
+              <Text style={[styles.legendUnit, { color: colors.textSecondary }]}>User</Text>
             </View>
           </View>
         </View>

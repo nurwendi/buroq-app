@@ -18,6 +18,7 @@ import {
   ClipboardList
 } from 'lucide-react-native';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { useNavigation } from '@react-navigation/native';
 import Animated, { SlideInDown, SlideOutDown, Easing } from 'react-native-reanimated';
 import { BlurView } from 'expo-blur';
@@ -34,6 +35,7 @@ export default function AppLauncherModal({ visible, onClose }: Props) {
   const { user } = useAuth();
   const navigation = useNavigation<any>();
   const insets = useSafeAreaInsets();
+  const { colors, isDark } = useTheme();
   const role = user?.role || 'customer';
 
   // Similar to Web version launcher items
@@ -77,9 +79,9 @@ export default function AppLauncherModal({ visible, onClose }: Props) {
             exiting={SlideOutDown.duration(300).easing(Easing.in(Easing.poly(4)))}
             style={styles.modalContentWrapper}
           >
-            <BlurView intensity={90} tint="light" style={[styles.modalContent, { paddingBottom: insets.bottom + 120 }]}>
+            <BlurView intensity={90} tint={isDark ? "dark" : "light"} style={[styles.modalContent, { backgroundColor: isDark ? (Platform.OS === 'android' ? colors.card : 'rgba(15, 23, 42, 0.92)') : (Platform.OS === 'android' ? '#ffffff' : 'rgba(255, 255, 255, 0.85)'), borderColor: colors.border }, { paddingBottom: insets.bottom + 120 }]}>
             <View style={styles.header}>
-              <Text style={styles.title}>Aplikasi</Text>
+              <Text style={[styles.title, { color: colors.text }]}>Aplikasi</Text>
             </View>
 
             <View style={styles.gridContainer}>
@@ -91,10 +93,10 @@ export default function AppLauncherModal({ visible, onClose }: Props) {
                     style={styles.gridItem}
                     onPress={() => handleNavigate(item.nav)}
                   >
-                    <View style={styles.iconContainer}>
+                    <View style={[styles.iconContainer, { backgroundColor: isDark ? colors.surface : '#eff6ff', borderColor: colors.border }]}>
                       <Icon size={32} color="#2563eb" />
                     </View>
-                    <Text style={styles.itemText} numberOfLines={1}>{item.name}</Text>
+                    <Text style={[styles.itemText, { color: colors.text }]} numberOfLines={1}>{item.name}</Text>
                   </TouchableOpacity>
                 );
               })}

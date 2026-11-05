@@ -1,20 +1,21 @@
 import React from 'react';
-import { StyleSheet, View, Text, TouchableOpacity, Platform, Image } from 'react-native';
+import { StyleSheet, View, Text, Platform, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Bell, ArrowLeft } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
-import { COLORS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
+import AnimatedPressable from './AnimatedPressable';
 
 interface GradientHeaderProps {
   title?: string;
   subtitle?: string;
   role?: string;
-  backgroundImage?: string; // Kept for compatibility but unused
+  backgroundImage?: string;
   userAvatar?: string;
   onProfilePress?: () => void;
   onBackPress?: () => void;
   rightElement?: React.ReactNode;
-  isFullBackground?: boolean; // Kept for compatibility but unused
+  isFullBackground?: boolean;
   children?: React.ReactNode;
 }
 
@@ -30,32 +31,54 @@ export default function GradientHeader({
 }: GradientHeaderProps) {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<any>();
+  const { colors, isDark } = useTheme();
 
-  const headerHeight = insets.top + 65;
+  const headerHeight = insets.top + 68;
 
   return (
-    <View style={[styles.container, { height: headerHeight }]}>
+    <View style={[
+      styles.container, 
+      { 
+        height: headerHeight,
+        backgroundColor: isDark ? 'rgba(7, 8, 20, 0.92)' : colors.card,
+        borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border
+      }
+    ]}>
       <View style={[styles.navbar, { paddingTop: insets.top }]}>
         <View style={styles.navLeft}>
             {onBackPress && (
-              <TouchableOpacity onPress={onBackPress} style={styles.backButton}>
-                <ArrowLeft size={22} color={COLORS.slate[800]} />
-              </TouchableOpacity>
+              <AnimatedPressable 
+                onPress={onBackPress} 
+                style={[
+                  styles.circleButton,
+                  { 
+                    backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.surface, 
+                    borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border 
+                  }
+                ]}
+              >
+                <ArrowLeft size={20} color={colors.text} />
+              </AnimatedPressable>
             )}
-            <TouchableOpacity onPress={onProfilePress} style={[styles.compactAvatar, onBackPress && { marginLeft: 0 }]}>
+            <AnimatedPressable onPress={onProfilePress} style={[styles.compactAvatar, onBackPress && { marginLeft: 0 }]}>
               {userAvatar ? (
-                 <Image source={{ uri: userAvatar }} style={styles.avatarImage} />
+                 <Image source={{ uri: userAvatar }} style={[styles.avatarImage, isDark && styles.avatarGlowDark]} />
               ) : (
-                 <View style={styles.avatarPlaceholder}>
+                 <View style={[styles.avatarPlaceholder, { backgroundColor: isDark ? '#7c3aed' : colors.primary }]}>
                     <Text style={styles.avatarInitial}>
-                       {title ? title.charAt(0).toUpperCase() : 'U'}
+                      {subtitle ? subtitle.charAt(0).toUpperCase() : 'U'}
                     </Text>
                  </View>
               )}
-            </TouchableOpacity>
+            </AnimatedPressable>
+
             <View style={styles.titleContainer}>
-              <Text style={styles.titleText} numberOfLines={1}>{title}</Text>
-              {role && <Text style={styles.roleText}>{role}</Text>}
+              <Text style={[styles.titleText, { color: colors.text }]} numberOfLines={1}>{title}</Text>
+              {role ? (
+                <Text style={[styles.roleText, { color: isDark ? '#c026d3' : colors.primary }]}>{role}</Text>
+              ) : subtitle ? (
+                <Text style={[styles.subtitleText, { color: colors.textSecondary }]} numberOfLines={1}>{subtitle}</Text>
+              ) : null}
             </View>
         </View>
 
@@ -63,12 +86,18 @@ export default function GradientHeader({
           {rightElement ? (
             rightElement
           ) : (
-            <TouchableOpacity 
-              style={styles.iconButton}
+            <AnimatedPressable 
+              style={[
+                styles.circleButton,
+                { 
+                  backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.surface, 
+                  borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border 
+                }
+              ]}
               onPress={() => navigation.navigate('Notification')}
             >
-              <Bell size={20} color={COLORS.slate[800]} />
-            </TouchableOpacity>
+              <Bell size={19} color={isDark ? '#e2e8f0' : colors.textSecondary} />
+            </AnimatedPressable>
           )}
         </View>
       </View>
@@ -80,16 +109,14 @@ export default function GradientHeader({
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    backgroundColor: COLORS.white,
     zIndex: 10,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
     ...Platform.select({
       ios: {
-        shadowColor: COLORS.black,
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.05,
-        shadowRadius: 8,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 3 },
+        shadowOpacity: 0.08,
+        shadowRadius: 6,
       },
       android: {
         elevation: 3,
@@ -97,11 +124,11 @@ const styles = StyleSheet.create({
     }),
   },
   navbar: {
-    paddingHorizontal: 20,
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingBottom: 12,
+    paddingHorizontal: 16,
   },
   navLeft: {
     flexDirection: 'row',
@@ -110,69 +137,74 @@ const styles = StyleSheet.create({
   },
   navRight: {
     flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   compactAvatar: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: COLORS.slate[200],
-    backgroundColor: COLORS.surface,
+    marginRight: 0,
   },
   avatarImage: {
-    width: '100%',
-    height: '100%',
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    borderWidth: 1.5,
+    borderColor: 'rgba(255, 255, 255, 0.2)',
+  },
+  avatarGlowDark: {
+    borderColor: '#c026d3',
   },
   avatarPlaceholder: {
-    width: '100%',
-    height: '100%',
-    backgroundColor: COLORS.primary,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     justifyContent: 'center',
     alignItems: 'center',
+    borderWidth: 1.5,
+    borderColor: 'rgba(255, 255, 255, 0.25)',
   },
   avatarInitial: {
     fontSize: 18,
     fontWeight: '900',
-    color: COLORS.white,
+    color: '#ffffff',
   },
   titleContainer: {
     marginLeft: 14,
+    flex: 1,
   },
   titleText: {
     fontSize: 20,
     fontWeight: '900',
-    color: COLORS.slate[900],
     letterSpacing: -0.5,
+  },
+  subtitleText: {
+    fontSize: 12,
+    fontWeight: '500',
+    marginTop: 1,
   },
   roleText: {
     fontSize: 10,
     fontWeight: '800',
-    color: COLORS.primary,
     textTransform: 'uppercase',
     letterSpacing: 1,
     marginTop: 2,
   },
-  iconButton: {
+  circleButton: {
     width: 44,
     height: 44,
-    borderRadius: 14,
-    backgroundColor: COLORS.surface,
+    borderRadius: 22,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: COLORS.slate[200],
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    backgroundColor: COLORS.surface,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 12,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#c026d3',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.15,
+        shadowRadius: 4,
+      },
+      android: {
+        elevation: 2,
+      },
+    }),
   },
 });
-

@@ -40,11 +40,14 @@ import { useNavigation } from '@react-navigation/native';
 import apiClient from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 import { useAlert } from '../context/AlertContext';
 import { resolveUrl } from '../utils/url';
 import { Image } from 'react-native';
 
 export default function AllUsersScreen() {
+  const { isDark, colors } = useTheme();
   const { user: currentUser } = useAuth();
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
@@ -213,7 +216,7 @@ export default function AllUsersScreen() {
   };
 
   const renderItem = ({ item }: { item: any }) => (
-    <View style={styles.userCard}>
+    <View style={[styles.userCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
       <View style={styles.userHeader}>
         <View style={[styles.avatarContainer, { backgroundColor: getRoleColor(item.role) + '10' }]}>
           {item.avatar ? (
@@ -227,7 +230,7 @@ export default function AllUsersScreen() {
         </View>
         <View style={styles.userInfo}>
           <View style={styles.nameRow}>
-            <Text style={styles.userName} numberOfLines={1}>{item.fullName || item.username}</Text>
+            <Text style={[styles.userName, { color: colors.text }]} numberOfLines={1}>{item.fullName || item.username}</Text>
             <View style={[styles.roleBadge, { backgroundColor: getRoleColor(item.role) + '15' }]}>
               <Text style={[styles.roleText, { color: getRoleColor(item.role) }]}>
                 {item.role?.toUpperCase()}
@@ -276,7 +279,7 @@ export default function AllUsersScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
           <ArrowLeft size={24} color="#1e293b" />
@@ -291,11 +294,11 @@ export default function AllUsersScreen() {
         )}
       </View>
 
-      <View style={styles.searchContainer}>
+      <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f1f5f9' }]}>
         <View style={styles.searchBar}>
           <Search size={20} color="#94a3b8" />
           <TextInput
-            style={styles.searchInput}
+            style={[styles.searchInput, { color: colors.text }]}
             placeholder={t('users.searchUsersPlaceholder')}
             value={searchQuery}
             onChangeText={setSearchQuery}
@@ -468,7 +471,7 @@ export default function AllUsersScreen() {
           </View>
         </KeyboardAvoidingView>
       </Modal>
-    </SafeAreaView>
+    </CyberGlowBackground>
   );
 }
 

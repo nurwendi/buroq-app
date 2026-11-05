@@ -52,9 +52,12 @@ import { resolveUrl } from '../utils/url';
 import { formatBytes } from '../utils/format';
 import GradientHeader from '../components/GradientHeader';
 import { COLORS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 import { StatusBar } from 'react-native';
 
 export default function CustomerDetailScreen({ route, navigation }: any) {
+  const { isDark, colors } = useTheme();
   const { customer } = route.params;
   const { t } = useLanguage();
   const { user: currentUser } = useAuth();
@@ -256,7 +259,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
   // Using shared formatBytes utility from ../utils/format
 
   return (
-    <View style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
       <GradientHeader 
         title={t('users.profileTitle')}
@@ -302,7 +305,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
           />
         }
       >
-        <View style={styles.profileCard}>
+        <View style={[styles.profileCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.3)' : '#f1f5f9', borderRadius: 24 }]}>
           <View style={styles.avatar}>
             {customer.avatar ? (
               <Image 
@@ -314,7 +317,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
             )}
           </View>
           <View style={styles.profileInfo}>
-            <Text style={styles.name} numberOfLines={1}>{customer.name || customer.username}</Text>
+            <Text style={[styles.name, { color: colors.text }]} numberOfLines={1}>{customer.name || customer.username}</Text>
             <View style={styles.idBadge}>
               <Text style={styles.idText}>{t('users.id')}: {customer.customerId || customer.username}</Text>
             </View>
@@ -358,9 +361,9 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
         <View style={styles.section}>
           <View style={styles.sectionTitleRow}>
-            <Text style={styles.sectionTitle}>{t('users.connectionStatusMk')}</Text>
+            <Text style={[styles.sectionTitle, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('users.connectionStatusMk')}</Text>
           </View>
-          <View style={styles.statusBox}>
+          <View style={[styles.statusBox, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
             {loading ? (
               <ActivityIndicator color="#2563eb" />
             ) : (
@@ -402,7 +405,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{t('billing.billingStatus')}</Text>
+          <Text style={[styles.sectionTitle, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('billing.billingStatus')}</Text>
           <View style={styles.statusBox}>
             {loading ? (
               <ActivityIndicator color="#2563eb" />
@@ -444,7 +447,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         </View>
 
          <View style={styles.section}>
-           <Text style={styles.sectionTitle}>{t('users.deviceInfoAcs')}</Text>
+           <Text style={[styles.sectionTitle, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('users.deviceInfoAcs')}</Text>
            {loadingAcs ? (
             <View style={styles.statusBox}>
               <ActivityIndicator color="#2563eb" />
@@ -525,8 +528,8 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                <Mail size={18} color="#64748b" />
              </View>
              <View style={styles.infoContent}>
-               <Text style={styles.infoLabel}>{t('users.emailPackage')}</Text>
-               <Text style={styles.infoValue}>{customer.email || '-'} ({stats?.profileName || '-'}) • Rp {(stats?.profilePrice || 0).toLocaleString()}</Text>
+               <Text style={[styles.infoLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('users.emailPackage')}</Text>
+               <Text style={[styles.infoValue, { color: colors.text }]}>{customer.email || '-'} ({stats?.profileName || '-'}) • Rp {(stats?.profilePrice || 0).toLocaleString()}</Text>
              </View>
           </View>
           <View style={styles.divider} />
@@ -535,8 +538,8 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                <CreditCard size={18} color="#64748b" />
              </View>
              <View style={styles.infoContent}>
-               <Text style={styles.infoLabel}>{t('users.identityNumber')}</Text>
-               <Text style={styles.infoValue}>{customer.identityNumber || stats?.customer?.identityNumber || '-'}</Text>
+               <Text style={[styles.infoLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('users.identityNumber')}</Text>
+               <Text style={[styles.infoValue, { color: colors.text }]}>{customer.identityNumber || stats?.customer?.identityNumber || '-'}</Text>
              </View>
           </View>
           <View style={styles.divider} />
@@ -545,8 +548,8 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                <Users size={18} color="#64748b" />
              </View>
              <View style={styles.infoContent}>
-               <Text style={styles.infoLabel}>{t('users.salesAgent')}</Text>
-               <Text style={styles.infoValue}>{stats?.agent?.fullName || stats?.agent?.username || '-'}</Text>
+               <Text style={[styles.infoLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('users.salesAgent')}</Text>
+               <Text style={[styles.infoValue, { color: colors.text }]}>{stats?.agent?.fullName || stats?.agent?.username || '-'}</Text>
              </View>
           </View>
           <View style={styles.divider} />
@@ -555,8 +558,8 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                <Terminal size={18} color="#64748b" />
              </View>
              <View style={styles.infoContent}>
-               <Text style={styles.infoLabel}>{t('users.technician')}</Text>
-               <Text style={styles.infoValue}>{stats?.technician?.fullName || stats?.technician?.username || '-'}</Text>
+               <Text style={[styles.infoLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('users.technician')}</Text>
+               <Text style={[styles.infoValue, { color: colors.text }]}>{stats?.technician?.fullName || stats?.technician?.username || '-'}</Text>
              </View>
           </View>
           {(() => {
@@ -570,8 +573,8 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                     <MapPin size={18} color="#64748b" />
                   </View>
                   <View style={styles.infoContent}>
-                    <Text style={styles.infoLabel}>{t('users.gpsCoordinates')}</Text>
-                    <Text style={styles.infoValue}>{coordinates}</Text>
+                    <Text style={[styles.infoLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('users.gpsCoordinates')}</Text>
+                    <Text style={[styles.infoValue, { color: colors.text }]}>{coordinates}</Text>
                   </View>
                   <TouchableOpacity 
                     style={styles.mapButton}
@@ -739,7 +742,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
           </View>
         </KeyboardAvoidingView>
       </Modal>
-    </View>
+    </CyberGlowBackground>
   );
 }
 

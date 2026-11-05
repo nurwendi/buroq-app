@@ -37,9 +37,12 @@ import { useNavigation } from '@react-navigation/native';
 import apiClient from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 import { useAlert } from '../context/AlertContext';
 
 export default function PppoeProfilesScreen() {
+  const { isDark, colors } = useTheme();
   const { user } = useAuth();
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
@@ -214,7 +217,7 @@ export default function PppoeProfilesScreen() {
           <Gauge size={22} color="#2563eb" />
         </View>
         <View style={styles.nameContainer}>
-          <Text style={styles.profileName}>{item.name}</Text>
+          <Text style={[styles.profileName, { color: colors.text }]}>{item.name}</Text>
           <Text style={styles.priceText}>
             Rp {parseInt(item.price || 0).toLocaleString('id-ID')}
           </Text>
@@ -269,7 +272,7 @@ export default function PppoeProfilesScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
           <ArrowLeft size={24} color="#1e293b" />
@@ -410,7 +413,7 @@ export default function PppoeProfilesScreen() {
           </View>
         </KeyboardAvoidingView>
       </Modal>
-    </SafeAreaView>
+    </CyberGlowBackground>
   );
 }
 

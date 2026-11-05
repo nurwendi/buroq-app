@@ -28,10 +28,12 @@ import { useAlert } from '../context/AlertContext';
 import GradientHeader from '../components/GradientHeader';
 import { resolveUrl } from '../utils/url';
 import { COLORS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 
 const InputField = ({ label, value, onChangeText, placeholder, keyboardType = 'default', secureTextEntry = false, multiline = false }: any) => (
   <View style={styles.inputGroup}>
-    <Text style={styles.label}>{label}</Text>
+    <Text style={[styles.label, { color: COLORS.text }]}>{label}</Text>
     <TextInput
       style={[styles.input, multiline && styles.textArea]}
       value={value}
@@ -46,6 +48,7 @@ const InputField = ({ label, value, onChangeText, placeholder, keyboardType = 'd
 );
 
 export default function SystemSettingsScreen() {
+  const { isDark, colors } = useTheme();
   const navigation = useNavigation();
   const { t } = useLanguage();
   const { user } = useAuth();
@@ -105,7 +108,7 @@ export default function SystemSettingsScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
       <GradientHeader 
         title={t('systemSettings.title')}
@@ -229,7 +232,7 @@ export default function SystemSettingsScreen() {
                 />
               </View>
               <View style={{ flex: 1, marginLeft: 8 }}>
-                <Text style={styles.label}>{t('systemSettings.smtpSecure')}</Text>
+                <Text style={[styles.label, { color: COLORS.text }]}>{t('systemSettings.smtpSecure')}</Text>
                 <View style={styles.switchWrapper}>
                   <Switch
                     value={settings.email?.secure}
@@ -272,7 +275,7 @@ export default function SystemSettingsScreen() {
           <View style={{ height: 40 }} />
         </ScrollView>
       </KeyboardAvoidingView>
-    </View>
+    </CyberGlowBackground>
   );
 }
 

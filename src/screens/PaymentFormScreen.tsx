@@ -37,10 +37,13 @@ import { useAlert } from '../context/AlertContext';
 import PrinterSettingsModal from '../components/PrinterSettingsModal';
 import { printReceipt } from '../utils/printer';
 import { COLORS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 import GradientHeader from '../components/GradientHeader';
 import { resolveUrl } from '../utils/url';
 
 export default function PaymentFormScreen() {
+  const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
   const { t } = useLanguage();
@@ -257,7 +260,7 @@ export default function PaymentFormScreen() {
   const { user } = useAuth();
 
   return (
-    <View style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
       <GradientHeader 
         title={t('billing.recordPayment')}
@@ -346,13 +349,13 @@ export default function PaymentFormScreen() {
                 </View>
 
                 <View style={styles.inputGroup}>
-              <Text style={styles.label}>{t('billing.paymentAmount')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('billing.paymentAmount')}</Text>
               <View style={styles.inputWrapper}>
                 <View style={styles.iconBox}>
                   <Banknote size={20} color={COLORS.slate[500]} />
                 </View>
                 <TextInput 
-                  style={styles.input}
+                  style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                   value={amount}
                   onChangeText={setAmount}
                   placeholder="Contoh: 150000"
@@ -363,7 +366,7 @@ export default function PaymentFormScreen() {
             </View>
 
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>{t('billing.paymentMethod')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('billing.paymentMethod')}</Text>
               <View style={styles.methodToggle}>
                 <TouchableOpacity 
                   style={[styles.methodBtn, method === 'cash' && styles.methodBtnActive]}
@@ -381,7 +384,7 @@ export default function PaymentFormScreen() {
             </View>
 
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>{t('billing.billingPeriod')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('billing.billingPeriod')}</Text>
               <View style={styles.periodRow}>
                  <TouchableOpacity 
                     style={[styles.inputWrapper, { flex: 1.5, marginRight: 10 }]}
@@ -404,7 +407,7 @@ export default function PaymentFormScreen() {
             </View>
 
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>{t('billing.notesOptional')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('billing.notesOptional')}</Text>
               <View style={[styles.inputWrapper, { height: 100, alignItems: 'flex-start', paddingTop: 10 }]}>
                 <View style={[styles.iconBox, { height: 40 }]}>
                   <FileText size={20} color={COLORS.slate[500]} />
@@ -551,7 +554,7 @@ export default function PaymentFormScreen() {
         </Modal>
 
       </KeyboardAvoidingView>
-    </View>
+    </CyberGlowBackground>
   );
 }
 

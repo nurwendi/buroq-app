@@ -41,6 +41,8 @@ import apiClient from '../api/client';
 import { useLanguage } from '../context/LanguageContext';
 import { useAlert } from '../context/AlertContext';
 import GradientHeader from '../components/GradientHeader';
+import CyberGlowBackground from '../components/CyberGlowBackground';
+import { useTheme } from '../context/ThemeContext';
 import { COLORS } from '../constants/theme';
 
 const InputField = ({ label, icon: Icon, value, onChangeText, placeholder, secureTextEntry = false, keyboardType = 'default', rightIcon: RightIcon, onRightIconPress, editable = true, multiline = false }: any) => (
@@ -83,6 +85,7 @@ const SectionHeader = ({ title, icon: Icon }: any) => (
 );
 
 export default function CustomerFormScreen() {
+  const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
   const { user } = useAuth();
@@ -387,7 +390,7 @@ export default function CustomerFormScreen() {
 
 
   return (
-    <View style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <StatusBar barStyle="light-content" />
       <GradientHeader 
         title={mode === 'add' ? t('users.addTitle') : t('users.editTitle')} 
@@ -676,7 +679,7 @@ export default function CustomerFormScreen() {
           </View>
         </View>
       </Modal>
-    </View>
+    </CyberGlowBackground>
   );
 }
 

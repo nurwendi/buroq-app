@@ -41,8 +41,11 @@ import { useAlert } from '../context/AlertContext';
 import GradientHeader from '../components/GradientHeader';
 import { resolveUrl } from '../utils/url';
 import { COLORS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 
 export default function SystemUsersScreen() {
+  const { isDark, colors } = useTheme();
   const { user: currentUser } = useAuth();
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
@@ -230,13 +233,13 @@ export default function SystemUsersScreen() {
 
 
   const renderItem = ({ item }: { item: any }) => (
-    <View style={styles.userCard}>
+    <View style={[styles.userCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
       <View style={styles.userHeader}>
         <View style={[styles.avatarContainer, { backgroundColor: getRoleColor(item.role) + '20' }]}>
           <User size={24} color={getRoleColor(item.role)} />
         </View>
         <View style={styles.userInfo}>
-          <Text style={styles.userName}>{item.fullName || item.username}</Text>
+          <Text style={[styles.userName, { color: colors.text }]}>{item.fullName || item.username}</Text>
           <Text style={styles.userUsername}>@{item.username}</Text>
           {item.ownerName && (
             <Text style={styles.ownerText}>{t('systemUsers.roles.admin')}: {item.ownerName}</Text>
@@ -291,7 +294,7 @@ export default function SystemUsersScreen() {
   );
 
   return (
-    <View style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
       <GradientHeader 
         title={t('systemUsers.title')}
@@ -300,11 +303,11 @@ export default function SystemUsersScreen() {
         onBackPress={() => navigation.goBack()}
       />
 
-      <View style={styles.searchContainer}>
+      <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f1f5f9' }]}>
         <View style={styles.searchBar}>
           <Search size={20} color="#94a3b8" />
           <TextInput
-            style={styles.searchInput}
+            style={[styles.searchInput, { color: colors.text }]}
             placeholder={t('systemUsers.searchPlaceholder')}
             value={searchQuery}
             onChangeText={setSearchQuery}
@@ -536,7 +539,7 @@ export default function SystemUsersScreen() {
           </View>
         </TouchableWithoutFeedback>
       </Modal>
-    </View>
+    </CyberGlowBackground>
   );
 }
 

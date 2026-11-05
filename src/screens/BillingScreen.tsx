@@ -1,118 +1,112 @@
 import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView } from 'react-native';
-import { FileText, CreditCard, Clock } from 'lucide-react-native';
+import { View, Text, StyleSheet, ScrollView, StatusBar } from 'react-native';
+import { FileText, CreditCard, Clock, ChevronRight } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
+import GradientHeader from '../components/GradientHeader';
+import CyberGlowBackground from '../components/CyberGlowBackground';
+import GlassCard from '../components/GlassCard';
 
 export default function BillingScreen() {
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
+  const { colors, isDark } = useTheme();
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>{t('billing.title')}</Text>
-      </View>
+    <CyberGlowBackground>
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} translucent backgroundColor="transparent" />
+      <GradientHeader 
+        title={t('billing.title')} 
+        onBackPress={() => navigation.goBack()}
+      />
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.grid}>
           {/* Laporan Keuangan */}
-          <TouchableOpacity 
-            style={styles.card}
+          <GlassCard 
+            interactive
+            borderGlowColor={isDark ? 'rgba(192, 38, 211, 0.35)' : undefined}
             onPress={() => navigation.navigate('FinancialReport')}
           >
-            <View style={[styles.iconContainer, { backgroundColor: '#f3e8ff' }]}>
-              <FileText size={32} color="#a855f7" />
+            <View style={styles.cardInner}>
+              <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(192, 38, 211, 0.18)' : '#f3e8ff' }]}>
+                <FileText size={28} color={isDark ? '#d946ef' : '#a855f7'} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={[styles.cardTitle, { color: colors.text }]}>{t('financial.title') || 'Laporan Keuangan'}</Text>
+                <Text style={[styles.cardDesc, { color: colors.textSecondary }]}>{t('financial.desc') || 'Ringkasan performa dan pendapatan'}</Text>
+              </View>
+              <ChevronRight size={20} color={isDark ? '#cbd5e1' : colors.textSecondary} />
             </View>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.cardTitle}>{t('financial.title') || 'Laporan Keuangan'}</Text>
-              <Text style={styles.cardDesc}>{t('financial.desc') || 'Ringkasan performa dan pendapatan'}</Text>
-            </View>
-          </TouchableOpacity>
+          </GlassCard>
 
           {/* Tagihan Lunas */}
-          <TouchableOpacity 
-            style={styles.card}
+          <GlassCard 
+            interactive
+            borderGlowColor={isDark ? 'rgba(16, 185, 129, 0.35)' : undefined}
             onPress={() => navigation.navigate('PaymentHistory', { name: 'Tagihan Lunas' })}
           >
-            <View style={[styles.iconContainer, { backgroundColor: '#dcfce7' }]}>
-              <CreditCard size={32} color="#16a34a" />
+            <View style={styles.cardInner}>
+              <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(16, 185, 129, 0.18)' : '#dcfce7' }]}>
+                <CreditCard size={28} color="#10b981" />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={[styles.cardTitle, { color: colors.text }]}>{t('financial.paid') || 'Tagihan Lunas'}</Text>
+                <Text style={[styles.cardDesc, { color: colors.textSecondary }]}>{t('billing.historyDesc')}</Text>
+              </View>
+              <ChevronRight size={20} color={isDark ? '#cbd5e1' : colors.textSecondary} />
             </View>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.cardTitle}>{t('financial.paid') || 'Tagihan Lunas'}</Text>
-              <Text style={styles.cardDesc}>{t('billing.historyDesc')}</Text>
-            </View>
-          </TouchableOpacity>
+          </GlassCard>
 
           {/* Tagihan Pending */}
-          <TouchableOpacity 
-            style={styles.card}
+          <GlassCard 
+            interactive
+            borderGlowColor={isDark ? 'rgba(239, 68, 68, 0.35)' : undefined}
             onPress={() => navigation.navigate('UnpaidBills')}
           >
-            <View style={[styles.iconContainer, { backgroundColor: '#fef3c7' }]}>
-              <Clock size={32} color="#d97706" />
+            <View style={styles.cardInner}>
+              <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(239, 68, 68, 0.18)' : '#ffedd5' }]}>
+                <Clock size={28} color="#ef4444" />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={[styles.cardTitle, { color: colors.text }]}>{t('financial.pending') || 'Tagihan Pending'}</Text>
+                <Text style={[styles.cardDesc, { color: colors.textSecondary }]}>{t('billing.unpaidDesc')}</Text>
+              </View>
+              <ChevronRight size={20} color={isDark ? '#cbd5e1' : colors.textSecondary} />
             </View>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.cardTitle}>{t('billing.unpaidBills')}</Text>
-              <Text style={styles.cardDesc}>{t('billing.unpaidBillsDesc')}</Text>
-            </View>
-          </TouchableOpacity>
+          </GlassCard>
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </CyberGlowBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: '#f8fafc',
-  },
-  header: {
-    padding: 24,
-    backgroundColor: '#ffffff',
-    borderBottomWidth: 1,
-    borderBottomColor: '#f1f5f9',
-  },
-  headerTitle: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#0f172a',
-  },
   content: {
-    padding: 24,
+    padding: 18,
   },
   grid: {
-    gap: 16,
+    gap: 14,
   },
-  card: {
-    backgroundColor: '#ffffff',
-    borderRadius: 12,
-    padding: 20,
+  cardInner: {
     flexDirection: 'row',
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
-    elevation: 3,
   },
   iconContainer: {
-    width: 56,
-    height: 56,
-    borderRadius: 16,
+    width: 52,
+    height: 52,
+    borderRadius: 20,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 16,
   },
   cardTitle: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#1e293b',
-    marginBottom: 4,
+    fontSize: 15,
+    fontWeight: '800',
+    marginBottom: 3,
   },
   cardDesc: {
     fontSize: 12,
-    color: '#64748b',
-    flex: 1,
+    fontWeight: '500',
   }
 });

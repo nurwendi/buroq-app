@@ -39,6 +39,8 @@ import apiClient from '../api/client';
 import { useLanguage } from '../context/LanguageContext';
 import { useAlert } from '../context/AlertContext';
 import { COLORS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 import GradientHeader from '../components/GradientHeader';
 
 // ─── Interfaces ───────────────────────────────────────────────────────────────
@@ -94,6 +96,7 @@ interface ReviewFormData {
 // ─── Component ───────────────────────────────────────────────────────────────
 
 export default function PendingRegistrationsScreen() {
+  const { isDark, colors } = useTheme();
   const { t } = useLanguage();
   const navigation = useNavigation<any>();
   const { showAlert } = useAlert();
@@ -685,7 +688,7 @@ export default function PendingRegistrationsScreen() {
   // ─── Main Render ─────────────────────────────────────────────────────────
 
   return (
-    <SafeAreaView style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <GradientHeader
         title="Persetujuan User"
         subtitle="Kelola Pendaftaran, Edit & Penghapusan"
@@ -717,7 +720,7 @@ export default function PendingRegistrationsScreen() {
       )}
 
       {renderReviewModal()}
-    </SafeAreaView>
+    </CyberGlowBackground>
   );
 }
 

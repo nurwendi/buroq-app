@@ -15,10 +15,13 @@ import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import apiClient from '../api/client';
 import GradientHeader from '../components/GradientHeader';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 import { resolveUrl } from '../utils/url';
 import { TextInput, StatusBar, Platform } from 'react-native';
 
 export default function LogsScreen() {
+  const { isDark, colors } = useTheme();
   const navigation = useNavigation();
   const { t, language } = useLanguage();
   const { user } = useAuth();
@@ -87,7 +90,7 @@ export default function LogsScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
       <GradientHeader 
         title={t('logs.title')}
@@ -135,7 +138,7 @@ export default function LogsScreen() {
           }
         />
       )}
-    </View>
+    </CyberGlowBackground>
   );
 }
 

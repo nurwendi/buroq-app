@@ -31,8 +31,11 @@ import {
 } from 'lucide-react-native';
 import apiClient from '../api/client';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 
 export default function GenieAcsScreen({ navigation }: any) {
+  const { isDark, colors } = useTheme();
   const { t } = useLanguage();
   const [devices, setDevices] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -138,7 +141,7 @@ export default function GenieAcsScreen({ navigation }: any) {
     const rxColor = !isNaN(rx) && rx < -25 ? '#ef4444' : '#10b981';
 
     return (
-      <View style={styles.deviceCard}>
+      <View style={[styles.deviceCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
         <View style={styles.cardHeader}>
           <View style={styles.modelInfo}>
             <View style={styles.iconContainer}>
@@ -228,7 +231,7 @@ export default function GenieAcsScreen({ navigation }: any) {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
           <ArrowLeft size={24} color="#1e293b" />
@@ -243,7 +246,7 @@ export default function GenieAcsScreen({ navigation }: any) {
         <View style={styles.searchBar}>
           <Search size={18} color="#94a3b8" />
           <TextInput
-            style={styles.searchInput}
+            style={[styles.searchInput, { color: colors.text }]}
             placeholder={t('genieacs.placeholder')}
             value={search}
             onChangeText={setSearch}
@@ -336,7 +339,7 @@ export default function GenieAcsScreen({ navigation }: any) {
           </View>
         </View>
       </Modal>
-    </SafeAreaView>
+    </CyberGlowBackground>
   );
 }
 

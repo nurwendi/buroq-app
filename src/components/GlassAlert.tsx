@@ -6,7 +6,8 @@ import {
   TouchableOpacity, 
   Dimensions, 
   Modal,
-  Platform 
+  Platform,
+  useColorScheme
 } from 'react-native';
 import { BlurView } from 'expo-blur';
 import Animated, { 
@@ -23,18 +24,19 @@ import {
   X 
 } from 'lucide-react-native';
 import { COLORS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
 
 const { width } = Dimensions.get('window');
 
 export type AlertType = 'success' | 'error' | 'warning' | 'info';
 
-interface AlertButton {
+export interface AlertButton {
   text: string;
   onPress: () => void;
   style?: 'default' | 'cancel' | 'destructive';
 }
 
-interface GlassAlertProps {
+export interface GlassAlertProps {
   visible: boolean;
   title: string;
   message: string;
@@ -43,28 +45,41 @@ interface GlassAlertProps {
   confirmText?: string;
   onConfirm?: () => void;
   buttons?: AlertButton[];
+  theme?: 'light' | 'dark' | 'auto';
 }
 
 const TYPE_CONFIG = {
   success: {
     icon: CheckCircle2,
     color: '#10b981',
-    bgColor: 'rgba(16, 185, 129, 0.1)',
+    bgColorLight: 'rgba(16, 185, 129, 0.12)',
+    bgColorDark: 'rgba(16, 185, 129, 0.22)',
+    borderColorLight: 'rgba(16, 185, 129, 0.25)',
+    borderColorDark: 'rgba(16, 185, 129, 0.4)',
   },
   error: {
     icon: XCircle,
     color: '#ef4444',
-    bgColor: 'rgba(239, 68, 68, 0.1)',
+    bgColorLight: 'rgba(239, 68, 68, 0.12)',
+    bgColorDark: 'rgba(239, 68, 68, 0.22)',
+    borderColorLight: 'rgba(239, 68, 68, 0.25)',
+    borderColorDark: 'rgba(239, 68, 68, 0.4)',
   },
   warning: {
     icon: AlertTriangle,
     color: '#f59e0b',
-    bgColor: 'rgba(245, 158, 11, 0.1)',
+    bgColorLight: 'rgba(245, 158, 11, 0.12)',
+    bgColorDark: 'rgba(245, 158, 11, 0.22)',
+    borderColorLight: 'rgba(245, 158, 11, 0.25)',
+    borderColorDark: 'rgba(245, 158, 11, 0.4)',
   },
   info: {
     icon: Info,
     color: '#3b82f6',
-    bgColor: 'rgba(59, 130, 246, 0.1)',
+    bgColorLight: 'rgba(59, 130, 246, 0.12)',
+    bgColorDark: 'rgba(59, 130, 246, 0.22)',
+    borderColorLight: 'rgba(59, 130, 246, 0.25)',
+    borderColorDark: 'rgba(59, 130, 246, 0.4)',
   },
 };
 
@@ -77,9 +92,12 @@ export default function GlassAlert({
   confirmText,
   onConfirm,
   buttons,
+  theme = 'auto',
 }: GlassAlertProps) {
+  const systemColorScheme = useColorScheme();
   if (!visible) return null;
 
+  const isDark = theme === 'auto' ? systemColorScheme === 'dark' : theme === 'dark';
   const config = TYPE_CONFIG[type];
   const Icon = config.icon;
 
@@ -89,6 +107,19 @@ export default function GlassAlert({
       onConfirm();
     }
   };
+
+  // Glassmorphism styling based on theme
+  const blurTint = isDark ? 'dark' : 'light';
+  const containerBg = isDark ? 'rgba(15, 23, 42, 0.78)' : 'rgba(255, 255, 255, 0.78)';
+  const containerBorder = isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255, 255, 255, 0.65)';
+  const titleColor = isDark ? '#f8fafc' : '#0f172a';
+  const messageColor = isDark ? '#cbd5e1' : '#475569';
+  const iconBg = isDark ? config.bgColorDark : config.bgColorLight;
+  const iconBorder = isDark ? config.borderColorDark : config.borderColorLight;
+
+  const cancelButtonBg = isDark ? 'rgba(30, 41, 59, 0.7)' : 'rgba(255, 255, 255, 0.75)';
+  const cancelButtonBorder = isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(226, 232, 240, 0.8)';
+  const cancelButtonText = isDark ? '#94a3b8' : '#64748b';
 
   return (
     <Modal
@@ -100,12 +131,15 @@ export default function GlassAlert({
       <View style={styles.overlay}>
         {/* Backdrop blur */}
         <Animated.View 
-          entering={FadeIn.duration(300)} 
+          entering={FadeIn.duration(250)} 
           exiting={FadeOut.duration(200)}
           style={StyleSheet.absoluteFill}
         >
           <TouchableOpacity 
-            style={styles.backdrop} 
+            style={[
+              styles.backdrop,
+              { backgroundColor: isDark ? 'rgba(0, 0, 0, 0.65)' : 'rgba(15, 23, 42, 0.4)' }
+            ]} 
             activeOpacity={1} 
             onPress={onClose}
           />
@@ -113,47 +147,75 @@ export default function GlassAlert({
 
         {/* Alert Container */}
         <Animated.View 
-          entering={ZoomIn.duration(400).springify()} 
+          entering={ZoomIn.duration(350).springify()} 
           exiting={ZoomOut.duration(200)}
-          style={styles.alertWrapper}
+          style={[
+            styles.alertWrapper,
+            { borderColor: containerBorder }
+          ]}
         >
-          <BlurView intensity={80} tint="light" style={styles.alertContainer}>
-            <View style={[styles.iconBox, { backgroundColor: config.bgColor }]}>
-              <Icon size={32} color={config.color} />
+          <BlurView intensity={Platform.OS === 'ios' ? 90 : 80} tint={blurTint} style={[styles.alertContainer, { backgroundColor: containerBg }]}>
+            {/* Top subtle highlight reflection */}
+            <View style={[styles.glassReflection, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.4)' }]} />
+
+            <View style={[styles.iconBox, { backgroundColor: iconBg, borderColor: iconBorder }]}>
+              <Icon size={34} color={config.color} />
             </View>
 
-            <Text style={styles.title}>{title}</Text>
-            <Text style={styles.message}>{message}</Text>
+            <Text style={[styles.title, { color: titleColor }]}>{title}</Text>
+            <Text style={[styles.message, { color: messageColor }]}>{message}</Text>
 
             <View style={[styles.buttonContainer, buttons && buttons.length > 2 && { flexDirection: 'column' }]}>
               {buttons ? (
-                buttons.map((btn, idx) => (
-                  <TouchableOpacity 
-                    key={idx}
-                    style={[
-                      styles.confirmButton, 
-                      { backgroundColor: btn.style === 'cancel' ? 'rgba(255, 255, 255, 0.8)' : (btn.style === 'destructive' ? '#ef4444' : config.color) },
-                      btn.style === 'cancel' && { borderWidth: 1, borderColor: COLORS.slate[200] },
-                      buttons.length > 2 && { width: '100%', marginBottom: 8 }
-                    ]} 
-                    onPress={() => {
-                      onClose();
-                      btn.onPress();
-                    }}
-                  >
-                    <Text style={[styles.confirmButtonText, btn.style === 'cancel' && { color: COLORS.slate[600] }]}>
-                      {btn.text}
-                    </Text>
-                  </TouchableOpacity>
-                ))
+                buttons.map((btn, idx) => {
+                  const isCancel = btn.style === 'cancel';
+                  const isDestructive = btn.style === 'destructive';
+                  
+                  let btnBg = config.color;
+                  let btnBorder = 'transparent';
+                  let btnTextColor = '#ffffff';
+
+                  if (isCancel) {
+                    btnBg = cancelButtonBg;
+                    btnBorder = cancelButtonBorder;
+                    btnTextColor = cancelButtonText;
+                  } else if (isDestructive) {
+                    btnBg = '#ef4444';
+                  }
+
+                  return (
+                    <TouchableOpacity 
+                      key={idx}
+                      style={[
+                        styles.confirmButton, 
+                        { backgroundColor: btnBg, borderColor: btnBorder, borderWidth: isCancel ? 1 : 0 },
+                        buttons.length > 2 && { width: '100%', marginBottom: 8 }
+                      ]} 
+                      onPress={() => {
+                        onClose();
+                        btn.onPress();
+                      }}
+                      activeOpacity={0.85}
+                    >
+                      <Text style={[styles.confirmButtonText, { color: btnTextColor }]}>
+                        {btn.text}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })
               ) : onConfirm ? (
                 <>
-                  <TouchableOpacity style={styles.cancelButton} onPress={onClose}>
-                    <Text style={styles.cancelButtonText}>Batal</Text>
+                  <TouchableOpacity 
+                    style={[styles.cancelButton, { backgroundColor: cancelButtonBg, borderColor: cancelButtonBorder }]} 
+                    onPress={onClose}
+                    activeOpacity={0.85}
+                  >
+                    <Text style={[styles.cancelButtonText, { color: cancelButtonText }]}>Batal</Text>
                   </TouchableOpacity>
                   <TouchableOpacity 
                     style={[styles.confirmButton, { backgroundColor: config.color }]} 
                     onPress={handleConfirm}
+                    activeOpacity={0.85}
                   >
                     <Text style={styles.confirmButtonText}>{confirmText || 'OK'}</Text>
                   </TouchableOpacity>
@@ -162,14 +224,19 @@ export default function GlassAlert({
                 <TouchableOpacity 
                   style={[styles.confirmButton, { backgroundColor: config.color, width: '100%' }]} 
                   onPress={onClose}
+                  activeOpacity={0.85}
                 >
                   <Text style={styles.confirmButtonText}>Mengerti</Text>
                 </TouchableOpacity>
               )}
             </View>
 
-            <TouchableOpacity style={styles.closeIcon} onPress={onClose}>
-              <X size={20} color={COLORS.slate[400]} />
+            <TouchableOpacity 
+              style={[styles.closeIcon, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.04)' }]} 
+              onPress={onClose}
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            >
+              <X size={18} color={isDark ? '#94a3b8' : COLORS.slate[400]} />
             </TouchableOpacity>
           </BlurView>
         </Animated.View>
@@ -186,52 +253,59 @@ const styles = StyleSheet.create({
   },
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(15, 23, 42, 0.4)',
   },
   alertWrapper: {
-    width: width * 0.85,
+    width: width * 0.86,
     maxWidth: 400,
-    borderRadius: 32,
+    borderRadius: 28,
+    borderWidth: 1,
     overflow: 'hidden',
     ...Platform.select({
       ios: {
         shadowColor: '#000',
-        shadowOffset: { width: 0, height: 10 },
-        shadowOpacity: 0.2,
-        shadowRadius: 20,
+        shadowOffset: { width: 0, height: 12 },
+        shadowOpacity: 0.35,
+        shadowRadius: 24,
       },
       android: {
-        elevation: 10,
+        elevation: 12,
       },
     }),
   },
   alertContainer: {
     padding: 24,
-    paddingTop: 32,
+    paddingTop: 30,
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.7)',
+  },
+  glassReflection: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 1,
   },
   iconBox: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
+    width: 68,
+    height: 68,
+    borderRadius: 34,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 18,
+    borderWidth: 1.5,
   },
   title: {
     fontSize: 20,
     fontWeight: '800',
-    color: COLORS.slate[900],
     marginBottom: 8,
     textAlign: 'center',
+    letterSpacing: -0.3,
   },
   message: {
-    fontSize: 15,
-    color: COLORS.slate[600],
+    fontSize: 14.5,
     textAlign: 'center',
     lineHeight: 22,
-    marginBottom: 28,
+    marginBottom: 24,
+    paddingHorizontal: 8,
   },
   buttonContainer: {
     flexDirection: 'row',
@@ -240,40 +314,41 @@ const styles = StyleSheet.create({
   },
   confirmButton: {
     flex: 1,
-    height: 52,
-    borderRadius: 16,
+    height: 48,
+    borderRadius: 14,
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 4,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.15,
+    shadowRadius: 6,
+    elevation: 3,
   },
   confirmButtonText: {
-    color: COLORS.white,
-    fontSize: 16,
+    color: '#ffffff',
+    fontSize: 15,
     fontWeight: '700',
   },
   cancelButton: {
     flex: 1,
-    height: 52,
-    borderRadius: 16,
-    backgroundColor: 'rgba(255, 255, 255, 0.8)',
+    height: 48,
+    borderRadius: 14,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: COLORS.slate[200],
   },
   cancelButtonText: {
-    color: COLORS.slate[600],
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '600',
   },
   closeIcon: {
     position: 'absolute',
-    top: 16,
-    right: 16,
-    padding: 4,
+    top: 14,
+    right: 14,
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });

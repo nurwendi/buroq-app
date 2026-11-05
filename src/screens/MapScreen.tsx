@@ -8,6 +8,8 @@ import { customerService } from '../services/customerService';
 import { pppoeService } from '../services/pppoeService';
 import apiClient from '../api/client';
 import { COLORS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 
 const escapeHtml = (value: any): string =>
   String(value ?? '')
@@ -21,6 +23,7 @@ const escapeHtml = (value: any): string =>
     .replace(/\\/g, '&#92;');
 
 export default function MapScreen({ navigation }: any) {
+  const { isDark, colors } = useTheme();
   const { t } = useLanguage();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -250,7 +253,7 @@ export default function MapScreen({ navigation }: any) {
       `;
 
       setMapHtml(html);
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
       setError("Gagal: " + (err.message || String(err)));
     } finally {
@@ -263,12 +266,12 @@ export default function MapScreen({ navigation }: any) {
   }, []);
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
-      <View style={styles.header}>
+    <CyberGlowBackground style={styles.container}>
+      <View style={[styles.header, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.8)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <ArrowLeft size={24} color="#0f172a" />
+          <ArrowLeft size={24} color={isDark ? "#ffffff" : "#0f172a"} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>{t('dashboard.customerMap') || 'Peta Pelanggan'}</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }]}>{t('dashboard.customerMap') || 'Peta Pelanggan'}</Text>
         <TouchableOpacity onPress={fetchData} style={styles.refreshButton}>
           <RefreshCw size={20} color="#3b82f6" />
         </TouchableOpacity>
@@ -298,7 +301,7 @@ export default function MapScreen({ navigation }: any) {
           />
         )}
       </View>
-    </SafeAreaView>
+    </CyberGlowBackground>
   );
 }
 

@@ -4,23 +4,27 @@ import {
   View, 
   Text, 
   FlatList, 
-  TouchableOpacity, 
   ActivityIndicator, 
-  RefreshControl,
-  SafeAreaView
+  RefreshControl, 
+  StatusBar 
 } from 'react-native';
-import { ArrowLeft, CreditCard, ChevronRight, Filter, Calendar, Printer } from 'lucide-react-native';
+import { CreditCard, Printer } from 'lucide-react-native';
 import apiClient from '../api/client';
 import { useLanguage } from '../context/LanguageContext';
-import { useAuth } from '../context/AuthContext';
+import { useAlert } from '../context/AlertContext';
+import { useTheme } from '../context/ThemeContext';
 import { printReceipt } from '../utils/printer';
 import PrinterSettingsModal from '../components/PrinterSettingsModal';
-import { Alert } from 'react-native';
+import GradientHeader from '../components/GradientHeader';
+import CyberGlowBackground from '../components/CyberGlowBackground';
+import GlassCard from '../components/GlassCard';
+import AnimatedPressable from '../components/AnimatedPressable';
 
 export default function PaymentHistoryScreen({ route, navigation }: any) {
-  const { username, name } = route.params;
+  const { showAlert } = useAlert();
+  const { username, name } = route.params || {};
   const { t } = useLanguage();
-  const { user } = useAuth();
+  const { colors, isDark } = useTheme();
   const [payments, setPayments] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -53,107 +57,99 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
     try {
       await printReceipt({
         invoiceNumber: item.invoiceNumber,
-        customerName: item.customerName || (name !== t('billing.history') ? name : null),
-        username: item.username || username,
-        customerId: item.customerId !== undefined ? item.customerId : (item.username || username),
-        status: item.status !== undefined ? (item.status === 'completed' || item.status === 'PAID' ? 'PAID' : 'UNPAID') : 'PAID',
-        date: new Date(item.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }),
+        customerName: item.customerName || item.username,
+        username: item.username,
         amount: item.amount,
-        paymentMethod: item.method === 'cash' ? (t('billing.cash') || 'Tunai') : (t('billing.transfer') || 'Transfer'),
-        agentFullName: item?.agentFullName || user?.fullName || user?.name || user?.username,
-        agentPhone: item?.agentPhone || user?.phone,
-        period: item?.month !== undefined ? `${[
-          t('billing.january') || 'Januari', t('billing.february') || 'Februari', t('billing.march') || 'Maret', 
-          t('billing.april') || 'April', t('billing.may') || 'Mei', t('billing.june') || 'Juni',
-          t('billing.july') || 'Juli', t('billing.august') || 'Agustus', t('billing.september') || 'September', 
-          t('billing.october') || 'Oktober', t('billing.november') || 'November', t('billing.december') || 'Desember'
-        ][item.month]} ${item.year}` : undefined
+        period: `${item.month}/${item.year}`,
+        date: item.date || item.createdAt,
+        paymentMethod: item.method || 'CASH',
+        agentFullName: item.adminName || 'Admin'
       });
-      Alert.alert(t('common.success'), t('billing.printingReceipt'));
-    } catch (e: any) {
-      const errorMsg = e?.message || String(e);
-      if (errorMsg.includes('belum disetting')) {
+      showAlert({
+        title: t('common.success'),
+        message: t('billing.printSuccess') || 'Struk berhasil dicetak',
+        type: 'success'
+      });
+    } catch (error: any) {
+      if (error.message && error.message.includes('belum dipilih')) {
         setPrinterModalVisible(true);
       } else {
-        Alert.alert(t('common.error'), errorMsg || t('billing.printReceiptError'));
+        showAlert({
+          title: 'Error Printer',
+          message: error.message || t('billing.printError') || 'Gagal mencetak struk',
+          type: 'error'
+        });
       }
     }
   };
 
-  const getStatusColor = (status: string) => {
-    switch (status.toLowerCase()) {
-      case 'completed': return '#10b981';
-      case 'pending': return '#f59e0b';
-      case 'unpaid': return '#ef4444';
-      default: return '#64748b';
-    }
-  };
-
   const renderPaymentItem = ({ item }: { item: any }) => (
-    <TouchableOpacity style={styles.paymentCard}>
-      <View style={styles.paymentHeader}>
-        <View style={styles.invoiceInfo}>
-          <Text style={styles.invoiceNumber}>{item.invoiceNumber}</Text>
-          {(!username) && (
-             <Text style={styles.customerNameInList}>{item.customerName || item.username}</Text>
-          )}
-          <Text style={styles.paymentDate}>
-            {new Date(item.date).toLocaleDateString(t('common.locale') === 'en' ? 'en-US' : 'id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
+    <GlassCard
+      borderGlowColor={isDark ? 'rgba(16, 185, 129, 0.35)' : undefined}
+      style={styles.cardSpacing}
+    >
+      <View style={styles.cardHeader}>
+        <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(16, 185, 129, 0.18)' : '#dcfce7' }]}>
+          <CreditCard size={18} color="#10b981" />
+        </View>
+        <View style={styles.headerText}>
+          <Text style={[styles.invoiceNumber, { color: colors.text }]}>{item.invoiceNumber}</Text>
+          <Text style={[styles.dateText, { color: colors.textSecondary }]}>
+            {new Date(item.date || item.createdAt).toLocaleDateString('id-ID', {
+              day: 'numeric',
+              month: 'short',
+              year: 'numeric'
+            })}
           </Text>
         </View>
-        <View style={[styles.statusBadge, { backgroundColor: `${getStatusColor(item.status)}15` }]}>
-          <Text style={[styles.statusText, { color: getStatusColor(item.status) }]}>
-            {item.status.toUpperCase()}
-          </Text>
+        <View style={[styles.statusBadge, { backgroundColor: isDark ? 'rgba(16, 185, 129, 0.15)' : '#dcfce7' }]}>
+          <Text style={[styles.statusText, { color: '#10b981' }]}>{t('dashboard.paid') || 'LUNAS'}</Text>
         </View>
       </View>
-      
-      <View style={styles.paymentBody}>
-        <View style={styles.paymentMethod}>
-          <CreditCard size={16} color="#94a3b8" />
-          <Text style={styles.methodText}>{item.method === 'cash' ? (t('billing.cash') || 'Cash') : (t('billing.transfer') || 'Transfer')}</Text>
+
+      <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]} />
+
+      <View style={styles.detailsRow}>
+        <View>
+          <Text style={[styles.label, { color: colors.textSecondary }]}>{t('users.period') || 'Periode'}</Text>
+          <Text style={[styles.value, { color: colors.text }]}>{item.month}/{item.year}</Text>
         </View>
-        <Text style={styles.amountText}>Rp {item.amount.toLocaleString()}</Text>
+        <View style={{ alignItems: 'flex-end' }}>
+          <Text style={[styles.label, { color: colors.textSecondary }]}>{t('billing.amount') || 'Total Bayar'}</Text>
+          <Text style={[styles.amountText, { color: isDark ? '#34d399' : '#059669' }]}>
+            Rp {Number(item.amount).toLocaleString('id-ID')}
+          </Text>
+        </View>
       </View>
       
       {item.notes ? (
-        <View style={styles.notesBox}>
-          <Text style={styles.notesText} numberOfLines={1}>{item.notes}</Text>
+        <View style={[styles.notesBox, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]}>
+          <Text style={[styles.notesText, { color: colors.textSecondary }]} numberOfLines={1}>{item.notes}</Text>
         </View>
       ) : null}
 
-      <TouchableOpacity 
-        style={styles.printButton}
+      <AnimatedPressable 
+        style={[styles.printButton, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)', borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border }]}
         onPress={() => handlePrint(item)}
       >
-        <Printer size={16} color="#2563eb" />
-        <Text style={styles.printButtonText}>{t('billing.printReceipt')}</Text>
-      </TouchableOpacity>
-    </TouchableOpacity>
+        <Printer size={15} color={isDark ? '#e2e8f0' : colors.text} />
+        <Text style={[styles.printButtonText, { color: isDark ? '#ffffff' : colors.text }]}>{t('billing.printReceipt') || 'Cetak Struk'}</Text>
+      </AnimatedPressable>
+    </GlassCard>
   );
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <ArrowLeft size={24} color="#1e293b" />
-        </TouchableOpacity>
-        <View style={styles.headerTitleContainer}>
-          <Text style={styles.title}>{t('billing.paymentHistory')}</Text>
-          {username ? (
-            <Text style={styles.subtitle}>{name || username}</Text>
-          ) : (
-            <Text style={styles.subtitle}>{t('billing.allTransactions') || 'Semua Transaksi'}</Text>
-          )}
-        </View>
-        <TouchableOpacity style={styles.filterButton}>
-          <Calendar size={20} color="#64748b" />
-        </TouchableOpacity>
-      </View>
+    <CyberGlowBackground>
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} translucent backgroundColor="transparent" />
+      <GradientHeader 
+        title={t('billing.paymentHistory')} 
+        subtitle={name || username || t('billing.allTransactions')}
+        onBackPress={() => navigation.goBack()}
+      />
 
       {loading ? (
         <View style={styles.center}>
-          <ActivityIndicator size="large" color="#2563eb" />
+          <ActivityIndicator size="large" color="#d946ef" />
         </View>
       ) : (
         <FlatList
@@ -161,13 +157,14 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
           keyExtractor={(item) => item.id.toString()}
           renderItem={renderPaymentItem}
           contentContainerStyle={styles.listContent}
+          showsVerticalScrollIndicator={false}
           refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#d946ef" />
           }
           ListEmptyComponent={
             <View style={styles.empty}>
-              <CreditCard size={48} color="#cbd5e1" />
-              <Text style={styles.emptyText}>{t('billing.noPaymentHistory')}</Text>
+              <CreditCard size={48} color={isDark ? '#64748b' : colors.textSecondary} />
+              <Text style={[styles.emptyText, { color: colors.textSecondary }]}>{t('billing.noPaymentHistory')}</Text>
             </View>
           }
         />
@@ -177,174 +174,112 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
         visible={printerModalVisible} 
         onClose={() => setPrinterModalVisible(false)} 
       />
-    </SafeAreaView>
+    </CyberGlowBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#f8fafc',
+  cardSpacing: {
+    marginBottom: 12,
   },
-  header: {
+  cardHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 24,
-    paddingTop: 24,
-    paddingBottom: 16,
-    backgroundColor: '#ffffff',
-    borderBottomWidth: 1,
-    borderBottomColor: '#f1f5f9',
+    marginBottom: 10,
   },
-  backButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    backgroundColor: '#f8fafc',
-    borderWidth: 1,
-    borderColor: '#e2e8f0',
+  iconContainer: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
     justifyContent: 'center',
     alignItems: 'center',
+    marginRight: 12,
   },
-  headerTitleContainer: {
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: '800',
-    color: '#0f172a',
-  },
-  subtitle: {
-    fontSize: 13,
-    color: '#64748b',
-    marginTop: 2,
-    fontWeight: '500',
-  },
-  filterButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    backgroundColor: '#f8fafc',
-    borderWidth: 1,
-    borderColor: '#e2e8f0',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  listContent: {
-    padding: 24,
-  },
-  paymentCard: {
-    backgroundColor: '#ffffff',
-    borderRadius: 12,
-    padding: 20,
-    marginBottom: 16,
-    borderWidth: 1,
-    borderColor: '#e2e8f0',
-    shadowColor: '#64748b',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    elevation: 2,
-  },
-  paymentHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: 16,
-  },
-  invoiceInfo: {
+  headerText: {
     flex: 1,
   },
   invoiceNumber: {
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: '800',
-    color: '#0f172a',
-    marginBottom: 4,
   },
-  paymentDate: {
-    fontSize: 12,
-    color: '#94a3b8',
+  dateText: {
+    fontSize: 11,
     fontWeight: '500',
-  },
-  customerNameInList: {
-    fontSize: 13,
-    fontWeight: '700',
-    color: '#475569',
-    marginBottom: 2,
+    marginTop: 1,
   },
   statusBadge: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 10,
   },
   statusText: {
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '800',
-    letterSpacing: 0.5,
   },
-  paymentBody: {
+  divider: {
+    height: 1,
+    marginVertical: 10,
+  },
+  detailsRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    marginBottom: 10,
   },
-  paymentMethod: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  methodText: {
-    fontSize: 14,
-    color: '#64748b',
-    textTransform: 'capitalize',
+  label: {
+    fontSize: 11,
     fontWeight: '600',
+  },
+  value: {
+    fontSize: 13,
+    fontWeight: '800',
+    marginTop: 1,
   },
   amountText: {
     fontSize: 16,
-    fontWeight: '800',
-    color: '#10b981',
+    fontWeight: '900',
+    marginTop: 1,
   },
   notesBox: {
-    marginTop: 16,
-    paddingTop: 16,
-    borderTopWidth: 1,
-    borderTopColor: '#f1f5f9',
+    padding: 8,
+    borderRadius: 10,
+    borderWidth: 1,
+    marginBottom: 10,
   },
   notesText: {
-    fontSize: 13,
-    color: '#94a3b8',
-    fontStyle: 'italic',
-  },
-  center: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  empty: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingTop: 100,
-  },
-  emptyText: {
-    marginTop: 16,
-    fontSize: 16,
-    color: '#94a3b8',
+    fontSize: 11,
     fontWeight: '500',
   },
   printButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 16,
-    paddingTop: 16,
-    borderTopWidth: 1,
-    borderTopColor: '#f1f5f9',
+    paddingVertical: 10,
+    borderRadius: 14,
+    borderWidth: 1,
     gap: 8,
   },
   printButtonText: {
+    fontSize: 12,
+    fontWeight: '800',
+  },
+  center: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  listContent: {
+    padding: 16,
+    paddingBottom: 40,
+  },
+  empty: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 70,
+  },
+  emptyText: {
+    marginTop: 12,
     fontSize: 14,
-    color: '#2563eb',
-    fontWeight: '700',
+    fontWeight: '600',
   }
 });

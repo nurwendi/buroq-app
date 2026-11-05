@@ -21,9 +21,12 @@ import {
   Zap
 } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 import apiClient from '../api/client';
 
 export default function PaymentGatewaySettingsScreen() {
+  const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -79,7 +82,7 @@ export default function PaymentGatewaySettingsScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
           <ArrowLeft size={24} color="#1e293b" />
@@ -103,9 +106,9 @@ export default function PaymentGatewaySettingsScreen() {
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Provider & Mode</Text>
-          <View style={styles.card}>
+          <View style={[styles.card, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>Provider</Text>
+              <Text style={[styles.label, { color: colors.text }]}>Provider</Text>
               <View style={styles.selectBox}>
                 <Text style={styles.selectText}>Midtrans (Official)</Text>
               </View>
@@ -115,7 +118,7 @@ export default function PaymentGatewaySettingsScreen() {
 
             <View style={styles.switchRow}>
               <View>
-                <Text style={styles.label}>Sandbox Mode</Text>
+                <Text style={[styles.label, { color: colors.text }]}>Sandbox Mode</Text>
                 <Text style={styles.subLabel}>Gunakan untuk testing (Tanpa uang asli)</Text>
               </View>
               <Switch 
@@ -129,11 +132,11 @@ export default function PaymentGatewaySettingsScreen() {
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Kredensial API</Text>
-          <View style={styles.card}>
+          <View style={[styles.card, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>Merchant ID</Text>
+              <Text style={[styles.label, { color: colors.text }]}>Merchant ID</Text>
               <TextInput 
-                style={styles.input}
+                style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                 value={config.merchantId}
                 onChangeText={(text) => setConfig({...config, merchantId: text})}
                 placeholder="G12345678"
@@ -144,7 +147,7 @@ export default function PaymentGatewaySettingsScreen() {
             <View style={styles.divider} />
 
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>Client Key</Text>
+              <Text style={[styles.label, { color: colors.text }]}>Client Key</Text>
               <View style={styles.inputWithIcon}>
                 <Lock size={18} color="#94a3b8" style={styles.inputIcon} />
                 <TextInput 
@@ -161,7 +164,7 @@ export default function PaymentGatewaySettingsScreen() {
             <View style={styles.divider} />
 
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>Server Key</Text>
+              <Text style={[styles.label, { color: colors.text }]}>Server Key</Text>
               <View style={styles.inputWithIcon}>
                 <ShieldCheck size={18} color="#94a3b8" style={styles.inputIcon} />
                 <TextInput 
@@ -197,7 +200,7 @@ export default function PaymentGatewaySettingsScreen() {
           )}
         </TouchableOpacity>
       </ScrollView>
-    </SafeAreaView>
+    </CyberGlowBackground>
   );
 }
 

@@ -3,16 +3,15 @@ import {
   StyleSheet, 
   View, 
   Text, 
-  TextInput,
-  TouchableOpacity,
+  TextInput, 
   ActivityIndicator, 
-  KeyboardAvoidingView,
+  KeyboardAvoidingView, 
   Platform, 
-  ImageBackground,
-  Dimensions,
-  Image,
-  Animated,
-  StatusBar
+  ImageBackground, 
+  Dimensions, 
+  Image, 
+  Animated, 
+  StatusBar 
 } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -23,8 +22,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Reanimated, { SlideInDown } from 'react-native-reanimated';
 import { CONFIG } from '../api/config';
 import { updateApiBaseUrl } from '../api/client';
-import { COLORS, BORDER_RADIUS } from '../constants/theme';
 import { resolveUrl } from '../utils/url';
+import CyberGlowBackground from '../components/CyberGlowBackground';
+import AnimatedPressable from '../components/AnimatedPressable';
 
 const { width, height } = Dimensions.get('window');
 
@@ -41,7 +41,7 @@ export default function LoginScreen() {
 
   // Animation values
   const fadeAnim = useState(new Animated.Value(0))[0];
-  const slideAnim = useState(new Animated.Value(50))[0];
+  const slideAnim = useState(new Animated.Value(40))[0];
 
   const { login } = useAuth();
   const { t } = useLanguage();
@@ -59,7 +59,7 @@ export default function LoginScreen() {
       Animated.spring(slideAnim, {
         toValue: 0,
         tension: 50,
-        friction: 7,
+        friction: 8,
         useNativeDriver: true,
       })
     ]).start();
@@ -72,7 +72,6 @@ export default function LoginScreen() {
     setServerUrl(currentUrl);
     updateApiBaseUrl(currentUrl);
     
-    // Fetch dynamic logo and background
     try {
       const res = await fetch(`${currentUrl}/api/app-settings`);
       const data = await res.json();
@@ -93,30 +92,24 @@ export default function LoginScreen() {
     setError('');
 
     try {
-      // Validate server URL format before saving
       let finalUrl = serverUrl.trim();
       if (!finalUrl.startsWith('http')) {
         finalUrl = `http://${finalUrl}`;
       }
+      if (finalUrl !== CONFIG.API_BASE_URL) {
+        await AsyncStorage.setItem(CONFIG.SERVER_URL_KEY, finalUrl);
+        updateApiBaseUrl(finalUrl);
+      }
+
+      await login(username.trim(), password);
+    } catch (err: any) {
+      console.error('Login error', err);
+      let msg = t('login.invalidCredentials');
       
-      await AsyncStorage.setItem(CONFIG.SERVER_URL_KEY, finalUrl);
-      updateApiBaseUrl(finalUrl); // Update axios base URL
-      
-      await login(username, password);
-    } catch (e: any) {
-      console.error('Login Error Detailed:', e);
-      let msg = t('login.loginFailed');
-      
-      if (e.message) {
-        if (e.message.toLowerCase().includes('network error')) {
-          msg = t('login.networkError') || 'Server tidak dapat dijangkau. Periksa URL server Anda.';
-        } else if (e.message.toLowerCase().includes('timeout')) {
-          msg = t('login.timeoutError') || 'Koneksi ke server terputus (timeout).';
-        } else if (e.message.toLowerCase().includes('401') || e.message.toLowerCase().includes('invalid')) {
-          msg = t('login.invalidCredentials') || 'Username atau Password salah.';
-        } else {
-          msg = e.message;
-        }
+      if (err.message && err.message.includes('Network Error')) {
+        msg = `${t('login.networkError')} (${serverUrl})`;
+      } else if (err.response) {
+        msg = err.response.data?.error || err.response.data?.message || `${t('login.serverError')} (${err.response.status})`;
       }
       
       setError(msg);
@@ -126,12 +119,11 @@ export default function LoginScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <CyberGlowBackground>
       <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
       
-      {/* Background Section */}
-      <View style={StyleSheet.absoluteFill}>
-        {loginBgUrl ? (
+      {loginBgUrl ? (
+        <View style={StyleSheet.absoluteFill}>
           <ImageBackground
             source={{ uri: loginBgUrl }}
             style={styles.backgroundImage}
@@ -139,15 +131,8 @@ export default function LoginScreen() {
           >
             <View style={styles.darkOverlay} />
           </ImageBackground>
-        ) : (
-          <LinearGradient
-            colors={[COLORS.primaryLight, '#eef2ff']}
-            style={styles.backgroundImage}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-          />
-        )}
-      </View>
+        </View>
+      ) : null}
 
       <KeyboardAvoidingView 
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -163,7 +148,7 @@ export default function LoginScreen() {
               }
             ]}
           >
-            <BlurView intensity={Platform.OS === 'ios' ? 60 : 100} tint="dark" style={styles.form}>
+            <View style={styles.formCard}>
               <View style={styles.header}>
                 <Image 
                   source={{ uri: logoUrl }} 
@@ -172,92 +157,99 @@ export default function LoginScreen() {
                 />
               </View>
 
-            <View style={styles.inputContainer}>
-            <View style={styles.iconWrapper}>
-              <User size={20} color={COLORS.white} />
-            </View>
-            <TextInput
-              style={styles.input}
-              placeholder={t('login.usernamePlaceholder')}
-              placeholderTextColor="rgba(255, 255, 255, 0.5)"
-              value={username}
-              onChangeText={setUsername}
-              autoCapitalize="none"
-              keyboardAppearance="dark"
-            />
-          </View>
+              <View style={styles.inputContainer}>
+                <View style={styles.iconWrapper}>
+                  <User size={18} color="#d946ef" />
+                </View>
+                <TextInput
+                  style={styles.input}
+                  placeholder={t('login.usernamePlaceholder')}
+                  placeholderTextColor="rgba(255, 255, 255, 0.45)"
+                  value={username}
+                  onChangeText={setUsername}
+                  autoCapitalize="none"
+                  keyboardAppearance="dark"
+                />
+              </View>
 
-          <View style={styles.inputContainer}>
-            <View style={styles.iconWrapper}>
-              <Lock size={20} color={COLORS.white} />
-            </View>
-            <TextInput
-              style={styles.input}
-              placeholder={t('login.passwordPlaceholder')}
-              placeholderTextColor="rgba(255, 255, 255, 0.5)"
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry={!showPassword}
-              keyboardAppearance="dark"
-            />
-            <TouchableOpacity onPress={() => setShowPassword(!showPassword)} style={styles.eyeIcon}>
-              {showPassword ? 
-                <EyeOff size={20} color={COLORS.white} /> : 
-                <Eye size={20} color={COLORS.white} />
-              }
-            </TouchableOpacity>
-          </View>
+              <View style={styles.inputContainer}>
+                <View style={styles.iconWrapper}>
+                  <Lock size={18} color="#7c3aed" />
+                </View>
+                <TextInput
+                  style={styles.input}
+                  placeholder={t('login.passwordPlaceholder')}
+                  placeholderTextColor="rgba(255, 255, 255, 0.45)"
+                  value={password}
+                  onChangeText={setPassword}
+                  secureTextEntry={!showPassword}
+                  keyboardAppearance="dark"
+                />
+                <AnimatedPressable onPress={() => setShowPassword(!showPassword)} style={styles.eyeIcon}>
+                  {showPassword ? 
+                    <EyeOff size={18} color="#cbd5e1" /> : 
+                    <Eye size={18} color="#cbd5e1" />
+                  }
+                </AnimatedPressable>
+              </View>
 
-          {error ? (
-            <View style={styles.errorBox}>
-              <Text style={styles.errorText}>{error}</Text>
-            </View>
-          ) : null}
+              {error ? (
+                <View style={styles.errorBox}>
+                  <Text style={styles.errorText}>{error}</Text>
+                </View>
+              ) : null}
 
-            <TouchableOpacity 
-              style={[styles.loginButton, { borderColor: COLORS.white + '40' }]} 
-              onPress={handleLogin}
-              disabled={loading}
-            >
-              {loading ? (
-                <ActivityIndicator color={COLORS.warning} />
-              ) : (
-                <Text style={styles.loginButtonText}>{t('login.signIn').toUpperCase()}</Text>
+              <AnimatedPressable 
+                onPress={handleLogin}
+                disabled={loading}
+                style={{ marginTop: 10 }}
+              >
+                <LinearGradient
+                  colors={['#d946ef', '#7c3aed']}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 0 }}
+                  style={styles.loginGradient}
+                >
+                  {loading ? (
+                    <ActivityIndicator color="#ffffff" />
+                  ) : (
+                    <Text style={styles.loginButtonText}>{t('login.signIn').toUpperCase()}</Text>
+                  )}
+                </LinearGradient>
+              </AnimatedPressable>
+
+              <AnimatedPressable 
+                onPress={() => setShowServerSetting(!showServerSetting)}
+                style={styles.settingsToggle}
+              >
+                <Settings size={15} color="rgba(255, 255, 255, 0.6)" />
+                <Text style={styles.settingsText}>
+                  {showServerSetting ? t('login.closeServerSettings') : t('login.serverSettings')}
+                </Text>
+              </AnimatedPressable>
+
+              {showServerSetting && (
+                <Reanimated.View 
+                  entering={SlideInDown.duration(300)}
+                  style={styles.serverBox}
+                >
+                  <TextInput
+                    style={styles.serverInput}
+                    placeholder={t('login.serverUrlPlaceholder')}
+                    placeholderTextColor="rgba(255, 255, 255, 0.4)"
+                    value={serverUrl}
+                    onChangeText={setServerUrl}
+                    autoCapitalize="none"
+                    keyboardType="url"
+                    keyboardAppearance="dark"
+                  />
+                </Reanimated.View>
               )}
-            </TouchableOpacity>
-
-          <TouchableOpacity 
-            onPress={() => setShowServerSetting(!showServerSetting)}
-            style={styles.settingsToggle}
-          >
-            <Settings size={16} color="rgba(255, 255, 255, 0.6)" />
-            <Text style={styles.settingsText}>
-              {showServerSetting ? t('login.closeServerSettings') : t('login.serverSettings')}
-            </Text>
-          </TouchableOpacity>
-
-          {showServerSetting && (
-            <Reanimated.View 
-              entering={SlideInDown.duration(300)}
-              style={styles.serverBox}
-            >
-              <TextInput
-                style={styles.serverInput}
-                placeholder={t('login.serverUrlPlaceholder')}
-                placeholderTextColor="rgba(255, 255, 255, 0.4)"
-                value={serverUrl}
-                onChangeText={setServerUrl}
-                autoCapitalize="none"
-                keyboardType="url"
-                keyboardAppearance="dark"
-              />
-            </Reanimated.View>
-          )}
-            </BlurView>
+            </View>
           </Animated.View>
         </View>
       </KeyboardAvoidingView>
-    </View>
+    </CyberGlowBackground>
   );
 }
 
@@ -269,7 +261,7 @@ const styles = StyleSheet.create({
   },
   darkOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: COLORS.slate[900] + '66', // Slate-900 with transparency (approx 0.4)
+    backgroundColor: 'rgba(7, 8, 20, 0.65)',
   },
   container: {
     flex: 1,
@@ -277,55 +269,59 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     justifyContent: 'center',
-    paddingHorizontal: 28,
+    paddingHorizontal: 24,
   },
   header: {
     alignItems: 'center',
-    marginBottom: 40,
+    marginBottom: 32,
   },
   logo: {
     width: 220,
-    height: 140,
+    height: 120,
   },
-  form: {
+  formCard: {
     width: '100%',
-    padding: 32,
-    borderRadius: BORDER_RADIUS.md,
-    borderWidth: 1.5,
-    borderColor: 'rgba(255, 255, 255, 0.4)',
-    overflow: 'hidden',
-    backgroundColor: COLORS.slate[900] + 'CC', // Darker background (approx 0.8)
-    shadowColor: COLORS.black,
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.3,
-    shadowRadius: 20,
+    padding: 26,
+    borderRadius: 28,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.14)',
+    backgroundColor: 'rgba(12, 16, 36, 0.78)',
+    ...Platform.select({
+      ios: {
+        shadowColor: '#c026d3',
+        shadowOffset: { width: 0, height: 10 },
+        shadowOpacity: 0.25,
+        shadowRadius: 20,
+      },
+      android: {
+        elevation: 8,
+      },
+    }),
   },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: 'rgba(255, 255, 255, 0.06)',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
-    borderRadius: BORDER_RADIUS.sm,
-    height: 64,
-    paddingHorizontal: 16,
-    marginBottom: 16,
+    borderColor: 'rgba(255, 255, 255, 0.12)',
+    borderRadius: 18,
+    height: 58,
+    paddingHorizontal: 14,
+    marginBottom: 14,
   },
   iconWrapper: {
-    width: 40,
-    height: 40,
-    borderRadius: BORDER_RADIUS.sm,
-    backgroundColor: COLORS.primary + '26', // Primary blue tint (approx 0.15)
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: 'rgba(217, 70, 239, 0.15)',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
-    borderWidth: 1,
-    borderColor: COLORS.primary + '66', // approx 0.4
   },
   input: {
     flex: 1,
-    fontSize: 16,
-    color: COLORS.white,
+    fontSize: 15,
+    color: '#ffffff',
     height: '100%',
     fontWeight: '600',
   },
@@ -334,69 +330,62 @@ const styles = StyleSheet.create({
   },
   errorBox: {
     backgroundColor: 'rgba(239, 68, 68, 0.15)',
-    padding: 14,
-    borderRadius: BORDER_RADIUS.sm,
+    padding: 12,
+    borderRadius: 14,
     borderWidth: 1,
     borderColor: 'rgba(239, 68, 68, 0.3)',
-    marginBottom: 20,
-    marginTop: 4,
+    marginBottom: 14,
   },
   errorText: {
-    color: COLORS.error,
-    fontSize: 13,
+    color: '#f87171',
+    fontSize: 12,
     textAlign: 'center',
     fontWeight: '700',
     lineHeight: 18,
   },
-  loginButton: {
-    height: 64,
-    borderRadius: BORDER_RADIUS.sm,
+  loginGradient: {
+    height: 56,
+    borderRadius: 20,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: COLORS.primary,
-    shadowColor: COLORS.primary,
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.4,
-    shadowRadius: 12,
-    elevation: 8,
-    marginTop: 10,
-    borderWidth: 0,
+    shadowColor: '#c026d3',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.45,
+    shadowRadius: 14,
+    elevation: 6,
   },
   loginButtonText: {
-    color: COLORS.white,
-    fontSize: 17,
+    color: '#ffffff',
+    fontSize: 15,
     fontWeight: '900',
-    letterSpacing: 2,
-    textTransform: 'uppercase',
+    letterSpacing: 1.5,
   },
   settingsToggle: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 28,
-    gap: 10,
+    marginTop: 22,
+    gap: 8,
   },
   settingsText: {
-    color: 'rgba(255, 255, 255, 0.5)',
-    fontSize: 13,
+    color: 'rgba(255, 255, 255, 0.6)',
+    fontSize: 12,
     fontWeight: '700',
-    letterSpacing: 0.5,
+    letterSpacing: 0.3,
   },
   serverBox: {
-    marginTop: 20,
-    backgroundColor: 'rgba(15, 23, 42, 0.4)',
-    borderRadius: BORDER_RADIUS.sm,
+    marginTop: 16,
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    borderRadius: 16,
     padding: 4,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.1)',
   },
   serverInput: {
-    borderRadius: BORDER_RADIUS.sm,
-    paddingHorizontal: 16,
-    height: 52,
-    fontSize: 14,
-    color: COLORS.white,
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    height: 48,
+    fontSize: 13,
+    color: '#ffffff',
   }
 });
-

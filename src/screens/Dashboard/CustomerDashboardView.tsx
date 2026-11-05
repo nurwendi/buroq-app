@@ -5,18 +5,16 @@ import {
   Text, 
   ScrollView, 
   RefreshControl, 
-  TouchableOpacity,
   Dimensions,
   TextInput,
   Modal,
   ActivityIndicator,
-  Alert,
   Platform,
   Image,
   StatusBar,
-  ImageBackground,
   KeyboardAvoidingView,
-  Keyboard
+  Keyboard,
+  Linking
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { 
@@ -27,6 +25,8 @@ import {
   ChevronRight,
   Settings,
   ShieldCheck,
+  Signal,
+  Thermometer,
   Zap,
   Phone,
   MessageSquare,
@@ -37,30 +37,37 @@ import {
   MapPin,
   User as UserIcon
 } from 'lucide-react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 import { useNavigation } from '@react-navigation/native';
 import apiClient from '../../api/client';
 import { billingService } from '../../services/billingService';
-import { Linking } from 'react-native';
 import { useLanguage } from '../../context/LanguageContext';
 import { resolveUrl } from '../../utils/url';
+import { COLORS } from '../../constants/theme';
+import { useAlert } from '../../context/AlertContext';
+import CyberGlowBackground from '../../components/CyberGlowBackground';
+import CircularHeroMeter from '../../components/CircularHeroMeter';
+import NeonPill from '../../components/NeonPill';
+import GlassCard from '../../components/GlassCard';
+import AnimatedPressable from '../../components/AnimatedPressable';
 
 const { width } = Dimensions.get('window');
 
 export default function CustomerDashboardView() {
   const { user, logout } = useAuth();
+  const { isDark, colors } = useTheme();
   const { t } = useLanguage();
+  const { showAlert } = useAlert();
   const navigation = useNavigation<any>();
   const insets = useSafeAreaInsets();
   const [refreshing, setRefreshing] = useState(false);
   const [stats, setStats] = useState<any>(null);
   const [device, setDevice] = useState<any>(null);
   const [loadingDevice, setLoadingDevice] = useState(false);
-  const [dashboardBgUrl, setDashboardBgUrl] = useState('');
-  const [loginBgUrl, setLoginBgUrl] = useState('');
   const [latestNotifs, setLatestNotifs] = useState<any[]>([]);
   const [error, setError] = useState<string | null>(null);
-  
 
   const [wifiModalVisible, setWifiModalVisible] = useState(false);
   const [ssid, setSsid] = useState('');
@@ -72,6 +79,10 @@ export default function CustomerDashboardView() {
     try {
       const response = await apiClient.get('/api/customer/stats');
       setStats(response.data);
+      if (response.data?.device) {
+        setDevice((prev: any) => prev || response.data.device);
+        setSsid((prev) => prev || response.data.device.ssid || '');
+      }
     } catch (e: any) {
       console.error('Failed to fetch customer stats', e);
       if (e.response?.status === 401) {
@@ -89,52 +100,42 @@ export default function CustomerDashboardView() {
         setLatestNotifs(res.data);
       }
     } catch (e) {
-      console.error('Failed to fetch latest notifications', e);
+      console.log('Failed to fetch notifications');
     }
   };
 
   const fetchDevice = async () => {
-    setLoadingDevice(true);
     try {
-      const response = await apiClient.get('/api/genieacs/devices');
-      if (response.data && response.data.length > 0) {
-        const dev = response.data[0];
-        setDevice(dev);
-        setSsid(dev.ssid || '');
+      setLoadingDevice(true);
+      const res = await apiClient.get('/api/genieacs/device');
+      if (res.data?.device) {
+        setDevice(res.data.device);
+        if (res.data.device.ssid) {
+          setSsid(res.data.device.ssid);
+        }
       }
     } catch (e) {
-      console.error('Failed to fetch device info', e);
+      console.log('Failed to fetch device info');
     } finally {
       setLoadingDevice(false);
     }
   };
 
-  const fetchSettings = async () => {
-    try {
-      const res = await apiClient.get('/api/app-settings');
-      if (res.data.dashboardBgUrl) setDashboardBgUrl(res.data.dashboardBgUrl);
-      if (res.data.loginBgUrl) setLoginBgUrl(res.data.loginBgUrl);
-    } catch (e) {
-      console.log('Failed to fetch settings');
-    }
-  };
-
   useEffect(() => {
     fetchStats();
-    fetchDevice();
-    fetchSettings();
     fetchLatestNotifications();
+    fetchDevice();
   }, []);
 
   const onRefresh = async () => {
     setRefreshing(true);
-    await Promise.all([fetchStats(), fetchDevice(), fetchSettings(), fetchLatestNotifications()]);
+    await Promise.all([fetchStats(), fetchLatestNotifications(), fetchDevice()]);
     setRefreshing(false);
   };
 
   const handleUpdateWifi = async () => {
     if (password && password.length < 8) {
-      Alert.alert('Error', t('dashboard.wifiMin8'));
+      showAlert({ title: 'Error', message: t('dashboard.wifiMin8'), type: 'error' });
       return;
     }
 
@@ -145,12 +146,12 @@ export default function CustomerDashboardView() {
         ssid: ssid,
         password: password
       });
-      Alert.alert(t('common.success'), t('dashboard.wifiUpdateSuccess'));
+      showAlert({ title: t('common.success'), message: t('dashboard.wifiUpdateSuccess'), type: 'success' });
       setWifiModalVisible(false);
       setPassword('');
       fetchDevice();
     } catch (e: any) {
-      Alert.alert(t('common.error'), e.response?.data?.error || t('dashboard.wifiUpdateError'));
+      showAlert({ title: t('common.error'), message: e.response?.data?.error || t('dashboard.wifiUpdateError'), type: 'error' });
     } finally {
       setUpdatingWifi(false);
     }
@@ -160,11 +161,11 @@ export default function CustomerDashboardView() {
     const invoiceNumber = stats?.billing?.invoice;
     const amount = stats?.billing?.amount;
     if (!invoiceNumber || !amount) {
-      Alert.alert(
-        t('dashboard.payNow'),
-        t('dashboard.payNowInstructions') || 'Silakan hubungi admin atau gunakan fitur pembayaran otomatis (jika tersedia).',
-        [{ text: 'OK' }]
-      );
+      showAlert({
+        title: t('dashboard.payNow'),
+        message: t('dashboard.payNowInstructions') || 'Silakan hubungi admin atau gunakan fitur pembayaran otomatis (jika tersedia).',
+        type: 'info'
+      });
       return;
     }
 
@@ -173,18 +174,18 @@ export default function CustomerDashboardView() {
       if (res?.redirect_url) {
         await Linking.openURL(res.redirect_url);
       } else {
-        Alert.alert(
-          t('dashboard.payNow'),
-          t('dashboard.payNowInstructions') || 'Silakan hubungi admin atau gunakan fitur pembayaran otomatis (jika tersedia).',
-          [{ text: 'OK' }]
-        );
+        showAlert({
+          title: t('dashboard.payNow'),
+          message: t('dashboard.payNowInstructions') || 'Silakan hubungi admin atau gunakan fitur pembayaran otomatis (jika tersedia).',
+          type: 'info'
+        });
       }
     } catch (e: any) {
-      Alert.alert(
-        t('dashboard.payNow'),
-        e?.response?.data?.error || t('dashboard.payNowInstructions') || 'Silakan hubungi admin atau gunakan fitur pembayaran otomatis (jika tersedia).',
-        [{ text: 'OK' }]
-      );
+      showAlert({
+        title: t('dashboard.payNow'),
+        message: e?.response?.data?.error || t('dashboard.payNowInstructions') || 'Silakan hubungi admin atau gunakan fitur pembayaran otomatis (jika tersedia).',
+        type: 'error'
+      });
     }
   };
 
@@ -209,386 +210,464 @@ export default function CustomerDashboardView() {
 
   if (error && !stats) {
     return (
-      <View style={styles.loadingContainer}>
-        <View style={styles.errorCard}>
-          <HelpCircle size={48} color="#ef4444" />
-          <Text style={styles.errorTitle}>{t('common.error') || 'Terjadi Kesalahan'}</Text>
-          <Text style={styles.errorMessage}>{error}</Text>
-          <TouchableOpacity style={styles.retryButton} onPress={fetchStats}>
-            <Text style={styles.retryText}>{t('common.retry') || 'Coba Lagi'}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.logoutTextButton} onPress={logout}>
-            <Text style={styles.logoutSmallText}>{t('common.logout') || 'Keluar'}</Text>
-          </TouchableOpacity>
+      <CyberGlowBackground>
+        <View style={styles.loadingContainer}>
+          <GlassCard style={styles.errorCard}>
+            <HelpCircle size={48} color="#ef4444" />
+            <Text style={[styles.errorTitle, { color: colors.text }]}>{t('common.error') || 'Terjadi Kesalahan'}</Text>
+            <Text style={[styles.errorMessage, { color: colors.textSecondary }]}>{error}</Text>
+            <AnimatedPressable style={styles.retryButton} onPress={fetchStats}>
+              <Text style={styles.retryText}>{t('common.retry') || 'Coba Lagi'}</Text>
+            </AnimatedPressable>
+            <AnimatedPressable style={styles.logoutTextButton} onPress={logout}>
+              <Text style={styles.logoutSmallText}>{t('common.logout') || 'Keluar'}</Text>
+            </AnimatedPressable>
+          </GlassCard>
         </View>
-      </View>
+      </CyberGlowBackground>
     );
   }
 
   if (!stats) {
     return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#2563eb" />
-        <Text style={{ marginTop: 12, color: '#64748b', fontWeight: '600' }}>{t('common.loading') || 'Memuat...'}</Text>
-      </View>
+      <CyberGlowBackground>
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color="#d946ef" />
+          <Text style={{ marginTop: 14, color: isDark ? '#cbd5e1' : '#64748b', fontWeight: '700' }}>
+            {t('common.loading') || 'Memuat...'}
+          </Text>
+        </View>
+      </CyberGlowBackground>
     );
   }
 
-  const headerHeight = insets.top + 120;
-  const avatarSize = 70;
+  const isOnline = !!stats?.session?.active;
+  const isUnpaid = stats?.billing?.status === 'unpaid';
 
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
-      
-      {/* Absolute Transparent Background */}
-      <View style={StyleSheet.absoluteFill}>
-        {loginBgUrl ? (
-          <ImageBackground
-            source={{ uri: resolveUrl(loginBgUrl) }}
-            style={{ flex: 1 }}
-            resizeMode="cover"
-          >
-            {/* Transparent overlaysamakan dengan background login, tetapi buat lebih transparant */}
-            <View style={{ ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(255, 255, 255, 0.92)' }} />
-          </ImageBackground>
-        ) : (
-          <View style={{ flex: 1, backgroundColor: '#f8fafc' }} />
-        )}
+    <CyberGlowBackground>
+      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} translucent backgroundColor="transparent" />
+
+      {/* Cyber-Aurora Top Navbar */}
+      <View style={[styles.topNavBar, { paddingTop: insets.top + 8 }]}>
+        <AnimatedPressable
+          style={[
+            styles.circleButton,
+            {
+              backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
+              borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border,
+            }
+          ]}
+          onPress={() => navigation.navigate('Profile')}
+        >
+          {user?.avatar ? (
+            <Image source={{ uri: resolveUrl(user.avatar) }} style={styles.avatarMini} />
+          ) : (
+            <UserIcon size={18} color={isDark ? '#e2e8f0' : colors.text} />
+          )}
+        </AnimatedPressable>
+
+        <View style={styles.navTitleBox}>
+          <Text style={[styles.navSubtitle, { color: isDark ? '#c026d3' : colors.primary }]}>
+            {t('dashboard.welcome') || 'SELAMAT DATANG'}
+          </Text>
+          <Text style={[styles.navTitle, { color: colors.text }]} numberOfLines={1}>
+            {stats?.name || user?.fullName || user?.username}
+          </Text>
+        </View>
+
+        <AnimatedPressable
+          style={[
+            styles.circleButton,
+            {
+              backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
+              borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border,
+            }
+          ]}
+          onPress={() => navigation.navigate('Notification')}
+        >
+          <Bell size={18} color={isDark ? '#e2e8f0' : colors.text} />
+        </AnimatedPressable>
       </View>
 
       <ScrollView
         style={styles.fullScrollView}
-        contentContainerStyle={{ paddingBottom: 40 }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#2563eb" />}
+        contentContainerStyle={{ paddingBottom: 60 }}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#d946ef" />}
         showsVerticalScrollIndicator={false}
-        bounces={false}
       >
-        {/* Custom Header Section */}
-        <View style={[styles.customHeaderContainer, { height: headerHeight }]}>
-          {dashboardBgUrl ? (
-             <ImageBackground source={{ uri: resolveUrl(dashboardBgUrl) }} style={styles.headerBg} resizeMode="cover">
-                <View style={styles.headerOverlay} />
-             </ImageBackground>
-          ) : (
-             <View style={[styles.headerBg, { backgroundColor: '#db2777' }]} />
-          )}
-          
-          <View style={[styles.headerContent, { paddingTop: insets.top + 10 }]}>
-             <View style={{ width: 44, height: 44, opacity: 0 }} /> {/* Spacer for centering */}
-             <View style={{ alignItems: 'center', flex: 1 }}>
-                <Text style={styles.welcomeText}>{t('dashboard.welcome')}</Text>
-                <Text style={styles.userNameText} numberOfLines={1}>{stats?.name || user?.fullName || user?.username}</Text>
-             </View>
-             <TouchableOpacity style={styles.iconButton} onPress={() => navigation.navigate('Notification')}>
-                <Bell size={20} color="#ffffff" />
-             </TouchableOpacity>
-          </View>
-          
-          {/* Overlapping Avatar */}
-          <View style={[styles.avatarContainer, { bottom: -(avatarSize / 2), alignSelf: 'center' }]}>
-             <View style={{ ...styles.avatarTouch, width: avatarSize, height: avatarSize, borderRadius: avatarSize / 2 }}>
-               {user?.avatar ? (
-                  <Image source={{ uri: resolveUrl(user.avatar) }} style={styles.avatarImage} />
-               ) : (
-                  <View style={styles.avatarPlaceholder}>
-                     <Text style={[styles.avatarInitial, { fontSize: avatarSize * 0.4 }]}>
-                        {(stats?.name || user?.fullName || user?.username || 'U').charAt(0).toUpperCase()}
-                     </Text>
-                  </View>
-               )}
-             </View>
-          </View>
+        {/* CENTERPIECE: Circular Hero Connection Meter */}
+        <CircularHeroMeter
+          status={isOnline ? 'online' : 'offline'}
+          planName={stats?.profileName || 'Paket Internet'}
+          ipAddress={stats?.session?.ip || (isOnline ? 'IP: 10.x.x.x' : 'Disconnected')}
+          uptime={stats?.session?.uptime}
+          onPress={() => onRefresh()}
+        />
+
+        {/* Quick Action Pills Carousel */}
+        <View style={styles.pillsContainer}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.pillsScroll}>
+            {isUnpaid ? (
+              <NeonPill
+                label={t('dashboard.payNow') || 'Bayar Tagihan'}
+                active={true}
+                icon={CreditCard}
+                onPress={handlePayNow}
+                gradientColors={['#ef4444', '#dc2626']}
+              />
+            ) : (
+              <NeonPill
+                label="Status Tagihan: LUNAS"
+                active={true}
+                icon={ShieldCheck}
+                onPress={() => navigation.navigate('PaymentHistory', { username: user?.username, name: stats?.name })}
+                gradientColors={['#10b981', '#059669']}
+              />
+            )}
+            <NeonPill
+              label={t('dashboard.wifiName') || 'Ganti WiFi'}
+              icon={Wifi}
+              onPress={() => setWifiModalVisible(true)}
+            />
+            <NeonPill
+              label={t('sidebar.history') || 'Riwayat Bayar'}
+              icon={Clock}
+              onPress={() => navigation.navigate('PaymentHistory', { username: user?.username, name: stats?.name })}
+            />
+            <NeonPill
+              label="Tiket Bantuan"
+              icon={HelpCircle}
+              onPress={() => navigation.navigate('Ticket')}
+            />
+            <NeonPill
+              label="WhatsApp CS"
+              icon={MessageSquare}
+              onPress={() => Linking.openURL('https://wa.me/628123456789')}
+            />
+          </ScrollView>
         </View>
 
-        {/* Padding Top to accommodate half the avatar height plus spacing */}
         <View style={styles.bodyContent}>
-
-          {/* Status Connection Card */}
-          <View style={[styles.statusCard, stats?.session?.active ? styles.statusActive : styles.statusInactive]}>
-             <View style={styles.statusInfo}>
-                <Activity size={18} color={stats?.session?.active ? '#10b981' : '#ef4444'} />
-                <Text style={[styles.statusLabel, { color: stats?.session?.active ? '#065f46' : '#991b1b' }]}>
-                  {stats?.session?.active ? t('users.online').toUpperCase() : t('users.offline').toUpperCase()}
-                </Text>
-             </View>
-             {stats?.session?.active && (
-               <Text style={styles.uptime}>{stats?.session?.uptime || '-'}</Text>
-             )}
-          </View>
-
           {/* Billing Card */}
-          <TouchableOpacity
-             style={[styles.billingCard, stats?.billing?.status === 'unpaid' ? styles.billingUnpaid : styles.billingPaid]}
-             activeOpacity={0.7}
-             onPress={() => navigation.navigate('PaymentHistory', { username: user?.username, name: stats?.name })}
+          <GlassCard
+            interactive
+            onPress={() => navigation.navigate('PaymentHistory', { username: user?.username, name: stats?.name })}
+            borderGlowColor={isUnpaid ? 'rgba(239, 68, 68, 0.45)' : 'rgba(16, 185, 129, 0.35)'}
+            style={styles.cardSpacing}
           >
             <View style={styles.billingHeader}>
-               <View style={styles.billingTitleRow}>
-                  <CreditCard size={22} color={stats?.billing?.status === 'unpaid' ? '#ef4444' : '#10b981'} />
-                  <Text style={styles.billingTitle}>{t('dashboard.billingStatus')}</Text>
-               </View>
-               <View style={[styles.billingStatusBadge, { backgroundColor: stats?.billing?.status === 'unpaid' ? 'rgba(239, 68, 68, 0.1)' : 'rgba(16, 185, 129, 0.1)' }]}>
-                  <Text style={[styles.billingStatusText, { color: stats?.billing?.status === 'unpaid' ? '#ef4444' : '#10b981' }]}>
-                     {stats?.billing?.status === 'unpaid' ? t('dashboard.unpaid') : t('dashboard.paid')}
+              <View style={styles.billingTitleRow}>
+                <View style={[styles.pillIcon, { backgroundColor: isUnpaid ? 'rgba(239, 68, 68, 0.15)' : 'rgba(16, 185, 129, 0.15)' }]}>
+                  <CreditCard size={18} color={isUnpaid ? '#ef4444' : '#10b981'} />
+                </View>
+                <View>
+                  <Text style={[styles.cardTitle, { color: colors.text }]}>{t('dashboard.billingStatus')}</Text>
+                  <Text style={[styles.cardSubtitle, { color: colors.textSecondary }]}>
+                    Invoice: {stats?.billing?.invoice || '-'}
                   </Text>
-               </View>
+                </View>
+              </View>
+              <View style={[styles.statusBadge, { backgroundColor: isUnpaid ? 'rgba(239, 68, 68, 0.15)' : 'rgba(16, 185, 129, 0.15)' }]}>
+                <Text style={[styles.statusBadgeText, { color: isUnpaid ? '#ef4444' : '#10b981' }]}>
+                  {isUnpaid ? t('dashboard.unpaid') : t('dashboard.paid')}
+                </Text>
+              </View>
             </View>
-            <View style={styles.billingBody}>
-               <View style={{ flex: 1 }}>
-                  <Text style={styles.billingInvoice}>Invoice: {stats?.billing?.invoice || '-'}</Text>
-                  <View style={styles.periodRow}>
-                    <Clock size={12} color="#64748b" />
-                    <Text style={styles.periodLabel}>{t('users.period') || 'Periode'}: </Text>
-                    <Text style={styles.periodValue}>
-                      {getMonthName(stats?.billing?.month)} {stats?.billing?.year || ''}
+
+            <View style={[styles.billingBodyInner, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.03)' }]}>
+              <View style={{ flex: 1 }}>
+                <View style={styles.periodRow}>
+                  <Clock size={13} color={isDark ? '#94a3b8' : '#64748b'} />
+                  <Text style={[styles.periodText, { color: colors.textSecondary }]}>
+                    {t('users.period') || 'Periode'}: {getMonthName(stats?.billing?.month)} {stats?.billing?.year || ''}
+                  </Text>
+                </View>
+                {isUnpaid && (
+                  <Text style={styles.billingAmount}>
+                    Rp {(stats?.billing?.amount || 0).toLocaleString()}
+                  </Text>
+                )}
+              </View>
+
+              {isUnpaid ? (
+                <AnimatedPressable onPress={handlePayNow} style={styles.payNowNeonButton}>
+                  <LinearGradient
+                    colors={['#ef4444', '#dc2626']}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 0 }}
+                    style={styles.payNowGradient}
+                  >
+                    <Text style={styles.payNowText}>{t('dashboard.payNow') || 'Bayar'}</Text>
+                  </LinearGradient>
+                </AnimatedPressable>
+              ) : (
+                <ChevronRight size={20} color={isDark ? '#94a3b8' : '#64748b'} />
+              )}
+            </View>
+          </GlassCard>
+
+          {/* Customer Profile & Quota Info */}
+          <GlassCard style={styles.cardSpacing}>
+            <View style={styles.cardHeaderRow}>
+              <LayoutDashboard size={18} color={isDark ? '#c026d3' : colors.primary} />
+              <Text style={[styles.cardTitle, { color: colors.text }]}>
+                {t('users.customerInfo') || 'INFORMASI PELANGGAN'}
+              </Text>
+            </View>
+
+            <View style={styles.infoGrid}>
+              <View style={styles.infoRow}>
+                <View style={[styles.infoIconBox, { backgroundColor: 'rgba(59, 130, 246, 0.15)' }]}>
+                  <UserIcon size={16} color="#3b82f6" />
+                </View>
+                <View style={styles.infoTextContainer}>
+                  <Text style={[styles.infoLabel, { color: colors.textSecondary }]}>{t('users.id') || 'ID Pelanggan'}</Text>
+                  <Text style={[styles.infoValue, { color: colors.text }]}>{stats?.customerId || user?.username || '-'}</Text>
+                </View>
+              </View>
+
+              <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]} />
+
+              <View style={styles.infoRow}>
+                <View style={[styles.infoIconBox, { backgroundColor: 'rgba(192, 38, 211, 0.15)' }]}>
+                  <Zap size={16} color="#c026d3" />
+                </View>
+                <View style={styles.infoTextContainer}>
+                  <Text style={[styles.infoLabel, { color: colors.textSecondary }]}>{t('users.servicePackage') || 'Paket Layanan'}</Text>
+                  <Text style={[styles.infoValue, { color: colors.text }]}>
+                    {stats?.profileName || '-'} 
+                    <Text style={{ color: isDark ? '#cbd5e1' : '#64748b', fontSize: 13, fontWeight: '600' }}>
+                      {' '}(Rp {(stats?.profilePrice || 0).toLocaleString()})
                     </Text>
+                  </Text>
+                </View>
+              </View>
+
+              <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]} />
+
+              <View style={styles.infoRow}>
+                <View style={[styles.infoIconBox, { backgroundColor: 'rgba(16, 185, 129, 0.15)' }]}>
+                  <Activity size={16} color="#10b981" />
+                </View>
+                <View style={styles.infoTextContainer}>
+                  <Text style={[styles.infoLabel, { color: colors.textSecondary }]}>{t('users.usageThisMonth') || 'Pemakaian Bulan Ini'}</Text>
+                  <Text style={[styles.infoValue, { color: colors.text }]}>
+                    {formatBytes((stats?.usage?.download || 0) + (stats?.usage?.upload || 0))}
+                  </Text>
+                </View>
+              </View>
+
+              <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]} />
+
+              <View style={styles.infoRow}>
+                <View style={[styles.infoIconBox, { backgroundColor: 'rgba(239, 68, 68, 0.15)' }]}>
+                  <MapPin size={16} color="#ef4444" />
+                </View>
+                <View style={styles.infoTextContainer}>
+                  <Text style={[styles.infoLabel, { color: colors.textSecondary }]}>{t('users.address') || 'Alamat'}</Text>
+                  <Text style={[styles.infoValue, { color: colors.text }]} numberOfLines={2}>
+                    {stats?.address || '-'}
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </GlassCard>
+
+          {/* Router / ONT Settings */}
+          <GlassCard style={styles.cardSpacing}>
+            <View style={styles.cardHeaderRow}>
+              <Wifi size={18} color={isDark ? '#06b6d4' : colors.primary} />
+              <Text style={[styles.cardTitle, { color: colors.text }]}>{t('dashboard.routerSettings')}</Text>
+            </View>
+
+            {loadingDevice ? (
+              <View style={{ paddingVertical: 18, alignItems: 'center' }}>
+                <ActivityIndicator color="#d946ef" size="small" />
+                <Text style={{ marginTop: 8, fontSize: 13, color: colors.textSecondary }}>
+                  {t('dashboard.searchingRouter') || 'Mencari router...'}
+                </Text>
+              </View>
+            ) : device ? (
+              <>
+                <View style={styles.deviceRow}>
+                  <View style={[styles.deviceIconCircle, { backgroundColor: 'rgba(6, 182, 212, 0.15)' }]}>
+                    <Wifi size={22} color="#06b6d4" />
                   </View>
-                  {stats?.billing?.status === 'unpaid' && (
-                    <Text style={styles.billingAmount}>Rp {(stats?.billing?.amount || 0).toLocaleString()}</Text>
-                  )}
-               </View>
-               <View style={styles.billingRight}>
-                  {stats?.billing?.status === 'unpaid' ? (
-                    <TouchableOpacity 
-                      style={styles.payNowButton}
-                      onPress={handlePayNow}
-                    >
-                      <Text style={styles.payNowText}>{t('dashboard.payNow') || 'Bayar Sekarang'}</Text>
-                    </TouchableOpacity>
-                  ) : (
-                    <ChevronRight size={20} color="#94a3b8" />
-                  )}
-               </View>
-            </View>
-          </TouchableOpacity>
-
-          <View style={styles.section}>
-            <View style={styles.sectionHeader}>
-              <View style={styles.titleCard}>
-                <LayoutDashboard size={18} color="#94a3b8" />
-                <Text style={styles.titleCardText}>{t('users.customerInfo') || 'INFORMASI PELANGGAN'}</Text>
-              </View>
-            </View>
-            <View style={styles.glassCard}>
-              <View style={styles.infoList}>
-                {/* ID Pelanggan */}
-                <View style={styles.infoRow}>
-                   <View style={[styles.infoIconContainer, { backgroundColor: '#eff6ff' }]}>
-                      <UserIcon size={18} color="#2563eb" />
-                   </View>
-                   <View style={styles.infoMain}>
-                      <Text style={styles.infoLabel}>{t('users.id') || 'ID Pelanggan'}</Text>
-                      <Text style={styles.infoValueText}>{stats?.customerId || user?.username || '-'}</Text>
-                   </View>
-                </View>
-
-                <View style={styles.rowDivider} />
-
-                {/* Nama Lengkap */}
-                <View style={styles.infoRow}>
-                   <View style={[styles.infoIconContainer, { backgroundColor: '#f5f3ff' }]}>
-                      <UserIcon size={18} color="#7c3aed" />
-                   </View>
-                   <View style={styles.infoMain}>
-                      <Text style={styles.infoLabel}>{t('common.name') || 'Nama Lengkap'}</Text>
-                      <Text style={styles.infoValueText}>{stats?.name || '-'}</Text>
-                   </View>
-                </View>
-
-                <View style={styles.rowDivider} />
-
-                {/* Paket Layanan */}
-                <View style={styles.infoRow}>
-                   <View style={[styles.infoIconContainer, { backgroundColor: '#fff7ed' }]}>
-                      <Zap size={18} color="#ea580c" />
-                   </View>
-                   <View style={styles.infoMain}>
-                      <Text style={styles.infoLabel}>{t('users.servicePackage') || 'Paket Layanan'}</Text>
-                      <Text style={styles.infoValueText}>
-                        {stats?.profileName || '-'} 
-                        <Text style={styles.priceText}> (Rp {(stats?.profilePrice || 0).toLocaleString()})</Text>
+                  <View style={{ flex: 1 }}>
+                    <Text style={[styles.infoLabel, { color: colors.textSecondary }]}>{t('dashboard.wifiName')}</Text>
+                    <Text style={[styles.deviceName, { color: colors.text }]}>{ssid || '-'}</Text>
+                    {(device.model || device.serial) && (
+                      <Text style={[styles.deviceSub, { color: colors.textSecondary }]}>
+                        {device.manufacturer && device.manufacturer !== '-' ? `${device.manufacturer} ` : ''}{device.model || 'ONT'} • SN: {device.serial || device._id || '-'}
                       </Text>
-                   </View>
+                    )}
+                  </View>
+                  <AnimatedPressable
+                    style={[
+                      styles.circleButton,
+                      {
+                        backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
+                        borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border,
+                      }
+                    ]}
+                    onPress={() => setWifiModalVisible(true)}
+                  >
+                    <Settings size={18} color={isDark ? '#e2e8f0' : colors.text} />
+                  </AnimatedPressable>
                 </View>
 
-                <View style={styles.rowDivider} />
+                {((device.rx_power && device.rx_power !== '-') || (device.temp && device.temp !== '-')) && (
+                  <View style={styles.metricRow}>
+                    {device.rx_power && device.rx_power !== '-' && (
+                      <View style={[styles.metricBox, { backgroundColor: isDark ? 'rgba(16, 185, 129, 0.12)' : '#d1fae5', borderColor: '#10b981' }]}>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                          <Signal size={12} color="#10b981" />
+                          <Text style={{ fontSize: 11, color: isDark ? '#34d399' : '#065f46', fontWeight: '700' }}>Sinyal Optik</Text>
+                        </View>
+                        <Text style={{ fontSize: 14, fontWeight: '900', color: isDark ? '#ffffff' : '#065f46', marginTop: 2 }}>{device.rx_power} dBm</Text>
+                      </View>
+                    )}
+                    {device.temp && device.temp !== '-' && (
+                      <View style={[styles.metricBox, { backgroundColor: isDark ? 'rgba(245, 158, 11, 0.12)' : '#fef3c7', borderColor: '#f59e0b' }]}>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                          <Thermometer size={12} color="#f59e0b" />
+                          <Text style={{ fontSize: 11, color: isDark ? '#fbbf24' : '#92400e', fontWeight: '700' }}>Suhu Modem</Text>
+                        </View>
+                        <Text style={{ fontSize: 14, fontWeight: '900', color: isDark ? '#ffffff' : '#92400e', marginTop: 2 }}>{device.temp}°C</Text>
+                      </View>
+                    )}
+                  </View>
+                )}
 
-                {/* Pemakaian */}
-                <View style={styles.infoRow}>
-                   <View style={[styles.infoIconContainer, { backgroundColor: '#f0fdf4' }]}>
-                      <Activity size={18} color="#16a34a" />
-                   </View>
-                   <View style={styles.infoMain}>
-                      <Text style={styles.infoLabel}>{t('users.usageThisMonth') || 'Pemakaian Bulan Ini'}</Text>
-                      <Text style={styles.infoValueText}>{formatBytes((stats?.usage?.download || 0) + (stats?.usage?.upload || 0))}</Text>
-                   </View>
+                <View style={styles.deviceFooter}>
+                  <ShieldCheck size={15} color="#10b981" />
+                  <Text style={[styles.securityText, { color: isDark ? '#34d399' : '#059669' }]}>
+                    {t('dashboard.securityWpa2')}
+                  </Text>
                 </View>
-
-                <View style={styles.rowDivider} />
-
-                {/* Alamat */}
-                <View style={styles.infoRow}>
-                   <View style={[styles.infoIconContainer, { backgroundColor: '#fef2f2' }]}>
-                      <MapPin size={18} color="#dc2626" />
-                   </View>
-                   <View style={styles.infoMain}>
-                      <Text style={styles.infoLabel}>{t('users.address') || 'Alamat'}</Text>
-                      <Text style={[styles.infoValueText, { marginTop: 4, lineHeight: 20 }]}>{stats?.address || '-'}</Text>
-                   </View>
-                </View>
+              </>
+            ) : (
+              <View style={{ paddingVertical: 16, alignItems: 'center' }}>
+                <Wifi size={28} color={isDark ? '#64748b' : '#94a3b8'} style={{ marginBottom: 6, opacity: 0.6 }} />
+                <Text style={{ fontSize: 13, color: colors.textSecondary, fontWeight: '600' }}>
+                  {t('dashboard.routerNotFound') || 'Router tidak terdeteksi'}
+                </Text>
               </View>
-            </View>
-          </View>
+            )}
+          </GlassCard>
 
           {/* Latest Notifications Section */}
-          <View style={styles.section}>
-            <View style={styles.sectionHeader}>
-              <View style={styles.titleCard}>
-                <Bell size={18} color="#94a3b8" />
-                <Text style={styles.titleCardText}>{t('notifications.title') || 'NOTIFIKASI TERBARU'}</Text>
+          <GlassCard style={styles.cardSpacing}>
+            <View style={styles.sectionHeaderBetween}>
+              <View style={styles.cardHeaderRow}>
+                <Bell size={18} color={isDark ? '#d946ef' : colors.primary} />
+                <Text style={[styles.cardTitle, { color: colors.text }]}>
+                  {t('notifications.title') || 'NOTIFIKASI TERBARU'}
+                </Text>
               </View>
-              <TouchableOpacity onPress={() => navigation.navigate('Notification')}>
-                <Text style={styles.seeAllText}>{t('dashboard.seeAll') || 'Lihat Semua'}</Text>
-              </TouchableOpacity>
+              <AnimatedPressable onPress={() => navigation.navigate('Notification')}>
+                <Text style={{ fontSize: 12, color: isDark ? '#d946ef' : colors.primary, fontWeight: '800' }}>
+                  {t('dashboard.seeAll') || 'Lihat Semua'}
+                </Text>
+              </AnimatedPressable>
             </View>
-            <View style={styles.notificationList}>
-               {latestNotifs.length > 0 ? (
-                 latestNotifs.map((n) => (
-                   <TouchableOpacity 
-                      key={n.id} 
-                      style={styles.notifItem}
-                      onPress={() => navigation.navigate('Notification')}
-                   >
-                     <View style={[styles.notifDot, !n.isRead && styles.notifDotActive]} />
-                     <Text style={[styles.notifTitle, !n.isRead && styles.notifTitleUnread]} numberOfLines={1}>
-                       {n.notification?.title || t('notifications.system')}
-                     </Text>
-                     <ChevronRight size={16} color="#cbd5e1" />
-                   </TouchableOpacity>
-                 ))
-               ) : (
-                 <View style={styles.notificationBox}>
-                    <Clock size={20} color="#94a3b8" />
-                    <Text style={styles.notifPlaceholder}>
-                      {t('notifications.noNotifications') || 'Belum ada notifikasi terbaru.'}
-                    </Text>
-                 </View>
-               )}
-            </View>
-          </View>
 
-          {/* WiFi Management */}
-          <View style={styles.section}>
-            <View style={styles.sectionHeader}>
-              <View style={styles.titleCard}>
-                <Wifi size={18} color="#94a3b8" />
-                <Text style={styles.titleCardText}>{t('dashboard.routerSettings')}</Text>
+            {latestNotifs.length > 0 ? (
+              latestNotifs.map((n) => (
+                <AnimatedPressable
+                  key={n.id}
+                  style={[
+                    styles.notifItem,
+                    {
+                      backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.03)',
+                      borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border,
+                    }
+                  ]}
+                  onPress={() => navigation.navigate('Notification')}
+                >
+                  <View style={[styles.notifDot, !n.isRead && styles.notifDotActive]} />
+                  <Text style={[styles.notifTitle, { color: colors.text }]} numberOfLines={1}>
+                    {n.notification?.title || t('notifications.system')}
+                  </Text>
+                  <ChevronRight size={16} color={isDark ? '#94a3b8' : '#64748b'} />
+                </AnimatedPressable>
+              ))
+            ) : (
+              <View style={styles.emptyNotifBox}>
+                <Clock size={18} color={isDark ? '#64748b' : '#94a3b8'} />
+                <Text style={[styles.emptyNotifText, { color: colors.textSecondary }]}>
+                  {t('notifications.noNotifications') || 'Belum ada notifikasi terbaru.'}
+                </Text>
               </View>
-            </View>
-            <View style={styles.wifiCard}>
-               {loadingDevice ? (
-                 <View style={{ paddingVertical: 10, alignItems: 'center', justifyContent: 'center' }}>
-                    <ActivityIndicator color="#2563eb" size="small" />
-                    <Text style={{ marginTop: 8, fontSize: 13, color: '#64748b', fontWeight: '600' }}>
-                      {t('dashboard.searchingRouter') || 'Mencari router...'}
-                    </Text>
-                 </View>
-               ) : device ? (
-                 <>
-                    <View style={styles.wifiHeader}>
-                       <View style={styles.wifiIconContainer}>
-                          <Wifi size={24} color="#2563eb" />
-                       </View>
-                       <View style={{ flex: 1 }}>
-                          <Text style={styles.ssidLabel}>{t('dashboard.wifiName')}</Text>
-                          <Text style={styles.ssidValue}>{ssid || '-'}</Text>
-                       </View>
-                       <TouchableOpacity
-                          style={styles.editButton}
-                          onPress={() => setWifiModalVisible(true)}
-                       >
-                          <Settings size={20} color="#64748b" />
-                       </TouchableOpacity>
-                    </View>
-                    <View style={styles.wifiFooter}>
-                       <ShieldCheck size={16} color="#10b981" />
-                       <Text style={styles.securityText}>{t('dashboard.securityWpa2')}</Text>
-                    </View>
-                 </>
-               ) : (
-                 <View style={{ paddingVertical: 10, alignItems: 'center', justifyContent: 'center' }}>
-                    <Wifi size={32} color="#94a3b8" style={{ marginBottom: 8, opacity: 0.5 }} />
-                    <Text style={{ fontSize: 14, color: '#64748b', fontWeight: '700', textAlign: 'center' }}>
-                      {t('dashboard.routerNotFound') || 'Router tidak terdeteksi'}
-                    </Text>
-                    <Text style={{ fontSize: 12, color: '#94a3b8', textAlign: 'center', marginTop: 4 }}>
-                      {t('dashboard.routerHelp') || 'Pastikan router dalam keadaan hidup.'}
-                    </Text>
-                 </View>
-               )}
-            </View>
+            )}
+          </GlassCard>
+
+          {/* Support Actions */}
+          <View style={styles.supportGrid}>
+            <AnimatedPressable
+              style={styles.supportCol}
+              onPress={() => Linking.openURL('tel:08123456789')}
+            >
+              <GlassCard style={styles.supportCardCenter}>
+                <View style={[styles.supportIconCircle, { backgroundColor: 'rgba(217, 70, 239, 0.15)' }]}>
+                  <Phone size={22} color="#d946ef" />
+                </View>
+                <Text style={[styles.supportTitle, { color: colors.text }]}>{t('dashboard.csPhone')}</Text>
+              </GlassCard>
+            </AnimatedPressable>
+
+            <AnimatedPressable
+              style={styles.supportCol}
+              onPress={() => navigation.navigate('Ticket')}
+            >
+              <GlassCard style={styles.supportCardCenter}>
+                <View style={[styles.supportIconCircle, { backgroundColor: 'rgba(59, 130, 246, 0.15)' }]}>
+                  <HelpCircle size={22} color="#3b82f6" />
+                </View>
+                <Text style={[styles.supportTitle, { color: colors.text }]}>Tiket CS</Text>
+              </GlassCard>
+            </AnimatedPressable>
+
+            <AnimatedPressable
+              style={styles.supportCol}
+              onPress={() => Linking.openURL('https://wa.me/628123456789')}
+            >
+              <GlassCard style={styles.supportCardCenter}>
+                <View style={[styles.supportIconCircle, { backgroundColor: 'rgba(16, 185, 129, 0.15)' }]}>
+                  <MessageSquare size={22} color="#10b981" />
+                </View>
+                <Text style={[styles.supportTitle, { color: colors.text }]}>{t('dashboard.whatsapp')}</Text>
+              </GlassCard>
+            </AnimatedPressable>
           </View>
 
-          {/* Support Center */}
-          <View style={styles.section}>
-            <View style={styles.sectionHeader}>
-              <View style={styles.titleCard}>
-                <HelpCircle size={18} color="#94a3b8" />
-                <Text style={styles.titleCardText}>{t('dashboard.supportCenter')}</Text>
+          {/* Logout Section */}
+          <GlassCard
+            interactive
+            onPress={() => logout()}
+            borderGlowColor="rgba(239, 68, 68, 0.3)"
+            style={{ marginTop: 14 }}
+          >
+            <View style={styles.logoutRow}>
+              <View style={[styles.supportIconCircle, { backgroundColor: 'rgba(239, 68, 68, 0.15)', marginBottom: 0 }]}>
+                <LogOut size={20} color="#ef4444" />
               </View>
+              <View style={{ flex: 1, marginLeft: 14 }}>
+                <Text style={{ fontSize: 15, fontWeight: '800', color: '#ef4444' }}>
+                  {t('common.logout') || 'Keluar'}
+                </Text>
+                <Text style={{ fontSize: 12, color: isDark ? '#f87171' : '#dc2626', fontWeight: '500' }}>
+                  {t('dashboard.endSessionNow')}
+                </Text>
+              </View>
+              <ChevronRight size={18} color="#ef4444" />
             </View>
-            <View style={styles.supportGrid}>
-               <TouchableOpacity
-                  style={styles.supportCard}
-                  onPress={() => Linking.openURL('tel:08123456789')}
-               >
-                  <View style={[styles.supportIcon, { backgroundColor: '#fdf4ff' }]}>
-                     <Phone size={22} color="#d946ef" />
-                  </View>
-                  <Text style={styles.supportLabel}>{t('dashboard.csPhone')}</Text>
-               </TouchableOpacity>
-
-               <TouchableOpacity
-                  style={styles.supportCard}
-                  onPress={() => navigation.navigate('Ticket')}
-               >
-                  <View style={[styles.supportIcon, { backgroundColor: '#eff6ff' }]}>
-                     <HelpCircle size={22} color="#2563eb" />
-                  </View>
-                  <Text style={styles.supportLabel}>Tiket Komplain</Text>
-               </TouchableOpacity>
-
-               <TouchableOpacity
-                  style={styles.supportCard}
-                  onPress={() => Linking.openURL('https://wa.me/628123456789')}
-               >
-                  <View style={[styles.supportIcon, { backgroundColor: '#ecfdf5' }]}>
-                     <MessageSquare size={22} color="#10b981" />
-                  </View>
-                  <Text style={styles.supportLabel}>{t('dashboard.whatsapp')}</Text>
-               </TouchableOpacity>
-            </View>
-          </View>
-
-          {/* Logout (Paling Bawah) */}
-          <View style={[styles.section, { paddingBottom: 20 }]}>
-            <TouchableOpacity style={styles.settingsListButton} onPress={() => logout()}>
-               <View style={[styles.supportIconRed, { backgroundColor: '#fef2f2', marginBottom: 0 }]}>
-                  <LogOut size={22} color="#ef4444" />
-               </View>
-               <View style={{ flex: 1, marginLeft: 16 }}>
-                  <Text style={[styles.supportLabel, { color: '#ef4444' }]}>{t('common.logout') || 'Keluar'}</Text>
-                  <Text style={{ fontSize: 12, color: '#fca5a5', fontWeight: '500' }}>{t('dashboard.endSessionNow')}</Text>
-               </View>
-               <ChevronRight size={18} color="#fca5a5" />
-            </TouchableOpacity>
-          </View>
-
+          </GlassCard>
         </View>
       </ScrollView>
 
-      {/* WiFi Management Modal */}
+      {/* WiFi Edit Modal */}
       <Modal
         animationType="slide"
         transparent={true}
@@ -599,647 +678,440 @@ export default function CustomerDashboardView() {
           style={styles.modalOverlay}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
-          <TouchableOpacity style={{ flex: 1 }} activeOpacity={1} onPress={() => { Keyboard.dismiss(); setWifiModalVisible(false); }} />
-          <View style={styles.modalContent}>
+          <AnimatedPressable style={{ flex: 1 }} onPress={() => { Keyboard.dismiss(); setWifiModalVisible(false); }} />
+          <View style={[styles.modalContent, { backgroundColor: isDark ? '#0f1326' : colors.card, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border }]}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>{t('genieacs.editWifiTitle')}</Text>
-              <TouchableOpacity onPress={() => { Keyboard.dismiss(); setWifiModalVisible(false); }}>
-                <Text style={styles.cancelText}>{t('common.cancel')}</Text>
-              </TouchableOpacity>
+              <Text style={[styles.modalTitle, { color: colors.text }]}>{t('genieacs.editWifiTitle')}</Text>
+              <AnimatedPressable onPress={() => { Keyboard.dismiss(); setWifiModalVisible(false); }}>
+                <Text style={{ fontSize: 14, color: isDark ? '#cbd5e1' : '#64748b', fontWeight: '700' }}>{t('common.cancel')}</Text>
+              </AnimatedPressable>
             </View>
 
-            <ScrollView contentContainerStyle={styles.modalBody} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-               <View style={styles.modalInputGroup}>
-                  <Text style={styles.modalLabel}>{t('dashboard.wifiName')}</Text>
-                  <TextInput 
-                    style={styles.modalInput}
-                    value={ssid}
-                    onChangeText={setSsid}
-                    placeholder={t('dashboard.wifiPlaceholder')}
-                  />
-               </View>
+            <ScrollView contentContainerStyle={{ gap: 16 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+              <View>
+                <Text style={[styles.modalLabel, { color: colors.textSecondary }]}>{t('dashboard.wifiName')}</Text>
+                <TextInput 
+                  style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.surface, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border, color: colors.text }]}
+                  value={ssid}
+                  onChangeText={setSsid}
+                  placeholder={t('dashboard.wifiPlaceholder')}
+                  placeholderTextColor={isDark ? '#64748b' : '#94a3b8'}
+                />
+              </View>
 
-               <View style={styles.modalInputGroup}>
-                  <Text style={styles.modalLabel}>{t('genieacs.newPassword')}</Text>
-                  <TextInput 
-                    style={styles.modalInput}
-                    value={password}
-                    onChangeText={setPassword}
-                    placeholder={t('dashboard.wifiPassPlaceholder')}
-                    secureTextEntry
-                  />
-                  <Text style={styles.passwordHint}>{t('dashboard.wifiMin8')}</Text>
-               </View>
+              <View>
+                <Text style={[styles.modalLabel, { color: colors.textSecondary }]}>{t('genieacs.newPassword')}</Text>
+                <TextInput 
+                  style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.surface, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border, color: colors.text }]}
+                  value={password}
+                  onChangeText={setPassword}
+                  placeholder={t('dashboard.wifiPassPlaceholder')}
+                  placeholderTextColor={isDark ? '#64748b' : '#94a3b8'}
+                  secureTextEntry
+                />
+                <Text style={{ fontSize: 11, color: isDark ? '#94a3b8' : '#64748b', marginTop: 4 }}>{t('dashboard.wifiMin8')}</Text>
+              </View>
 
-               <View style={styles.warningBox}>
-                  <Zap size={16} color="#f59e0b" style={{ marginRight: 8 }} />
-                  <Text style={styles.warningText}>
-                    {t('dashboard.wifiWarning')}
-                  </Text>
-               </View>
+              <View style={[styles.warningBox, { backgroundColor: isDark ? 'rgba(245, 158, 11, 0.12)' : '#fffbeb', borderColor: '#f59e0b' }]}>
+                <Zap size={16} color="#f59e0b" style={{ marginRight: 8, marginTop: 2 }} />
+                <Text style={{ flex: 1, fontSize: 12, color: isDark ? '#fbbf24' : '#b45309', lineHeight: 18 }}>
+                  {t('dashboard.wifiWarning')}
+                </Text>
+              </View>
 
-               <TouchableOpacity 
-                 style={styles.saveButton} 
-                 onPress={handleUpdateWifi}
-                 disabled={updatingWifi}
-               >
-                 {updatingWifi ? (
-                   <ActivityIndicator color="#fff" />
-                 ) : (
-                    <Text style={styles.saveButtonText}>{t('common.save')}</Text>
-                 )}
-               </TouchableOpacity>
+              <AnimatedPressable 
+                onPress={handleUpdateWifi}
+                disabled={updatingWifi}
+                style={{ marginTop: 8 }}
+              >
+                <LinearGradient
+                  colors={['#d946ef', '#7c3aed']}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 0 }}
+                  style={styles.saveGradientBtn}
+                >
+                  {updatingWifi ? (
+                    <ActivityIndicator color="#fff" />
+                  ) : (
+                    <Text style={{ color: '#ffffff', fontSize: 15, fontWeight: '800' }}>{t('common.save')}</Text>
+                  )}
+                </LinearGradient>
+              </AnimatedPressable>
             </ScrollView>
           </View>
         </KeyboardAvoidingView>
       </Modal>
-    </View>
+    </CyberGlowBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
   fullScrollView: {
-    width: '100%',
     flex: 1,
   },
-  customHeaderContainer: {
-    width: '100%',
-    position: 'relative',
-    // borderBottomRightRadius: 30,
-    // borderBottomLeftRadius: 30,
-    ...Platform.select({
-      ios: {
-        shadowColor: 'rgba(0,0,0,0.1)',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.15,
-        shadowRadius: 12,
-      },
-      android: {
-        elevation: 6,
-      },
-    }),
-  },
-  headerBg: {
-    ...StyleSheet.absoluteFillObject,
-    // borderBottomRightRadius: 30,
-    // borderBottomLeftRadius: 30,
-    overflow: 'hidden',
-  },
-  headerOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(15, 23, 42, 0.45)',
-  },
-  headerContent: {
-    paddingHorizontal: 24,
+  topNavBar: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 18,
+    paddingBottom: 10,
     zIndex: 10,
   },
-  welcomeText: {
-    fontSize: 14,
-    color: 'rgba(255, 255, 255, 0.85)',
-    fontWeight: '600',
-    marginBottom: 4,
-  },
-  userNameText: {
-    fontSize: 22,
-    fontWeight: '900',
-    color: '#ffffff',
-    letterSpacing: -0.5,
-  },
-  iconButton: {
+  circleButton: {
     width: 44,
     height: 44,
-    borderRadius: 12,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
-    justifyContent: 'center',
+    borderRadius: 22,
     alignItems: 'center',
+    justifyContent: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.3)',
   },
-  avatarContainer: {
-    position: 'absolute',
-    bottom: -35,
-    left: 24,
-    zIndex: 20,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 6 },
-        shadowOpacity: 0.2,
-        shadowRadius: 8,
-      },
-      android: {
-        elevation: 8,
-      },
-    }),
+  avatarMini: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
   },
-  avatarTouch: {
-    borderWidth: 4,
-    borderColor: '#ffffff',
-    backgroundColor: '#f8fafc',
-    overflow: 'hidden',
-  },
-  avatarImage: {
-    width: '100%',
-    height: '100%',
-  },
-  avatarPlaceholder: {
-    width: '100%',
-    height: '100%',
-    backgroundColor: '#3b82f6',
-    justifyContent: 'center',
+  navTitleBox: {
+    flex: 1,
     alignItems: 'center',
+    marginHorizontal: 10,
   },
-  avatarInitial: {
+  navSubtitle: {
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
+  },
+  navTitle: {
+    fontSize: 17,
     fontWeight: '900',
-    color: '#ffffff',
+    letterSpacing: -0.3,
+  },
+  pillsContainer: {
+    marginBottom: 16,
+  },
+  pillsScroll: {
+    paddingHorizontal: 18,
+    paddingVertical: 4,
+    gap: 8,
   },
   bodyContent: {
-    paddingHorizontal: 20,
-    paddingTop: 55, 
+    paddingHorizontal: 18,
   },
-  loadingContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#f8fafc',
+  cardSpacing: {
+    marginBottom: 14,
   },
-  statusCard: {
+  cardHeaderRow: {
     flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 14,
+  },
+  sectionHeaderBetween: {
+    flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 14,
-    borderRadius: 100,
-    marginBottom: 24,
-    borderWidth: 1,
+    marginBottom: 12,
   },
-  statusActive: {
-    backgroundColor: 'rgba(240, 253, 244, 0.85)',
-    borderColor: 'rgba(187, 247, 208, 0.8)',
-  },
-  statusInactive: {
-    backgroundColor: 'rgba(254, 242, 242, 0.85)',
-    borderColor: 'rgba(254, 202, 202, 0.8)',
-  },
-  statusInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
-  statusLabel: {
+  cardTitle: {
     fontSize: 14,
     fontWeight: '800',
     letterSpacing: -0.2,
   },
-  uptime: {
-    fontSize: 12,
-    color: '#10b981',
-    fontWeight: '700',
-  },
-  section: {
-    marginBottom: 32,
-  },
-  sectionHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 16,
-    paddingHorizontal: 4,
-  },
-  titleCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  errorCard: {
-    padding: 30,
-    alignItems: 'center',
-    width: '85%',
-  },
-  errorTitle: {
-    fontSize: 20,
-    fontWeight: '900',
-    color: '#0f172a',
-    marginTop: 20,
-    marginBottom: 8,
-  },
-  errorMessage: {
-    fontSize: 14,
-    color: '#64748b',
-    textAlign: 'center',
-    lineHeight: 20,
-    marginBottom: 30,
-  },
-  retryButton: {
-    backgroundColor: '#2563eb',
-    paddingHorizontal: 40,
-    paddingVertical: 14,
-    borderRadius: 30,
-    width: '100%',
-    alignItems: 'center',
-  },
-  retryText: {
-    color: '#ffffff',
-    fontWeight: '800',
-    fontSize: 16,
-  },
-  logoutTextButton: {
-    marginTop: 20,
-    padding: 10,
-  },
-  logoutSmallText: {
-    color: '#ef4444',
-    fontWeight: '700',
-  },
-  titleCardText: {
-    fontSize: 12,
-    fontWeight: '800',
-    color: '#1e293b',
-    textTransform: 'uppercase',
-    letterSpacing: 1.5,
-  },
-  glassCard: {
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-    borderRadius: 12,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.5)',
-    borderTopColor: 'rgba(241, 245, 249, 0.6)',
-  },
-  infoList: {
-    paddingVertical: 10,
-  },
-  infoRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 12,
-    paddingHorizontal: 8,
-  },
-  infoIconContainer: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 16,
-  },
-  infoMain: {
-    flex: 1,
-  },
-  rowDivider: {
-    height: 1,
-    backgroundColor: '#f1f5f9',
-    marginLeft: 68,
-    opacity: 0.6,
-  },
-  infoLabel: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: '#94a3b8',
-    marginBottom: 2,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-  },
-  infoValueText: {
-    fontSize: 15,
-    fontWeight: '800',
-    color: '#1e293b',
-  },
-  priceText: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: '#64748b',
-  },
-  notificationList: {
-    gap: 12,
-  },
-  notifItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-    padding: 16,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(241, 245, 249, 0.8)',
-    gap: 12,
-  },
-  notifDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: '#cbd5e1',
-  },
-  notifDotActive: {
-    backgroundColor: '#3b82f6',
-  },
-  notifTitle: {
-    flex: 1,
-    fontSize: 14,
-    color: '#64748b',
-    fontWeight: '600',
-  },
-  notifTitleUnread: {
-    color: '#0f172a',
-    fontWeight: '800',
-  },
-  notificationBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-    padding: 20,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(241, 245, 249, 0.8)',
-  },
-  notifPlaceholder: {
-    flex: 1,
-    fontSize: 13,
-    color: '#64748b',
-    fontWeight: '600',
-  },
-  seeAllText: {
-    fontSize: 12,
-    color: '#2563eb',
-    fontWeight: '700',
-  },
-  billingCard: {
-    padding: 24,
-    borderRadius: 32,
-    marginBottom: 32,
-    borderWidth: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-  },
-  billingPaid: {
-    borderColor: 'rgba(241, 245, 249, 0.8)',
-  },
-  billingUnpaid: {
-    borderColor: 'rgba(254, 202, 202, 0.8)',
+  cardSubtitle: {
+    fontSize: 11,
+    fontWeight: '500',
+    marginTop: 1,
   },
   billingHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 20,
+    marginBottom: 14,
   },
   billingTitleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 10,
   },
-  billingTitle: {
-    fontSize: 16,
-    fontWeight: '900',
-    color: '#0f172a',
-    letterSpacing: -0.5,
+  pillIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  billingStatusBadge: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+  statusBadge: {
+    paddingHorizontal: 10,
+    paddingVertical: 5,
     borderRadius: 12,
   },
-  billingStatusText: {
-    fontSize: 11,
+  statusBadgeText: {
+    fontSize: 10,
     fontWeight: '800',
-    textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
-  billingBody: {
+  billingBodyInner: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: 'rgba(248, 250, 252, 0.6)',
-    padding: 16,
-    borderRadius: 12,
-  },
-  billingInvoice: {
-    fontSize: 13,
-    color: '#64748b',
-    fontWeight: '600',
+    justifyContent: 'space-between',
+    padding: 14,
+    borderRadius: 16,
   },
   periodRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 8,
     gap: 6,
   },
-  periodLabel: {
+  periodText: {
     fontSize: 12,
-    color: '#64748b',
     fontWeight: '600',
-  },
-  periodValue: {
-    fontSize: 12,
-    color: '#1e293b',
-    fontWeight: '800',
-  },
-  billingRight: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  payNowButton: {
-    backgroundColor: '#ef4444',
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 12,
-  },
-  payNowText: {
-    color: '#ffffff',
-    fontSize: 13,
-    fontWeight: '900',
-    textTransform: 'uppercase',
   },
   billingAmount: {
     fontSize: 18,
     fontWeight: '900',
     color: '#ef4444',
     marginTop: 4,
+    letterSpacing: -0.4,
   },
-  wifiCard: {
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-    borderRadius: 12,
-    padding: 24,
-    borderWidth: 1,
-    borderColor: 'rgba(241, 245, 249, 0.8)',
+  payNowNeonButton: {
+    borderRadius: 14,
+    overflow: 'hidden',
   },
-  wifiHeader: {
+  payNowGradient: {
+    paddingHorizontal: 16,
+    paddingVertical: 9,
+    borderRadius: 14,
+  },
+  payNowText: {
+    color: '#ffffff',
+    fontSize: 12,
+    fontWeight: '800',
+    letterSpacing: 0.4,
+  },
+  infoGrid: {
+    gap: 10,
+  },
+  infoRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 16,
   },
-  wifiIconContainer: {
-    width: 52,
-    height: 52,
+  infoIconBox: {
+    width: 36,
+    height: 36,
     borderRadius: 18,
-    backgroundColor: 'rgba(248, 250, 252, 0.8)',
-    justifyContent: 'center',
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(241, 245, 249, 0.7)',
+    justifyContent: 'center',
+    marginRight: 12,
   },
-  ssidLabel: {
-    fontSize: 13,
-    color: '#64748b',
+  infoTextContainer: {
+    flex: 1,
+  },
+  infoLabel: {
+    fontSize: 11,
     fontWeight: '600',
-    marginBottom: 4,
   },
-  ssidValue: {
-    fontSize: 17,
-    fontWeight: '900',
-    color: '#0f172a',
-    letterSpacing: -0.3,
+  infoValue: {
+    fontSize: 14,
+    fontWeight: '800',
+    marginTop: 1,
   },
-  editButton: {
+  divider: {
+    height: 1,
+    marginVertical: 4,
+  },
+  deviceRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  deviceIconCircle: {
     width: 44,
     height: 44,
-    backgroundColor: 'rgba(248, 250, 252, 0.8)',
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  deviceName: {
+    fontSize: 15,
+    fontWeight: '800',
+  },
+  deviceSub: {
+    fontSize: 11,
+    fontWeight: '500',
+    marginTop: 2,
+  },
+  metricRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 12,
+  },
+  metricBox: {
+    flex: 1,
+    padding: 10,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: 'rgba(241, 245, 249, 0.7)',
-    justifyContent: 'center',
-    alignItems: 'center',
   },
-  wifiFooter: {
+  deviceFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 12,
+    paddingTop: 10,
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(255, 255, 255, 0.08)',
+  },
+  securityText: {
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  notifItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 12,
+    borderRadius: 14,
+    borderWidth: 1,
+    gap: 10,
+    marginBottom: 8,
+  },
+  notifDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#64748b',
+  },
+  notifDotActive: {
+    backgroundColor: '#d946ef',
+  },
+  notifTitle: {
+    flex: 1,
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  emptyNotifBox: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    marginTop: 24,
-    paddingTop: 20,
-    borderTopWidth: 1,
-    borderTopColor: 'rgba(241, 245, 249, 0.6)',
+    paddingVertical: 10,
   },
-  securityText: {
-    fontSize: 13,
-    color: '#10b981',
-    fontWeight: '700',
+  emptyNotifText: {
+    fontSize: 12,
+    fontWeight: '500',
   },
   supportGrid: {
     flexDirection: 'row',
-    gap: 12,
+    gap: 10,
+    marginTop: 2,
   },
-  supportCard: {
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+  supportCol: {
     flex: 1,
-    paddingVertical: 24,
-    borderRadius: 12,
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(241, 245, 249, 0.8)',
   },
-  supportIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: 16,
+  supportCardCenter: {
+    alignItems: 'center',
     justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 12,
+    paddingVertical: 18,
   },
-  supportIconRed: {
-    width: 48,
-    height: 48,
-    borderRadius: 16,
+  supportIconCircle: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
     justifyContent: 'center',
-    alignItems: 'center',
+    marginBottom: 8,
   },
-  supportLabel: {
-    fontSize: 13,
-    fontWeight: '800',
-    color: '#1e293b',
+  supportTitle: {
+    fontSize: 12,
+    fontWeight: '700',
+    textAlign: 'center',
   },
-  settingsListButton: {
+  logoutRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-    padding: 16,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(241, 245, 249, 0.8)',
+  },
+  loadingContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 20,
+  },
+  errorCard: {
+    alignItems: 'center',
+    padding: 24,
+    width: '100%',
+  },
+  errorTitle: {
+    fontSize: 18,
+    fontWeight: '800',
+    marginTop: 14,
+  },
+  errorMessage: {
+    fontSize: 13,
+    textAlign: 'center',
+    marginTop: 6,
+    marginBottom: 20,
+  },
+  retryButton: {
+    backgroundColor: '#d946ef',
+    paddingHorizontal: 28,
+    paddingVertical: 12,
+    borderRadius: 20,
+  },
+  retryText: {
+    color: '#ffffff',
+    fontSize: 14,
+    fontWeight: '800',
+  },
+  logoutTextButton: {
+    marginTop: 12,
+  },
+  logoutSmallText: {
+    color: '#ef4444',
+    fontSize: 13,
+    fontWeight: '700',
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(15, 23, 42, 0.6)',
+    backgroundColor: 'rgba(0, 0, 0, 0.65)',
     justifyContent: 'flex-end',
   },
   modalContent: {
-    backgroundColor: '#ffffff',
-    borderTopLeftRadius: 32,
-    borderTopRightRadius: 32,
-    padding: 24,
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
+    borderWidth: 1,
+    padding: 22,
     paddingBottom: Platform.OS === 'ios' ? 40 : 24,
   },
   modalHeader: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 24,
+    justifyContent: 'space-between',
+    marginBottom: 18,
   },
   modalTitle: {
-    fontSize: 20,
-    fontWeight: '900',
-    color: '#0f172a',
-  },
-  cancelText: {
-    fontSize: 15,
-    color: '#64748b',
-    fontWeight: '600',
-  },
-  modalBody: {
-    gap: 20,
-  },
-  modalInputGroup: {
-    gap: 8,
+    fontSize: 18,
+    fontWeight: '800',
   },
   modalLabel: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '700',
-    color: '#1e293b',
+    marginBottom: 6,
   },
   modalInput: {
-    backgroundColor: '#f8fafc',
+    borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#e2e8f0',
-    borderRadius: 16,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    fontSize: 15,
-    color: '#0f172a',
-  },
-  passwordHint: {
-    fontSize: 12,
-    color: '#94a3b8',
-    marginLeft: 4,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    fontSize: 14,
   },
   warningBox: {
     flexDirection: 'row',
-    backgroundColor: '#fffbeb',
-    padding: 16,
-    borderRadius: 16,
-    borderLeftWidth: 4,
-    borderLeftColor: '#f59e0b',
+    padding: 12,
+    borderRadius: 14,
+    borderLeftWidth: 3,
   },
-  warningText: {
-    flex: 1,
-    fontSize: 13,
-    color: '#b45309',
-    lineHeight: 20,
-  },
-  saveButton: {
-    backgroundColor: '#2563eb',
-    paddingVertical: 16,
-    borderRadius: 16,
+  saveGradientBtn: {
+    paddingVertical: 14,
+    borderRadius: 18,
     alignItems: 'center',
-    marginTop: 8,
-  },
-  saveButtonText: {
-    color: '#ffffff',
-    fontSize: 16,
-    fontWeight: '800',
+    justifyContent: 'center',
   },
 });

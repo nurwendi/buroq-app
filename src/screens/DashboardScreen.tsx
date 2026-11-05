@@ -5,14 +5,16 @@ import SuperadminDashboardView from './Dashboard/SuperadminDashboardView';
 import StaffDashboardView from './Dashboard/StaffDashboardView';
 import CustomerDashboardView from './Dashboard/CustomerDashboardView';
 import { View, ActivityIndicator } from 'react-native';
+import { useTheme } from '../context/ThemeContext';
 import { COLORS } from '../constants/theme';
 
 export default function DashboardScreen() {
   const { user, loading } = useAuth();
+  const { colors } = useTheme();
 
   if (loading || !user) {
     return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      <View style={{ flex: 1, backgroundColor: colors.background, justifyContent: 'center', alignItems: 'center' }}>
         <ActivityIndicator size="large" color={COLORS.primary} />
       </View>
     );

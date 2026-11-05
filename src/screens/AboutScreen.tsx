@@ -11,17 +11,20 @@ import {
 } from 'react-native';
 import { ArrowLeft, Info, Heart, Shield, Globe } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 
 export default function AboutScreen() {
   const navigation = useNavigation<any>();
+  const { isDark, colors } = useTheme();
 
   return (
-    <SafeAreaView style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <ArrowLeft size={24} color="#1e293b" />
+          <ArrowLeft size={24} color={isDark ? "#ffffff" : "#1e293b"} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Tentang Aplikasi</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }]}>Tentang Aplikasi</Text>
         <View style={{ width: 40 }} />
       </View>
 
@@ -34,14 +37,14 @@ export default function AboutScreen() {
               resizeMode="contain"
             />
           </View>
-          <Text style={styles.appName}>Buroq Manager</Text>
-          <Text style={styles.appVersion}>Versi 1.0.8 (Build 12)</Text>
+          <Text style={[styles.appName, { color: colors.text }]}>Buroq Manager</Text>
+          <Text style={styles.appVersion}>Versi 1.2.0 (Build 23)</Text>
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Misi Kami</Text>
-          <View style={styles.card}>
-            <Text style={styles.description}>
+          <Text style={[styles.sectionTitle, { color: isDark ? '#94a3b8' : '#475569' }]}>Misi Kami</Text>
+          <View style={[styles.card, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9' }]}>
+            <Text style={[styles.description, { color: isDark ? '#cbd5e1' : '#334155' }]}>
               PT. Buroq Sarana Informatika adalah perusahaan penyedia layanan internet (ISP).
               Aplikasi Buroq Manager hadir untuk mempermudah manajemen operasional ISP di Indonesia. 
               Fokus kami adalah pada Kecepatan, Keandalan, dan Kemudahan Penggunaan dalam mengelola infrastruktur 
@@ -51,33 +54,33 @@ export default function AboutScreen() {
         </View>
 
         <View style={styles.features}>
-          <View style={styles.featureItem}>
+          <View style={[styles.featureItem, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9' }]}>
              <View style={[styles.featureIcon, { backgroundColor: '#e0f2fe' }]}>
                 <Shield size={20} color="#2563eb" />
              </View>
              <View style={styles.featureText}>
-                <Text style={styles.featureTitle}>Aman & Privat</Text>
-                <Text style={styles.featureDesc}>Data Anda dienkripsi dan hanya Anda yang memiliki kontrol penuh.</Text>
+                <Text style={[styles.featureTitle, { color: colors.text }]}>Aman & Privat</Text>
+                <Text style={[styles.featureDesc, { color: isDark ? '#94a3b8' : '#64748b' }]}>Data Anda dienkripsi dan hanya Anda yang memiliki kontrol penuh.</Text>
              </View>
           </View>
 
-          <View style={styles.featureItem}>
+          <View style={[styles.featureItem, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9' }]}>
              <View style={[styles.featureIcon, { backgroundColor: '#fef3c7' }]}>
                 <Globe size={20} color="#d97706" />
              </View>
              <View style={styles.featureText}>
-                <Text style={styles.featureTitle}>Dukungan Multi-NAS</Text>
-                <Text style={styles.featureDesc}>Kelola banyak router MikroTik dari satu dashboard terpusat.</Text>
+                <Text style={[styles.featureTitle, { color: colors.text }]}>Dukungan Multi-NAS</Text>
+                <Text style={[styles.featureDesc, { color: isDark ? '#94a3b8' : '#64748b' }]}>Kelola banyak router MikroTik dari satu dashboard terpusat.</Text>
              </View>
           </View>
 
-          <View style={styles.featureItem}>
+          <View style={[styles.featureItem, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9' }]}>
              <View style={[styles.featureIcon, { backgroundColor: '#f3e8ff' }]}>
                 <Info size={20} color="#9333ea" />
              </View>
              <View style={styles.featureText}>
-                <Text style={styles.featureTitle}>Update Berkala</Text>
-                <Text style={styles.featureDesc}>Kami terus menambahkan fitur baru berdasarkan masukan dari komunitas.</Text>
+                <Text style={[styles.featureTitle, { color: colors.text }]}>Update Berkala</Text>
+                <Text style={[styles.featureDesc, { color: isDark ? '#94a3b8' : '#64748b' }]}>Kami terus menambahkan fitur baru berdasarkan masukan dari komunitas.</Text>
              </View>
           </View>
         </View>
@@ -91,7 +94,7 @@ export default function AboutScreen() {
           <Text style={styles.copyright}>© 2026 PT. Buroq Sarana Informatika. All Rights Reserved.</Text>
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </CyberGlowBackground>
   );
 }
 

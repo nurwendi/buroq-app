@@ -29,8 +29,11 @@ import { useAuth } from '../context/AuthContext';
 import { resolveUrl } from '../utils/url';
 import GradientHeader from '../components/GradientHeader';
 import { COLORS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 
 export default function NasManagementScreen() {
+  const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
   const { user } = useAuth();
@@ -92,13 +95,13 @@ export default function NasManagementScreen() {
   };
 
   const renderNasItem = ({ item }: any) => (
-    <View style={styles.nasCard}>
+    <View style={[styles.nasCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
       <View style={styles.nasHeader}>
         <View style={styles.nasIconContainer}>
           <Server size={20} color={COLORS.primary} />
         </View>
         <View style={styles.nasInfo}>
-          <Text style={styles.nasName}>{item.nasname}</Text>
+          <Text style={[styles.nasName, { color: colors.text }]}>{item.nasname}</Text>
           <Text style={styles.nasShortname}>{item.shortname || '-'}</Text>
         </View>
         <View style={styles.nasActions}>
@@ -121,7 +124,7 @@ export default function NasManagementScreen() {
   );
 
   return (
-    <View style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
       <GradientHeader 
         title={t('nas.title')}
@@ -246,7 +249,7 @@ export default function NasManagementScreen() {
           </KeyboardAvoidingView>
         </View>
       </Modal>
-    </View>
+    </CyberGlowBackground>
   );
 }
 

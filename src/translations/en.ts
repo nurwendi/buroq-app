@@ -126,6 +126,11 @@ export const en = {
         scanNearbyDevices: 'Scanning nearby devices...',
     },
     appSettings: {
+        theme: 'Theme Mode',
+        selectTheme: 'Select Theme Mode',
+        themeSystem: 'Follow System',
+        themeLight: 'Light Mode',
+        themeDark: 'Dark Mode',
         language: 'Language',
         selectLanguage: 'Select Language',
         backupTitle: 'Database Backup',

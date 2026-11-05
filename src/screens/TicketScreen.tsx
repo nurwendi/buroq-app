@@ -35,8 +35,11 @@ import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import GradientHeader from '../components/GradientHeader';
 import { COLORS } from '../constants/theme';
+import { useTheme } from '../context/ThemeContext';
+import CyberGlowBackground from '../components/CyberGlowBackground';
 
 export default function TicketScreen() {
+  const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
   const { user } = useAuth();
@@ -158,7 +161,7 @@ export default function TicketScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <CyberGlowBackground style={styles.container}>
       <SafeAreaView style={{ backgroundColor: COLORS.primary }} />
       <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
       
@@ -173,7 +176,7 @@ export default function TicketScreen() {
           <View style={styles.searchBar}>
             <Search size={18} color="#94a3b8" />
             <TextInput
-              style={styles.searchInput}
+              style={[styles.searchInput, { color: colors.text }]}
               placeholder="Cari tiket..."
               value={searchTerm}
               onChangeText={setSearchTerm}
@@ -225,7 +228,7 @@ export default function TicketScreen() {
               const badge = getStatusBadge(item.status);
               return (
                 <TouchableOpacity
-                  style={styles.ticketCard}
+                  style={[styles.ticketCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}
                   onPress={() => navigation.navigate('TicketDetail', { ticketId: item.id })}
                 >
                   <View style={styles.ticketHeader}>
@@ -235,8 +238,8 @@ export default function TicketScreen() {
                     </View>
                   </View>
 
-                  <Text style={styles.ticketTitle} numberOfLines={1}>{item.title}</Text>
-                  <Text style={styles.ticketDesc} numberOfLines={2}>{item.description}</Text>
+                  <Text style={[styles.ticketTitle, { color: colors.text }]} numberOfLines={1}>{item.title}</Text>
+                  <Text style={[styles.ticketDesc, { color: isDark ? '#cbd5e1' : '#64748b' }]} numberOfLines={2}>{item.description}</Text>
 
                   <View style={styles.ticketFooter}>
                     <Text style={styles.ticketInfo}>
@@ -286,7 +289,7 @@ export default function TicketScreen() {
               setCreateModalVisible(false);
             }}
           />
-          <View style={styles.modalContent}>
+          <View style={[styles.modalContent, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.3)' : '#e2e8f0', borderWidth: isDark ? 1 : 0 }]}>
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>Buat Tiket Baru</Text>
               <TouchableOpacity onPress={() => {
@@ -358,7 +361,7 @@ export default function TicketScreen() {
           </View>
         </KeyboardAvoidingView>
       </Modal>
-    </View>
+    </CyberGlowBackground>
   );
 }
 
