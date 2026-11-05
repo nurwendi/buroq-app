@@ -286,9 +286,9 @@ export default function GenieAcsScreen({ navigation }: any) {
         onRequestClose={() => setEditingDevice(null)}
       >
         <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
+          <View style={[styles.modalContent, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.4)' : '#e2e8f0', borderWidth: 1 }]}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>{t('genieacs.editWifiTitle')}</Text>
+              <Text style={[styles.modalTitle, { color: colors.text }]}>{t('genieacs.editWifiTitle')}</Text>
               <TouchableOpacity onPress={() => setEditingDevice(null)}>
                 <CloseIcon size={24} color="#64748b" />
               </TouchableOpacity>

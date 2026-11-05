@@ -477,20 +477,28 @@ export default function FinancialReportScreen() {
       {/* Selectors Modals */}
       <Modal visible={monthModalVisible} transparent animationType="fade">
         <TouchableWithoutFeedback onPress={() => setMonthModalVisible(false)}>
-          <View style={styles.modalOverlay}>
+          <View style={[styles.modalOverlay, { backgroundColor: isDark ? 'rgba(0,0,0,0.75)' : 'rgba(0,0,0,0.45)' }]}>
             <View style={[styles.modalContent, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.3)' : '#e2e8f0', borderWidth: isDark ? 1 : 0 }]}>
               <Text style={[styles.modalTitle, { color: colors.text }]}>{t('financial.selectMonth') || 'Pilih Bulan'}</Text>
               <ScrollView style={{ maxHeight: 400 }}>
                 {months.map((m, i) => (
                   <TouchableOpacity 
                     key={m} 
-                    style={[styles.modalOption, selectedMonth === i && styles.modalOptionActive]} 
+                    style={[
+      styles.modalOption,
+      { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderWidth: 1 },
+      selectedMonth === i && (isDark ? { backgroundColor: 'rgba(217, 70, 239, 0.2)', borderColor: '#d946ef' } : styles.modalOptionActive)
+    ]} 
                     onPress={() => {
                       setSelectedMonth(i);
                       setMonthModalVisible(false);
                     }}
                   >
-                    <Text style={[styles.modalOptionText, selectedMonth === i && styles.modalOptionActiveText]}>{m}</Text>
+                    <Text style={[
+      styles.modalOptionText,
+      { color: isDark ? '#ffffff' : COLORS.slate[700] },
+      selectedMonth === i && (isDark ? { color: '#f0abfc', fontWeight: '800' } : styles.modalOptionActiveText)
+    ]}>{m}</Text>
                     {selectedMonth === i && <CheckCircle2 size={18} color={COLORS.primary} />}
                   </TouchableOpacity>
                 ))}
@@ -502,20 +510,28 @@ export default function FinancialReportScreen() {
 
       <Modal visible={yearModalVisible} transparent animationType="fade">
         <TouchableWithoutFeedback onPress={() => setYearModalVisible(false)}>
-          <View style={styles.modalOverlay}>
+          <View style={[styles.modalOverlay, { backgroundColor: isDark ? 'rgba(0,0,0,0.75)' : 'rgba(0,0,0,0.45)' }]}>
             <View style={[styles.modalContent, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.3)' : '#e2e8f0', borderWidth: isDark ? 1 : 0 }]}>
               <Text style={[styles.modalTitle, { color: colors.text }]}>{t('financial.selectYear') || 'Pilih Tahun'}</Text>
               <ScrollView>
                 {years.map(y => (
                   <TouchableOpacity 
                     key={y} 
-                    style={[styles.modalOption, selectedYear === y && styles.modalOptionActive]} 
+                    style={[
+      styles.modalOption,
+      { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderWidth: 1 },
+      selectedYear === y && (isDark ? { backgroundColor: 'rgba(217, 70, 239, 0.2)', borderColor: '#d946ef' } : styles.modalOptionActive)
+    ]} 
                     onPress={() => {
                       setSelectedYear(y);
                       setYearModalVisible(false);
                     }}
                   >
-                    <Text style={[styles.modalOptionText, selectedYear === y && styles.modalOptionActiveText]}>{y}</Text>
+                    <Text style={[
+      styles.modalOptionText,
+      { color: isDark ? '#ffffff' : COLORS.slate[700] },
+      selectedYear === y && (isDark ? { color: '#f0abfc', fontWeight: '800' } : styles.modalOptionActiveText)
+    ]}>{y}</Text>
                     {selectedYear === y && <CheckCircle2 size={18} color={COLORS.primary} />}
                   </TouchableOpacity>
                 ))}

@@ -318,8 +318,8 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
           </View>
           <View style={styles.profileInfo}>
             <Text style={[styles.name, { color: colors.text }]} numberOfLines={1}>{customer.name || customer.username}</Text>
-            <View style={styles.idBadge}>
-              <Text style={styles.idText}>{t('users.id')}: {customer.customerId || customer.username}</Text>
+            <View style={[styles.idBadge, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : '#e2e8f0' }]}>
+              <Text style={[styles.idText, { color: isDark ? '#cbd5e1' : '#64748b' }]}>{t('users.id')}: {customer.customerId || customer.username}</Text>
             </View>
             {customer.address && (
               <View style={styles.addressRow}>
@@ -406,7 +406,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('billing.billingStatus')}</Text>
-          <View style={styles.statusBox}>
+          <View style={[styles.statusBox, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
             {loading ? (
               <ActivityIndicator color="#2563eb" />
             ) : (
@@ -430,14 +430,14 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                 </View>
 
                 {stats?.billing?.status === 'unpaid' && (
-                  <View style={styles.billingDetails}>
+                  <View style={[styles.billingDetails, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderWidth: 1 }]}>
                     <View style={styles.billingDetailRow}>
-                      <Text style={styles.billingDetailLabel}>{t('billing.unpaidAmount')}</Text>
-                      <Text style={styles.billingDetailValue}>Rp {stats.billing.amount?.toLocaleString()}</Text>
+                      <Text style={[styles.billingDetailLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('billing.unpaidAmount')}</Text>
+                      <Text style={[styles.billingDetailValue, { color: colors.text }]}>Rp {stats.billing.amount?.toLocaleString()}</Text>
                     </View>
                     <View style={styles.billingDetailRow}>
-                      <Text style={styles.billingDetailLabel}>{t('billing.invoice')}</Text>
-                      <Text style={styles.billingDetailValue}>{stats.billing.invoice}</Text>
+                      <Text style={[styles.billingDetailLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('billing.invoice')}</Text>
+                      <Text style={[styles.billingDetailValue, { color: colors.text }]}>{stats.billing.invoice}</Text>
                     </View>
                   </View>
                 )}
@@ -449,15 +449,15 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
          <View style={styles.section}>
            <Text style={[styles.sectionTitle, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('users.deviceInfoAcs')}</Text>
            {loadingAcs ? (
-            <View style={styles.statusBox}>
+            <View style={[styles.statusBox, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
               <ActivityIndicator color="#2563eb" />
             </View>
           ) : acsDevice ? (
-            <View style={styles.acsContainer}>
+            <View style={[styles.acsContainer, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
               <View style={styles.acsHeader}>
                 <View style={styles.acsModelRow}>
                   <Router size={20} color="#f97316" />
-                  <Text style={styles.acsModel}>{acsDevice.model || 'Unknown Device'}</Text>
+                  <Text style={[styles.acsModel, { color: colors.text }]}>{acsDevice.model || 'Unknown Device'}</Text>
                 </View>
                 <View style={[styles.badge, (Date.now() - new Date(acsDevice.lastInform).getTime()) < 300000 ? styles.badgeOnline : styles.badgeOffline]}>
                   <Text style={[styles.badgeText, { color: (Date.now() - new Date(acsDevice.lastInform).getTime()) < 300000 ? '#065f46' : '#991b1b' }]}>
@@ -467,30 +467,30 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
               </View>
 
               <View style={styles.acsMetrics}>
-                <View style={styles.acsMetricItem}>
+                <View style={[styles.acsMetricItem, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderWidth: 1 }]}>
                   <View style={styles.acsMetricHeader}>
                     <Wifi size={14} color="#2563eb" />
-                    <Text style={styles.acsMetricLabel}>{t('genieacs.ssid')}</Text>
+                    <Text style={[styles.acsMetricLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('genieacs.ssid')}</Text>
                   </View>
-                  <Text style={styles.acsMetricValue} numberOfLines={1}>{acsDevice.ssid || '-'}</Text>
+                  <Text style={[styles.acsMetricValue, { color: colors.text }]} numberOfLines={1}>{acsDevice.ssid || '-'}</Text>
                 </View>
 
-                <View style={styles.acsMetricItem}>
+                <View style={[styles.acsMetricItem, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderWidth: 1 }]}>
                   <View style={styles.acsMetricHeader}>
                     <Activity size={14} color={parseFloat(acsDevice.rx_power) < -25 ? '#ef4444' : '#10b981'} />
-                    <Text style={styles.acsMetricLabel}>{t('genieacs.signal')}</Text>
+                    <Text style={[styles.acsMetricLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('genieacs.signal')}</Text>
                   </View>
                   <Text style={[styles.acsMetricValue, { color: parseFloat(acsDevice.rx_power) < -25 ? '#ef4444' : '#10b981' }]}>
                     {acsDevice.rx_power !== '-' ? `${acsDevice.rx_power} dBm` : '-'}
                   </Text>
                 </View>
 
-                <View style={styles.acsMetricItem}>
+                <View style={[styles.acsMetricItem, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderWidth: 1 }]}>
                   <View style={styles.acsMetricHeader}>
                     <Cpu size={14} color="#64748b" />
-                    <Text style={styles.acsMetricLabel}>{t('genieacs.temp')}</Text>
+                    <Text style={[styles.acsMetricLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('genieacs.temp')}</Text>
                   </View>
-                  <Text style={styles.acsMetricValue}>{acsDevice.temp !== '-' ? `${acsDevice.temp}°C` : '-'}</Text>
+                  <Text style={[styles.acsMetricValue, { color: colors.text }]}>{acsDevice.temp !== '-' ? `${acsDevice.temp}°C` : '-'}</Text>
                 </View>
               </View>
 
@@ -522,9 +522,9 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
              </View>
           )}
         </View>
-        <View style={styles.infoSection}>
+        <View style={[styles.infoSection, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 24, borderWidth: 1 }]}>
           <View style={styles.infoRow}>
-             <View style={styles.iconContainer}>
+             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
                <Mail size={18} color="#64748b" />
              </View>
              <View style={styles.infoContent}>
@@ -532,9 +532,9 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                <Text style={[styles.infoValue, { color: colors.text }]}>{customer.email || '-'} ({stats?.profileName || '-'}) • Rp {(stats?.profilePrice || 0).toLocaleString()}</Text>
              </View>
           </View>
-          <View style={styles.divider} />
+          <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f8fafc' }]} />
           <View style={styles.infoRow}>
-             <View style={styles.iconContainer}>
+             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
                <CreditCard size={18} color="#64748b" />
              </View>
              <View style={styles.infoContent}>
@@ -542,9 +542,9 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                <Text style={[styles.infoValue, { color: colors.text }]}>{customer.identityNumber || stats?.customer?.identityNumber || '-'}</Text>
              </View>
           </View>
-          <View style={styles.divider} />
+          <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f8fafc' }]} />
           <View style={styles.infoRow}>
-             <View style={styles.iconContainer}>
+             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
                <Users size={18} color="#64748b" />
              </View>
              <View style={styles.infoContent}>
@@ -552,9 +552,9 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                <Text style={[styles.infoValue, { color: colors.text }]}>{stats?.agent?.fullName || stats?.agent?.username || '-'}</Text>
              </View>
           </View>
-          <View style={styles.divider} />
+          <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f8fafc' }]} />
           <View style={styles.infoRow}>
-             <View style={styles.iconContainer}>
+             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
                <Terminal size={18} color="#64748b" />
              </View>
              <View style={styles.infoContent}>
@@ -567,9 +567,9 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
             if (!coordinates) return null;
             return (
               <>
-                <View style={styles.divider} />
+                <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f8fafc' }]} />
                 <View style={styles.infoRow}>
-                  <View style={styles.iconContainer}>
+                  <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
                     <MapPin size={18} color="#64748b" />
                   </View>
                   <View style={styles.infoContent}>
@@ -635,7 +635,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         </View>
 
         <TouchableOpacity
-           style={styles.menuItem}
+           style={[styles.menuItem, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 20 }]}
            onPress={() => navigation.navigate('PaymentHistory', { username: customer.username, name: customer.name })}
         >
           <View style={styles.menuLeft}>
@@ -686,7 +686,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
           <View style={styles.modalContentFixed}>
             <View style={styles.modalHeader}>
               <View>
-                <Text style={styles.modalTitle}>{t('genieacs.editWifiTitle')}</Text>
+                <Text style={[styles.modalTitle, { color: colors.text }]}>{t('genieacs.editWifiTitle')}</Text>
                 <Text style={styles.modalSubtitle}>{t('genieacs.router')}: {acsDevice?.model}</Text>
               </View>
               <TouchableOpacity onPress={() => { Keyboard.dismiss(); setWifiModalVisible(false); }} style={styles.modalCloseBtn}>
@@ -702,7 +702,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                 </Text>
               </View>
 
-              <Text style={styles.inputLabel}>{t('genieacs.ssid')} ({t('dashboard.wifiName')})</Text>
+              <Text style={[styles.inputLabel, { color: colors.text }]}>{t('genieacs.ssid')} ({t('dashboard.wifiName')})</Text>
               <TextInput
                 style={styles.modalInput}
                 value={wifiForm.ssid}
@@ -712,7 +712,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                 placeholderTextColor="#94a3b8"
               />
 
-              <Text style={styles.inputLabel}>{t('genieacs.newPassword')} ({t('dashboard.wifiMin8')})</Text>
+              <Text style={[styles.inputLabel, { color: colors.text }]}>{t('genieacs.newPassword')} ({t('dashboard.wifiMin8')})</Text>
               <TextInput
                 style={styles.modalInput}
                 value={wifiForm.password}

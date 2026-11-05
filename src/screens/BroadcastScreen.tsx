@@ -118,15 +118,19 @@ export default function BroadcastScreen() {
               {getTargetOptions().map((opt) => (
                 <TouchableOpacity 
                   key={opt.id}
-                  style={[styles.targetCard, targetType === opt.id && styles.targetCardActive]}
+                  style={[
+      styles.targetCard,
+      { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : COLORS.slate[100] },
+      targetType === opt.id && (isDark ? { backgroundColor: 'rgba(217, 70, 239, 0.18)', borderColor: '#d946ef' } : styles.targetCardActive)
+    ]}
                   onPress={() => setTargetType(opt.id as TargetType)}
                 >
                   <opt.icon size={20} color={targetType === opt.id ? COLORS.primary : COLORS.slate[400]} />
-                  <Text style={[styles.targetLabel, targetType === opt.id && styles.targetLabelActive]}>{opt.label}</Text>
+                  <Text style={[styles.targetLabel, { color: isDark ? '#cbd5e1' : COLORS.slate[500] }, targetType === opt.id && (isDark ? { color: '#f0abfc', fontWeight: '800' } : styles.targetLabelActive)]}>{opt.label}</Text>
                 </TouchableOpacity>
               ))}
             </View>
-            <Text style={styles.hintText}>{getTargetOptions().find(o => o.id === targetType)?.desc}</Text>
+            <Text style={[styles.hintText, { color: isDark ? '#94a3b8' : COLORS.slate[400] }]}>{getTargetOptions().find(o => o.id === targetType)?.desc}</Text>
           </View>
 
           {targetType === 'specific' && (
@@ -154,13 +158,14 @@ export default function BroadcastScreen() {
                 <TouchableOpacity 
                   key={t.id}
                   style={[
-                    styles.typeBtn, 
-                    notifType === t.id && { borderColor: t.color, backgroundColor: t.color + '10' }
-                  ]}
+      styles.typeBtn,
+      { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : COLORS.slate[100] },
+      notifType === t.id && { borderColor: t.color, backgroundColor: isDark ? t.color + '25' : t.color + '15' }
+    ]}
                   onPress={() => setNotifType(t.id as NotificationType)}
                 >
                   <View style={[styles.typeDot, { backgroundColor: t.color }]} />
-                  <Text style={[styles.typeLabel, notifType === t.id && { color: t.color }]}>
+                  <Text style={[styles.typeLabel, { color: isDark ? '#94a3b8' : COLORS.slate[500] }, notifType === t.id && { color: t.color, fontWeight: '800' }]}>
                     {t.id.toUpperCase()}
                   </Text>
                 </TouchableOpacity>
@@ -181,7 +186,7 @@ export default function BroadcastScreen() {
           <View style={styles.section}>
             <Text style={[styles.label, { color: colors.text }]}>{t('broadcast.messageContent')}</Text>
             <TextInput
-              style={[styles.input, styles.textArea]}
+              style={[styles.input, styles.textArea, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
               placeholder={t('broadcast.messagePlaceholder')}
               value={message}
               onChangeText={setMessage}
@@ -192,7 +197,11 @@ export default function BroadcastScreen() {
           </View>
 
           <TouchableOpacity 
-            style={[styles.sendBtn, (!message.trim() || !title.trim() || loading) && styles.sendBtnDisabled]}
+            style={[
+      styles.sendBtn,
+      isDark && { backgroundColor: '#d946ef', shadowColor: '#d946ef' },
+      (!message.trim() || !title.trim() || loading) && styles.sendBtnDisabled
+    ]}
             onPress={handleSend}
             disabled={!message.trim() || !title.trim() || loading}
           >

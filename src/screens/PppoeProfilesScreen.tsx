@@ -322,9 +322,9 @@ export default function PppoeProfilesScreen() {
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
           <TouchableOpacity style={{ flex: 1 }} activeOpacity={1} onPress={() => { Keyboard.dismiss(); setModalVisible(false); }} />
-          <View style={styles.modalContent}>
+          <View style={[styles.modalContent, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.4)' : '#e2e8f0', borderWidth: 1 }]}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>
+              <Text style={[styles.modalTitle, { color: colors.text }]}>
                 {editingProfile ? t('pppoe.editProfileModal') || 'Edit Profile' : t('pppoe.addProfileModal') || 'Tambah Profile'}
               </Text>
               <TouchableOpacity onPress={() => { Keyboard.dismiss(); setModalVisible(false); }}>
@@ -335,7 +335,7 @@ export default function PppoeProfilesScreen() {
             <ScrollView style={styles.modalBody} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
               <Text style={styles.label}>{t('pppoe.name')}</Text>
               <TextInput
-                style={styles.modalInput}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                 value={formData.name}
                 onChangeText={(text) => setFormData({...formData, name: text.replace(/\s+/g, '_')})}
                 placeholder="Contoh: Paket_5Mbps"
@@ -345,7 +345,7 @@ export default function PppoeProfilesScreen() {
                 <View style={styles.gridCol}>
                   <Text style={styles.label}>{t('pppoe.localAddress')}</Text>
                   <TextInput
-                    style={styles.modalInput}
+                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                     value={formData.localAddress}
                     onChangeText={(text) => setFormData({...formData, localAddress: text})}
                     placeholder="Pool/IP"
@@ -354,7 +354,7 @@ export default function PppoeProfilesScreen() {
                 <View style={styles.gridCol}>
                   <Text style={styles.label}>{t('pppoe.remoteAddress')}</Text>
                   <TextInput
-                    style={styles.modalInput}
+                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                     value={formData.remoteAddress}
                     onChangeText={(text) => setFormData({...formData, remoteAddress: text})}
                     placeholder="Pool/IP"
@@ -366,7 +366,7 @@ export default function PppoeProfilesScreen() {
                 <View style={styles.gridCol}>
                   <Text style={styles.label}>{t('pppoe.download')}</Text>
                   <TextInput
-                    style={styles.modalInput}
+                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                     value={formData.speedDown}
                     onChangeText={(text) => setFormData({...formData, speedDown: text})}
                     keyboardType="numeric"
@@ -375,7 +375,7 @@ export default function PppoeProfilesScreen() {
                 <View style={styles.gridCol}>
                   <Text style={styles.label}>{t('pppoe.upload')}</Text>
                   <TextInput
-                    style={styles.modalInput}
+                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                     value={formData.speedUp}
                     onChangeText={(text) => setFormData({...formData, speedUp: text})}
                     keyboardType="numeric"
@@ -385,7 +385,7 @@ export default function PppoeProfilesScreen() {
 
               <Text style={styles.label}>{t('pppoe.price')}</Text>
               <TextInput
-                style={styles.modalInput}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                 value={formData.price}
                 onChangeText={(text) => setFormData({...formData, price: text})}
                 keyboardType="numeric"

@@ -291,7 +291,7 @@ export default function TicketScreen() {
           />
           <View style={[styles.modalContent, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.3)' : '#e2e8f0', borderWidth: isDark ? 1 : 0 }]}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Buat Tiket Baru</Text>
+              <Text style={[styles.modalTitle, { color: colors.text }]}>Buat Tiket Baru</Text>
               <TouchableOpacity onPress={() => {
                 Keyboard.dismiss();
                 setCreateModalVisible(false);
@@ -305,7 +305,7 @@ export default function TicketScreen() {
               keyboardShouldPersistTaps="handled"
               showsVerticalScrollIndicator={false}
             >
-              <Text style={styles.fieldLabel}>Kategori</Text>
+              <Text style={[styles.fieldLabel, { color: colors.text }]}>Kategori</Text>
               <View style={styles.categoryRow}>
                 {[
                   { id: 'teknis', label: 'Teknis' },
@@ -314,19 +314,27 @@ export default function TicketScreen() {
                 ].map(cat => (
                   <TouchableOpacity
                     key={cat.id}
-                    style={[styles.catChip, newTicket.category === cat.id && styles.catChipActive]}
+                    style={[
+      styles.catChip,
+      { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : '#f1f5f9', borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : '#e2e8f0' },
+      newTicket.category === cat.id && (isDark ? { backgroundColor: 'rgba(217, 70, 239, 0.2)', borderColor: '#d946ef' } : styles.catChipActive)
+    ]}
                     onPress={() => setNewTicket({ ...newTicket, category: cat.id })}
                   >
-                    <Text style={[styles.catChipText, newTicket.category === cat.id && styles.catChipTextActive]}>
+                    <Text style={[
+      styles.catChipText,
+      { color: isDark ? '#cbd5e1' : '#64748b' },
+      newTicket.category === cat.id && (isDark ? { color: '#f0abfc', fontWeight: '800' } : styles.catChipTextActive)
+    ]}>
                       {cat.label}
                     </Text>
                   </TouchableOpacity>
                 ))}
               </View>
 
-              <Text style={styles.fieldLabel}>Judul Komplain</Text>
+              <Text style={[styles.fieldLabel, { color: colors.text }]}>Judul Komplain</Text>
               <TextInput
-                style={styles.modalInput}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                 placeholder="Contoh: WiFi Lambat / Internet Putus"
                 value={newTicket.title}
                 onChangeText={text => setNewTicket({ ...newTicket, title: text })}
@@ -334,9 +342,9 @@ export default function TicketScreen() {
                 returnKeyType="next"
               />
 
-              <Text style={styles.fieldLabel}>Deskripsi Masalah</Text>
+              <Text style={[styles.fieldLabel, { color: colors.text }]}>Deskripsi Masalah</Text>
               <TextInput
-                style={[styles.modalInput, styles.multilineInput]}
+                style={[styles.modalInput, styles.multilineInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                 placeholder="Jelaskan kendala Anda secara detail..."
                 value={newTicket.description}
                 onChangeText={text => setNewTicket({ ...newTicket, description: text })}
@@ -347,7 +355,7 @@ export default function TicketScreen() {
               />
 
               <TouchableOpacity
-                style={styles.submitButton}
+                style={[styles.submitButton, isDark && { backgroundColor: '#d946ef', shadowColor: '#d946ef' }]}
                 onPress={handleCreateTicket}
                 disabled={isSubmitting}
               >

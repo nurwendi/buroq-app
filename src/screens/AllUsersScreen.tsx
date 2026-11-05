@@ -337,9 +337,9 @@ export default function AllUsersScreen() {
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
           <TouchableOpacity style={{ flex: 1 }} activeOpacity={1} onPress={() => { Keyboard.dismiss(); setModalVisible(false); }} />
-          <View style={styles.modalContent}>
+          <View style={[styles.modalContent, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.4)' : '#e2e8f0', borderWidth: 1 }]}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>
+              <Text style={[styles.modalTitle, { color: colors.text }]}>
                 {editingUser ? t('users.editUserModal') : t('users.addUserModal')}
               </Text>
               <TouchableOpacity onPress={() => { Keyboard.dismiss(); setModalVisible(false); }}>
@@ -348,43 +348,43 @@ export default function AllUsersScreen() {
             </View>
 
             <ScrollView style={styles.modalBody} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-              <Text style={styles.label}>{t('users.username')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('users.username')}</Text>
               <TextInput
-                style={styles.modalInput}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                 value={formData.username}
                 onChangeText={(text) => setFormData({...formData, username: text})}
                 autoCapitalize="none"
               />
 
-              <Text style={styles.label}>{editingUser ? t('users.passwordHint') : t('users.password')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{editingUser ? t('users.passwordHint') : t('users.password')}</Text>
               <TextInput
-                style={styles.modalInput}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                 value={formData.password}
                 onChangeText={(text) => setFormData({...formData, password: text})}
                 secureTextEntry
               />
 
-              <Text style={styles.label}>{t('users.fullName')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('users.fullName')}</Text>
               <TextInput
-                style={styles.modalInput}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                 value={formData.fullName}
                 onChangeText={(text) => setFormData({...formData, fullName: text})}
               />
 
               <View style={styles.row}>
                 <View style={{ flex: 1, marginRight: 8 }}>
-                  <Text style={styles.label}>{t('users.phone')}</Text>
+                  <Text style={[styles.label, { color: colors.text }]}>{t('users.phone')}</Text>
                   <TextInput
-                    style={styles.modalInput}
+                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                     value={formData.phone}
                     onChangeText={(text) => setFormData({...formData, phone: text})}
                     keyboardType="phone-pad"
                   />
                 </View>
                 <View style={{ flex: 1, marginLeft: 8 }}>
-                  <Text style={styles.label}>{t('users.prefix')}</Text>
+                  <Text style={[styles.label, { color: colors.text }]}>{t('users.prefix')}</Text>
                   <TextInput
-                    style={styles.modalInput}
+                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                     value={formData.prefix}
                     onChangeText={(text) => setFormData({...formData, prefix: text})}
                     placeholder="BUROQ-..."
@@ -394,18 +394,18 @@ export default function AllUsersScreen() {
 
               <View style={styles.row}>
                 <View style={{ flex: 1, marginRight: 8 }}>
-                  <Text style={styles.label}>{t('users.agentId')}</Text>
+                  <Text style={[styles.label, { color: colors.text }]}>{t('users.agentId')}</Text>
                   <TextInput
-                    style={styles.modalInput}
+                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                     value={formData.agentNumber}
                     onChangeText={(text) => setFormData({...formData, agentNumber: text})}
                     placeholder="e.g. 1001"
                   />
                 </View>
                 <View style={{ flex: 1, marginLeft: 8 }}>
-                  <Text style={styles.label}>{t('users.agentRate')}</Text>
+                  <Text style={[styles.label, { color: colors.text }]}>{t('users.agentRate')}</Text>
                   <TextInput
-                    style={styles.modalInput}
+                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                     value={formData.agentRate}
                     onChangeText={(text) => setFormData({...formData, agentRate: text})}
                     keyboardType="numeric"
@@ -415,9 +415,9 @@ export default function AllUsersScreen() {
 
               <View style={styles.row}>
                  <View style={{ flex: 1, marginRight: 8 }}>
-                    <Text style={styles.label}>{t('users.technicianRate')}</Text>
+                    <Text style={[styles.label, { color: colors.text }]}>{t('users.technicianRate')}</Text>
                     <TextInput
-                      style={styles.modalInput}
+                      style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                       value={formData.technicianRate}
                       onChangeText={(text) => setFormData({...formData, technicianRate: text})}
                       keyboardType="numeric"
@@ -426,15 +426,15 @@ export default function AllUsersScreen() {
                  <View style={{ flex: 1, marginLeft: 8 }} />
               </View>
 
-              <Text style={styles.label}>{t('users.poolRadius')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('users.poolRadius')}</Text>
               <TextInput
-                style={styles.modalInput}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                 value={formData.radiusPool}
                 placeholder="P-Radius-..."
                 onChangeText={(text) => setFormData({...formData, radiusPool: text})}
               />
 
-              <Text style={styles.label}>{t('users.role')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('users.role')}</Text>
               <View style={styles.roleGrid}>
                 {roles.map((r) => (
                   <TouchableOpacity 

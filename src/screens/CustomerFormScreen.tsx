@@ -613,18 +613,18 @@ export default function CustomerFormScreen() {
         onRequestClose={() => setShowProfilePicker(false)}
       >
         <View style={styles.modalOverlay}>
-          <View style={styles.modalContainer}>
+          <View style={[styles.modalContainer, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.4)' : '#e2e8f0', borderWidth: 1 }]}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>{t('users.selectProfile')}</Text>
+              <Text style={[styles.modalTitle, { color: colors.text }]}>{t('users.selectProfile')}</Text>
               <TouchableOpacity onPress={() => setShowProfilePicker(false)} style={styles.closeButton}>
                 <Text style={styles.closeButtonText}>{t('common.close')}</Text>
               </TouchableOpacity>
             </View>
 
-            <View style={styles.searchContainer}>
+            <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0' }]}>
               <Search size={18} color={COLORS.slate[400]} style={{ marginRight: 8 }} />
               <TextInput
-                style={styles.searchInput}
+                style={[styles.searchInput, { color: colors.text }]}
                 placeholder={t('common.search')}
                 value={profileSearch}
                 onChangeText={setProfileSearch}
@@ -639,9 +639,10 @@ export default function CustomerFormScreen() {
               renderItem={({ item }) => (
                 <TouchableOpacity 
                   style={[
-                    styles.pickerItem,
-                    formData.profile === item.name && styles.pickerItemActive
-                  ]}
+      styles.pickerItem,
+      { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' },
+      formData.profile === item.name && (isDark ? { backgroundColor: 'rgba(217, 70, 239, 0.18)' } : styles.pickerItemActive)
+    ]}
                   onPress={() => {
                     setFormData({ ...formData, profile: item.name });
                     setShowProfilePicker(false);
@@ -654,9 +655,10 @@ export default function CustomerFormScreen() {
                     ]} />
                     <View>
                       <Text style={[
-                        styles.pickerItemText,
-                        formData.profile === item.name && styles.pickerItemTextActive
-                      ]}>
+      styles.pickerItemText,
+      { color: colors.text },
+      formData.profile === item.name && (isDark ? { color: '#f0abfc', fontWeight: '800' } : styles.pickerItemTextActive)
+    ]}>
                         {item.name}
                       </Text>
                       {item.price > 0 && (

@@ -559,9 +559,9 @@ export default function NATScreen() {
       {/* Add/Edit Modal */}
       <Modal visible={modalVisible} animationType="slide" transparent>
         <View style={styles.modalOverlay}>
-          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.modalContent}>
+          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={[styles.modalContent, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.4)' : '#e2e8f0', borderWidth: 1 }]}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>{editingItem ? t('nat.edit') : t('nat.add')} {modalType === 'mikrotik' ? t('nat.router') : t('nat.nas')}</Text>
+              <Text style={[styles.modalTitle, { color: colors.text }]}>{editingItem ? t('nat.edit') : t('nat.add')} {modalType === 'mikrotik' ? t('nat.router') : t('nat.nas')}</Text>
               <TouchableOpacity onPress={() => setModalVisible(false)}><CloseIcon size={24} color="#64748b" /></TouchableOpacity>
             </View>
 

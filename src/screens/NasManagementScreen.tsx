@@ -171,10 +171,10 @@ export default function NasManagementScreen() {
         <View style={styles.modalOverlay}>
           <KeyboardAvoidingView 
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'} 
-            style={styles.modalContent}
+            style={[styles.modalContent, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.4)' : '#e2e8f0', borderWidth: 1 }]}
           >
             <View style={styles.modalTopHeader}>
-              <Text style={styles.modalTitle}>
+              <Text style={[styles.modalTitle, { color: colors.text }]}>
                 {form.id ? t('nas.editTitle') : t('nas.addTitle')}
               </Text>
               <TouchableOpacity onPress={() => setModalVisible(false)}>
