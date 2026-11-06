@@ -33,24 +33,8 @@ export default function MapScreen({ navigation }: any) {
     setLoading(true);
     setError('');
     try {
-      const [customersData, activeData, devicesData] = await Promise.all([
-        customerService.getMapCustomers(),
-        pppoeService.getActiveConnections().catch(() => []),
-        apiClient.get('/api/genieacs/devices').catch(() => ({ data: [] }))
-      ]);
+      const customersData = await customerService.getMapCustomers();
 
-      const activeMap = new Map((activeData || []).map((conn: any) => [String(conn.name || "").toLowerCase(), conn]));
-      
-      const devices = devicesData?.data || [];
-      const acsMap: Record<string, string> = {};
-      if (Array.isArray(devices)) {
-        devices.forEach(dev => {
-          if (dev.pppoe_user) {
-            acsMap[String(dev.pppoe_user || "").toLowerCase()] = dev.rx_power;
-          }
-        });
-      }
-      
       const markers: any[] = [];
       let centerLat = -6.200000;
       let centerLng = 106.816666;
@@ -65,12 +49,13 @@ export default function MapScreen({ navigation }: any) {
               const lat = parseFloat(latStr);
               const lng = parseFloat(lngStr);
               if (!isNaN(lat) && !isNaN(lng)) {
-                const isOnline = c.username ? activeMap.has(String(c.username || "").toLowerCase()) : false;
+                const isOnline = Boolean(c.isOnline);
+                const isIsolir = Boolean(c.isIsolir || c.disabled);
                 
                 let statusColor = 'emerald';
                 let statusText = 'Aktif';
 
-                if (c.disabled) {
+                if (isIsolir) {
                     statusColor = 'orange';
                     statusText = 'Isolir';
                 } else if (!isOnline) {
@@ -93,7 +78,7 @@ export default function MapScreen({ navigation }: any) {
                 if (statusColor === 'rose') badgeClass = 'bg-red-100 text-red-700';
                 if (statusColor === 'orange') badgeClass = 'bg-orange-100 text-orange-700';
 
-                const rxPower = c.username ? (acsMap[String(c.username || "").toLowerCase()] || '-') : '-';
+                const rxPower = c.rx_power || '-';
                 const safeName = escapeHtml(c.name || '-');
                 const safeUsername = escapeHtml(c.username || '-');
                 const safePhone = escapeHtml(c.phone || '-');

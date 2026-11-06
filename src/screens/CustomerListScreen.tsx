@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { 
   StyleSheet, 
   View, 
@@ -9,7 +9,8 @@ import {
   RefreshControl, 
   Platform, 
   ScrollView, 
-  StatusBar 
+  StatusBar,
+  InteractionManager
 } from 'react-native';
 import { Search, Users, Plus } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -28,59 +29,99 @@ export default function CustomerListScreen({ navigation, route }: any) {
   const { t } = useLanguage();
   const { colors, isDark } = useTheme();
   const [customers, setCustomers] = useState<Customer[]>([]);
-  const [filteredCustomers, setFilteredCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [filterType, setFilterType] = useState<'all' | 'online' | 'offline' | 'isolir'>(route.params?.filter || 'all');
   const [counts, setCounts] = useState({ all: 0, online: 0, offline: 0, isolir: 0 });
 
-  const fetchCustomers = async () => {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchQuery);
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+
+  const fetchCustomers = useCallback(async () => {
     try {
-      const [customersData, activeData] = await Promise.all([
-        customerService.getCustomers(true),
-        pppoeService.getActiveConnections()
-      ]);
-      
-      const activeMap = new Map(activeData.map(conn => [conn.name, conn]));
-      
+      // 1. Fetch customer list from DB first (fast <100ms) and render immediately
+      const activePromise = pppoeService.getActiveConnections().catch(() => []);
+      const customersData = await customerService.getCustomers(true);
+      const validList = (customersData || []).filter((c: any) => c && typeof c === 'object');
+
+      let initAll = 0, initIsolir = 0;
+      const initialData: Customer[] = validList.map((c: any) => {
+        const isIsolir = !!(c.is_isolir || c.isIsolir);
+        initAll++;
+        if (isIsolir) initIsolir++;
+        const pName = typeof c.profile === 'object' ? (c.profile?.name || '-') : (c.profile || '-');
+        return {
+          ...c,
+          isOnline: false,
+          isIsolir,
+          profile: pName,
+          profileName: pName,
+          customer_id: c.customerId || c.customer_id || null,
+          nominal: c.profile?.price || c.nominal || null,
+          _searchStr: `${c.name || ''} ${c.username || ''} ${c.customerId || ''} ${c.customer_id || ''} ${c.phone || ''}`.toLowerCase()
+        };
+      });
+
+      setCounts(prev => ({
+        all: initAll,
+        online: prev.online,
+        offline: Math.max(0, initAll - initIsolir - prev.online),
+        isolir: initIsolir
+      }));
+      setCustomers(initialData);
+      setLoading(false);
+
+      // 2. Overlay live MikroTik active status asynchronously as soon as it resolves
+      const activeData = await activePromise;
+      const activeMap = new Map(
+        (activeData || []).map((conn: any) => [String(conn.name || '').toLowerCase(), conn])
+      );
+
       let all = 0, online = 0, offline = 0, isolir = 0;
-      
-      const data: Customer[] = (customersData || []).filter(c => c && typeof c === 'object').map(c => {
-        const active = c.username ? activeMap.get(c.username) : null;
+      const enrichedData: Customer[] = initialData.map((c: any) => {
+        const active = c.username ? activeMap.get(String(c.username).toLowerCase()) : null;
         const isOnline = !!active;
-        const isIsolir = !!((c as any).is_isolir || (c as any).isIsolir);
-        
+        const isIsolir = !!c.isIsolir;
+
         all++;
         if (isIsolir) isolir++;
         else if (isOnline) online++;
         else offline++;
 
+        const ipAddr = active?.address || active?.['remote-address'] || null;
         return {
           ...c,
           isOnline,
-          isIsolir,
-          ipAddress: active?.address || active?.['remote-address'] || null,
+          ip: ipAddr,
+          ipAddress: ipAddr,
           uptime: active?.uptime || null,
-          profileName: c.profile?.name || '-'
         };
       });
 
       setCounts({ all, online, offline, isolir });
-      setCustomers(data);
+      setCustomers(enrichedData);
     } catch (e) {
       console.error('Failed to fetch customers', e);
     } finally {
       setLoading(false);
       setRefreshing(false);
     }
-  };
-
-  useEffect(() => {
-    fetchCustomers();
   }, []);
 
   useEffect(() => {
+    const task = InteractionManager.runAfterInteractions(() => {
+      fetchCustomers();
+    });
+    return () => task.cancel();
+  }, [fetchCustomers]);
+
+  const filteredCustomers = useMemo(() => {
     let result = customers;
 
     if (filterType === 'online') {
@@ -91,24 +132,33 @@ export default function CustomerListScreen({ navigation, route }: any) {
       result = result.filter(c => c.isIsolir);
     }
 
-    if (searchQuery.trim() !== '') {
-      const query = searchQuery.toLowerCase();
-      result = result.filter(c => 
-        (c.name && c.name.toLowerCase().includes(query)) || 
-        (c.username && c.username.toLowerCase().includes(query)) ||
-        ((c as any).customerId && (c as any).customerId.toLowerCase().includes(query)) ||
-        ((c as any).customer_id && (c as any).customer_id.toLowerCase().includes(query)) ||
-        (c.phone && c.phone.includes(query))
+    const q = debouncedSearch.trim().toLowerCase();
+    if (q !== '') {
+      result = result.filter((c: any) =>
+        c._searchStr ? c._searchStr.includes(q) : (
+          (c.name && c.name.toLowerCase().includes(q)) ||
+          (c.username && c.username.toLowerCase().includes(q))
+        )
       );
     }
 
-    setFilteredCustomers(result);
-  }, [searchQuery, filterType, customers]);
+    return result;
+  }, [debouncedSearch, filterType, customers]);
 
-  const onRefresh = () => {
+  const onRefresh = useCallback(() => {
     setRefreshing(true);
     fetchCustomers();
-  };
+  }, [fetchCustomers]);
+
+  const handlePressCustomer = useCallback((item: Customer) => {
+    navigation.navigate('CustomerDetail', { customer: item });
+  }, [navigation]);
+
+  const renderCustomerItem = useCallback(({ item }: { item: Customer }) => (
+    <CustomerItem customer={item} onPress={handlePressCustomer} />
+  ), [handlePressCustomer]);
+
+  const keyExtractor = useCallback((item: Customer, index: number) => item?.username || `cust-${index}`, []);
 
   return (
     <CyberGlowBackground>
@@ -170,13 +220,13 @@ export default function CustomerListScreen({ navigation, route }: any) {
       ) : (
         <FlatList
           data={filteredCustomers}
-          keyExtractor={(item) => item.username}
-          renderItem={({ item }) => (
-            <CustomerItem 
-              customer={item} 
-              onPress={() => navigation.navigate('CustomerDetail', { customer: item })} 
-            />
-          )}
+          keyExtractor={keyExtractor}
+          renderItem={renderCustomerItem}
+          initialNumToRender={10}
+          maxToRenderPerBatch={10}
+          windowSize={5}
+          updateCellsBatchingPeriod={50}
+          removeClippedSubviews={Platform.OS === 'android'}
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
           refreshControl={

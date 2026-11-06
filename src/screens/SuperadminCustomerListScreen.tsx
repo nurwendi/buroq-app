@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { 
   StyleSheet, 
   View, 
@@ -7,7 +7,9 @@ import {
   TextInput, 
   ActivityIndicator, 
   RefreshControl, 
-  StatusBar 
+  StatusBar,
+  Platform,
+  InteractionManager
 } from 'react-native';
 import { Search, Users } from 'lucide-react-native';
 import { customerService } from '../services/customerService';
@@ -23,66 +25,99 @@ export default function SuperadminCustomerListScreen({ navigation }: any) {
   const { t } = useLanguage();
   const { colors, isDark } = useTheme();
   const [customers, setCustomers] = useState<Customer[]>([]);
-  const [filteredCustomers, setFilteredCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
 
-  const fetchCustomers = async () => {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchQuery);
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+
+  const fetchCustomers = useCallback(async () => {
     try {
-      const [customersData, activeData] = await Promise.all([
-        customerService.getCustomers(true),
-        pppoeService.getActiveConnections()
-      ]);
-      
-      const activeMap = new Map(activeData.map(conn => [conn.name, conn]));
-      
-      const data: Customer[] = (customersData || []).filter(c => c && typeof c === 'object').map(c => {
-        const active = c.username ? activeMap.get(c.username) : null;
+      const activePromise = pppoeService.getActiveConnections().catch(() => []);
+      const customersData = await customerService.getCustomers(true);
+      const validList = (customersData || []).filter((c: any) => c && typeof c === 'object');
+
+      const initialData: Customer[] = validList.map((c: any) => {
+        const pName = typeof c.profile === 'object' ? (c.profile?.name || '-') : (c.profile || '-');
         return {
           ...c,
-          isOnline: !!active,
-          ipAddress: active?.address || active?.['remote-address'] || null,
-          uptime: active?.uptime || null,
-          profileName: c.profile?.name || '-'
+          isOnline: false,
+          isIsolir: !!(c.is_isolir || c.isIsolir),
+          profile: pName,
+          profileName: pName,
+          customer_id: c.customerId || c.customer_id || null,
+          nominal: c.profile?.price || c.nominal || null,
+          _searchStr: `${c.name || ''} ${c.username || ''} ${c.customerId || ''} ${c.phone || ''} ${c.owner?.fullName || ''} ${c.owner?.username || ''}`.toLowerCase()
         };
       });
 
-      setCustomers(data);
-      setFilteredCustomers(data);
+      setCustomers(initialData);
+      setLoading(false);
+
+      const activeData = await activePromise;
+      const activeMap = new Map(
+        (activeData || []).map((conn: any) => [String(conn.name || '').toLowerCase(), conn])
+      );
+
+      const enrichedData: Customer[] = initialData.map((c: any) => {
+        const active = c.username ? activeMap.get(String(c.username).toLowerCase()) : null;
+        const ipAddr = active?.address || active?.['remote-address'] || null;
+        return {
+          ...c,
+          isOnline: !!active,
+          ip: ipAddr,
+          ipAddress: ipAddr,
+          uptime: active?.uptime || null,
+        };
+      });
+
+      setCustomers(enrichedData);
     } catch (e) {
       console.error('Failed to fetch customers', e);
     } finally {
       setLoading(false);
     }
-  };
-
-  useEffect(() => {
-    fetchCustomers();
   }, []);
 
   useEffect(() => {
-    if (searchQuery.trim() === '') {
-      setFilteredCustomers(customers);
-    } else {
-      const query = searchQuery.toLowerCase();
-      const filtered = customers.filter(c => 
-        (c.name && c.name.toLowerCase().includes(query)) || 
-        (c.username && c.username.toLowerCase().includes(query)) ||
-        (c.customerId && c.customerId.toLowerCase().includes(query)) ||
-        (c.phone && c.phone.includes(query)) ||
-        (c.owner?.fullName && c.owner.fullName.toLowerCase().includes(query)) ||
-        (c.owner?.username && c.owner.username.toLowerCase().includes(query))
-      );
-      setFilteredCustomers(filtered);
-    }
-  }, [searchQuery, customers]);
+    const task = InteractionManager.runAfterInteractions(() => {
+      fetchCustomers();
+    });
+    return () => task.cancel();
+  }, [fetchCustomers]);
 
-  const onRefresh = async () => {
+  const filteredCustomers = useMemo(() => {
+    const q = debouncedSearch.trim().toLowerCase();
+    if (q === '') return customers;
+    return customers.filter((c: any) =>
+      c._searchStr ? c._searchStr.includes(q) : (
+        (c.name && c.name.toLowerCase().includes(q)) ||
+        (c.username && c.username.toLowerCase().includes(q))
+      )
+    );
+  }, [debouncedSearch, customers]);
+
+  const onRefresh = useCallback(async () => {
     setRefreshing(true);
     await fetchCustomers();
     setRefreshing(false);
-  };
+  }, [fetchCustomers]);
+
+  const handlePressCustomer = useCallback((item: Customer) => {
+    navigation.navigate('CustomerDetail', { customer: item });
+  }, [navigation]);
+
+  const renderCustomerItem = useCallback(({ item }: { item: Customer }) => (
+    <CustomerItem customer={item} onPress={handlePressCustomer} />
+  ), [handlePressCustomer]);
+
+  const keyExtractor = useCallback((item: Customer, index: number) => item?.username || `super-customer-${index}`, []);
 
   return (
     <CyberGlowBackground>
@@ -113,13 +148,13 @@ export default function SuperadminCustomerListScreen({ navigation }: any) {
       ) : (
         <FlatList
           data={filteredCustomers}
-          keyExtractor={(item, index) => item?.username || `super-customer-${index}`}
-          renderItem={({ item }) => (
-            <CustomerItem 
-              customer={item} 
-              onPress={() => navigation.navigate('CustomerDetail', { customer: item })} 
-            />
-          )}
+          keyExtractor={keyExtractor}
+          renderItem={renderCustomerItem}
+          initialNumToRender={10}
+          maxToRenderPerBatch={10}
+          windowSize={5}
+          updateCellsBatchingPeriod={50}
+          removeClippedSubviews={Platform.OS === 'android'}
           ListEmptyComponent={
             <View style={styles.emptyWrapper}>
               <Users size={56} color={isDark ? '#64748b' : colors.textSecondary} />

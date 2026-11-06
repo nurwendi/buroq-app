@@ -77,13 +77,23 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
   const fetchCustomerStats = async () => {
     try {
-      const response = await apiClient.get(`/api/customer/stats?customerId=${customer.customerId || customer.username}`);
+      const response = await apiClient.get(`/api/customer/stats?customerId=${encodeURIComponent(customer.customerId || customer.username)}`);
       setStats(response.data);
+      if (response.data?.device) {
+        setAcsDevice(response.data.device);
+        setWifiForm({
+          ssid: response.data.device.ssid || '',
+          password: ''
+        });
+        setLoadingAcs(false);
+        return response.data.device;
+      }
     } catch (e) {
       console.error('Failed to fetch detail stats', e);
     } finally {
       setLoading(false);
     }
+    return null;
   };
 
   const fetchAcsDevice = async () => {
@@ -92,7 +102,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
       const username = customer.username || customer.customerId;
       if (!username) return;
       
-      const response = await apiClient.get(`/api/genieacs/devices?search=${username}`);
+      const response = await apiClient.get(`/api/genieacs/devices?search=${encodeURIComponent(username)}`);
       if (response.data && response.data.length > 0) {
         // Find the device matching this user
         const device = response.data.find((d: any) => 
@@ -114,8 +124,12 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
   };
 
   useEffect(() => {
-    fetchCustomerStats();
-    fetchAcsDevice();
+    (async () => {
+      const dev = await fetchCustomerStats();
+      if (!dev) {
+        await fetchAcsDevice();
+      }
+    })();
   }, []);
 
   const handleCall = () => {
@@ -297,9 +311,9 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         refreshControl={
           <RefreshControl
             refreshing={loading || loadingAcs}
-            onRefresh={() => {
-              fetchCustomerStats();
-              fetchAcsDevice();
+            onRefresh={async () => {
+              const dev = await fetchCustomerStats();
+              if (!dev) await fetchAcsDevice();
             }}
             colors={['#2563eb']}
           />

@@ -80,17 +80,16 @@ export default function AdminDashboardView() {
   const fetchStats = async () => {
     try {
       setLoadingStats(true);
-      const [adminRes, dashRes, billRes, reportRes] = await Promise.allSettled([
+      const [adminRes, dashRes, billRes] = await Promise.allSettled([
         apiClient.get('/api/admin/stats'),
         apiClient.get('/api/dashboard/stats'),
         apiClient.get('/api/billing/stats'),
-        apiClient.get('/api/reports/financial'),
       ]);
 
       const adminData  = adminRes.status  === 'fulfilled' ? adminRes.value.data  : {};
       const dashData   = dashRes.status   === 'fulfilled' ? dashRes.value.data   : {};
       const billingData = billRes.status  === 'fulfilled' ? billRes.value.data  : {};
-      const reportData = reportRes.status === 'fulfilled' ? reportRes.value.data : {};
+      const reportData: any = {};
 
       const totalCustomers = adminData.totalCustomers ?? dashData.totalCustomers ?? 0;
       const pppoeActive  = adminData.pppoeActive  ?? dashData.pppoeActive  ?? 0;

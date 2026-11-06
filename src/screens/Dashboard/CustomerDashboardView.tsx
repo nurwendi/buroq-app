@@ -82,6 +82,8 @@ export default function CustomerDashboardView() {
       if (response.data?.device) {
         setDevice((prev: any) => prev || response.data.device);
         setSsid((prev) => prev || response.data.device.ssid || '');
+      } else {
+        fetchDevice();
       }
     } catch (e: any) {
       console.error('Failed to fetch customer stats', e);
@@ -124,12 +126,11 @@ export default function CustomerDashboardView() {
   useEffect(() => {
     fetchStats();
     fetchLatestNotifications();
-    fetchDevice();
   }, []);
 
   const onRefresh = async () => {
     setRefreshing(true);
-    await Promise.all([fetchStats(), fetchLatestNotifications(), fetchDevice()]);
+    await Promise.all([fetchStats(), fetchLatestNotifications()]);
     setRefreshing(false);
   };
 

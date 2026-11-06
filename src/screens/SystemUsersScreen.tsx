@@ -330,6 +330,10 @@ export default function SystemUsersScreen() {
           data={filteredUsers}
           renderItem={renderItem}
           keyExtractor={(item) => item.id.toString()}
+          initialNumToRender={12}
+          maxToRenderPerBatch={15}
+          windowSize={5}
+          removeClippedSubviews={Platform.OS === 'android'}
           contentContainerStyle={styles.listContent}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
           ListEmptyComponent={

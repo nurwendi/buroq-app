@@ -9,10 +9,10 @@ import AnimatedPressable from './AnimatedPressable';
 
 interface CustomerItemProps {
   customer: any;
-  onPress: () => void;
+  onPress: (customer: any) => void;
 }
 
-export default function CustomerItem({ customer, onPress }: CustomerItemProps) {
+function CustomerItemComponent({ customer, onPress }: CustomerItemProps) {
   const { t } = useLanguage();
   const { colors, isDark } = useTheme();
   const isOnline = !!customer.isOnline; 
@@ -32,7 +32,7 @@ export default function CustomerItem({ customer, onPress }: CustomerItemProps) {
         },
         customer.isIsolir && styles.isolirContainer
       ]} 
-      onPress={onPress} 
+      onPress={() => onPress(customer)} 
     >
       <View style={styles.topRow}>
         <View style={styles.left}>
@@ -121,6 +121,28 @@ export default function CustomerItem({ customer, onPress }: CustomerItemProps) {
     </AnimatedPressable>
   );
 }
+
+const CustomerItem = React.memo(CustomerItemComponent, (prev, next) => {
+  const a = prev.customer;
+  const b = next.customer;
+  return (
+    a?.username === b?.username &&
+    a?.name === b?.name &&
+    a?.isOnline === b?.isOnline &&
+    a?.isIsolir === b?.isIsolir &&
+    a?.uptime === b?.uptime &&
+    a?.ipAddress === b?.ipAddress &&
+    a?.ip === b?.ip &&
+    a?.profile === b?.profile &&
+    a?.profileName === b?.profileName &&
+    a?.avatar === b?.avatar &&
+    a?.download_bytes === b?.download_bytes &&
+    a?.upload_bytes === b?.upload_bytes &&
+    a?.nominal === b?.nominal
+  );
+});
+
+export default CustomerItem;
 
 const styles = StyleSheet.create({
   container: {
