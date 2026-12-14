@@ -10,6 +10,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
+import { palette, alpha } from '../theme/palette';
 export default function RouterManagementScreen({ navigation }: any) {
   const { isDark, colors } = useTheme();
   const { t } = useLanguage();
@@ -46,15 +47,15 @@ export default function RouterManagementScreen({ navigation }: any) {
 
   const renderItem = ({ item }: { item: any }) => {
     const isOnline = Boolean(item.online || item.connected || item.status === 'online');
-    const accent = isOnline ? '#10b981' : '#ef4444';
+    const accent = isOnline ? palette.success500 : palette.danger500;
 
     return (
       <View
         style={[
           styles.card,
           {
-            backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff',
-            borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0',
+            backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff',
+            borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200,
           },
         ]}
       >
@@ -64,7 +65,7 @@ export default function RouterManagementScreen({ navigation }: any) {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[styles.name, { color: colors.text }]}>{item.name || t('routers.mikrotikRouter')}</Text>
-            <Text style={[styles.host, { color: isDark ? '#94a3b8' : '#64748b' }]}>
+            <Text style={[styles.host, { color: isDark ? palette.brand400 : palette.brand600 }]}>
               {item.host || item.ip || '-'}{item.port ? `:${item.port}` : ''}
             </Text>
           </View>
@@ -77,16 +78,16 @@ export default function RouterManagementScreen({ navigation }: any) {
         </View>
 
         {isOnline && (
-          <View style={[styles.metaRow, { borderTopColor: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9' }]}>
+          <View style={[styles.metaRow, { borderTopColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 }]}>
             <View style={styles.metaItem}>
-              <Cpu size={14} color="#3b82f6" />
-              <Text style={[styles.metaText, { color: isDark ? '#cbd5e1' : '#475569' }]}>
+              <Cpu size={14} color={palette.brand500} />
+              <Text style={[styles.metaText, { color: isDark ? palette.neutral300 : palette.brand700 }]}>
                 CPU: {item.cpuLoad ?? item.cpu ?? '-'}%
               </Text>
             </View>
             <View style={styles.metaItem}>
-              <Clock size={14} color="#8b5cf6" />
-              <Text style={[styles.metaText, { color: isDark ? '#cbd5e1' : '#475569' }]}>
+              <Clock size={14} color={palette.brand500} />
+              <Text style={[styles.metaText, { color: isDark ? palette.neutral300 : palette.brand700 }]}>
                 {item.uptime || '-'}
               </Text>
             </View>
@@ -99,19 +100,19 @@ export default function RouterManagementScreen({ navigation }: any) {
   return (
     <CyberGlowBackground style={styles.container}>
       <SafeAreaView style={{ flex: 1 }} edges={['top']}>
-        <View style={[styles.header, { borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : '#e2e8f0' }]}>
+        <View style={[styles.header, { borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral200 }]}>
           <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
-            <ArrowLeft size={22} color={isDark ? '#ffffff' : '#0f172a'} />
+            <ArrowLeft size={22} color={isDark ? '#ffffff' : palette.neutral900} />
           </TouchableOpacity>
           <Text style={[styles.headerTitle, { color: colors.text }]}>{t('routers.managementTitle')}</Text>
           <TouchableOpacity onPress={fetchRouters} style={styles.refreshBtn}>
-            <RefreshCw size={18} color="#3b82f6" />
+            <RefreshCw size={18} color={palette.brand500} />
           </TouchableOpacity>
         </View>
 
         {loading ? (
           <View style={styles.center}>
-            <ActivityIndicator size="large" color="#3b82f6" />
+            <ActivityIndicator size="large" color={palette.brand500} />
           </View>
         ) : (
           <FlatList
@@ -124,7 +125,7 @@ export default function RouterManagementScreen({ navigation }: any) {
             }
             ListEmptyComponent={
               <View style={styles.center}>
-                <Text style={{ color: isDark ? '#94a3b8' : '#64748b', marginTop: 40 }}>
+                <Text style={{ color: isDark ? palette.brand400 : palette.brand600, marginTop: 40 }}>
                   {t('routers.empty')}
                 </Text>
               </View>
@@ -147,7 +148,7 @@ const styles = StyleSheet.create({
   },
   backBtn: { padding: 4, marginRight: 10 },
   headerTitle: { flex: 1, fontSize: 18, fontWeight: '800' },
-  refreshBtn: { padding: 8, borderRadius: 10, backgroundColor: 'rgba(59,130,246,0.12)' },
+  refreshBtn: { padding: 8, borderRadius: 10, backgroundColor: alpha(palette.brand500, 0.12) },
   list: { padding: 14, gap: 12 },
   card: { borderRadius: 16, padding: 14, borderWidth: 1 },
   cardTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
@@ -155,7 +156,7 @@ const styles = StyleSheet.create({
   name: { fontSize: 15, fontWeight: '700' },
   host: { fontSize: 12, marginTop: 2 },
   badge: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 10 },
-  badgeText: { fontSize: 11, fontWeight: '700' },
+  badgeText: { fontSize: 12, fontWeight: '700' },
   metaRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 12, paddingTop: 10, borderTopWidth: 1 },
   metaItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   metaText: { fontSize: 12, fontWeight: '600' },

@@ -45,6 +45,7 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import { useTheme } from '../context/ThemeContext';
 import { COLORS } from '../constants/theme';
 
+import { palette, alpha } from '../theme/palette';
 const InputField = ({ label, icon: Icon, value, onChangeText, placeholder, secureTextEntry = false, keyboardType = 'default', rightIcon: RightIcon, onRightIconPress, editable = true, multiline = false }: any) => {
   const { isDark, colors } = useTheme();
   return (
@@ -66,7 +67,7 @@ const InputField = ({ label, icon: Icon, value, onChangeText, placeholder, secur
           placeholder={placeholder}
           secureTextEntry={secureTextEntry}
           keyboardType={keyboardType}
-          placeholderTextColor={isDark ? '#64748b' : COLORS.slate[400]}
+          placeholderTextColor={isDark ? palette.brand600 : COLORS.slate[400]}
           editable={editable}
           multiline={multiline}
         />
@@ -87,10 +88,10 @@ const SectionHeader = ({ title, icon: Icon }: any) => {
   const { isDark, colors } = useTheme();
   return (
     <View style={styles.sectionHeader}>
-      <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : '#e2e8f0' }]}>
+      <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200 }]}>
         <Icon size={18} color={colors.primary} />
       </View>
-      <Text style={[styles.sectionTitle, { color: isDark ? '#e879f9' : COLORS.primaryDark }]}>{title}</Text>
+      <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{title}</Text>
     </View>
   );
 };
@@ -416,7 +417,7 @@ export default function CustomerFormScreen() {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          <View style={[styles.formCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.78)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : COLORS.slate[100] }]}>
+          <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : COLORS.slate[100] }]}>
             
             <SectionHeader title={t('users.pppoeCredentials')} icon={Key} />
             
@@ -449,7 +450,7 @@ export default function CustomerFormScreen() {
                 <Text style={[
                   styles.input, 
                   { color: colors.text },
-                  !formData.profile && { color: isDark ? '#64748b' : COLORS.slate[400] }
+                  !formData.profile && { color: isDark ? palette.brand600 : COLORS.slate[400] }
                 ]}>
                   {formData.profile || t('users.profilePlaceholder')}
                 </Text>
@@ -647,7 +648,7 @@ export default function CustomerFormScreen() {
         onRequestClose={() => setShowProfilePicker(false)}
       >
         <View style={styles.modalOverlay}>
-          <View style={[styles.modalContainer, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.4)' : '#e2e8f0', borderWidth: 1 }]}>
+          <View style={[styles.modalContainer, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : palette.neutral200, borderWidth: 1 }]}>
             <View style={styles.modalHeader}>
               <Text style={[styles.modalTitle, { color: colors.text }]}>{t('users.selectProfile')}</Text>
               <TouchableOpacity onPress={() => setShowProfilePicker(false)} style={styles.closeButton}>
@@ -655,7 +656,7 @@ export default function CustomerFormScreen() {
               </TouchableOpacity>
             </View>
 
-            <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0' }]}>
+            <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200 }]}>
               <Search size={18} color={COLORS.slate[400]} style={{ marginRight: 8 }} />
               <TextInput
                 style={[styles.searchInput, { color: colors.text }]}
@@ -674,8 +675,8 @@ export default function CustomerFormScreen() {
                 <TouchableOpacity 
                   style={[
       styles.pickerItem,
-      { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' },
-      formData.profile === item.name && (isDark ? { backgroundColor: 'rgba(217, 70, 239, 0.18)' } : styles.pickerItemActive)
+      { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100 },
+      formData.profile === item.name && (isDark ? { backgroundColor: alpha(palette.brand500, 0.18) } : styles.pickerItemActive)
     ]}
                   onPress={() => {
                     setFormData({ ...formData, profile: item.name });
@@ -691,7 +692,7 @@ export default function CustomerFormScreen() {
                       <Text style={[
       styles.pickerItemText,
       { color: colors.text },
-      formData.profile === item.name && (isDark ? { color: '#f0abfc', fontWeight: '800' } : styles.pickerItemTextActive)
+      formData.profile === item.name && (isDark ? { color: palette.brand300, fontWeight: '800' } : styles.pickerItemTextActive)
     ]}>
                         {item.name}
                       </Text>
@@ -775,7 +776,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '800',
     color: COLORS.primaryDark,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
@@ -897,12 +898,12 @@ const styles = StyleSheet.create({
   saveButtonText: {
     color: COLORS.white,
     fontSize: 17,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 0.5,
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(15, 23, 42, 0.6)',
+    backgroundColor: alpha(palette.neutral900, 0.6),
     justifyContent: 'flex-end',
   },
   modalContainer: {
@@ -920,7 +921,7 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     color: COLORS.slate[900],
     letterSpacing: -0.5,
   },
@@ -979,7 +980,7 @@ const styles = StyleSheet.create({
   },
   pickerItemTextActive: {
     color: COLORS.primary,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   pickerItemSubtext: {
     fontSize: 12,

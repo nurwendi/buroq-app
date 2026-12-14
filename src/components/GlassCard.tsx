@@ -1,8 +1,8 @@
 import React from 'react';
-import { StyleSheet, View, StyleProp, ViewStyle, Platform } from 'react-native';
-import { BlurView } from 'expo-blur';
+import { View, StyleProp, ViewStyle, Platform } from 'react-native';
 import AnimatedPressable from './AnimatedPressable';
 import { useTheme } from '../context/ThemeContext';
+import { BORDER_RADIUS } from '../constants/theme';
 
 interface GlassCardProps {
   children: React.ReactNode;
@@ -13,6 +13,10 @@ interface GlassCardProps {
   padding?: number;
 }
 
+/**
+ * Kartu standar aplikasi (nama dipertahankan agar kompatibel).
+ * Latar solid + border tipis + bayangan lembut. borderGlowColor dipakai sebagai warna border aksen.
+ */
 export default function GlassCard({
   children,
   style,
@@ -24,21 +28,21 @@ export default function GlassCard({
   const { isDark, colors } = useTheme();
 
   const containerStyle: ViewStyle = {
-    borderRadius: 24,
+    borderRadius: BORDER_RADIUS.lg,
     borderWidth: 1,
-    borderColor: borderGlowColor || (isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border),
-    backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : colors.card,
+    borderColor: borderGlowColor || colors.border,
+    backgroundColor: colors.card,
     overflow: 'hidden',
     padding,
     ...Platform.select({
       ios: {
-        shadowColor: isDark ? '#7c3aed' : '#000',
-        shadowOffset: { width: 0, height: 6 },
-        shadowOpacity: isDark ? 0.2 : 0.06,
-        shadowRadius: 14,
+        shadowColor: '#0f172a',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: isDark ? 0 : 0.06,
+        shadowRadius: 8,
       },
       android: {
-        elevation: 4,
+        elevation: isDark ? 0 : 2,
       },
     }),
   };

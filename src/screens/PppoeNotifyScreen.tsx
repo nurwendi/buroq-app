@@ -15,6 +15,7 @@ import GradientHeader from '../components/GradientHeader';
 import { CustomerListSkeleton } from '../components/SkeletonLoader';
 import AnimatedPressable from '../components/AnimatedPressable';
 
+import { palette, alpha } from '../theme/palette';
 function extractUsernameFromNotify(item: any): string | null {
   const title = String(item?.title || '');
   const body = String(item?.body || '');
@@ -151,7 +152,7 @@ export default function PppoeNotifyScreen() {
   const renderItem = ({ item, index }: { item: any; index: number }) => {
     const isBatch = /bersamaan|⚠️/i.test(item.title || '');
     const isDown = !isBatch && /disconnect|terputus|❌|🔴/i.test(item.title || '');
-    const accent = isBatch ? '#f59e0b' : isDown ? '#ef4444' : '#10b981';
+    const accent = isBatch ? palette.warning500 : isDown ? palette.danger500 : palette.success500;
     const isHighlighted = activeHighlightId && String(item.id) === String(activeHighlightId);
     const extractedUser = !isBatch ? extractUsernameFromNotify(item) : null;
 
@@ -167,11 +168,11 @@ export default function PppoeNotifyScreen() {
           styles.card,
           {
             backgroundColor: isHighlighted
-              ? (isDark ? 'rgba(59, 130, 246, 0.18)' : '#eff6ff')
-              : (isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff'),
+              ? (isDark ? alpha(palette.brand500, 0.18) : palette.neutral100)
+              : (isDark ? alpha(palette.neutral900, 0.72) : '#ffffff'),
             borderColor: isHighlighted
-              ? '#3b82f6'
-              : (isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0'),
+              ? palette.brand500
+              : (isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200),
             borderWidth: isHighlighted ? 1.5 : 1,
             borderLeftWidth: 4,
             borderLeftColor: accent,
@@ -191,17 +192,17 @@ export default function PppoeNotifyScreen() {
               {isBatch ? t('monitor.batchSummary') : isDown ? t('monitor.disconnected') : t('monitor.connected')}
             </Text>
           </View>
-          <Text style={[styles.timeText, { color: isDark ? '#94a3b8' : '#64748b' }]}>
+          <Text style={[styles.timeText, { color: isDark ? palette.brand400 : palette.brand600 }]}>
             {new Date(item.ts).toLocaleTimeString(language === 'en' ? 'en-US' : 'id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
           </Text>
         </View>
         <Text style={[styles.title, { color: colors.text }]}>{item.title}</Text>
         {!!item.body && (
-          <Text style={[styles.body, { color: isDark ? '#cbd5e1' : '#475569' }]}>{item.body}</Text>
+          <Text style={[styles.body, { color: isDark ? palette.neutral300 : palette.brand700 }]}>{item.body}</Text>
         )}
         {!!extractedUser && (
-          <View style={[styles.userLinkRow, { borderTopColor: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9' }]}>
-            <Text style={{ fontSize: 11, fontWeight: '700', color: colors.primary }}>
+          <View style={[styles.userLinkRow, { borderTopColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 }]}>
+            <Text style={{ fontSize: 12, fontWeight: '700', color: colors.primary }}>
               {t('monitor.viewCustomerDetail')} ({extractedUser})
             </Text>
             <ChevronRight size={14} color={colors.primary} />
@@ -226,7 +227,7 @@ export default function PppoeNotifyScreen() {
             style={styles.refreshBtn}
           >
             <Animated.View style={{ transform: [{ rotate: spinInterpolate }] }}>
-              <RefreshCw size={18} color="#3b82f6" />
+              <RefreshCw size={18} color={palette.brand500} />
             </Animated.View>
           </AnimatedPressable>
         }
@@ -237,31 +238,31 @@ export default function PppoeNotifyScreen() {
             style={[
               styles.searchBar,
               {
-                backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff',
-                borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0',
+                backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff',
+                borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200,
               },
             ]}
           >
-            <Search size={16} color="#94a3b8" />
+            <Search size={16} color={palette.brand400} />
             <TextInput
               value={search}
               onChangeText={setSearch}
               placeholder={t('monitor.searchPlaceholder')}
-              placeholderTextColor="#94a3b8"
+              placeholderTextColor={palette.brand400}
               style={[styles.searchInput, { color: colors.text }]}
             />
             {search.length > 0 && (
               <AnimatedPressable onPress={() => setSearch('')} style={{ padding: 4 }}>
-                <X size={15} color="#94a3b8" />
+                <X size={15} color={palette.brand400} />
               </AnimatedPressable>
             )}
           </View>
 
           <View style={styles.filterRow}>
             {[
-              { key: 'all', label: t('monitor.all'), color: '#3b82f6' },
-              { key: 'up', label: t('monitor.connected'), color: '#10b981' },
-              { key: 'down', label: t('monitor.disconnected'), color: '#ef4444' },
+              { key: 'all', label: t('monitor.all'), color: palette.brand500 },
+              { key: 'up', label: t('monitor.connected'), color: palette.success500 },
+              { key: 'down', label: t('monitor.disconnected'), color: palette.danger500 },
             ].map((f) => {
               const active = filter === f.key;
               return (
@@ -272,7 +273,7 @@ export default function PppoeNotifyScreen() {
                     styles.chip,
                     {
                       backgroundColor: active ? f.color : (isDark ? 'rgba(255,255,255,0.08)' : '#ffffff'),
-                      borderColor: active ? f.color : (isDark ? 'rgba(255,255,255,0.12)' : '#cbd5e1'),
+                      borderColor: active ? f.color : (isDark ? 'rgba(255,255,255,0.12)' : palette.neutral300),
                     },
                   ]}
                 >
@@ -298,7 +299,7 @@ export default function PppoeNotifyScreen() {
             }
             ListEmptyComponent={
               <View style={styles.center}>
-                <Text style={{ color: isDark ? '#94a3b8' : '#64748b', marginTop: 40 }}>
+                <Text style={{ color: isDark ? palette.brand400 : palette.brand600, marginTop: 40 }}>
                   {t('monitor.empty')}
                 </Text>
               </View>
@@ -327,7 +328,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   headerTitle: { fontSize: 18, fontWeight: '800' },
-  refreshBtn: { padding: 8, borderRadius: 10, backgroundColor: 'rgba(59,130,246,0.12)' },
+  refreshBtn: { padding: 8, borderRadius: 10, backgroundColor: alpha(palette.brand500, 0.12) },
   controls: { padding: 12, gap: 10 },
   searchBar: {
     flexDirection: 'row',
@@ -345,8 +346,8 @@ const styles = StyleSheet.create({
   card: { borderRadius: 14, padding: 14, borderWidth: 1 },
   cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 },
   badge: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
-  badgeText: { fontSize: 11, fontWeight: '700' },
-  timeText: { fontSize: 11, fontWeight: '600' },
+  badgeText: { fontSize: 12, fontWeight: '700' },
+  timeText: { fontSize: 12, fontWeight: '600' },
   title: { fontSize: 14, fontWeight: '700', marginBottom: 4 },
   body: { fontSize: 12, lineHeight: 18 },
   userLinkRow: {

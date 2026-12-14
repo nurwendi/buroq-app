@@ -42,6 +42,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useAlert } from '../context/AlertContext';
 import { useTheme } from '../context/ThemeContext';
 
+import { palette, alpha } from '../theme/palette';
 interface PrinterSettingsModalProps {
   visible: boolean;
   onClose: () => void;
@@ -209,21 +210,21 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
           {/* Header */}
           <View style={styles.header}>
             <View style={styles.headerTitleRow}>
-              <View style={[styles.iconCircle, { backgroundColor: isDark ? 'rgba(37, 99, 235, 0.2)' : '#eff6ff' }]}>
-                <Bluetooth size={18} color={isDark ? '#60a5fa' : '#2563eb'} />
+              <View style={[styles.iconCircle, { backgroundColor: isDark ? alpha(palette.brand600, 0.2) : palette.neutral100 }]}>
+                <Bluetooth size={18} color={isDark ? palette.brand400 : palette.brand600} />
               </View>
               <View>
                 <Text style={[styles.headerTitle, { color: colors.text }]}>Printer Thermal POS</Text>
                 <Text style={[styles.headerSub, { color: colors.textSecondary }]}>Kompatibel 58mm & 80mm ESC/POS</Text>
               </View>
             </View>
-            <TouchableOpacity onPress={onClose} style={[styles.closeBtn, { backgroundColor: isDark ? colors.surface : '#f1f5f9' }]}>
+            <TouchableOpacity onPress={onClose} style={[styles.closeBtn, { backgroundColor: isDark ? colors.surface : palette.neutral100 }]}>
               <X size={20} color={colors.textSecondary} />
             </TouchableOpacity>
           </View>
 
           {/* Tab Navigation */}
-          <View style={[styles.tabBar, { backgroundColor: isDark ? colors.surface : '#f1f5f9' }]}>
+          <View style={[styles.tabBar, { backgroundColor: isDark ? colors.surface : palette.neutral100 }]}>
             <TouchableOpacity 
               style={[styles.tabItem, activeTab === 'scan' && [styles.tabItemActive, { backgroundColor: colors.card }]]}
               onPress={() => setActiveTab('scan')}
@@ -252,7 +253,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
 
           {/* Active Status Card */}
           {config?.mac && (
-            <View style={[styles.statusCard, { backgroundColor: isDark ? colors.surface : '#f8fafc', borderColor: colors.border }]}>
+            <View style={[styles.statusCard, { backgroundColor: isDark ? colors.surface : palette.neutral50, borderColor: colors.border }]}>
               <View style={styles.statusInfo}>
                 <Text style={[styles.statusLabel, { color: colors.primary }]}>PRINTER AKTIF</Text>
                 <Text style={[styles.statusName, { color: colors.text }]} numberOfLines={1}>{config.deviceName || 'Thermal Printer'}</Text>
@@ -260,9 +261,9 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
                   {config.mac} • {currentProfile?.name || 'Generic 58mm'} • Roll {config.paperWidth}
                 </Text>
               </View>
-              <View style={[styles.statusBadge, isDark && { backgroundColor: 'rgba(16, 185, 129, 0.18)', borderColor: 'rgba(16, 185, 129, 0.35)' }]}>
-                <Check size={12} color="#10b981" />
-                <Text style={[styles.statusBadgeText, isDark && { color: '#34d399' }]}>Terpasang</Text>
+              <View style={[styles.statusBadge, isDark && { backgroundColor: alpha(palette.success500, 0.18), borderColor: alpha(palette.success500, 0.35) }]}>
+                <Check size={12} color={palette.success500} />
+                <Text style={[styles.statusBadgeText, isDark && { color: palette.success400 }]}>Terpasang</Text>
               </View>
             </View>
           )}
@@ -274,12 +275,12 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
                 <View style={styles.sectionHeader}>
                   <Text style={[styles.sectionTitle, { color: colors.text }]}>Perangkat Bluetooth Terpasang (Paired)</Text>
                   <TouchableOpacity 
-                    style={[styles.refreshBtn, { backgroundColor: isDark ? 'rgba(37, 99, 235, 0.18)' : '#eff6ff' }]}
+                    style={[styles.refreshBtn, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral100 }]}
                     onPress={scanDevices} 
                     disabled={loading}
                   >
-                    <RefreshCw size={14} color={loading ? "#cbd5e1" : (isDark ? "#60a5fa" : "#2563eb")} />
-                    <Text style={[styles.refreshBtnText, isDark && { color: '#60a5fa' }]}>{loading ? 'Memindai...' : 'Pindai Ulang'}</Text>
+                    <RefreshCw size={14} color={loading ? palette.neutral300 : (isDark ? palette.brand400 : palette.brand600)} />
+                    <Text style={[styles.refreshBtnText, isDark && { color: palette.brand400 }]}>{loading ? 'Memindai...' : 'Pindai Ulang'}</Text>
                   </TouchableOpacity>
                 </View>
 
@@ -300,15 +301,15 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
                         <TouchableOpacity 
                           style={[
                             styles.deviceItem,
-                            { backgroundColor: isDark ? colors.surface : '#f8fafc', borderColor: colors.border },
-                            isSelected && (isDark ? { borderColor: colors.primary, backgroundColor: 'rgba(217, 70, 239, 0.14)' } : styles.deviceItemSelected)
+                            { backgroundColor: isDark ? colors.surface : palette.neutral50, borderColor: colors.border },
+                            isSelected && (isDark ? { borderColor: colors.primary, backgroundColor: alpha(palette.brand500, 0.14) } : styles.deviceItemSelected)
                           ]}
                           onPress={() => handleSelectDevice(item)}
                         >
                           <View style={[
                             styles.deviceIcon,
-                            { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9' },
-                            isSelected && (isDark ? { backgroundColor: 'rgba(217, 70, 239, 0.22)' } : styles.deviceIconSelected)
+                            { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 },
+                            isSelected && (isDark ? { backgroundColor: alpha(palette.brand500, 0.22) } : styles.deviceIconSelected)
                           ]}>
                             <PrinterIcon size={20} color={isSelected ? colors.primary : colors.textSecondary} />
                           </View>
@@ -351,7 +352,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
               <View style={{ flex: 1 }}>
                 <View style={styles.filterRow}>
                   <TouchableOpacity 
-                    style={[styles.filterChip, { backgroundColor: isDark ? colors.surface : '#f1f5f9' }, searchFilter === 'ALL' && [styles.filterChipActive, { backgroundColor: colors.primary }]]}
+                    style={[styles.filterChip, { backgroundColor: isDark ? colors.surface : palette.neutral100 }, searchFilter === 'ALL' && [styles.filterChipActive, { backgroundColor: colors.primary }]]}
                     onPress={() => setSearchFilter('ALL')}
                   >
                     <Text style={[styles.filterChipText, { color: colors.textSecondary }, searchFilter === 'ALL' && styles.filterChipTextActive]}>
@@ -359,7 +360,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
                     </Text>
                   </TouchableOpacity>
                   <TouchableOpacity 
-                    style={[styles.filterChip, { backgroundColor: isDark ? colors.surface : '#f1f5f9' }, searchFilter === '58mm' && [styles.filterChipActive, { backgroundColor: colors.primary }]]}
+                    style={[styles.filterChip, { backgroundColor: isDark ? colors.surface : palette.neutral100 }, searchFilter === '58mm' && [styles.filterChipActive, { backgroundColor: colors.primary }]]}
                     onPress={() => setSearchFilter('58mm')}
                   >
                     <Text style={[styles.filterChipText, { color: colors.textSecondary }, searchFilter === '58mm' && styles.filterChipTextActive]}>
@@ -367,7 +368,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
                     </Text>
                   </TouchableOpacity>
                   <TouchableOpacity 
-                    style={[styles.filterChip, { backgroundColor: isDark ? colors.surface : '#f1f5f9' }, searchFilter === '80mm' && [styles.filterChipActive, { backgroundColor: colors.primary }]]}
+                    style={[styles.filterChip, { backgroundColor: isDark ? colors.surface : palette.neutral100 }, searchFilter === '80mm' && [styles.filterChipActive, { backgroundColor: colors.primary }]]}
                     onPress={() => setSearchFilter('80mm')}
                   >
                     <Text style={[styles.filterChipText, { color: colors.textSecondary }, searchFilter === '80mm' && styles.filterChipTextActive]}>
@@ -385,8 +386,8 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
                       <TouchableOpacity 
                         style={[
                           styles.profileCard,
-                          { backgroundColor: isDark ? colors.surface : '#f8fafc', borderColor: colors.border },
-                          isSelected && (isDark ? { borderColor: colors.primary, backgroundColor: 'rgba(217, 70, 239, 0.14)' } : styles.profileCardSelected)
+                          { backgroundColor: isDark ? colors.surface : palette.neutral50, borderColor: colors.border },
+                          isSelected && (isDark ? { borderColor: colors.primary, backgroundColor: alpha(palette.brand500, 0.14) } : styles.profileCardSelected)
                         ]}
                         onPress={() => handleSelectProfile(item)}
                       >
@@ -422,7 +423,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
 
             {activeTab === 'advanced' && (
               <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 20 }}>
-                <View style={[styles.settingCard, { backgroundColor: isDark ? colors.surface : '#f8fafc', borderColor: colors.border }]}>
+                <View style={[styles.settingCard, { backgroundColor: isDark ? colors.surface : palette.neutral50, borderColor: colors.border }]}>
                   <View style={styles.settingRow}>
                     <View style={{ flex: 1 }}>
                       <Text style={[styles.settingLabel, { color: colors.text }]}>Cetak Logo Buroq di Atas Struk</Text>
@@ -431,8 +432,8 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
                     <Switch
                       value={config?.enableLogo ?? true}
                       onValueChange={(val) => handleToggleOption('enableLogo', val)}
-                      trackColor={{ false: isDark ? '#334155' : '#e2e8f0', true: '#93c5fd' }}
-                      thumbColor={(config?.enableLogo ?? true) ? '#2563eb' : '#94a3b8'}
+                      trackColor={{ false: isDark ? palette.brand900 : palette.neutral200, true: palette.brand300 }}
+                      thumbColor={(config?.enableLogo ?? true) ? palette.brand600 : palette.brand400}
                     />
                   </View>
 
@@ -446,8 +447,8 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
                     <Switch
                       value={config?.enableBeep ?? true}
                       onValueChange={(val) => handleToggleOption('enableBeep', val)}
-                      trackColor={{ false: isDark ? '#334155' : '#e2e8f0', true: '#93c5fd' }}
-                      thumbColor={(config?.enableBeep ?? true) ? '#2563eb' : '#94a3b8'}
+                      trackColor={{ false: isDark ? palette.brand900 : palette.neutral200, true: palette.brand300 }}
+                      thumbColor={(config?.enableBeep ?? true) ? palette.brand600 : palette.brand400}
                     />
                   </View>
 
@@ -461,15 +462,15 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
                     <Switch
                       value={config?.enableCut ?? false}
                       onValueChange={(val) => handleToggleOption('enableCut', val)}
-                      trackColor={{ false: isDark ? '#334155' : '#e2e8f0', true: '#93c5fd' }}
-                      thumbColor={(config?.enableCut ?? false) ? '#2563eb' : '#94a3b8'}
+                      trackColor={{ false: isDark ? palette.brand900 : palette.neutral200, true: palette.brand300 }}
+                      thumbColor={(config?.enableCut ?? false) ? palette.brand600 : palette.brand400}
                     />
                   </View>
                 </View>
 
-                <View style={[styles.infoBox, { backgroundColor: isDark ? 'rgba(99, 102, 241, 0.16)' : '#eef2ff' }]}>
-                  <Info size={16} color={isDark ? '#818cf8' : '#6366f1'} />
-                  <Text style={[styles.infoText, { color: isDark ? '#c7d2fe' : '#3730a3' }]}>
+                <View style={[styles.infoBox, { backgroundColor: isDark ? alpha(palette.brand600, 0.16) : palette.neutral100 }]}>
+                  <Info size={16} color={isDark ? palette.brand400 : palette.brand600} />
+                  <Text style={[styles.infoText, { color: isDark ? palette.brand200 : palette.brand900 }]}>
                     Aplikasi mendukung protokol standar internasional ESC/POS yang kompatibel dengan printer thermal Bluetooth mini 58mm (Goojprt, EPPOS, VSC, Panda, Kassen, Iware, ZJiang) dan printer kasir meja 80mm (Epson, Star, Xprinter, Bixolon).
                   </Text>
                 </View>
@@ -524,28 +525,28 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 12,
-    backgroundColor: '#eff6ff',
+    backgroundColor: palette.neutral100,
     justifyContent: 'center',
     alignItems: 'center',
   },
   headerTitle: {
     fontSize: 17,
-    fontWeight: 'bold',
-    color: '#0f172a',
+    fontWeight: '700',
+    color: palette.neutral900,
   },
   headerSub: {
     fontSize: 12,
-    color: '#64748b',
+    color: palette.brand600,
     marginTop: 1,
   },
   closeBtn: {
     padding: 6,
     borderRadius: 10,
-    backgroundColor: '#f1f5f9',
+    backgroundColor: palette.neutral100,
   },
   tabBar: {
     flexDirection: 'row',
-    backgroundColor: '#f1f5f9',
+    backgroundColor: palette.neutral100,
     borderRadius: 14,
     padding: 4,
     marginBottom: 12,
@@ -567,19 +568,19 @@ const styles = StyleSheet.create({
   tabText: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#64748b',
+    color: palette.brand600,
   },
   tabTextActive: {
-    color: '#2563eb',
+    color: palette.brand600,
     fontWeight: '700',
   },
   statusCard: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     borderWidth: 1,
-    borderColor: '#e2e8f0',
+    borderColor: palette.neutral200,
     borderRadius: 14,
     padding: 12,
     marginBottom: 12,
@@ -589,37 +590,37 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   statusLabel: {
-    fontSize: 9,
+    fontSize: 12,
     fontWeight: '800',
-    color: '#2563eb',
+    color: palette.brand600,
     letterSpacing: 0.5,
   },
   statusName: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#1e293b',
+    color: palette.neutral800,
     marginTop: 2,
   },
   statusMeta: {
-    fontSize: 11,
-    color: '#64748b',
+    fontSize: 12,
+    color: palette.brand600,
     marginTop: 2,
   },
   statusBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#ecfdf5',
+    backgroundColor: palette.neutral50,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#a7f3d0',
+    borderColor: palette.success200,
   },
   statusBadgeText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '700',
-    color: '#065f46',
+    color: palette.success800,
   },
   body: {
     flex: 1,
@@ -633,7 +634,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#334155',
+    color: palette.brand900,
   },
   refreshBtn: {
     flexDirection: 'row',
@@ -642,11 +643,11 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     paddingHorizontal: 8,
     borderRadius: 8,
-    backgroundColor: '#eff6ff',
+    backgroundColor: palette.neutral100,
   },
   refreshBtnText: {
-    fontSize: 11,
-    color: '#2563eb',
+    fontSize: 12,
+    color: palette.brand600,
     fontWeight: '600',
   },
   centerBox: {
@@ -657,17 +658,17 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 12,
-    color: '#64748b',
+    color: palette.brand600,
     fontSize: 13,
   },
   noDataText: {
-    color: '#1e293b',
+    color: palette.neutral800,
     fontSize: 15,
-    fontWeight: 'bold',
+    fontWeight: '700',
     marginTop: 12,
   },
   hintText: {
-    color: '#64748b',
+    color: palette.brand600,
     fontSize: 12,
     textAlign: 'left',
     marginTop: 8,
@@ -681,38 +682,38 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#e2e8f0',
+    borderColor: palette.neutral200,
   },
   deviceItemSelected: {
-    borderColor: '#2563eb',
-    backgroundColor: '#eff6ff',
+    borderColor: palette.brand600,
+    backgroundColor: palette.neutral100,
   },
   deviceIcon: {
     width: 38,
     height: 38,
     borderRadius: 10,
-    backgroundColor: '#f1f5f9',
+    backgroundColor: palette.neutral100,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
   },
   deviceIconSelected: {
-    backgroundColor: '#dbeafe',
+    backgroundColor: palette.brand100,
   },
   deviceName: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#1e293b',
+    color: palette.neutral800,
   },
   deviceMac: {
-    fontSize: 11,
-    color: '#64748b',
+    fontSize: 12,
+    color: palette.brand600,
     marginTop: 2,
     fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace',
   },
   deviceMatch: {
-    fontSize: 10,
-    color: '#2563eb',
+    fontSize: 12,
+    color: palette.brand600,
     marginTop: 2,
     fontWeight: '500',
   },
@@ -720,15 +721,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#2563eb',
+    backgroundColor: palette.brand600,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 8,
   },
   activeText: {
     color: '#fff',
-    fontSize: 10,
-    fontWeight: 'bold',
+    fontSize: 12,
+    fontWeight: '700',
   },
   filterRow: {
     flexDirection: 'row',
@@ -739,15 +740,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 10,
-    backgroundColor: '#f1f5f9',
+    backgroundColor: palette.neutral100,
   },
   filterChipActive: {
-    backgroundColor: '#2563eb',
+    backgroundColor: palette.brand600,
   },
   filterChipText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
-    color: '#64748b',
+    color: palette.brand600,
   },
   filterChipTextActive: {
     color: '#fff',
@@ -760,27 +761,27 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     marginBottom: 8,
     borderWidth: 1,
-    borderColor: '#e2e8f0',
+    borderColor: palette.neutral200,
   },
   profileCardSelected: {
-    borderColor: '#2563eb',
-    backgroundColor: '#eff6ff',
+    borderColor: palette.brand600,
+    backgroundColor: palette.neutral100,
   },
   profileBrand: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
-    color: '#2563eb',
+    color: palette.brand600,
     textTransform: 'uppercase',
   },
   profileName: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#1e293b',
+    color: palette.neutral800,
     marginTop: 2,
   },
   profileDesc: {
-    fontSize: 11,
-    color: '#64748b',
+    fontSize: 12,
+    color: palette.brand600,
     marginTop: 2,
   },
   profileCheck: {
@@ -792,24 +793,24 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   tag58: {
-    backgroundColor: '#e0e7ff',
+    backgroundColor: palette.brand100,
   },
   tag80: {
-    backgroundColor: '#fef3c7',
+    backgroundColor: palette.warning100,
   },
   tagCut: {
-    backgroundColor: '#dcfce7',
+    backgroundColor: palette.success100,
   },
   tagText: {
-    fontSize: 9,
+    fontSize: 12,
     fontWeight: '700',
-    color: '#1e293b',
+    color: palette.neutral800,
   },
   settingCard: {
     backgroundColor: '#fff',
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#e2e8f0',
+    borderColor: palette.neutral200,
     padding: 14,
   },
   settingRow: {
@@ -821,54 +822,54 @@ const styles = StyleSheet.create({
   settingLabel: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#1e293b',
+    color: palette.neutral800,
   },
   settingSub: {
-    fontSize: 11,
-    color: '#64748b',
+    fontSize: 12,
+    color: palette.brand600,
     marginTop: 2,
     marginRight: 10,
   },
   settingDivider: {
     height: 1,
-    backgroundColor: '#f1f5f9',
+    backgroundColor: palette.neutral100,
     marginVertical: 10,
   },
   infoBox: {
     flexDirection: 'row',
     gap: 10,
-    backgroundColor: '#eef2ff',
+    backgroundColor: palette.neutral100,
     borderRadius: 12,
     padding: 12,
     marginTop: 14,
   },
   infoText: {
     flex: 1,
-    fontSize: 11,
-    color: '#3730a3',
+    fontSize: 12,
+    color: palette.brand900,
     lineHeight: 16,
   },
   footer: {
     paddingTop: 14,
     borderTopWidth: 1,
-    borderTopColor: '#f1f5f9',
+    borderTopColor: palette.neutral100,
   },
   testBtn: {
-    backgroundColor: '#2563eb',
+    backgroundColor: palette.brand600,
     height: 48,
     borderRadius: 14,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
     gap: 8,
-    shadowColor: '#2563eb',
+    shadowColor: palette.brand600,
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.2,
     shadowRadius: 6,
     elevation: 3,
   },
   testBtnDisabled: {
-    backgroundColor: '#cbd5e1',
+    backgroundColor: palette.neutral300,
     shadowOpacity: 0,
     elevation: 0,
   },

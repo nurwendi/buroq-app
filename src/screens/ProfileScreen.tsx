@@ -23,6 +23,7 @@ import { COLORS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
+import { palette, alpha } from '../theme/palette';
 export default function ProfileScreen() {
   const { user, logout } = useAuth();
   const { isDark, colors } = useTheme();
@@ -55,8 +56,8 @@ export default function ProfileScreen() {
         onBackPress={() => navigation.goBack()}
       />
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        <View style={[styles.header, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 24, marginHorizontal: 16, marginTop: 12, borderWidth: 1 }]}>
-          <View style={[styles.avatarWrapper, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
+        <View style={[styles.header, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 24, marginHorizontal: 16, marginTop: 12, borderWidth: 1 }]}>
+          <View style={[styles.avatarWrapper, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
             {user?.photo || user?.avatar || user?.profilePicture ? (
               <Image 
                 source={{ uri: resolveUrl(user?.photo || user?.avatar || user?.profilePicture) }} 
@@ -69,42 +70,42 @@ export default function ProfileScreen() {
             )}
           </View>
           <Text style={[styles.name, { color: colors.text }]}>{user?.fullName || user?.username}</Text>
-          <View style={[styles.roleBadge, isDark && { backgroundColor: 'rgba(217, 70, 239, 0.16)', borderColor: 'rgba(217, 70, 239, 0.35)' }]}>
+          <View style={[styles.roleBadge, isDark && { backgroundColor: alpha(palette.brand500, 0.16), borderColor: alpha(palette.brand500, 0.35) }]}>
             <Shield size={14} color={colors.primary} />
             <Text style={[styles.roleText, { color: colors.primary }]}>{user?.role?.toUpperCase() || t('sidebar.users').toUpperCase()}</Text>
           </View>
         </View>
 
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('profile.accountInfo')}</Text>
-          <View style={[styles.infoCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9' }]}>
+          <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('profile.accountInfo')}</Text>
+          <View style={[styles.infoCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100 }]}>
             <View style={styles.infoRow}>
-              <View style={[styles.infoIcon, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
-                <User size={18} color="#64748b" />
+              <View style={[styles.infoIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+                <User size={18} color={palette.brand600} />
               </View>
               <View style={styles.infoText}>
-                <Text style={[styles.infoLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('profile.username')}</Text>
+                <Text style={[styles.infoLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('profile.username')}</Text>
                 <Text style={[styles.infoValue, { color: colors.text }]}>{user?.username || '-'}</Text>
               </View>
             </View>
-            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#f8fafc' }]} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral50 }]} />
             <View style={styles.infoRow}>
-              <View style={[styles.infoIcon, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
-                <Phone size={18} color="#64748b" />
+              <View style={[styles.infoIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+                <Phone size={18} color={palette.brand600} />
               </View>
               <View style={styles.infoText}>
                 <Text style={styles.infoLabel}>{t('profile.phoneNumber')}</Text>
-                <Text style={[styles.infoValue, { color: isDark ? '#f8fafc' : '#0f172a' }]}>{user?.phone || '-'}</Text>
+                <Text style={[styles.infoValue, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{user?.phone || '-'}</Text>
               </View>
             </View>
-            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#f8fafc' }]} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral50 }]} />
             <View style={styles.infoRow}>
-              <View style={[styles.infoIcon, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
-                <Mail size={18} color="#64748b" />
+              <View style={[styles.infoIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+                <Mail size={18} color={palette.brand600} />
               </View>
               <View style={styles.infoText}>
                 <Text style={styles.infoLabel}>{t('profile.email')}</Text>
-                <Text style={[styles.infoValue, { color: isDark ? '#f8fafc' : '#0f172a' }]}>{user?.email || '-'}</Text>
+                <Text style={[styles.infoValue, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{user?.email || '-'}</Text>
               </View>
             </View>
           </View>
@@ -114,19 +115,19 @@ export default function ProfileScreen() {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>{t('profile.settings')}</Text>
             <TouchableOpacity 
-              style={[styles.menuItem, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}
+              style={[styles.menuItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}
               onPress={() => navigation.navigate('Settings')}
             >
-              <View style={[styles.menuIcon, { backgroundColor: isDark ? 'rgba(37, 99, 235, 0.18)' : '#eff6ff' }]}>
-                <User size={20} color={isDark ? '#60a5fa' : '#2563eb'} />
+              <View style={[styles.menuIcon, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral100 }]}>
+                <User size={20} color={isDark ? palette.brand400 : palette.brand600} />
               </View>
               <Text style={[styles.menuLabel, { color: colors.text }]}>{t('profile.editProfile')}</Text>
-              <ChevronRight size={20} color="#cbd5e1" />
+              <ChevronRight size={20} color={palette.neutral300} />
             </TouchableOpacity>
           </View>
         )}
 
-        <TouchableOpacity style={[styles.logoutBtn, { backgroundColor: isDark ? 'rgba(239, 68, 68, 0.12)' : '#fef2f2', borderColor: isDark ? 'rgba(239, 68, 68, 0.35)' : '#fee2e2' }]} onPress={handleLogout}>
+        <TouchableOpacity style={[styles.logoutBtn, { backgroundColor: isDark ? alpha(palette.danger500, 0.12) : palette.neutral100, borderColor: isDark ? alpha(palette.danger500, 0.35) : palette.neutral200 }]} onPress={handleLogout}>
           <LogOut size={20} color={COLORS.error} />
           <Text style={styles.logoutText}>{t('common.logout')}</Text>
         </TouchableOpacity>
@@ -155,13 +156,13 @@ const styles = StyleSheet.create({
     width: 120,
     height: 120,
     borderRadius: 40,
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     marginBottom: 24,
     overflow: 'hidden',
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 6,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -186,25 +187,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   name: {
-    fontSize: 26,
-    fontWeight: '900',
-    color: '#0f172a',
+    fontSize: 24,
+    fontWeight: '800',
+    color: palette.neutral900,
     letterSpacing: -1,
     marginBottom: 10,
   },
   roleBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#eff6ff',
+    backgroundColor: palette.neutral100,
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 14,
     gap: 8,
     borderWidth: 1,
-    borderColor: '#dbeafe',
+    borderColor: palette.brand100,
   },
   roleText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '800',
     color: COLORS.primary,
     textTransform: 'uppercase',
@@ -217,7 +218,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 12,
     fontWeight: '800',
-    color: '#94a3b8',
+    color: palette.brand400,
     marginBottom: 16,
     marginLeft: 4,
     textTransform: 'uppercase',
@@ -228,7 +229,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 24,
     borderWidth: 1,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -250,18 +251,18 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 14,
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
   },
   infoText: {
     flex: 1,
   },
   infoLabel: {
-    fontSize: 11,
-    color: '#94a3b8',
+    fontSize: 12,
+    color: palette.brand400,
     fontWeight: '700',
     textTransform: 'uppercase',
     letterSpacing: 0.8,
@@ -270,11 +271,11 @@ const styles = StyleSheet.create({
   infoValue: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#1e293b',
+    color: palette.neutral800,
   },
   divider: {
     height: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     marginVertical: 16,
   },
   menuItem: {
@@ -284,7 +285,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 20,
     borderWidth: 1,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -309,7 +310,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     fontWeight: '800',
-    color: '#1e293b',
+    color: palette.neutral800,
   },
   logoutBtn: {
     marginHorizontal: 24,
@@ -322,10 +323,10 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     gap: 12,
     borderWidth: 1,
-    borderColor: '#fee2e2',
+    borderColor: palette.neutral200,
     ...Platform.select({
       ios: {
-        shadowColor: '#ef4444',
+        shadowColor: palette.danger500,
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.05,
         shadowRadius: 10,
@@ -338,12 +339,12 @@ const styles = StyleSheet.create({
   logoutText: {
     color: COLORS.error,
     fontSize: 17,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: -0.5,
   },
   version: {
     textAlign: 'center',
-    color: '#cbd5e1',
+    color: palette.neutral300,
     fontSize: 12,
     fontWeight: '600',
     marginTop: 32,

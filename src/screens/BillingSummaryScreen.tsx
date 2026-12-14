@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   StyleSheet,
   View,
@@ -9,16 +9,20 @@ import {
   RefreshControl,
   StatusBar,
   Linking,
-  Alert,
 } from 'react-native';
 import { Receipt, Clock, PauseCircle, CheckCircle2, AlertTriangle } from 'lucide-react-native';
 import apiClient from '../api/client';
 import { billingService } from '../services/billingService';
 import GradientHeader from '../components/GradientHeader';
+import { useTheme } from '../context/ThemeContext';
+import { useAlert } from '../context/AlertContext';
+import { palette, alpha } from '../theme/palette';
+import { BORDER_RADIUS, FONT_SIZE } from '../constants/theme';
 
 /**
  * Ringkasan Tagihan per pelanggan (semua periode).
- * Dipakai di aplikasi pelanggan (allowPay = true) dan aplikasi admin (hanya tampilan).
+ * File ini IDENTIK di aplikasi admin & aplikasi pelanggan.
+ * allowPay = true menampilkan tombol Bayar (aplikasi pelanggan / akun pelanggan).
  * Data: GET /api/billing/summary?username=...
  */
 
@@ -49,15 +53,19 @@ const MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 
 const rupiah = (n: number) => `Rp ${Number(n || 0).toLocaleString('id-ID')}`;
 
 const STATUS_INFO: Record<string, { label: string; color: string }> = {
-  postponed: { label: 'DITUNDA', color: '#6366f1' },
-  pending: { label: 'BELUM BAYAR', color: '#f59e0b' },
-  unpaid: { label: 'BELUM BAYAR', color: '#ef4444' },
-  failed: { label: 'BELUM BAYAR', color: '#ef4444' },
-  challenge: { label: 'DIPROSES', color: '#f59e0b' },
+  postponed: { label: 'DITUNDA', color: palette.brand600 },
+  pending: { label: 'BELUM BAYAR', color: palette.warning600 },
+  unpaid: { label: 'BELUM BAYAR', color: palette.danger600 },
+  failed: { label: 'BELUM BAYAR', color: palette.danger600 },
+  challenge: { label: 'DIPROSES', color: palette.warning600 },
 };
 
 export default function BillingSummaryScreen({ route, navigation }: any) {
   const { username, name, allowPay } = route?.params || {};
+  const { colors, isDark } = useTheme();
+  const { showAlert } = useAlert();
+  const styles = useMemo(() => makeStyles(colors, isDark), [colors, isDark]);
+
   const [summary, setSummary] = useState<Summary | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -96,47 +104,46 @@ export default function BillingSummaryScreen({ route, navigation }: any) {
       if (res?.redirect_url) {
         await Linking.openURL(res.redirect_url);
       } else {
-        Alert.alert('Pembayaran', 'Pembayaran online belum tersedia. Silakan hubungi petugas.');
+        showAlert({ title: 'Pembayaran', message: 'Pembayaran online belum tersedia. Silakan hubungi petugas.', type: 'info' });
       }
     } catch (e: any) {
-      Alert.alert('Pembayaran', e?.response?.data?.error || 'Gagal memulai pembayaran.');
+      showAlert({ title: 'Pembayaran', message: e?.response?.data?.error || 'Gagal memulai pembayaran.', type: 'error' });
     } finally {
       setPayingId(null);
     }
   };
 
-  const title = 'Ringkasan Tagihan';
   const subtitle = summary?.customer?.name || name || username || '';
+  const hasDebt = (summary?.totalOutstanding || 0) > 0;
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" />
-      <GradientHeader title={title} subtitle={subtitle} onBackPress={() => navigation.goBack()} />
+      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
+      <GradientHeader title="Ringkasan Tagihan" subtitle={subtitle} onBackPress={() => navigation.goBack()} />
 
       {loading ? (
         <View style={styles.center}>
-          <ActivityIndicator size="large" color="#2563eb" />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       ) : (
         <ScrollView
           contentContainerStyle={styles.content}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />}
         >
           {error ? (
             <View style={styles.errorBox}>
-              <AlertTriangle size={18} color="#ef4444" />
+              <AlertTriangle size={18} color={palette.danger600} />
               <Text style={styles.errorText}>{error}</Text>
             </View>
           ) : null}
 
           {summary ? (
             <>
-              {/* Total utang */}
-              <View style={[styles.totalCard, summary.totalOutstanding > 0 ? styles.totalDue : styles.totalClear]}>
+              <View style={[styles.totalCard, { backgroundColor: hasDebt ? palette.brand700 : palette.success700 }]}>
                 <Text style={styles.totalLabel}>Total Tagihan Belum Lunas</Text>
                 <Text style={styles.totalAmount}>{rupiah(summary.totalOutstanding)}</Text>
                 <Text style={styles.totalHint}>
-                  {summary.totalOutstanding === 0
+                  {!hasDebt
                     ? 'Semua tagihan sudah lunas. Terima kasih!'
                     : summary.isolationRisk
                       ? 'Ada tagihan yang belum dibayar. Segera lunasi agar layanan tidak terganggu.'
@@ -144,33 +151,29 @@ export default function BillingSummaryScreen({ route, navigation }: any) {
                 </Text>
               </View>
 
-              {/* Rekap per status */}
               <View style={styles.statsRow}>
-                <StatBox icon={<Clock size={18} color="#f59e0b" />} label="Belum Bayar" count={summary.unpaidCount} amount={summary.unpaidAmount} />
-                <StatBox icon={<PauseCircle size={18} color="#6366f1" />} label="Ditunda" count={summary.postponedCount} amount={summary.postponedAmount} />
-                <StatBox icon={<CheckCircle2 size={18} color="#10b981" />} label="Lunas" count={summary.paidCount} amount={summary.paidAmount} />
+                <StatBox styles={styles} icon={<Clock size={18} color={palette.warning600} />} label="Belum Bayar" count={summary.unpaidCount} amount={summary.unpaidAmount} />
+                <StatBox styles={styles} icon={<PauseCircle size={18} color={palette.brand600} />} label="Ditunda" count={summary.postponedCount} amount={summary.postponedAmount} />
+                <StatBox styles={styles} icon={<CheckCircle2 size={18} color={palette.success600} />} label="Lunas" count={summary.paidCount} amount={summary.paidAmount} />
               </View>
 
-              {/* Daftar tagihan terbuka */}
               <Text style={styles.sectionTitle}>Tagihan per Periode</Text>
               {summary.outstandingInvoices.length === 0 ? (
                 <View style={styles.emptyBox}>
-                  <Receipt size={36} color="#cbd5e1" />
+                  <Receipt size={36} color={colors.textMuted} />
                   <Text style={styles.emptyText}>Tidak ada tagihan terbuka.</Text>
                 </View>
               ) : (
                 summary.outstandingInvoices.map((inv, idx) => {
-                  const info = STATUS_INFO[inv.status] || { label: inv.status.toUpperCase(), color: '#64748b' };
+                  const info = STATUS_INFO[inv.status] || { label: inv.status.toUpperCase(), color: palette.neutral500 };
                   return (
                     <View key={inv.id} style={styles.invoiceCard}>
                       <View style={styles.invoiceHeader}>
                         <View style={{ flex: 1 }}>
-                          <Text style={styles.periodText}>
-                            {MONTHS[inv.month] || inv.period} {inv.year}
-                          </Text>
-                          <Text style={styles.invoiceNumber}>{inv.invoiceNumber}</Text>
+                          <Text style={styles.periodText}>{MONTHS[inv.month] || inv.period} {inv.year}</Text>
+                          <Text style={styles.invoiceNumber} numberOfLines={1}>{inv.invoiceNumber}</Text>
                         </View>
-                        <View style={[styles.badge, { backgroundColor: `${info.color}18` }]}>
+                        <View style={[styles.badge, { backgroundColor: alpha(info.color, isDark ? 0.22 : 0.1) }]}>
                           <Text style={[styles.badgeText, { color: info.color }]}>{info.label}</Text>
                         </View>
                       </View>
@@ -181,11 +184,13 @@ export default function BillingSummaryScreen({ route, navigation }: any) {
                             style={[styles.payBtn, idx > 0 && styles.payBtnSecondary]}
                             onPress={() => handlePay(inv)}
                             disabled={payingId !== null}
+                            accessibilityRole="button"
+                            accessibilityLabel={`Bayar tagihan ${MONTHS[inv.month] || inv.period} ${inv.year}`}
                           >
                             {payingId === inv.id ? (
-                              <ActivityIndicator size="small" color="#fff" />
+                              <ActivityIndicator size="small" color="#ffffff" />
                             ) : (
-                              <Text style={styles.payBtnText}>Bayar</Text>
+                              <Text style={[styles.payBtnText, idx > 0 && { color: colors.primary }]}>Bayar</Text>
                             )}
                           </TouchableOpacity>
                         ) : null}
@@ -205,7 +210,7 @@ export default function BillingSummaryScreen({ route, navigation }: any) {
   );
 }
 
-function StatBox({ icon, label, count, amount }: { icon: React.ReactNode; label: string; count: number; amount: number }) {
+function StatBox({ styles, icon, label, count, amount }: { styles: any; icon: React.ReactNode; label: string; count: number; amount: number }) {
   return (
     <View style={styles.statBox}>
       {icon}
@@ -216,36 +221,35 @@ function StatBox({ icon, label, count, amount }: { icon: React.ReactNode; label:
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f8fafc' },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  content: { padding: 16, paddingBottom: 40 },
-  errorBox: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: 12, backgroundColor: '#fef2f2', marginBottom: 12 },
-  errorText: { color: '#b91c1c', fontSize: 13, flex: 1 },
-  totalCard: { borderRadius: 18, padding: 18, marginBottom: 14 },
-  totalDue: { backgroundColor: '#1e293b' },
-  totalClear: { backgroundColor: '#065f46' },
-  totalLabel: { color: '#cbd5e1', fontSize: 13, fontWeight: '600' },
-  totalAmount: { color: '#ffffff', fontSize: 28, fontWeight: '900', marginTop: 4 },
-  totalHint: { color: '#e2e8f0', fontSize: 12, marginTop: 6 },
-  statsRow: { flexDirection: 'row', gap: 8, marginBottom: 18 },
-  statBox: { flex: 1, backgroundColor: '#ffffff', borderRadius: 14, padding: 10, borderWidth: 1, borderColor: '#e2e8f0', alignItems: 'flex-start' },
-  statCount: { fontSize: 20, fontWeight: '900', color: '#0f172a', marginTop: 6 },
-  statLabel: { fontSize: 11, color: '#64748b', fontWeight: '700' },
-  statAmount: { fontSize: 11, color: '#334155', marginTop: 2 },
-  sectionTitle: { fontSize: 15, fontWeight: '800', color: '#0f172a', marginBottom: 10 },
-  invoiceCard: { backgroundColor: '#ffffff', borderRadius: 14, padding: 14, marginBottom: 10, borderWidth: 1, borderColor: '#e2e8f0' },
-  invoiceHeader: { flexDirection: 'row', alignItems: 'flex-start' },
-  periodText: { fontSize: 15, fontWeight: '800', color: '#0f172a' },
-  invoiceNumber: { fontSize: 11, color: '#64748b', marginTop: 2 },
-  badge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 99, marginLeft: 8 },
-  badgeText: { fontSize: 10, fontWeight: '800' },
-  invoiceFooter: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: '#f1f5f9' },
-  amountText: { fontSize: 16, fontWeight: '900', color: '#0f172a' },
-  payBtn: { backgroundColor: '#2563eb', paddingHorizontal: 18, paddingVertical: 8, borderRadius: 10, minWidth: 80, alignItems: 'center' },
-  payBtnSecondary: { backgroundColor: '#64748b' },
-  payBtnText: { color: '#ffffff', fontWeight: '800', fontSize: 13 },
-  emptyBox: { alignItems: 'center', paddingVertical: 40 },
-  emptyText: { marginTop: 8, color: '#94a3b8', fontWeight: '600' },
-  footNote: { fontSize: 12, color: '#64748b', textAlign: 'center', marginTop: 6 },
-});
+const makeStyles = (c: any, isDark: boolean) =>
+  StyleSheet.create({
+    container: { flex: 1, backgroundColor: c.background },
+    center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+    content: { padding: 16, paddingBottom: 40 },
+    errorBox: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: BORDER_RADIUS.md, backgroundColor: alpha(palette.danger600, isDark ? 0.18 : 0.08), marginBottom: 12 },
+    errorText: { color: isDark ? palette.danger300 : palette.danger700, fontSize: FONT_SIZE.sm, flex: 1 },
+    totalCard: { borderRadius: BORDER_RADIUS.lg, padding: 18, marginBottom: 14 },
+    totalLabel: { color: 'rgba(255, 255, 255, 0.8)', fontSize: FONT_SIZE.sm, fontWeight: '600' },
+    totalAmount: { color: '#ffffff', fontSize: FONT_SIZE.display, fontWeight: '800', marginTop: 4 },
+    totalHint: { color: 'rgba(255, 255, 255, 0.88)', fontSize: FONT_SIZE.xs, marginTop: 6, lineHeight: 17 },
+    statsRow: { flexDirection: 'row', gap: 8, marginBottom: 18 },
+    statBox: { flex: 1, backgroundColor: c.card, borderRadius: BORDER_RADIUS.md, padding: 10, borderWidth: 1, borderColor: c.border },
+    statCount: { fontSize: FONT_SIZE.xxl, fontWeight: '800', color: c.text, marginTop: 6 },
+    statLabel: { fontSize: FONT_SIZE.xs, color: c.textSecondary, fontWeight: '600' },
+    statAmount: { fontSize: FONT_SIZE.xs, color: c.textSecondary, marginTop: 2 },
+    sectionTitle: { fontSize: FONT_SIZE.lg, fontWeight: '700', color: c.text, marginBottom: 10 },
+    invoiceCard: { backgroundColor: c.card, borderRadius: BORDER_RADIUS.md, padding: 14, marginBottom: 10, borderWidth: 1, borderColor: c.border },
+    invoiceHeader: { flexDirection: 'row', alignItems: 'flex-start' },
+    periodText: { fontSize: FONT_SIZE.base, fontWeight: '700', color: c.text },
+    invoiceNumber: { fontSize: FONT_SIZE.xs, color: c.textSecondary, marginTop: 2 },
+    badge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: BORDER_RADIUS.round, marginLeft: 8 },
+    badgeText: { fontSize: FONT_SIZE.xs, fontWeight: '700' },
+    invoiceFooter: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: c.border },
+    amountText: { fontSize: FONT_SIZE.lg, fontWeight: '800', color: c.text },
+    payBtn: { backgroundColor: c.primary, paddingHorizontal: 18, paddingVertical: 9, borderRadius: BORDER_RADIUS.md, minWidth: 84, alignItems: 'center' },
+    payBtnSecondary: { backgroundColor: 'transparent', borderWidth: 1, borderColor: c.primary },
+    payBtnText: { color: '#ffffff', fontWeight: '700', fontSize: FONT_SIZE.sm },
+    emptyBox: { alignItems: 'center', paddingVertical: 40 },
+    emptyText: { marginTop: 8, color: c.textSecondary, fontWeight: '600', fontSize: FONT_SIZE.md },
+    footNote: { fontSize: FONT_SIZE.xs, color: c.textSecondary, textAlign: 'center', marginTop: 6 },
+  });

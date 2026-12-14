@@ -6,6 +6,7 @@ import { BlurView } from 'expo-blur';
 import { useTheme } from '../context/ThemeContext';
 import AnimatedPressable from './AnimatedPressable';
 
+import { palette, alpha } from '../theme/palette';
 interface StatCardProps {
   title: string;
   value: string | number;
@@ -70,14 +71,14 @@ export default function StatCard({
     styles.cardContainer,
     {
       borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border,
-      backgroundColor: isDark ? 'rgba(16, 20, 38, 0.70)' : colors.card,
+      backgroundColor: isDark ? alpha(palette.neutral900, 0.70) : colors.card,
     },
     isPrimary && isDark && styles.primaryGlow
   ];
 
   const body = isPrimary ? (
     <LinearGradient
-      colors={['#c026d3', '#7c3aed']}
+      colors={[palette.brand600, palette.brand600]}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
       style={styles.primaryGradient}
@@ -125,9 +126,9 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   primaryGlow: {
-    borderColor: 'rgba(217, 70, 239, 0.35)',
-    shadowColor: '#c026d3',
-    shadowOpacity: 0.3,
+    borderColor: alpha(palette.brand500, 0.35),
+    shadowColor: palette.brand600,
+    shadowOpacity: 0.18,
   },
   cardInner: {
     padding: 16,

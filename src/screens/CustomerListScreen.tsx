@@ -31,25 +31,26 @@ import NeonPill from '../components/NeonPill';
 import AnimatedPressable from '../components/AnimatedPressable';
 import { CustomerListSkeleton } from '../components/SkeletonLoader';
 
+import { palette, alpha } from '../theme/palette';
 const FILTER_TABS = ['all', 'online', 'offline', 'isolir', 'unpaid'] as const;
 type FilterKey = (typeof FILTER_TABS)[number];
 type SortKey = 'default' | 'name' | 'nominal';
 const CUSTOMERS_CACHE_KEY = '@buroq_customers_cache_v1';
 
 const TAB_GRADIENTS: Record<FilterKey, readonly [string, string]> = {
-  all: ['#d946ef', '#7c3aed'],
-  online: ['#10b981', '#059669'],
-  offline: ['#64748b', '#475569'],
-  isolir: ['#ef4444', '#dc2626'],
-  unpaid: ['#f59e0b', '#d97706'],
+  all: [palette.brand500, palette.brand600],
+  online: [palette.success500, palette.success600],
+  offline: [palette.brand600, palette.brand700],
+  isolir: [palette.danger500, palette.danger600],
+  unpaid: [palette.warning500, palette.warning600],
 };
 
 const TAB_ACCENT_COLORS: Record<FilterKey, string> = {
-  all: '#d946ef',
-  online: '#10b981',
-  offline: '#64748b',
-  isolir: '#ef4444',
-  unpaid: '#f59e0b',
+  all: palette.brand500,
+  online: palette.success500,
+  offline: palette.brand600,
+  isolir: palette.danger500,
+  unpaid: palette.warning500,
 };
 
 function normalizeFilterParam(raw: any): FilterKey {
@@ -351,12 +352,12 @@ export default function CustomerListScreen({ navigation, route }: any) {
               styles.sortBtn,
               {
                 backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.surface,
-                borderColor: sortBy !== 'default' ? '#d946ef' : (isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border),
+                borderColor: sortBy !== 'default' ? palette.brand500 : (isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border),
               },
             ]}
           >
-            <ArrowUpDown size={15} color={sortBy !== 'default' ? '#d946ef' : colors.text} />
-            <Text style={{ fontSize: 11, fontWeight: '700', color: sortBy !== 'default' ? '#d946ef' : colors.text }}>
+            <ArrowUpDown size={15} color={sortBy !== 'default' ? palette.brand500 : colors.text} />
+            <Text style={{ fontSize: 12, fontWeight: '700', color: sortBy !== 'default' ? palette.brand500 : colors.text }}>
               {sortBy === 'name' ? 'A-Z' : sortBy === 'nominal' ? 'Rp' : 'Urut'}
             </Text>
           </AnimatedPressable>
@@ -374,13 +375,13 @@ export default function CustomerListScreen({ navigation, route }: any) {
               },
             ]}
           >
-            <Search size={18} color={isDark ? '#cbd5e1' : colors.textSecondary} />
+            <Search size={18} color={isDark ? palette.neutral300 : colors.textSecondary} />
             <TextInput
               style={[styles.searchInput, { color: colors.text }]}
               placeholder={t('users.searchPlaceholder')}
               value={searchQuery}
               onChangeText={setSearchQuery}
-              placeholderTextColor={isDark ? '#64748b' : '#94a3b8'}
+              placeholderTextColor={isDark ? palette.brand600 : palette.brand400}
             />
             {searchQuery.length > 0 && (
               <AnimatedPressable
@@ -388,7 +389,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
                 style={styles.clearBtn}
                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
               >
-                <X size={16} color={isDark ? '#94a3b8' : '#64748b'} />
+                <X size={16} color={isDark ? palette.brand400 : palette.brand600} />
               </AnimatedPressable>
             )}
           </View>
@@ -436,7 +437,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
               styles.progressTrack,
               {
                 width: trackWidth,
-                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.07)' : 'rgba(15, 23, 42, 0.06)',
+                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.07)' : alpha(palette.neutral900, 0.06),
               },
             ]}
           >
@@ -502,12 +503,12 @@ export default function CustomerListScreen({ navigation, route }: any) {
                       <RefreshControl
                         refreshing={refreshing}
                         onRefresh={onRefresh}
-                        tintColor="#d946ef"
+                        tintColor={palette.brand500}
                       />
                     }
                     ListEmptyComponent={
                       <View style={styles.emptyContainer}>
-                        <Users size={56} color={isDark ? '#64748b' : colors.textSecondary} />
+                        <Users size={56} color={isDark ? palette.brand600 : colors.textSecondary} />
                         <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
                           {t('users.notFound')}
                         </Text>
@@ -519,11 +520,11 @@ export default function CustomerListScreen({ navigation, route }: any) {
                             }}
                             style={[
                               styles.emptyActionBtn,
-                              { backgroundColor: isDark ? 'rgba(217, 70, 239, 0.18)' : '#eff6ff', borderColor: isDark ? 'rgba(217, 70, 239, 0.35)' : '#bfdbfe' },
+                              { backgroundColor: isDark ? alpha(palette.brand500, 0.18) : palette.neutral100, borderColor: isDark ? alpha(palette.brand500, 0.35) : palette.brand200 },
                             ]}
                           >
-                            <RotateCcw size={14} color={isDark ? '#e879f9' : '#2563eb'} />
-                            <Text style={{ fontSize: 12, fontWeight: '700', color: isDark ? '#e879f9' : '#2563eb' }}>
+                            <RotateCcw size={14} color={isDark ? palette.brand400 : palette.brand600} />
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: isDark ? palette.brand400 : palette.brand600 }}>
                               Reset Filter
                             </Text>
                           </AnimatedPressable>
@@ -532,7 +533,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
                             onPress={onRefresh}
                             style={[
                               styles.emptyActionBtn,
-                              { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : '#cbd5e1' },
+                              { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : palette.neutral300 },
                             ]}
                           >
                             <RotateCcw size={14} color={colors.text} />
@@ -546,7 +547,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
                   />
                 ) : (
                   <View style={styles.center}>
-                    <ActivityIndicator size="small" color="#d946ef" />
+                    <ActivityIndicator size="small" color={palette.brand500} />
                   </View>
                 )}
               </View>
@@ -562,7 +563,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
         onPress={() => navigation.navigate('CustomerForm', { mode: 'add' })}
       >
         <LinearGradient
-          colors={['#d946ef', '#7c3aed']}
+          colors={[palette.brand500, palette.brand600]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.fab}
@@ -668,9 +669,9 @@ const styles = StyleSheet.create({
     borderRadius: 28,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#c026d3',
+    shadowColor: palette.brand600,
     shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.45,
+    shadowOpacity: 0.18,
     shadowRadius: 12,
     elevation: 8,
   },

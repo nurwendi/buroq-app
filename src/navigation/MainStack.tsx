@@ -45,6 +45,7 @@ import ChatScreen from '../screens/ChatScreen';
 import TicketDetailScreen from '../screens/TicketDetailScreen';
 import MapScreen from '../screens/MapScreen';
 
+import { palette } from '../theme/palette';
 function AnimatedTabIcon({
   Icon,
   color,
@@ -120,16 +121,16 @@ function MainTabs() {
         headerShown: false,
         animation: 'shift',
         tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: isDark ? '#94a3b8' : '#64748b',
+        tabBarInactiveTintColor: isDark ? palette.brand400 : palette.brand600,
         tabBarStyle: {
-          backgroundColor: isDark ? '#0b0e1e' : '#ffffff',
-          borderTopColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0',
+          backgroundColor: isDark ? palette.neutral950 : '#ffffff',
+          borderTopColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200,
           height: 60 + Math.max(insets.bottom, 6),
           paddingBottom: Math.max(insets.bottom, 8),
           paddingTop: 6,
         },
         tabBarLabelStyle: {
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: '600',
         },
       }}
@@ -180,9 +181,9 @@ function MainTabs() {
             tabBarLabel: t('sidebar.chat') || 'Chat',
             tabBarBadge: unreadChatCount > 0 ? (unreadChatCount > 99 ? '99+' : unreadChatCount) : undefined,
             tabBarBadgeStyle: {
-              backgroundColor: '#ef4444',
+              backgroundColor: palette.danger500,
               color: '#ffffff',
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: '800',
             },
             tabBarIcon: ({ color, size, focused }) => (

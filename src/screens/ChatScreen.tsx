@@ -50,6 +50,7 @@ import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { resolveUrl } from '../utils/url';
 
+import { palette, alpha } from '../theme/palette';
 interface ChatUser {
   id: string;
   username: string;
@@ -105,23 +106,23 @@ if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental
 }
 
 const SENDER_NAME_COLORS = [
-  '#00a884',
-  '#3b82f6',
-  '#f59e0b',
-  '#ec4899',
-  '#8b5cf6',
-  '#ef4444',
-  '#14b8a6',
+  palette.success600,
+  palette.brand500,
+  palette.warning500,
+  palette.brand500,
+  palette.brand500,
+  palette.danger500,
+  palette.success500,
 ];
 
 const AVATAR_BG_COLORS = [
-  '#00a884',
-  '#2563eb',
-  '#7c3aed',
-  '#db2777',
-  '#ea580c',
-  '#0891b2',
-  '#4f46e5',
+  palette.success600,
+  palette.brand600,
+  palette.brand600,
+  palette.brand600,
+  palette.warning600,
+  palette.accent600,
+  palette.brand700,
 ];
 
 function hashColor(seed: string, palette: string[]) {
@@ -144,28 +145,28 @@ export default function ChatScreen() {
   // App Theme Palette (matching Buroq Manager glassmorphic design)
   const wa = useMemo(
     () => ({
-      headerBg: isDark ? '#0f172a' : '#1e40af',
+      headerBg: isDark ? palette.neutral900 : palette.brand800,
       headerText: '#ffffff',
-      headerSub: isDark ? '#94a3b8' : 'rgba(255,255,255,0.82)',
-      listBg: colors.background || (isDark ? '#090d16' : '#f8fafc'),
-      rowHover: isDark ? 'rgba(30,41,59,0.7)' : '#f1f5f9',
-      divider: colors.border || (isDark ? 'rgba(255,255,255,0.08)' : '#e2e8f0'),
-      chatCanvas: colors.background || (isDark ? '#090d16' : '#f1f5f9'),
-      myBubble: isDark ? '#1e3a8a' : '#2563eb',
-      otherBubble: colors.card || (isDark ? '#111827' : '#ffffff'),
-      textPrimary: colors.text || (isDark ? '#f8fafc' : '#0f172a'),
-      textSecondary: colors.textMuted || (isDark ? '#94a3b8' : '#64748b'),
-      inputRowBg: isDark ? '#0f172a' : '#ffffff',
-      inputPillBg: isDark ? '#1e293b' : '#f1f5f9',
-      quoteBg: isDark ? 'rgba(0,0,0,0.28)' : 'rgba(15,23,42,0.06)',
-      dateChipBg: isDark ? '#1e293b' : 'rgba(255,255,255,0.95)',
-      accent: colors.primary || '#3b82f6',
-      unreadBadge: '#ef4444',
-      readTick: '#38bdf8',
-      sentTick: isDark ? 'rgba(248,250,252,0.65)' : 'rgba(255,255,255,0.75)',
-      chipBg: isDark ? '#1e293b' : '#e2e8f0',
-      chipActiveBg: isDark ? 'rgba(59,130,246,0.22)' : '#dbeafe',
-      chipActiveText: isDark ? '#60a5fa' : '#1d4ed8',
+      headerSub: isDark ? palette.brand400 : 'rgba(255,255,255,0.82)',
+      listBg: colors.background || (isDark ? palette.neutral950 : palette.neutral50),
+      rowHover: isDark ? alpha(palette.neutral800, 0.7) : palette.neutral100,
+      divider: colors.border || (isDark ? 'rgba(255,255,255,0.08)' : palette.neutral200),
+      chatCanvas: colors.background || (isDark ? palette.neutral950 : palette.neutral100),
+      myBubble: isDark ? palette.brand900 : palette.brand600,
+      otherBubble: colors.card || (isDark ? palette.neutral900 : '#ffffff'),
+      textPrimary: colors.text || (isDark ? palette.neutral50 : palette.neutral900),
+      textSecondary: colors.textMuted || (isDark ? palette.brand400 : palette.brand600),
+      inputRowBg: isDark ? palette.neutral900 : '#ffffff',
+      inputPillBg: isDark ? palette.neutral800 : palette.neutral100,
+      quoteBg: isDark ? 'rgba(0,0,0,0.28)' : alpha(palette.neutral900, 0.06),
+      dateChipBg: isDark ? palette.neutral800 : 'rgba(255,255,255,0.95)',
+      accent: colors.primary || palette.brand500,
+      unreadBadge: palette.danger500,
+      readTick: palette.accent500,
+      sentTick: isDark ? alpha(palette.neutral50, 0.65) : 'rgba(255,255,255,0.75)',
+      chipBg: isDark ? palette.neutral800 : palette.neutral200,
+      chipActiveBg: isDark ? alpha(palette.brand500, 0.22) : palette.brand100,
+      chipActiveText: isDark ? palette.brand400 : palette.brand700,
     }),
     [isDark, colors]
   );
@@ -601,7 +602,7 @@ export default function ChatScreen() {
     size = 50
   ) => {
     const resolved = avatarUrl ? resolveUrl(avatarUrl) : '';
-    const bg = isGroup ? '#00a884' : hashColor(name || 'U', AVATAR_BG_COLORS);
+    const bg = isGroup ? palette.success600 : hashColor(name || 'U', AVATAR_BG_COLORS);
 
     if (resolved) {
       return (
@@ -687,7 +688,7 @@ export default function ChatScreen() {
                   {selectedRoom.name}
                 </Text>
                 {selectedRoom.isPinned && (
-                  <Pin size={13} color="#a7f3d0" style={{ marginLeft: 5 }} />
+                  <Pin size={13} color={palette.success200} style={{ marginLeft: 5 }} />
                 )}
               </View>
               {!!groupMembersLine && (
@@ -801,14 +802,14 @@ export default function ChatScreen() {
                               styles.quotedBox,
                               {
                                 backgroundColor: isMe ? 'rgba(255,255,255,0.14)' : wa.quoteBg,
-                                borderLeftColor: isMe ? '#93c5fd' : wa.accent,
+                                borderLeftColor: isMe ? palette.brand300 : wa.accent,
                               },
                             ]}
                           >
                             <Text
                               style={[
                                 styles.quotedAuthor,
-                                { color: isMe ? '#bfdbfe' : wa.accent },
+                                { color: isMe ? palette.brand200 : wa.accent },
                               ]}
                               numberOfLines={1}
                             >
@@ -838,7 +839,7 @@ export default function ChatScreen() {
                               source={{ uri: imgUri }}
                               style={[
                                 styles.chatImage,
-                                { backgroundColor: isDark ? '#1e293b' : '#cbd5e1' },
+                                { backgroundColor: isDark ? palette.neutral800 : palette.neutral300 },
                               ]}
                               resizeMode="cover"
                             />
@@ -867,11 +868,11 @@ export default function ChatScreen() {
                           </Text>
                           {isMe && (
                             String(item.id).startsWith('tmp-') ? (
-                              <Clock size={13} color="#fbbf24" style={{ marginLeft: 4 }} />
+                              <Clock size={13} color={palette.warning400} style={{ marginLeft: 4 }} />
                             ) : isRead ? (
-                              <Eye size={14} color="#4ade80" style={{ marginLeft: 4 }} />
+                              <Eye size={14} color={palette.success400} style={{ marginLeft: 4 }} />
                             ) : (
-                              <EyeOff size={14} color="#fb923c" style={{ marginLeft: 4 }} />
+                              <EyeOff size={14} color={palette.warning500} style={{ marginLeft: 4 }} />
                             )
                           )}
                         </View>
@@ -1023,8 +1024,8 @@ export default function ChatScreen() {
                     style={styles.actionSheetRow}
                     onPress={() => handleDeleteMessage(actionMessage)}
                   >
-                    <Trash2 size={20} color="#ef4444" />
-                    <Text style={[styles.actionSheetText, { color: '#ef4444' }]}>
+                    <Trash2 size={20} color={palette.danger500} />
+                    <Text style={[styles.actionSheetText, { color: palette.danger500 }]}>
                       {t('chat.delete')}
                     </Text>
                   </TouchableOpacity>
@@ -1325,7 +1326,7 @@ export default function ChatScreen() {
                         borderRadius: 10,
                       }}
                     >
-                      <Text style={{ fontSize: 11, fontWeight: '700', color: wa.chipActiveText }}>
+                      <Text style={{ fontSize: 12, fontWeight: '700', color: wa.chipActiveText }}>
                         {item.isTechnician ? 'Teknisi' : (item.role || '').toUpperCase()}
                       </Text>
                     </View>
@@ -1421,9 +1422,9 @@ export default function ChatScreen() {
                     <View style={styles.waPreviewWrap}>
                       {isMyLast && (
                         isLastRead ? (
-                          <Eye size={14} color="#22c55e" style={{ marginRight: 4 }} />
+                          <Eye size={14} color={palette.success500} style={{ marginRight: 4 }} />
                         ) : (
-                          <EyeOff size={14} color="#f97316" style={{ marginRight: 4 }} />
+                          <EyeOff size={14} color={palette.warning600} style={{ marginRight: 4 }} />
                         )
                       )}
                       <Text
@@ -1505,7 +1506,7 @@ export default function ChatScreen() {
                   paddingHorizontal: 4,
                 }}
               >
-                <Text style={{ color: '#fff', fontSize: 10, fontWeight: '800' }}>
+                <Text style={{ color: '#fff', fontSize: 12, fontWeight: '800' }}>
                   {rooms.reduce((sum, r) => sum + (r.unreadCount || 0), 0) > 99
                     ? '99+'
                     : rooms.reduce((sum, r) => sum + (r.unreadCount || 0), 0)}
@@ -1515,7 +1516,7 @@ export default function ChatScreen() {
           </View>
           <Text
             style={{
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: dockTab === 'chat' ? '700' : '500',
               color: dockTab === 'chat' ? wa.accent : wa.textSecondary,
               marginTop: 3,
@@ -1539,7 +1540,7 @@ export default function ChatScreen() {
           />
           <Text
             style={{
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: dockTab === 'contacts' ? '700' : '500',
               color: dockTab === 'contacts' ? wa.accent : wa.textSecondary,
               marginTop: 3,
@@ -1656,7 +1657,7 @@ const styles = StyleSheet.create({
   },
   waBrandTitle: {
     color: '#ffffff',
-    fontSize: 21,
+    fontSize: 20,
     fontWeight: '800',
     marginLeft: 6,
     letterSpacing: 0.2,
@@ -1753,7 +1754,7 @@ const styles = StyleSheet.create({
   },
   waUnreadText: {
     color: '#ffffff',
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '800',
   },
 
@@ -1823,7 +1824,7 @@ const styles = StyleSheet.create({
     elevation: 1,
   },
   dateChipText: {
-    fontSize: 11.5,
+    fontSize: 12.5,
     fontWeight: '600',
   },
   msgRow: {
@@ -1857,7 +1858,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   waSenderRole: {
-    fontSize: 10.5,
+    fontSize: 12.5,
     textTransform: 'capitalize',
   },
   quotedBox: {
@@ -1868,7 +1869,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   quotedAuthor: {
-    fontSize: 11.5,
+    fontSize: 12.5,
     fontWeight: '800',
   },
   quotedSnippet: {
@@ -1892,7 +1893,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   waTimeText: {
-    fontSize: 10.5,
+    fontSize: 12.5,
   },
 
   scrollDownFab: {
@@ -2062,7 +2063,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   rolePillText: {
-    fontSize: 11.5,
+    fontSize: 12.5,
     fontWeight: '700',
     textTransform: 'capitalize',
   },

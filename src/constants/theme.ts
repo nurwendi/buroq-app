@@ -1,127 +1,122 @@
 /**
- * Buroq App Theme Constants
- * Cyber-Aurora & Deep Cosmic Glass Design System
- * Inspired by modern neon-glass UI with ambient purple/cyan auroras
+ * Tema aplikasi Buroq — gaya "Biru Profesional".
+ * Semua warna diturunkan dari src/theme/palette.ts (ubah hue di sana untuk mengganti palet).
+ * Struktur key lama (slate, neon, palette, dll.) dipertahankan agar layar lama tetap kompatibel.
  */
+import { palette, alpha } from '../theme/palette';
+
+export { palette, alpha };
 
 export const LIGHT_COLORS = {
-  // Primary Blues
-  primary: '#2563eb', // Blue-600
-  primaryLight: '#eff6ff', // Blue-50
-  primaryDark: '#1e3a8a', // Blue-900
-  
-  // Slate / Neutrals
+  primary: palette.brand600,
+  primaryLight: palette.brand50,
+  primaryDark: palette.brand800,
+
   slate: {
-    50: '#f8fafc',
-    100: '#f1f5f9',
-    200: '#e2e8f0',
-    300: '#cbd5e1',
-    400: '#94a3b8',
-    500: '#64748b',
-    600: '#475569',
-    700: '#334155',
-    800: '#1e293b',
-    900: '#0f172a',
+    50: palette.neutral50,
+    100: palette.neutral100,
+    200: palette.neutral200,
+    300: palette.neutral300,
+    400: palette.neutral400,
+    500: palette.neutral500,
+    600: palette.neutral600,
+    700: palette.neutral700,
+    800: palette.neutral800,
+    900: palette.neutral900,
   },
 
-  // Accents
-  accent: '#0ea5e9', // Sky-500
-  success: '#10b981', // Emerald-500
-  warning: '#f59e0b', // Amber-500
-  error: '#ef4444', // Red-500
-  
-  // UI Elements
-  background: '#f8fafc',
+  accent: palette.accent600,
+  success: palette.success600,
+  warning: palette.warning600,
+  error: palette.danger600,
+
+  background: '#f6f8fb',
   card: '#ffffff',
   surface: '#ffffff',
-  border: '#e2e8f0',
-  text: '#0f172a',
-  textSecondary: '#475569',
-  textMuted: '#94a3b8',
+  border: palette.neutral200,
+  text: palette.neutral900,
+  textSecondary: palette.neutral600,
+  textMuted: palette.neutral500,
   white: '#ffffff',
   black: '#000000',
   transparent: 'transparent',
 
-  // Cyber Aurora Neon Palette
+  // Dulu "neon"; kini dipetakan ke warna utama/aksen agar seragam
   neon: {
-    purple: '#9333ea',
-    fuchsia: '#c026d3',
-    cyan: '#0284c7',
-    violet: '#6d28d9',
-    glow: 'rgba(147, 51, 234, 0.25)',
+    purple: palette.brand600,
+    fuchsia: palette.brand500,
+    cyan: palette.accent600,
+    violet: palette.brand700,
+    glow: alpha(palette.brand600, 0.18),
   },
 
-  // Modern Palette for Icons/Charts
   palette: {
-    indigo: '#6366f1',
-    violet: '#8b5cf6',
-    rose: '#f43f5e',
-    amber: '#f59e0b',
-    emerald: '#10b981',
-    cyan: '#06b6d4',
-    slate: '#64748b',
-    crimson: '#dc2626',
-  }
+    indigo: palette.brand600,
+    violet: palette.brand500,
+    rose: palette.danger500,
+    amber: palette.warning500,
+    emerald: palette.success600,
+    cyan: palette.accent600,
+    slate: palette.neutral500,
+    crimson: palette.danger600,
+  },
 };
 
-export const DARK_COLORS = {
-  // Primary Blues / Neon Accents
-  primary: '#8b5cf6', // Electric Violet
-  primaryLight: 'rgba(139, 92, 246, 0.22)',
-  primaryDark: '#6d28d9',
-  
-  // Slate / Neutrals - High contrast white text for dark mode
+// Mode gelap: navy profesional (sama dengan web), bukan lagi ungu kosmik.
+// Catatan: pada mode gelap skala slate DIBALIK (50 = latar tergelap, 900 = teks paling terang),
+// mengikuti konvensi lama aplikasi ini.
+export const DARK_COLORS: typeof LIGHT_COLORS = {
+  primary: palette.brand500,
+  primaryLight: alpha(palette.brand500, 0.18),
+  primaryDark: palette.brand700,
+
   slate: {
-    50: '#070814',  // Deep cosmic midnight
-    100: '#101428', // Frosted card
-    200: '#161c36', // Elevated surface
-    300: '#232b4d', // Border slate
-    400: '#94a3b8', // Slate 400
-    500: '#cbd5e1', // Slate 300 (Readable light slate)
-    600: '#e2e8f0', // Slate 200 (Very bright text)
-    700: '#f1f5f9', // Slate 100 (Bright white)
-    800: '#f8fafc', // Slate 50 (Maximum white contrast)
-    900: '#ffffff', // Pure white
+    50: '#0b1220',
+    100: '#111a2b',
+    200: '#172236',
+    300: '#233049',
+    400: palette.neutral400,
+    500: palette.neutral300,
+    600: palette.neutral200,
+    700: palette.neutral100,
+    800: palette.neutral50,
+    900: '#ffffff',
   },
 
-  // Accents
-  accent: '#38bdf8', // Sky-400
-  success: '#34d399', // Emerald-400
-  warning: '#fbbf24', // Amber-400
-  error: '#f87171', // Red-400
-  
-  // UI Elements
-  background: '#070814',
-  card: '#101426',
-  surface: '#161c36',
-  border: 'rgba(255, 255, 255, 0.12)',
-  text: '#ffffff',
-  textSecondary: '#e2e8f0',
-  textMuted: '#94a3b8',
+  accent: palette.accent400,
+  success: palette.success400,
+  warning: palette.warning400,
+  error: palette.danger400,
+
+  background: '#0b1220',
+  card: '#111a2b',
+  surface: '#172236',
+  border: 'rgba(255, 255, 255, 0.09)',
+  text: '#f1f5f9',
+  textSecondary: palette.neutral300,
+  textMuted: palette.neutral400,
   white: '#ffffff',
   black: '#000000',
   transparent: 'transparent',
 
-  // Cyber Aurora Neon Palette
   neon: {
-    purple: '#c026d3',
-    fuchsia: '#d946ef',
-    cyan: '#06b6d4',
-    violet: '#7c3aed',
-    glow: 'rgba(192, 38, 211, 0.35)',
+    purple: palette.brand400,
+    fuchsia: palette.brand300,
+    cyan: palette.accent400,
+    violet: palette.brand500,
+    glow: alpha(palette.brand500, 0.25),
   },
 
-  // Modern Palette for Icons/Charts
   palette: {
-    indigo: '#818cf8',
-    violet: '#a78bfa',
-    rose: '#fb7185',
-    amber: '#fbbf24',
-    emerald: '#34d399',
-    cyan: '#22d3ee',
-    slate: '#94a3b8',
-    crimson: '#ef4444',
-  }
+    indigo: palette.brand400,
+    violet: palette.brand300,
+    rose: palette.danger400,
+    amber: palette.warning400,
+    emerald: palette.success400,
+    cyan: palette.accent400,
+    slate: palette.neutral400,
+    crimson: palette.danger500,
+  },
 };
 
 let activeColors = LIGHT_COLORS;
@@ -133,7 +128,7 @@ export const setActiveThemeColors = (isDark: boolean) => {
 export const COLORS: typeof LIGHT_COLORS = new Proxy(LIGHT_COLORS, {
   get(target, prop: keyof typeof LIGHT_COLORS) {
     return activeColors[prop] ?? target[prop];
-  }
+  },
 });
 
 export const SPACING = {
@@ -145,11 +140,44 @@ export const SPACING = {
   xxl: 40,
 };
 
+/** Sudut membulat standar: kartu = lg (14), tombol/input = md (10), chip = round */
 export const BORDER_RADIUS = {
-  sm: 4,
-  md: 6,
-  lg: 8,
-  xl: 12,
-  xxl: 22,
+  sm: 6,
+  md: 10,
+  lg: 14,
+  xl: 18,
+  xxl: 24,
   round: 999,
+};
+
+/** Skala tipografi standar (min. 12 agar terbaca di HP) */
+export const FONT_SIZE = {
+  xs: 12,
+  sm: 13,
+  md: 14,
+  base: 15,
+  lg: 16,
+  xl: 18,
+  xxl: 20,
+  title: 22,
+  display: 28,
+  hero: 32,
+};
+
+export const FONT_WEIGHT = {
+  regular: '400' as const,
+  medium: '500' as const,
+  semibold: '600' as const,
+  bold: '700' as const,
+  heavy: '800' as const,
+};
+
+export const SHADOW = {
+  card: {
+    shadowColor: '#0f172a',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 2,
+  },
 };

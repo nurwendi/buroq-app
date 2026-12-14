@@ -26,6 +26,7 @@ import AnimatedPressable from '../components/AnimatedPressable';
 import GradientHeader from '../components/GradientHeader';
 import { resolveUrl } from '../utils/url';
 
+import { palette, alpha } from '../theme/palette';
 export default function MenuScreen({ navigation }: any) {
   const { isDark, colors } = useTheme();
   const { user } = useAuth();
@@ -39,30 +40,30 @@ export default function MenuScreen({ navigation }: any) {
           {
             label: t('monitor.title') || 'Monitor PPPoE',
             icon: Activity,
-            color: '#10b981',
+            color: palette.success500,
             screen: 'PppoeNotify',
           },
           {
             label: t('menu.chat') || 'Chat Tim',
             icon: MessageCircle,
-            color: '#00a884',
+            color: palette.success600,
             screen: 'Chat',
           },
         ]
       : []),
-    { label: t('menu.addCustomer'), icon: UserPlus, color: '#2563eb', screen: 'CustomerForm', params: { mode: 'add' }, roles: ['admin', 'manager', 'staff', 'technician', 'agent'] },
-    { label: t('menu.pendingRegistrations'), icon: Clock, color: '#f59e0b', screen: 'PendingRegistrations', roles: ['admin', 'manager', 'staff', 'technician'] },
-    { label: t('menu.billingPay'), icon: CreditCard, color: '#10b981', screen: 'BillingTab', roles: ['admin', 'manager', 'partner', 'staff', 'editor', 'agent', 'technician'] },
-    { label: t('menu.unpaidBills'), icon: AlertCircle, color: '#ef4444', screen: 'UnpaidBills', roles: ['admin', 'manager', 'staff', 'agent', 'technician'] },
-    { label: t('menu.customerMap'), icon: MapPin, color: '#3b82f6', screen: 'MapScreen', roles: ['superadmin', 'admin', 'manager', 'staff', 'agent', 'technician'] },
-    { label: t('menu.tickets'), icon: MessageSquare, color: '#f59e0b', screen: 'Ticket' },
-    { label: t('menu.broadcast'), icon: Megaphone, color: '#ec4899', screen: 'Broadcast', roles: ['admin', 'manager', 'superadmin'] },
-    { label: t('menu.pppoeProfiles'), icon: Network, color: '#6366f1', screen: 'PppoeProfiles', roles: ['admin', 'manager'] },
-    { label: t('menu.financialReport'), icon: FileText, color: '#8b5cf6', screen: 'FinancialReport', roles: ['admin', 'manager', 'staff', 'agent'] },
-    { label: t('menu.routerManagement'), icon: Server, color: '#0ea5e9', screen: 'RouterManagement', roles: ['admin', 'manager'] },
-    { label: t('menu.systemUsers'), icon: Users, color: '#ec4899', screen: 'SystemUsers', roles: ['admin'] },
-    { label: t('menu.allCustomersSa'), icon: Shield, color: '#f97316', screen: 'SuperadminCustomerList', roles: ['superadmin'] },
-    { label: t('menu.buroqAcs'), icon: Router, color: '#14b8a6', screen: 'GenieACS', roles: ['superadmin'] },
+    { label: t('menu.addCustomer'), icon: UserPlus, color: palette.brand600, screen: 'CustomerForm', params: { mode: 'add' }, roles: ['admin', 'manager', 'staff', 'technician', 'agent'] },
+    { label: t('menu.pendingRegistrations'), icon: Clock, color: palette.warning500, screen: 'PendingRegistrations', roles: ['admin', 'manager', 'staff', 'technician'] },
+    { label: t('menu.billingPay'), icon: CreditCard, color: palette.success500, screen: 'BillingTab', roles: ['admin', 'manager', 'partner', 'staff', 'editor', 'agent', 'technician'] },
+    { label: t('menu.unpaidBills'), icon: AlertCircle, color: palette.danger500, screen: 'UnpaidBills', roles: ['admin', 'manager', 'staff', 'agent', 'technician'] },
+    { label: t('menu.customerMap'), icon: MapPin, color: palette.brand500, screen: 'MapScreen', roles: ['superadmin', 'admin', 'manager', 'staff', 'agent', 'technician'] },
+    { label: t('menu.tickets'), icon: MessageSquare, color: palette.warning500, screen: 'Ticket' },
+    { label: t('menu.broadcast'), icon: Megaphone, color: palette.brand500, screen: 'Broadcast', roles: ['admin', 'manager', 'superadmin'] },
+    { label: t('menu.pppoeProfiles'), icon: Network, color: palette.brand600, screen: 'PppoeProfiles', roles: ['admin', 'manager'] },
+    { label: t('menu.financialReport'), icon: FileText, color: palette.brand500, screen: 'FinancialReport', roles: ['admin', 'manager', 'staff', 'agent'] },
+    { label: t('menu.routerManagement'), icon: Server, color: palette.accent500, screen: 'RouterManagement', roles: ['admin', 'manager'] },
+    { label: t('menu.systemUsers'), icon: Users, color: palette.brand500, screen: 'SystemUsers', roles: ['admin'] },
+    { label: t('menu.allCustomersSa'), icon: Shield, color: palette.warning600, screen: 'SuperadminCustomerList', roles: ['superadmin'] },
+    { label: t('menu.buroqAcs'), icon: Router, color: palette.success500, screen: 'GenieACS', roles: ['superadmin'] },
   ].filter((item: any) => !item.roles || item.roles.includes(role));
 
   const animRef = useRef<Animated.Value[]>([]);
@@ -120,8 +121,8 @@ export default function MenuScreen({ navigation }: any) {
                 style={[
                   styles.card,
                   {
-                    backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff',
-                    borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : '#e2e8f0',
+                    backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff',
+                    borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : palette.neutral200,
                   },
                 ]}
               >

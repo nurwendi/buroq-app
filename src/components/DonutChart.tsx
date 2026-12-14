@@ -10,6 +10,7 @@ import Svg, { Circle, G } from 'react-native-svg';
 import { COLORS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 
+import { palette, alpha } from '../theme/palette';
 // ─── Props ────────────────────────────────────────────────────────────────────
 
 interface Segment {
@@ -35,7 +36,7 @@ function PulseDot({ color }: { color: string }) {
   const opacity = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
-    if (color !== '#10b981') return; // only pulse for online/green
+    if (color !== palette.success500) return; // only pulse for online/green
     const pulse = Animated.loop(
       Animated.sequence([
         Animated.parallel([
@@ -55,7 +56,7 @@ function PulseDot({ color }: { color: string }) {
 
   return (
     <View style={styles.dotWrapper}>
-      {color === '#10b981' && (
+      {color === palette.success500 && (
         <Animated.View
           style={[
             styles.dotRing,
@@ -110,7 +111,7 @@ function _DonutChartInner({
         <Circle
           cx={cx} cy={cy} r={radius}
           fill="none"
-          stroke={darkBackground ? 'rgba(255,255,255,0.15)' : '#e5e7eb'}
+          stroke={darkBackground ? 'rgba(255,255,255,0.15)' : palette.neutral200}
           strokeWidth={strokeWidth}
         />
       )
@@ -162,7 +163,7 @@ function _DonutChartInner({
           <Circle
             cx={cx} cy={cy} r={radius}
             fill="none"
-            stroke={darkBackground ? 'rgba(255,255,255,0.12)' : '#f1f5f9'}
+            stroke={darkBackground ? 'rgba(255,255,255,0.12)' : palette.neutral100}
             strokeWidth={strokeWidth}
           />
           <G>{arcs}</G>
@@ -188,10 +189,10 @@ function _DonutChartInner({
       {/* Bottom Legend — 2 columns, persis seperti web */}
       <View style={styles.legendGrid}>
         {/* Online */}
-        <View style={[styles.legendCell, { backgroundColor: darkBackground ? 'rgba(16,185,129,0.15)' : 'rgba(16,185,129,0.08)' }]}>
+        <View style={[styles.legendCell, { backgroundColor: darkBackground ? alpha(palette.success500, 0.15) : alpha(palette.success500, 0.08) }]}>
           <View style={styles.legendLabelRow}>
-            <PulseDot color="#10b981" />
-            <Text style={[styles.legendLabelText, { color: '#10b981' }]}>
+            <PulseDot color={palette.success500} />
+            <Text style={[styles.legendLabelText, { color: palette.success500 }]}>
               {segments[0]?.label || 'Online'}
             </Text>
           </View>
@@ -201,10 +202,10 @@ function _DonutChartInner({
         </View>
 
         {/* Offline */}
-        <View style={[styles.legendCell, { backgroundColor: darkBackground ? 'rgba(239,68,68,0.15)' : 'rgba(239,68,68,0.06)' }]}>
+        <View style={[styles.legendCell, { backgroundColor: darkBackground ? alpha(palette.danger500, 0.15) : alpha(palette.danger500, 0.06) }]}>
           <View style={styles.legendLabelRow}>
-            <PulseDot color="#ef4444" />
-            <Text style={[styles.legendLabelText, { color: '#ef4444' }]}>
+            <PulseDot color={palette.danger500} />
+            <Text style={[styles.legendLabelText, { color: palette.danger500 }]}>
               {segments[1]?.label || 'Offline'}
             </Text>
           </View>
@@ -232,19 +233,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   centerValue: {
-    fontSize: 26,
-    fontWeight: '900',
+    fontSize: 24,
+    fontWeight: '800',
     letterSpacing: -1,
   },
   centerLabel: {
-    fontSize: 9,
+    fontSize: 12,
     fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: 0.8,
     marginTop: 3,
   },
   centerSubLabel: {
-    fontSize: 9,
+    fontSize: 12,
     fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: 0.8,
@@ -272,14 +273,14 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   legendLabelText: {
-    fontSize: 9,
+    fontSize: 12,
     fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
   legendValue: {
     fontSize: 20,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: -0.5,
   },
 

@@ -31,6 +31,7 @@ import { COLORS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
+import { palette, alpha } from '../theme/palette';
 const InputField = ({ label, value, onChangeText, placeholder, keyboardType = 'default', secureTextEntry = false, multiline = false }: any) => {
   const { isDark, colors } = useTheme();
   return (
@@ -48,7 +49,7 @@ const InputField = ({ label, value, onChangeText, placeholder, keyboardType = 'd
         keyboardType={keyboardType}
         secureTextEntry={secureTextEntry}
         multiline={multiline}
-        placeholderTextColor={isDark ? '#64748b' : COLORS.slate[400]}
+        placeholderTextColor={isDark ? palette.brand600 : COLORS.slate[400]}
       />
     </View>
   );
@@ -125,7 +126,7 @@ export default function SystemSettingsScreen() {
         onBackPress={() => navigation.goBack()}
         rightElement={
           <TouchableOpacity 
-            style={[styles.headerSaveBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.primaryLight, borderColor: isDark ? 'rgba(255,255,255,0.2)' : '#dbeafe' }]} 
+            style={[styles.headerSaveBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.primaryLight, borderColor: isDark ? 'rgba(255,255,255,0.2)' : palette.brand100 }]} 
             onPress={handleSave} 
             disabled={saving}
           >
@@ -153,10 +154,10 @@ export default function SystemSettingsScreen() {
                 <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
                   <Building size={18} color={colors.primary} />
                 </View>
-                <Text style={[styles.sectionTitle, { color: isDark ? '#e879f9' : COLORS.primaryDark }]}>{t('systemSettings.companyInfo')}</Text>
+                <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{t('systemSettings.companyInfo')}</Text>
               </View>
 
-              <View style={[styles.formCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.78)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
+              <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
                 <InputField 
                   label={t('systemSettings.companyName')}
                   value={settings.companyName}
@@ -188,10 +189,10 @@ export default function SystemSettingsScreen() {
             <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
               <Calendar size={18} color={colors.primary} />
             </View>
-            <Text style={[styles.sectionTitle, { color: isDark ? '#e879f9' : COLORS.primaryDark }]}>{t('systemSettings.billingAutomation')}</Text>
+            <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{t('systemSettings.billingAutomation')}</Text>
           </View>
 
-          <View style={[styles.formCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.78)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
+          <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
             <InputField 
               label={t('systemSettings.autoDropDate')}
               value={settings.autoDropDate ? String(settings.autoDropDate) : ''}
@@ -217,10 +218,10 @@ export default function SystemSettingsScreen() {
             <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
               <Mail size={18} color={colors.primary} />
             </View>
-            <Text style={[styles.sectionTitle, { color: isDark ? '#e879f9' : COLORS.primaryDark }]}>{t('systemSettings.smtpConfig')}</Text>
+            <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{t('systemSettings.smtpConfig')}</Text>
           </View>
 
-          <View style={[styles.formCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.78)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
+          <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
             <InputField 
               label={t('systemSettings.smtpHost')}
               value={settings.email?.host}
@@ -244,8 +245,8 @@ export default function SystemSettingsScreen() {
                   <Switch
                     value={settings.email?.secure}
                     onValueChange={(val) => setSettings({ ...settings, email: { ...settings.email, secure: val } })}
-                    trackColor={{ false: isDark ? '#334155' : COLORS.slate[200], true: colors.primary + '80' }}
-                    thumbColor={settings.email?.secure ? colors.primary : (isDark ? '#94a3b8' : COLORS.slate[50])}
+                    trackColor={{ false: isDark ? palette.brand900 : COLORS.slate[200], true: colors.primary + '80' }}
+                    thumbColor={settings.email?.secure ? colors.primary : (isDark ? palette.brand400 : COLORS.slate[50])}
                   />
                 </View>
               </View>
@@ -305,7 +306,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1.5,
-    borderColor: '#dbeafe',
+    borderColor: palette.brand100,
   },
   scrollContent: {
     padding: 24,
@@ -329,7 +330,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '800',
     color: COLORS.primaryDark,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
@@ -421,7 +422,7 @@ const styles = StyleSheet.create({
   saveBtnText: {
     color: COLORS.white,
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 0.5,
   },
 });

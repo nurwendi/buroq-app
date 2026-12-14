@@ -35,6 +35,7 @@ import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import { resolveUrl } from '../utils/url';
 
+import { palette, alpha } from '../theme/palette';
 export default function NotificationScreen() {
   const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
@@ -124,19 +125,19 @@ export default function NotificationScreen() {
 
   const getTypeIcon = (type: string) => {
     switch (type) {
-      case 'success': return <CheckCircle size={20} color="#10b981" />;
-      case 'error': return <XCircle size={20} color="#ef4444" />;
-      case 'alert': return <AlertTriangle size={20} color="#f59e0b" />;
-      default: return <Info size={20} color="#3b82f6" />;
+      case 'success': return <CheckCircle size={20} color={palette.success500} />;
+      case 'error': return <XCircle size={20} color={palette.danger500} />;
+      case 'alert': return <AlertTriangle size={20} color={palette.warning500} />;
+      default: return <Info size={20} color={palette.brand500} />;
     }
   };
 
   const getBadgeStyles = (type: string) => {
     switch (type) {
-      case 'success': return { bg: isDark ? 'rgba(16,185,129,0.2)' : '#ecfdf5', text: isDark ? '#34d399' : '#059669' };
-      case 'error': return { bg: isDark ? 'rgba(239,68,68,0.2)' : '#fef2f2', text: isDark ? '#f87171' : '#dc2626' };
-      case 'alert': return { bg: isDark ? 'rgba(245,158,11,0.2)' : '#fffbeb', text: isDark ? '#fbbf24' : '#d97706' };
-      default: return { bg: isDark ? 'rgba(59,130,246,0.2)' : '#eff6ff', text: isDark ? '#60a5fa' : '#2563eb' };
+      case 'success': return { bg: isDark ? alpha(palette.success500, 0.2) : palette.neutral50, text: isDark ? palette.success400 : palette.success600 };
+      case 'error': return { bg: isDark ? alpha(palette.danger500, 0.2) : palette.neutral100, text: isDark ? palette.danger400 : palette.danger600 };
+      case 'alert': return { bg: isDark ? alpha(palette.warning500, 0.2) : palette.neutral50, text: isDark ? palette.warning400 : palette.warning600 };
+      default: return { bg: isDark ? alpha(palette.brand500, 0.2) : palette.neutral100, text: isDark ? palette.brand400 : palette.brand600 };
     }
   };
 
@@ -177,31 +178,31 @@ export default function NotificationScreen() {
         onBackPress={navigation.canGoBack() ? () => navigation.goBack() : undefined}
         rightElement={
           unreadCount > 0 ? (
-            <TouchableOpacity onPress={markAllRead} style={[styles.iconButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : '#eff6ff', borderColor: isDark ? 'rgba(255,255,255,0.2)' : '#dbeafe' }]}>
-              <CheckCheck size={22} color={isDark ? '#ffffff' : '#2563eb'} />
+            <TouchableOpacity onPress={markAllRead} style={[styles.iconButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral100, borderColor: isDark ? 'rgba(255,255,255,0.2)' : palette.brand100 }]}>
+              <CheckCheck size={22} color={isDark ? '#ffffff' : palette.brand600} />
             </TouchableOpacity>
           ) : undefined
         }
       />
 
-      <View style={[styles.filtersWrapper, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.6)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
-        <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f1f5f9' }]}>
-          <Search size={18} color="#94a3b8" />
+      <View style={[styles.filtersWrapper, { backgroundColor: isDark ? alpha(palette.neutral900, 0.6) : '#ffffff', borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100 }]}>
+        <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral100 }]}>
+          <Search size={18} color={palette.brand400} />
           <TextInput
             style={[styles.searchInput, { color: colors.text }]}
             placeholder={t('notifications.searchPlaceholder')}
             value={searchTerm}
             onChangeText={setSearchTerm}
-            placeholderTextColor="#94a3b8"
+            placeholderTextColor={palette.brand400}
           />
         </View>
 
-        <View style={[styles.tabContainer, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#f1f5f9' }]}>
+        <View style={[styles.tabContainer, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral100 }]}>
           {['all', 'unread', 'read'].map((f) => (
             <TouchableOpacity 
               key={f} 
               onPress={() => setActiveFilter(f)}
-              style={[styles.tab, activeFilter === f && [styles.activeTab, { backgroundColor: isDark ? 'rgba(217, 70, 239, 0.2)' : '#ffffff' }]]}
+              style={[styles.tab, activeFilter === f && [styles.activeTab, { backgroundColor: isDark ? alpha(palette.brand500, 0.2) : '#ffffff' }]]}
             >
               <Text style={[styles.tabText, { color: colors.textSecondary }, activeFilter === f && { color: colors.primary }]}>
                 {f === 'all' ? t('notifications.all') : f === 'unread' ? t('notifications.unread') : t('notifications.read')}
@@ -213,7 +214,7 @@ export default function NotificationScreen() {
 
       {loading ? (
         <View style={styles.centered}>
-          <ActivityIndicator size="large" color="#2563eb" />
+          <ActivityIndicator size="large" color={palette.brand600} />
           <Text style={styles.loadingText}>{t('notifications.loading')}</Text>
         </View>
       ) : filteredNotifications.length === 0 ? (
@@ -221,8 +222,8 @@ export default function NotificationScreen() {
           contentContainerStyle={styles.emptyContainer}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
         >
-          <Bell size={64} color={isDark ? '#334155' : '#cbd5e1'} />
-          <Text style={[styles.emptyTitle, { color: isDark ? '#f8fafc' : '#0f172a' }]}>{t('notifications.noNotifications')}</Text>
+          <Bell size={64} color={isDark ? palette.brand900 : palette.neutral300} />
+          <Text style={[styles.emptyTitle, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{t('notifications.noNotifications')}</Text>
           <Text style={styles.emptySubtitle}>
             {searchTerm ? t('notifications.noSearchFound') : t('notifications.noNewNews')}
           </Text>
@@ -243,11 +244,11 @@ export default function NotificationScreen() {
                   styles.card,
                   {
                     backgroundColor: !n.isRead
-                      ? (isDark ? 'rgba(37, 99, 235, 0.14)' : '#f8faff')
-                      : (isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff'),
+                      ? (isDark ? alpha(palette.brand600, 0.14) : palette.neutral50)
+                      : (isDark ? alpha(palette.neutral900, 0.72) : '#ffffff'),
                     borderColor: !n.isRead
-                      ? (isDark ? 'rgba(59, 130, 246, 0.4)' : '#dbeafe')
-                      : (isDark ? 'rgba(255, 255, 255, 0.1)' : '#e2e8f0'),
+                      ? (isDark ? alpha(palette.brand500, 0.4) : palette.brand100)
+                      : (isDark ? 'rgba(255, 255, 255, 0.1)' : palette.neutral200),
                   },
                   isExpanded && styles.expandedCard
                 ]}
@@ -255,7 +256,7 @@ export default function NotificationScreen() {
                 activeOpacity={0.7}
               >
                 <View style={styles.cardHeader}>
-                  <View style={[styles.cardIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#f8fafc' }]}>
+                  <View style={[styles.cardIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50 }]}>
                     {getTypeIcon(n.notification?.type)}
                   </View>
                   <View style={styles.cardInfo}>
@@ -270,13 +271,13 @@ export default function NotificationScreen() {
                       </View>
                     </View>
                     <View style={styles.timeRow}>
-                      <Clock size={12} color="#94a3b8" />
+                      <Clock size={12} color={palette.brand400} />
                       <Text style={styles.timeText}>{new Date(n.notification?.createdAt).toLocaleString()}</Text>
                     </View>
                   </View>
                 </View>
 
-                <Text style={[styles.message, { color: isDark ? '#cbd5e1' : '#64748b' }]} numberOfLines={isExpanded ? undefined : 3}>
+                <Text style={[styles.message, { color: isDark ? palette.neutral300 : palette.brand600 }]} numberOfLines={isExpanded ? undefined : 3}>
                   {n.notification?.message}
                 </Text>
 
@@ -291,9 +292,9 @@ export default function NotificationScreen() {
                       paddingHorizontal: 12,
                       borderRadius: 10,
                       marginBottom: 14,
-                      backgroundColor: isDark ? 'rgba(217, 70, 239, 0.18)' : '#eff6ff',
+                      backgroundColor: isDark ? alpha(palette.brand500, 0.18) : palette.neutral100,
                       borderWidth: 1,
-                      borderColor: isDark ? 'rgba(217, 70, 239, 0.35)' : '#dbeafe',
+                      borderColor: isDark ? alpha(palette.brand500, 0.35) : palette.brand100,
                     }}
                     onPress={() => {
                       if (!n.isRead) markRead(n.id);
@@ -311,13 +312,13 @@ export default function NotificationScreen() {
                   </TouchableOpacity>
                 )}
 
-                <View style={[styles.cardFooter, { borderTopColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
+                <View style={[styles.cardFooter, { borderTopColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100 }]}>
                   <View style={styles.senderBox}>
                     {n.notification?.sender?.avatar ? (
-                      <View style={[styles.avatarMini, { backgroundColor: isDark ? '#334155' : '#e2e8f0' }]} />
+                      <View style={[styles.avatarMini, { backgroundColor: isDark ? palette.brand900 : palette.neutral200 }]} />
                     ) : (
-                      <View style={[styles.initialsMini, { backgroundColor: isDark ? 'rgba(59, 130, 246, 0.2)' : '#eff6ff' }]}>
-                        <Text style={[styles.initialsMiniText, { color: isDark ? '#60a5fa' : '#2563eb' }]}>
+                      <View style={[styles.initialsMini, { backgroundColor: isDark ? alpha(palette.brand500, 0.2) : palette.neutral100 }]}>
+                        <Text style={[styles.initialsMiniText, { color: isDark ? palette.brand400 : palette.brand600 }]}>
                           {(n.notification?.sender?.fullName || 'S')[0]}
                         </Text>
                       </View>
@@ -353,11 +354,11 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 14,
-    backgroundColor: '#eff6ff',
+    backgroundColor: palette.neutral100,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1.5,
-    borderColor: '#dbeafe',
+    borderColor: palette.brand100,
   },
   filtersWrapper: {
     paddingHorizontal: 20,
@@ -367,7 +368,7 @@ const styles = StyleSheet.create({
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(148, 163, 184, 0.15)',
+    backgroundColor: alpha(palette.brand400, 0.15),
     borderRadius: 12,
     paddingHorizontal: 16,
     height: 52,
@@ -377,12 +378,12 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 12,
     fontSize: 15,
-    color: '#0f172a',
+    color: palette.neutral900,
     fontWeight: '600',
   },
   tabContainer: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(148, 163, 184, 0.15)',
+    backgroundColor: alpha(palette.brand400, 0.15),
     padding: 4,
     borderRadius: 16,
   },
@@ -403,11 +404,11 @@ const styles = StyleSheet.create({
   tabText: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#64748b',
+    color: palette.brand600,
     letterSpacing: 0.2,
   },
   activeTabText: {
-    color: '#2563eb',
+    color: palette.brand600,
   },
   centered: {
     flex: 1,
@@ -416,7 +417,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 12,
-    color: '#94a3b8',
+    color: palette.brand400,
     fontWeight: '600',
   },
   emptyContainer: {
@@ -428,14 +429,14 @@ const styles = StyleSheet.create({
   },
   emptyTitle: {
     fontSize: 18,
-    fontWeight: '900',
-    color: '#0f172a',
+    fontWeight: '800',
+    color: palette.neutral900,
     marginTop: 20,
     letterSpacing: -0.5,
   },
   emptySubtitle: {
     fontSize: 14,
-    color: '#94a3b8',
+    color: palette.brand400,
     marginTop: 8,
     textAlign: 'center',
     paddingHorizontal: 40,
@@ -454,7 +455,7 @@ const styles = StyleSheet.create({
     padding: 20,
     marginBottom: 16,
     borderWidth: 1.2,
-    borderColor: 'rgba(148, 163, 184, 0.15)',
+    borderColor: alpha(palette.brand400, 0.15),
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -468,8 +469,8 @@ const styles = StyleSheet.create({
     }),
   },
   unreadCard: {
-    borderColor: '#dbeafe',
-    backgroundColor: '#f8faff',
+    borderColor: palette.brand100,
+    backgroundColor: palette.neutral50,
   },
   cardHeader: {
     flexDirection: 'row',
@@ -485,7 +486,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginRight: 16,
     borderWidth: 1,
-    borderColor: 'rgba(148, 163, 184, 0.15)',
+    borderColor: alpha(palette.brand400, 0.15),
   },
   cardInfo: {
     flex: 1,
@@ -498,17 +499,17 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#475569',
+    color: palette.brand700,
     flex: 1,
     marginRight: 10,
     letterSpacing: -0.2,
   },
   unreadText: {
-    color: '#0f172a',
+    color: palette.neutral900,
     fontWeight: '800',
   },
   expandedCard: {
-    borderColor: '#3b82f6',
+    borderColor: palette.brand500,
     borderWidth: 2,
     backgroundColor: 'transparent',
   },
@@ -518,8 +519,8 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   typeBadgeText: {
-    fontSize: 10,
-    fontWeight: '900',
+    fontSize: 12,
+    fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
@@ -529,14 +530,14 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   timeText: {
-    fontSize: 11,
-    color: '#94a3b8',
+    fontSize: 12,
+    color: palette.brand400,
     marginLeft: 4,
     fontWeight: '600',
   },
   message: {
     fontSize: 14,
-    color: '#64748b',
+    color: palette.brand600,
     lineHeight: 22,
     marginBottom: 20,
     fontWeight: '500',
@@ -547,7 +548,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: '#f1f5f9',
+    borderTopColor: palette.neutral100,
   },
   senderBox: {
     flexDirection: 'row',
@@ -557,32 +558,32 @@ const styles = StyleSheet.create({
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: '#eff6ff',
+    backgroundColor: palette.neutral100,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
   },
   initialsMiniText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
-    color: '#2563eb',
+    color: palette.brand600,
   },
   avatarMini: {
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: '#e2e8f0',
+    backgroundColor: palette.neutral200,
     marginRight: 10,
   },
   senderName: {
     fontSize: 12,
-    color: '#94a3b8',
+    color: palette.brand400,
     fontWeight: '700',
   },
   markReadBtn: {
     paddingVertical: 6,
     paddingHorizontal: 14,
-    backgroundColor: '#2563eb',
+    backgroundColor: palette.brand600,
     borderRadius: 12,
   },
   markReadText: {
@@ -592,7 +593,7 @@ const styles = StyleSheet.create({
   },
   readIndicator: {
     fontSize: 12,
-    color: '#3b82f6',
+    color: palette.brand500,
     fontWeight: '700',
   }
 });

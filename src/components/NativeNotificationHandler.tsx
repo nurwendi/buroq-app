@@ -25,6 +25,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { navigateFromNotification } from '../navigation/navigationRef';
 
+import { palette } from '../theme/palette';
 const { width } = Dimensions.get('window');
 
 export default function NativeNotificationHandler() {
@@ -115,10 +116,10 @@ export default function NativeNotificationHandler() {
   const getIcon = () => {
     const type = notification.notification?.type || 'info';
     switch (type) {
-      case 'success': return <CheckCircle size={20} color="#10b981" />;
-      case 'error': return <AlertTriangle size={20} color="#ef4444" />;
-      case 'alert': return <AlertTriangle size={20} color="#f59e0b" />;
-      default: return <Bell size={20} color="#3b82f6" />;
+      case 'success': return <CheckCircle size={20} color={palette.success500} />;
+      case 'error': return <AlertTriangle size={20} color={palette.danger500} />;
+      case 'alert': return <AlertTriangle size={20} color={palette.warning500} />;
+      default: return <Bell size={20} color={palette.brand500} />;
     }
   };
 
@@ -126,7 +127,7 @@ export default function NativeNotificationHandler() {
     <Animated.View style={[styles.container, animatedStyle, { top: 0 }]}>
       <TouchableOpacity 
         activeOpacity={0.9} 
-        style={[styles.content, { backgroundColor: isDark ? '#161b33' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.05)' }]}
+        style={[styles.content, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.05)' }]}
         onPress={() => {
           const current = notification;
           hideNotification();
@@ -153,12 +154,12 @@ export default function NativeNotificationHandler() {
             <Text style={styles.timeText}>sekarang</Text>
           </View>
           <TouchableOpacity onPress={hideNotification}>
-            <X size={16} color="#94a3b8" />
+            <X size={16} color={palette.brand400} />
           </TouchableOpacity>
         </View>
 
         <View style={styles.body}>
-          <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#f8fafc' }]}>
+          <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral50 }]}>
             {getIcon()}
           </View>
           <View style={styles.textContainer}>
@@ -210,23 +211,23 @@ const styles = StyleSheet.create({
     width: 20,
     height: 20,
     borderRadius: 6,
-    backgroundColor: '#2563eb',
+    backgroundColor: palette.brand600,
     justifyContent: 'center',
     alignItems: 'center',
   },
   appName: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
-    color: '#64748b',
+    color: palette.brand600,
     letterSpacing: 0.5,
   },
   dot: {
-    fontSize: 10,
-    color: '#94a3b8',
+    fontSize: 12,
+    color: palette.brand400,
   },
   timeText: {
-    fontSize: 10,
-    color: '#94a3b8',
+    fontSize: 12,
+    color: palette.brand400,
   },
   body: {
     flexDirection: 'row',
@@ -237,7 +238,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 12,
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -246,13 +247,13 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 15,
-    fontWeight: 'bold',
-    color: '#0f172a',
+    fontWeight: '700',
+    color: palette.neutral900,
     marginBottom: 2,
   },
   message: {
     fontSize: 13,
-    color: '#475569',
+    color: palette.brand700,
     lineHeight: 18,
   }
 });

@@ -50,6 +50,7 @@ import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import GradientHeader from '../components/GradientHeader';
 
+import { palette, alpha } from '../theme/palette';
 const { width } = Dimensions.get('window');
 
 export default function FinancialReportScreen() {
@@ -267,11 +268,11 @@ export default function FinancialReportScreen() {
   };
 
   const SummaryCard = ({ title, amount, color, icon: Icon, isPrimary }: any) => (
-    <View style={[styles.summaryCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : 'rgba(255, 255, 255, 0.9)', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.6)' }, isPrimary && (isDark ? { backgroundColor: 'rgba(217, 70, 239, 0.22)', borderColor: '#d946ef' } : styles.summaryCardPrimary)]}>
+    <View style={[styles.summaryCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : 'rgba(255, 255, 255, 0.9)', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.6)' }, isPrimary && (isDark ? { backgroundColor: alpha(palette.brand500, 0.22), borderColor: palette.brand500 } : styles.summaryCardPrimary)]}>
       <View style={[styles.iconBox, { backgroundColor: isPrimary ? 'rgba(255,255,255,0.2)' : color + '15' }]}>
         <Icon size={18} color={isPrimary ? '#ffffff' : color} />
       </View>
-      <Text style={[styles.cardLabel, { color: isDark ? '#94a3b8' : COLORS.slate[500] }, isPrimary && { color: 'rgba(255,255,255,0.9)' }]}>{title}</Text>
+      <Text style={[styles.cardLabel, { color: isDark ? palette.brand400 : COLORS.slate[500] }, isPrimary && { color: 'rgba(255,255,255,0.9)' }]}>{title}</Text>
       <Text style={[styles.cardValue, isPrimary ? { color: '#ffffff' } : { color: isDark ? '#ffffff' : color }]}>{formatCurrency(amount)}</Text>
     </View>
   );
@@ -330,19 +331,19 @@ export default function FinancialReportScreen() {
 
       {/* Body Action Buttons - Move here from absolute top */}
       <View style={styles.bodyActionsGrid}>
-        <TouchableOpacity style={[styles.bodyActionButton, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0,0,0,0.03)' }]} onPress={handleDownloadPDF}>
+        <TouchableOpacity style={[styles.bodyActionButton, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0,0,0,0.03)' }]} onPress={handleDownloadPDF}>
           <View style={[styles.bodyActionIcon, { backgroundColor: COLORS.primary + '15' }]}>
             <Download size={22} color={COLORS.primary} />
           </View>
           <View style={styles.bodyActionTextContainer}>
              <Text style={[styles.bodyActionTitle, { color: colors.text }]}>{t('financial.downloadPdf') || 'Download PDF'}</Text>
-             <Text style={[styles.bodyActionSubtitle, { color: isDark ? '#94a3b8' : COLORS.slate[400] }]}>{t('financial.saveSharePdf') || 'Simpan & Bagikan Laporan'}</Text>
+             <Text style={[styles.bodyActionSubtitle, { color: isDark ? palette.brand400 : COLORS.slate[400] }]}>{t('financial.saveSharePdf') || 'Simpan & Bagikan Laporan'}</Text>
           </View>
           <ChevronRight size={18} color={COLORS.slate[300]} />
         </TouchableOpacity>
 
         <TouchableOpacity 
-          style={[styles.bodyActionButton, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0,0,0,0.03)' }, printing && { opacity: 0.7 }]} 
+          style={[styles.bodyActionButton, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0,0,0,0.03)' }, printing && { opacity: 0.7 }]} 
           onPress={handlePrint} 
           disabled={printing}
         >
@@ -351,7 +352,7 @@ export default function FinancialReportScreen() {
           </View>
           <View style={styles.bodyActionTextContainer}>
              <Text style={[styles.bodyActionTitle, { color: colors.text }]}>{t('financial.printThermal') || 'Cetak Thermal'}</Text>
-             <Text style={[styles.bodyActionSubtitle, { color: isDark ? '#94a3b8' : COLORS.slate[400] }]}>{t('financial.printViaBluetooth') || 'Cetak struk via Bluetooth'}</Text>
+             <Text style={[styles.bodyActionSubtitle, { color: isDark ? palette.brand400 : COLORS.slate[400] }]}>{t('financial.printViaBluetooth') || 'Cetak struk via Bluetooth'}</Text>
           </View>
           <ChevronRight size={18} color={COLORS.slate[300]} />
         </TouchableOpacity>
@@ -363,7 +364,7 @@ export default function FinancialReportScreen() {
             <Users size={18} color={colors.text} />
             <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('financial.staffPerformance') || 'Performa Staff'}</Text>
           </View>
-          <View style={[styles.glassCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : 'rgba(255, 255, 255, 0.9)', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.6)' }]}>
+          <View style={[styles.glassCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : 'rgba(255, 255, 255, 0.9)', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.6)' }]}>
             <View style={[styles.tableHeader, { borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : COLORS.slate[100] }]}>
               <Text style={[styles.tableHeadText, { flex: 1.8 }]}>{t('financial.staff') || 'Staff'}</Text>
               <Text style={[styles.tableHeadText, { flex: 0.6, textAlign: 'center' }]}>Trx</Text>
@@ -373,11 +374,11 @@ export default function FinancialReportScreen() {
             </View>
             {(data?.staffBreakdown || []).map((s: any, i: number) => (
               <View key={i} style={[styles.tableRow, i === (data?.staffBreakdown?.length || 0) - 1 && { borderBottomWidth: 0 }]}>
-                <Text style={[styles.tableCellName, { flex: 1.8, fontSize: 11, color: colors.text }]} numberOfLines={1}>{s.name || s.username}</Text>
-                <Text style={[styles.tableCellText, { flex: 0.6, textAlign: 'center', fontSize: 11, color: isDark ? '#cbd5e1' : COLORS.slate[600] }]}>{s.count || 0}</Text>
-                <Text style={[styles.tableCellText, { flex: 1.2, textAlign: 'right', fontSize: 11, color: isDark ? '#cbd5e1' : COLORS.slate[600] }]}>{((s.revenue || 0)/1000).toFixed(0)}k</Text>
-                <Text style={[styles.tableCellText, { flex: 1.2, textAlign: 'right', fontSize: 11, color: COLORS.error }]}>-{((s.commission || 0)/1000).toFixed(0)}k</Text>
-                <Text style={[styles.tableCellProfit, { flex: 1.2, textAlign: 'right', fontSize: 11 }]}>
+                <Text style={[styles.tableCellName, { flex: 1.8, fontSize: 12, color: colors.text }]} numberOfLines={1}>{s.name || s.username}</Text>
+                <Text style={[styles.tableCellText, { flex: 0.6, textAlign: 'center', fontSize: 12, color: isDark ? palette.neutral300 : COLORS.slate[600] }]}>{s.count || 0}</Text>
+                <Text style={[styles.tableCellText, { flex: 1.2, textAlign: 'right', fontSize: 12, color: isDark ? palette.neutral300 : COLORS.slate[600] }]}>{((s.revenue || 0)/1000).toFixed(0)}k</Text>
+                <Text style={[styles.tableCellText, { flex: 1.2, textAlign: 'right', fontSize: 12, color: COLORS.error }]}>-{((s.commission || 0)/1000).toFixed(0)}k</Text>
+                <Text style={[styles.tableCellProfit, { flex: 1.2, textAlign: 'right', fontSize: 12 }]}>
                   {(( (s.revenue || 0) - (s.commission || 0) )/1000).toFixed(0)}k
                 </Text>
               </View>
@@ -394,15 +395,15 @@ export default function FinancialReportScreen() {
   );
 
   const renderPaymentItem = ({ item }: { item: any }) => (
-    <View style={[styles.paymentCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : 'rgba(255, 255, 255, 0.95)', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.6)' }]}>
+    <View style={[styles.paymentCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : 'rgba(255, 255, 255, 0.95)', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.6)' }]}>
       <View style={styles.paymentMain}>
         <View style={styles.paymentLeft}>
-          <View style={[styles.statusIcon, { backgroundColor: item.status === 'completed' ? (isDark ? 'rgba(16,185,129,0.2)' : '#dcfce7') : (isDark ? 'rgba(239,68,68,0.2)' : '#fee2e2') }]}>
+          <View style={[styles.statusIcon, { backgroundColor: item.status === 'completed' ? (isDark ? alpha(palette.success500, 0.2) : palette.success100) : (isDark ? alpha(palette.danger500, 0.2) : palette.neutral200) }]}>
             {item.status === 'completed' ? <CheckCircle2 size={16} color={COLORS.success} /> : <Clock size={16} color={COLORS.error} />}
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[styles.customerName, { color: colors.text }]} numberOfLines={1}>{item.customerName}</Text>
-            <Text style={[styles.customerUser, { color: isDark ? '#94a3b8' : COLORS.slate[500] }]}>{item.invoiceNumber ? `${item.invoiceNumber} • ` : ''}@{item.username}</Text>
+            <Text style={[styles.customerUser, { color: isDark ? palette.brand400 : COLORS.slate[500] }]}>{item.invoiceNumber ? `${item.invoiceNumber} • ` : ''}@{item.username}</Text>
           </View>
         </View>
         <View style={styles.paymentRight}>
@@ -448,10 +449,10 @@ export default function FinancialReportScreen() {
       />
 
       {/* Month & Year Selectors (Dropdowns) */}
-      <View style={[styles.filterBar, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.65)' : 'rgba(255,255,255,0.8)', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)' }]}>
+      <View style={[styles.filterBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.65) : 'rgba(255,255,255,0.8)', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)' }]}>
         <View style={styles.dropdownContainer}>
            <TouchableOpacity 
-             style={[styles.dropdownButton, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0,0,0,0.05)' }]} 
+             style={[styles.dropdownButton, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0,0,0,0.05)' }]} 
              onPress={() => setYearModalVisible(true)}
            >
              <View style={styles.dropdownIconBox}>
@@ -462,7 +463,7 @@ export default function FinancialReportScreen() {
            </TouchableOpacity>
 
            <TouchableOpacity 
-             style={[styles.dropdownButton, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0,0,0,0.05)' }]} 
+             style={[styles.dropdownButton, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0,0,0,0.05)' }]} 
              onPress={() => setMonthModalVisible(true)}
            >
              <View style={styles.dropdownIconBox}>
@@ -478,7 +479,7 @@ export default function FinancialReportScreen() {
       <Modal visible={monthModalVisible} transparent animationType="fade">
         <TouchableWithoutFeedback onPress={() => setMonthModalVisible(false)}>
           <View style={[styles.modalOverlay, { backgroundColor: isDark ? 'rgba(0,0,0,0.75)' : 'rgba(0,0,0,0.45)' }]}>
-            <View style={[styles.modalContent, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.3)' : '#e2e8f0', borderWidth: isDark ? 1 : 0 }]}>
+            <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.3) : palette.neutral200, borderWidth: isDark ? 1 : 0 }]}>
               <Text style={[styles.modalTitle, { color: colors.text }]}>{t('financial.selectMonth') || 'Pilih Bulan'}</Text>
               <ScrollView style={{ maxHeight: 400 }}>
                 {months.map((m, i) => (
@@ -486,8 +487,8 @@ export default function FinancialReportScreen() {
                     key={m} 
                     style={[
       styles.modalOption,
-      { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderWidth: 1 },
-      selectedMonth === i && (isDark ? { backgroundColor: 'rgba(217, 70, 239, 0.2)', borderColor: '#d946ef' } : styles.modalOptionActive)
+      { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderWidth: 1 },
+      selectedMonth === i && (isDark ? { backgroundColor: alpha(palette.brand500, 0.2), borderColor: palette.brand500 } : styles.modalOptionActive)
     ]} 
                     onPress={() => {
                       setSelectedMonth(i);
@@ -497,7 +498,7 @@ export default function FinancialReportScreen() {
                     <Text style={[
       styles.modalOptionText,
       { color: isDark ? '#ffffff' : COLORS.slate[700] },
-      selectedMonth === i && (isDark ? { color: '#f0abfc', fontWeight: '800' } : styles.modalOptionActiveText)
+      selectedMonth === i && (isDark ? { color: palette.brand300, fontWeight: '800' } : styles.modalOptionActiveText)
     ]}>{m}</Text>
                     {selectedMonth === i && <CheckCircle2 size={18} color={COLORS.primary} />}
                   </TouchableOpacity>
@@ -511,7 +512,7 @@ export default function FinancialReportScreen() {
       <Modal visible={yearModalVisible} transparent animationType="fade">
         <TouchableWithoutFeedback onPress={() => setYearModalVisible(false)}>
           <View style={[styles.modalOverlay, { backgroundColor: isDark ? 'rgba(0,0,0,0.75)' : 'rgba(0,0,0,0.45)' }]}>
-            <View style={[styles.modalContent, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.3)' : '#e2e8f0', borderWidth: isDark ? 1 : 0 }]}>
+            <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.3) : palette.neutral200, borderWidth: isDark ? 1 : 0 }]}>
               <Text style={[styles.modalTitle, { color: colors.text }]}>{t('financial.selectYear') || 'Pilih Tahun'}</Text>
               <ScrollView>
                 {years.map(y => (
@@ -519,8 +520,8 @@ export default function FinancialReportScreen() {
                     key={y} 
                     style={[
       styles.modalOption,
-      { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderWidth: 1 },
-      selectedYear === y && (isDark ? { backgroundColor: 'rgba(217, 70, 239, 0.2)', borderColor: '#d946ef' } : styles.modalOptionActive)
+      { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderWidth: 1 },
+      selectedYear === y && (isDark ? { backgroundColor: alpha(palette.brand500, 0.2), borderColor: palette.brand500 } : styles.modalOptionActive)
     ]} 
                     onPress={() => {
                       setSelectedYear(y);
@@ -530,7 +531,7 @@ export default function FinancialReportScreen() {
                     <Text style={[
       styles.modalOptionText,
       { color: isDark ? '#ffffff' : COLORS.slate[700] },
-      selectedYear === y && (isDark ? { color: '#f0abfc', fontWeight: '800' } : styles.modalOptionActiveText)
+      selectedYear === y && (isDark ? { color: palette.brand300, fontWeight: '800' } : styles.modalOptionActiveText)
     ]}>{y}</Text>
                     {selectedYear === y && <CheckCircle2 size={18} color={COLORS.primary} />}
                   </TouchableOpacity>
@@ -649,7 +650,7 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     color: COLORS.slate[900],
     marginBottom: 16,
     textAlign: 'center',
@@ -673,7 +674,7 @@ const styles = StyleSheet.create({
   },
   modalOptionActiveText: {
     color: COLORS.primary,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   bodyActionsGrid: {
     marginBottom: 24,
@@ -712,7 +713,7 @@ const styles = StyleSheet.create({
   },
   bodyActionTitle: {
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
     color: COLORS.slate[800],
     marginBottom: 2,
   },
@@ -758,7 +759,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary,
     borderColor: COLORS.primary,
     shadowColor: COLORS.primary,
-    shadowOpacity: 0.3,
+    shadowOpacity: 0.18,
     elevation: 6,
   },
   iconBox: {
@@ -770,7 +771,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   cardLabel: {
-    fontSize: 11,
+    fontSize: 12,
     color: COLORS.slate[500],
     fontWeight: '800',
     textTransform: 'uppercase',
@@ -779,7 +780,7 @@ const styles = StyleSheet.create({
   },
   cardValue: {
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: -0.5,
   },
   section: {
@@ -795,7 +796,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
     color: COLORS.slate[900],
     letterSpacing: -0.3,
   },
@@ -814,7 +815,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   tableHeadText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
     color: COLORS.slate[400],
     textTransform: 'uppercase',
@@ -839,7 +840,7 @@ const styles = StyleSheet.create({
   },
   tableCellProfit: {
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '800',
     color: COLORS.success,
   },
   listSectionHeader: {
@@ -852,7 +853,7 @@ const styles = StyleSheet.create({
   },
   listSectionTitle: {
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
@@ -865,7 +866,7 @@ const styles = StyleSheet.create({
   },
   sectionCountText: {
     fontSize: 12,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   paymentCard: {
     backgroundColor: 'rgba(255, 255, 255, 0.95)',
@@ -911,12 +912,12 @@ const styles = StyleSheet.create({
   },
   paymentAmount: {
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
     color: COLORS.primary,
     letterSpacing: -0.5,
   },
   paymentDate: {
-    fontSize: 11,
+    fontSize: 12,
     color: COLORS.slate[400],
     fontWeight: '700',
     marginTop: 4,
@@ -934,7 +935,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   footerText: {
-    fontSize: 11,
+    fontSize: 12,
     color: COLORS.slate[400],
     fontWeight: '700',
   },

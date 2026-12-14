@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, View, ViewStyle, StyleProp } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 
+import { palette, alpha } from '../theme/palette';
 interface SkeletonBoxProps {
   width?: number | `${number}%`;
   height?: number;
@@ -44,7 +45,7 @@ export function SkeletonBox({
           width,
           height,
           borderRadius,
-          backgroundColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0',
+          backgroundColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200,
           opacity,
         },
         style,
@@ -64,7 +65,7 @@ export function CustomerListSkeleton({ count = 5 }: { count?: number }) {
           style={[
             styles.card,
             {
-              backgroundColor: isDark ? 'rgba(18, 22, 42, 0.72)' : colors.card,
+              backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : colors.card,
               borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : colors.border,
             },
           ]}

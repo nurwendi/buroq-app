@@ -15,6 +15,7 @@ import apiClient from '../api/client';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 
+import { palette } from '../theme/palette';
 interface UpdateInfo {
   appId: string;
   appName: string;
@@ -97,8 +98,8 @@ export const AppUpdateChecker: React.FC<{ appId?: string }> = ({ appId = 'manage
       <View style={styles.overlay}>
         <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1 }]}>
           {/* Header Icon */}
-          <View style={[styles.iconCircle, { backgroundColor: isDark ? colors.surface : '#eef2ff' }]}>
-            <Sparkles size={32} color="#4f46e5" />
+          <View style={[styles.iconCircle, { backgroundColor: isDark ? colors.surface : palette.neutral100 }]}>
+            <Sparkles size={32} color={palette.brand700} />
           </View>
 
           {/* Close button jika bukan force update */}
@@ -107,7 +108,7 @@ export const AppUpdateChecker: React.FC<{ appId?: string }> = ({ appId = 'manage
               style={styles.closeBtn}
               onPress={() => setModalVisible(false)}
             >
-              <X size={20} color="#6b7280" />
+              <X size={20} color={palette.neutral500} />
             </TouchableOpacity>
           )}
 
@@ -117,7 +118,7 @@ export const AppUpdateChecker: React.FC<{ appId?: string }> = ({ appId = 'manage
           </Text>
 
           {/* Release Notes */}
-          <View style={[styles.notesBox, { backgroundColor: isDark ? colors.surface : '#f9fafb', borderColor: colors.border }]}>
+          <View style={[styles.notesBox, { backgroundColor: isDark ? colors.surface : palette.neutral50, borderColor: colors.border }]}>
             <Text style={[styles.notesLabel, { color: colors.text }]}>{t('updater.whatsNew')}</Text>
             <Text style={[styles.notesText, { color: colors.textSecondary }]}>{updateInfo.releaseNotes}</Text>
           </View>
@@ -184,7 +185,7 @@ const styles = StyleSheet.create({
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: '#eef2ff',
+    backgroundColor: palette.neutral100,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 16,
@@ -192,53 +193,53 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: '800',
-    color: '#111827',
+    color: palette.neutral900,
     marginBottom: 6,
     textAlign: 'center',
   },
   subtitle: {
     fontSize: 13,
-    color: '#4b5563',
+    color: palette.neutral600,
     textAlign: 'center',
     marginBottom: 16,
     lineHeight: 18,
   },
   boldVersion: {
     fontWeight: '700',
-    color: '#4f46e5',
+    color: palette.brand700,
   },
   notesBox: {
-    backgroundColor: '#f9fafb',
+    backgroundColor: palette.neutral50,
     borderRadius: 16,
     padding: 14,
     width: '100%',
     marginBottom: 20,
     borderWidth: 1,
-    borderColor: '#e5e7eb',
+    borderColor: palette.neutral200,
   },
   notesLabel: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#374151',
+    color: palette.neutral700,
     marginBottom: 4,
   },
   notesText: {
     fontSize: 12,
-    color: '#6b7280',
+    color: palette.neutral500,
     lineHeight: 17,
   },
   updateButton: {
     flexDirection: 'row',
-    backgroundColor: '#4f46e5',
+    backgroundColor: palette.brand700,
     paddingVertical: 14,
     paddingHorizontal: 24,
     borderRadius: 18,
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#4f46e5',
+    shadowColor: palette.brand700,
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
+    shadowOpacity: 0.18,
     shadowRadius: 8,
     elevation: 4,
   },
@@ -253,7 +254,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   laterButtonText: {
-    color: '#9ca3af',
+    color: palette.neutral400,
     fontSize: 13,
     fontWeight: '600',
   },

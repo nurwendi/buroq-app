@@ -24,6 +24,7 @@ import { COLORS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
+import { palette, alpha } from '../theme/palette';
 type TargetType = 'all' | 'customers' | 'staff' | 'specific';
 type NotificationType = 'info' | 'success' | 'alert' | 'error';
 
@@ -120,26 +121,26 @@ export default function BroadcastScreen() {
                   key={opt.id}
                   style={[
       styles.targetCard,
-      { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : COLORS.slate[100] },
-      targetType === opt.id && (isDark ? { backgroundColor: 'rgba(217, 70, 239, 0.18)', borderColor: '#d946ef' } : styles.targetCardActive)
+      { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : COLORS.slate[100] },
+      targetType === opt.id && (isDark ? { backgroundColor: alpha(palette.brand500, 0.18), borderColor: palette.brand500 } : styles.targetCardActive)
     ]}
                   onPress={() => setTargetType(opt.id as TargetType)}
                 >
                   <opt.icon size={20} color={targetType === opt.id ? COLORS.primary : COLORS.slate[400]} />
-                  <Text style={[styles.targetLabel, { color: isDark ? '#cbd5e1' : COLORS.slate[500] }, targetType === opt.id && (isDark ? { color: '#f0abfc', fontWeight: '800' } : styles.targetLabelActive)]}>{opt.label}</Text>
+                  <Text style={[styles.targetLabel, { color: isDark ? palette.neutral300 : COLORS.slate[500] }, targetType === opt.id && (isDark ? { color: palette.brand300, fontWeight: '800' } : styles.targetLabelActive)]}>{opt.label}</Text>
                 </TouchableOpacity>
               ))}
             </View>
-            <Text style={[styles.hintText, { color: isDark ? '#94a3b8' : COLORS.slate[400] }]}>{getTargetOptions().find(o => o.id === targetType)?.desc}</Text>
+            <Text style={[styles.hintText, { color: isDark ? palette.brand400 : COLORS.slate[400] }]}>{getTargetOptions().find(o => o.id === targetType)?.desc}</Text>
           </View>
 
           {targetType === 'specific' && (
             <View style={styles.section}>
               <Text style={[styles.label, { color: colors.text }]}>{t('broadcast.targetUsername')}</Text>
               <TextInput
-                style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
+                style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
                 placeholder={t('broadcast.usernamePlaceholder')}
-                placeholderTextColor="#94a3b8"
+                placeholderTextColor={palette.brand400}
                 value={targetUsername}
                 onChangeText={setTargetUsername}
                 autoCapitalize="none"
@@ -160,13 +161,13 @@ export default function BroadcastScreen() {
                   key={t.id}
                   style={[
       styles.typeBtn,
-      { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : COLORS.slate[100] },
+      { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : COLORS.slate[100] },
       notifType === t.id && { borderColor: t.color, backgroundColor: isDark ? t.color + '25' : t.color + '15' }
     ]}
                   onPress={() => setNotifType(t.id as NotificationType)}
                 >
                   <View style={[styles.typeDot, { backgroundColor: t.color }]} />
-                  <Text style={[styles.typeLabel, { color: isDark ? '#94a3b8' : COLORS.slate[500] }, notifType === t.id && { color: t.color, fontWeight: '800' }]}>
+                  <Text style={[styles.typeLabel, { color: isDark ? palette.brand400 : COLORS.slate[500] }, notifType === t.id && { color: t.color, fontWeight: '800' }]}>
                     {t.id.toUpperCase()}
                   </Text>
                 </TouchableOpacity>
@@ -177,9 +178,9 @@ export default function BroadcastScreen() {
           <View style={styles.section}>
             <Text style={[styles.label, { color: colors.text }]}>{t('broadcast.notifTitle')}</Text>
             <TextInput
-              style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
+              style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
               placeholder={t('broadcast.notifTitlePlaceholder')}
-              placeholderTextColor="#94a3b8"
+              placeholderTextColor={palette.brand400}
               value={title}
               onChangeText={setTitle}
             />
@@ -188,9 +189,9 @@ export default function BroadcastScreen() {
           <View style={styles.section}>
             <Text style={[styles.label, { color: colors.text }]}>{t('broadcast.messageContent')}</Text>
             <TextInput
-              style={[styles.input, styles.textArea, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
+              style={[styles.input, styles.textArea, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
               placeholder={t('broadcast.messagePlaceholder')}
-              placeholderTextColor="#94a3b8"
+              placeholderTextColor={palette.brand400}
               value={message}
               onChangeText={setMessage}
               multiline
@@ -202,7 +203,7 @@ export default function BroadcastScreen() {
           <TouchableOpacity 
             style={[
       styles.sendBtn,
-      isDark && { backgroundColor: '#d946ef', shadowColor: '#d946ef' },
+      isDark && { backgroundColor: palette.brand500, shadowColor: palette.brand500 },
       (!message.trim() || !title.trim() || loading) && [styles.sendBtnDisabled, isDark && { backgroundColor: 'rgba(255,255,255,0.12)' }]
     ]}
             onPress={handleSend}
@@ -287,7 +288,7 @@ const styles = StyleSheet.create({
   },
   hintText: {
     fontSize: 12,
-    color: '#94a3b8',
+    color: palette.brand400,
     marginTop: 8,
     marginLeft: 8,
     fontWeight: '500',
@@ -307,7 +308,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 1.5,
     borderColor: 'transparent',
-    backgroundColor: '#f1f5f9',
+    backgroundColor: palette.neutral100,
     gap: 8,
   },
   typeDot: {
@@ -316,19 +317,19 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   typeLabel: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '800',
-    color: '#64748b',
+    color: palette.brand600,
     letterSpacing: 0.5,
   },
   input: {
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     borderRadius: 12,
     padding: 16,
     fontSize: 15,
     borderWidth: 1.2,
-    borderColor: '#f1f5f9',
-    color: '#0f172a',
+    borderColor: palette.neutral100,
+    color: palette.neutral900,
     fontWeight: '500',
   },
   textArea: {
@@ -351,30 +352,30 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   sendBtnDisabled: {
-    backgroundColor: '#e2e8f0',
+    backgroundColor: palette.neutral200,
     shadowOpacity: 0,
     elevation: 0,
   },
   sendBtnText: {
     color: '#ffffff',
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 0.5,
   },
   infoBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     padding: 16,
     borderRadius: 12,
     marginTop: 32,
     gap: 12,
     borderWidth: 1,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
   },
   infoText: {
     fontSize: 12,
-    color: '#94a3b8',
+    color: palette.brand400,
     flex: 1,
     lineHeight: 18,
     fontWeight: '500',

@@ -8,6 +8,7 @@ import GradientHeader from '../components/GradientHeader';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import GlassCard from '../components/GlassCard';
 
+import { palette, alpha } from '../theme/palette';
 export default function BillingScreen() {
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
@@ -25,54 +26,54 @@ export default function BillingScreen() {
           {/* Laporan Keuangan */}
           <GlassCard 
             interactive
-            borderGlowColor={isDark ? 'rgba(192, 38, 211, 0.35)' : undefined}
+            borderGlowColor={isDark ? alpha(palette.brand600, 0.35) : undefined}
             onPress={() => navigation.navigate('FinancialReport')}
           >
             <View style={styles.cardInner}>
-              <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(192, 38, 211, 0.18)' : '#f3e8ff' }]}>
-                <FileText size={28} color={isDark ? '#d946ef' : '#a855f7'} />
+              <View style={[styles.iconContainer, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral200 }]}>
+                <FileText size={28} color={isDark ? palette.brand500 : palette.brand500} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={[styles.cardTitle, { color: colors.text }]}>{t('financial.title') || 'Laporan Keuangan'}</Text>
                 <Text style={[styles.cardDesc, { color: colors.textSecondary }]}>{t('financial.desc') || 'Ringkasan performa dan pendapatan'}</Text>
               </View>
-              <ChevronRight size={20} color={isDark ? '#cbd5e1' : colors.textSecondary} />
+              <ChevronRight size={20} color={isDark ? palette.neutral300 : colors.textSecondary} />
             </View>
           </GlassCard>
 
           {/* Tagihan Lunas */}
           <GlassCard 
             interactive
-            borderGlowColor={isDark ? 'rgba(16, 185, 129, 0.35)' : undefined}
+            borderGlowColor={isDark ? alpha(palette.success500, 0.35) : undefined}
             onPress={() => navigation.navigate('PaymentHistory', { name: t('billing.paidBills') })}
           >
             <View style={styles.cardInner}>
-              <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(16, 185, 129, 0.18)' : '#dcfce7' }]}>
-                <CreditCard size={28} color="#10b981" />
+              <View style={[styles.iconContainer, { backgroundColor: isDark ? alpha(palette.success500, 0.18) : palette.success100 }]}>
+                <CreditCard size={28} color={palette.success500} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={[styles.cardTitle, { color: colors.text }]}>{t('billing.paidBills')}</Text>
                 <Text style={[styles.cardDesc, { color: colors.textSecondary }]}>{t('billing.historyDesc')}</Text>
               </View>
-              <ChevronRight size={20} color={isDark ? '#cbd5e1' : colors.textSecondary} />
+              <ChevronRight size={20} color={isDark ? palette.neutral300 : colors.textSecondary} />
             </View>
           </GlassCard>
 
           {/* Tagihan Pending */}
           <GlassCard 
             interactive
-            borderGlowColor={isDark ? 'rgba(239, 68, 68, 0.35)' : undefined}
+            borderGlowColor={isDark ? alpha(palette.danger500, 0.35) : undefined}
             onPress={() => navigation.navigate('UnpaidBills')}
           >
             <View style={styles.cardInner}>
-              <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(239, 68, 68, 0.18)' : '#ffedd5' }]}>
-                <Clock size={28} color="#ef4444" />
+              <View style={[styles.iconContainer, { backgroundColor: isDark ? alpha(palette.danger500, 0.18) : palette.warning100 }]}>
+                <Clock size={28} color={palette.danger500} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={[styles.cardTitle, { color: colors.text }]}>{t('financial.pending') || 'Tagihan Pending'}</Text>
                 <Text style={[styles.cardDesc, { color: colors.textSecondary }]}>{t('billing.unpaidDesc')}</Text>
               </View>
-              <ChevronRight size={20} color={isDark ? '#cbd5e1' : colors.textSecondary} />
+              <ChevronRight size={20} color={isDark ? palette.neutral300 : colors.textSecondary} />
             </View>
           </GlassCard>
         </View>

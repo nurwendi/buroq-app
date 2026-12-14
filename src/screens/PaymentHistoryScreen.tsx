@@ -20,6 +20,7 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import GlassCard from '../components/GlassCard';
 import AnimatedPressable from '../components/AnimatedPressable';
 
+import { palette, alpha } from '../theme/palette';
 export default function PaymentHistoryScreen({ route, navigation }: any) {
   const { showAlert } = useAlert();
   const { username, name } = route.params || {};
@@ -85,12 +86,12 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
 
   const renderPaymentItem = ({ item }: { item: any }) => (
     <GlassCard
-      borderGlowColor={isDark ? 'rgba(16, 185, 129, 0.35)' : undefined}
+      borderGlowColor={isDark ? alpha(palette.success500, 0.35) : undefined}
       style={styles.cardSpacing}
     >
       <View style={styles.cardHeader}>
-        <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(16, 185, 129, 0.18)' : '#dcfce7' }]}>
-          <CreditCard size={18} color="#10b981" />
+        <View style={[styles.iconContainer, { backgroundColor: isDark ? alpha(palette.success500, 0.18) : palette.success100 }]}>
+          <CreditCard size={18} color={palette.success500} />
         </View>
         <View style={styles.headerText}>
           <Text style={[styles.invoiceNumber, { color: colors.text }]}>{item.invoiceNumber}</Text>
@@ -102,8 +103,8 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
             })}
           </Text>
         </View>
-        <View style={[styles.statusBadge, { backgroundColor: isDark ? 'rgba(16, 185, 129, 0.15)' : '#dcfce7' }]}>
-          <Text style={[styles.statusText, { color: '#10b981' }]}>{t('dashboard.paid') || 'LUNAS'}</Text>
+        <View style={[styles.statusBadge, { backgroundColor: isDark ? alpha(palette.success500, 0.15) : palette.success100 }]}>
+          <Text style={[styles.statusText, { color: palette.success500 }]}>{t('dashboard.paid') || 'LUNAS'}</Text>
         </View>
       </View>
 
@@ -116,14 +117,14 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
         </View>
         <View style={{ alignItems: 'flex-end' }}>
           <Text style={[styles.label, { color: colors.textSecondary }]}>{t('billing.amount') || 'Total Bayar'}</Text>
-          <Text style={[styles.amountText, { color: isDark ? '#34d399' : '#059669' }]}>
+          <Text style={[styles.amountText, { color: isDark ? palette.success400 : palette.success600 }]}>
             Rp {Number(item.amount).toLocaleString('id-ID')}
           </Text>
         </View>
       </View>
       
       {item.notes ? (
-        <View style={[styles.notesBox, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]}>
+        <View style={[styles.notesBox, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]}>
           <Text style={[styles.notesText, { color: colors.textSecondary }]} numberOfLines={1}>{item.notes}</Text>
         </View>
       ) : null}
@@ -132,7 +133,7 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
         style={[styles.printButton, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)', borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border }]}
         onPress={() => handlePrint(item)}
       >
-        <Printer size={15} color={isDark ? '#e2e8f0' : colors.text} />
+        <Printer size={15} color={isDark ? palette.neutral200 : colors.text} />
         <Text style={[styles.printButtonText, { color: isDark ? '#ffffff' : colors.text }]}>{t('billing.printReceipt') || 'Cetak Struk'}</Text>
       </AnimatedPressable>
     </GlassCard>
@@ -149,7 +150,7 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
 
       {loading ? (
         <View style={styles.center}>
-          <ActivityIndicator size="large" color="#d946ef" />
+          <ActivityIndicator size="large" color={palette.brand500} />
         </View>
       ) : (
         <FlatList
@@ -159,11 +160,11 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
           refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#d946ef" />
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={palette.brand500} />
           }
           ListEmptyComponent={
             <View style={styles.empty}>
-              <CreditCard size={48} color={isDark ? '#64748b' : colors.textSecondary} />
+              <CreditCard size={48} color={isDark ? palette.brand600 : colors.textSecondary} />
               <Text style={[styles.emptyText, { color: colors.textSecondary }]}>{t('billing.noPaymentHistory')}</Text>
             </View>
           }
@@ -203,7 +204,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   dateText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '500',
     marginTop: 1,
   },
@@ -213,7 +214,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   statusText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
   },
   divider: {
@@ -227,7 +228,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   label: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
   },
   value: {
@@ -237,7 +238,7 @@ const styles = StyleSheet.create({
   },
   amountText: {
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
     marginTop: 1,
   },
   notesBox: {
@@ -247,7 +248,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   notesText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '500',
   },
   printButton: {

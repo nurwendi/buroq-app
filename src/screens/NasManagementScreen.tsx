@@ -32,6 +32,7 @@ import { COLORS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
+import { palette, alpha } from '../theme/palette';
 export default function NasManagementScreen() {
   const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
@@ -95,9 +96,9 @@ export default function NasManagementScreen() {
   };
 
   const renderNasItem = ({ item }: any) => (
-    <View style={[styles.nasCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.75)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
+    <View style={[styles.nasCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.75) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 22 }]}>
       <View style={styles.nasHeader}>
-        <View style={[styles.nasIconContainer, { backgroundColor: isDark ? 'rgba(217, 70, 239, 0.16)' : COLORS.primaryLight, borderColor: isDark ? 'rgba(217, 70, 239, 0.3)' : '#dbeafe' }]}>
+        <View style={[styles.nasIconContainer, { backgroundColor: isDark ? alpha(palette.brand500, 0.16) : COLORS.primaryLight, borderColor: isDark ? alpha(palette.brand500, 0.3) : palette.brand100 }]}>
           <Server size={20} color={colors.primary} />
         </View>
         <View style={styles.nasInfo}>
@@ -135,7 +136,7 @@ export default function NasManagementScreen() {
         rightElement={
           <TouchableOpacity 
             onPress={() => { resetForm(); setModalVisible(true); }} 
-            style={[styles.headerAddBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.primaryLight, borderColor: isDark ? 'rgba(255,255,255,0.2)' : '#dbeafe' }]}
+            style={[styles.headerAddBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.primaryLight, borderColor: isDark ? 'rgba(255,255,255,0.2)' : palette.brand100 }]}
           >
             <Plus size={24} color={isDark ? '#ffffff' : COLORS.primary} />
           </TouchableOpacity>
@@ -171,7 +172,7 @@ export default function NasManagementScreen() {
         <View style={styles.modalOverlay}>
           <KeyboardAvoidingView 
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'} 
-            style={[styles.modalContent, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.4)' : '#e2e8f0', borderWidth: 1 }]}
+            style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : palette.neutral200, borderWidth: 1 }]}
           >
             <View style={styles.modalTopHeader}>
               <Text style={[styles.modalTitle, { color: colors.text }]}>
@@ -190,7 +191,7 @@ export default function NasManagementScreen() {
                   value={form.nasname}
                   onChangeText={(text) => setForm({ ...form, nasname: text })}
                   placeholder="192.168.88.1"
-                  placeholderTextColor="#94a3b8"
+                  placeholderTextColor={palette.brand400}
                 />
               </View>
 
@@ -201,7 +202,7 @@ export default function NasManagementScreen() {
                   value={form.secret}
                   onChangeText={(text) => setForm({ ...form, secret: text })}
                   placeholder="radius-secret"
-                  placeholderTextColor="#94a3b8"
+                  placeholderTextColor={palette.brand400}
                 />
               </View>
 
@@ -212,7 +213,7 @@ export default function NasManagementScreen() {
                   value={form.shortname}
                   onChangeText={(text) => setForm({ ...form, shortname: text })}
                   placeholder="mikrotik-pusat"
-                  placeholderTextColor="#94a3b8"
+                  placeholderTextColor={palette.brand400}
                 />
               </View>
 
@@ -223,7 +224,7 @@ export default function NasManagementScreen() {
                   value={form.description}
                   onChangeText={(text) => setForm({ ...form, description: text })}
                   placeholder="Keterangan router..."
-                  placeholderTextColor="#94a3b8"
+                  placeholderTextColor={palette.brand400}
                   multiline
                 />
               </View>
@@ -266,7 +267,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1.5,
-    borderColor: '#dbeafe',
+    borderColor: palette.brand100,
   },
   centered: {
     flex: 1,
@@ -310,14 +311,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginRight: 16,
     borderWidth: 1,
-    borderColor: '#dbeafe',
+    borderColor: palette.brand100,
   },
   nasInfo: {
     flex: 1,
   },
   nasName: {
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
     color: COLORS.slate[900],
     letterSpacing: -0.3,
   },
@@ -361,7 +362,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.slate[100],
   },
   secretText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
     color: COLORS.slate[600],
     letterSpacing: 0.5,
@@ -385,7 +386,7 @@ const styles = StyleSheet.create({
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(15, 23, 42, 0.4)',
+    backgroundColor: alpha(palette.neutral900, 0.4),
     justifyContent: 'flex-end',
   },
   modalContent: {
@@ -415,7 +416,7 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 22,
-    fontWeight: '900',
+    fontWeight: '800',
     color: COLORS.slate[900],
     letterSpacing: -0.5,
   },
@@ -470,7 +471,7 @@ const styles = StyleSheet.create({
   saveBtnText: {
     color: COLORS.white,
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 0.5,
   },
 });

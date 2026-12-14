@@ -11,6 +11,7 @@ import { COLORS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
+import { palette } from '../theme/palette';
 const escapeHtml = (value: any): string =>
   String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -206,7 +207,7 @@ export default function MapScreen({ navigation }: any) {
             { key: 'online', label: `Online (${counts.online})`, color: '#10b981' },
             { key: 'offline', label: `Offline (${counts.offline})`, color: '#ef4444' },
             { key: 'isolir', label: `Isolir (${counts.isolir})`, color: '#f97316' },
-            { key: 'weak_signal', label: `Redaman Buruk (${counts.weak_signal})`, color: '#9333ea' },
+            { key: 'weak_signal', label: `Redaman Buruk (${counts.weak_signal})`, color: palette.brand600 },
           ].map((item) => {
             const active = statusFilter === item.key;
             return (
@@ -219,10 +220,10 @@ export default function MapScreen({ navigation }: any) {
                   borderRadius: 16,
                   backgroundColor: active ? item.color : (isDark ? 'rgba(255,255,255,0.08)' : '#ffffff'),
                   borderWidth: 1,
-                  borderColor: active ? item.color : (isDark ? 'rgba(255,255,255,0.12)' : '#cbd5e1'),
+                  borderColor: active ? item.color : (isDark ? 'rgba(255,255,255,0.12)' : palette.neutral300),
                 }}
               >
-                <Text style={{ fontSize: 12, fontWeight: '700', color: active ? '#ffffff' : (isDark ? '#e2e8f0' : '#334155') }}>
+                <Text style={{ fontSize: 12, fontWeight: '700', color: active ? '#ffffff' : (isDark ? palette.neutral200 : palette.brand900) }}>
                   {item.label}
                 </Text>
               </TouchableOpacity>
@@ -231,15 +232,15 @@ export default function MapScreen({ navigation }: any) {
         </ScrollView>
       </View>
 
-      <View style={[styles.content, { backgroundColor: isDark ? '#0f172a' : '#f8fafc' }]}>
+      <View style={[styles.content, { backgroundColor: isDark ? palette.neutral900 : palette.neutral50 }]}>
         {loading ? (
           <View style={styles.centerContainer}>
-            <ActivityIndicator size="large" color="#3b82f6" />
+            <ActivityIndicator size="large" color={palette.brand500} />
             <Text style={styles.loadingText}>Memuat peta...</Text>
           </View>
         ) : error ? (
           <View style={styles.centerContainer}>
-            <AlertCircle size={48} color="#ef4444" />
+            <AlertCircle size={48} color={palette.danger500} />
             <Text style={styles.errorText}>{error}</Text>
             <TouchableOpacity onPress={fetchData} style={styles.retryButton}>
               <Text style={styles.retryText}>Coba Lagi</Text>
@@ -278,7 +279,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 14,
     borderBottomWidth: 1,
-    borderBottomColor: '#f1f5f9',
+    borderBottomColor: palette.neutral100,
     backgroundColor: '#fff',
   },
   backButton: {
@@ -289,16 +290,16 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 18,
     fontWeight: '700',
-    color: '#0f172a',
+    color: palette.neutral900,
   },
   refreshButton: {
     padding: 8,
-    backgroundColor: '#eff6ff',
+    backgroundColor: palette.neutral100,
     borderRadius: 8,
   },
   content: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
   },
   webview: {
     flex: 1,
@@ -312,19 +313,19 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 12,
     fontSize: 14,
-    color: '#64748b',
+    color: palette.brand600,
   },
   errorText: {
     marginTop: 12,
     fontSize: 14,
-    color: '#ef4444',
+    color: palette.danger500,
     textAlign: 'center',
   },
   retryButton: {
     marginTop: 16,
     paddingHorizontal: 16,
     paddingVertical: 8,
-    backgroundColor: '#ef4444',
+    backgroundColor: palette.danger500,
     borderRadius: 6,
   },
   retryText: {

@@ -21,6 +21,7 @@ import { updateApiBaseUrl } from '../api/client';
 import { useAlert } from '../context/AlertContext';
 import { CONFIG } from '../api/config';
 
+import { palette, alpha } from '../theme/palette';
 export default function ServerSettingsScreen() {
   const { isDark, colors } = useTheme();
   const { t } = useLanguage();
@@ -90,16 +91,16 @@ export default function ServerSettingsScreen() {
 
   if (loading) {
     return (
-      <View style={[styles.center, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
-        <ActivityIndicator size="large" color="#2563eb" />
+      <View style={[styles.center, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+        <ActivityIndicator size="large" color={palette.brand600} />
       </View>
     );
   }
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={[styles.header, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.8)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9' }]}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#f1f5f9' }]}>
+      <View style={[styles.header, { backgroundColor: isDark ? alpha(palette.neutral900, 0.8) : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 }]}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral100 }]}>
           <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
         <Text style={[styles.headerTitle, { color: colors.text }]}>{t('serverSettings.title')}</Text>
@@ -109,11 +110,11 @@ export default function ServerSettingsScreen() {
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
-        <View style={[styles.infoCard, isDark && { backgroundColor: 'rgba(37, 99, 235, 0.14)', borderColor: 'rgba(59, 130, 246, 0.35)' }]}>
+        <View style={[styles.infoCard, isDark && { backgroundColor: alpha(palette.brand600, 0.14), borderColor: alpha(palette.brand500, 0.35) }]}>
           <View style={[styles.iconCircle, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#ffffff' }]}>
-            <Globe size={24} color={isDark ? '#60a5fa' : '#2563eb'} />
+            <Globe size={24} color={isDark ? palette.brand400 : palette.brand600} />
           </View>
-          <Text style={[styles.infoText, isDark && { color: '#bfdbfe' }]}>
+          <Text style={[styles.infoText, isDark && { color: palette.brand200 }]}>
             {t('serverSettings.info')}
           </Text>
         </View>
@@ -121,11 +122,11 @@ export default function ServerSettingsScreen() {
         <View style={styles.formGroup}>
           <Text style={[styles.label, { color: colors.text }]}>{t('serverSettings.baseUrlLabel')}</Text>
           <TextInput
-            style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
+            style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
             value={baseUrl}
             onChangeText={setBaseUrl}
             placeholder="https://api.example.com"
-            placeholderTextColor="#94a3b8"
+            placeholderTextColor={palette.brand400}
             autoCapitalize="none"
             autoCorrect={false}
           />
@@ -162,7 +163,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
   },
   header: {
     flexDirection: 'row',
@@ -172,18 +173,18 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     backgroundColor: '#ffffff',
     borderBottomWidth: 1,
-    borderBottomColor: '#f1f5f9',
+    borderBottomColor: palette.neutral100,
     paddingTop: Platform.OS === 'android' ? 40 : 12,
   },
   backButton: {
     padding: 8,
     borderRadius: 12,
-    backgroundColor: '#f1f5f9',
+    backgroundColor: palette.neutral100,
   },
   headerTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#1e293b',
+    fontWeight: '700',
+    color: palette.neutral800,
   },
   resetButton: {
     padding: 8,
@@ -192,7 +193,7 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   infoCard: {
-    backgroundColor: '#eff6ff',
+    backgroundColor: palette.neutral100,
     padding: 16,
     borderRadius: 12,
     flexDirection: 'row',
@@ -200,7 +201,7 @@ const styles = StyleSheet.create({
     marginBottom: 32,
     gap: 16,
     borderWidth: 1,
-    borderColor: '#dbeafe',
+    borderColor: palette.brand100,
   },
   iconCircle: {
     width: 48,
@@ -213,7 +214,7 @@ const styles = StyleSheet.create({
   infoText: {
     flex: 1,
     fontSize: 13,
-    color: '#1e40af',
+    color: palette.brand800,
     lineHeight: 18,
   },
   formGroup: {
@@ -222,36 +223,36 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#64748b',
+    color: palette.brand600,
     marginBottom: 8,
     marginLeft: 4,
   },
   input: {
     backgroundColor: '#ffffff',
     borderWidth: 1,
-    borderColor: '#e2e8f0',
+    borderColor: palette.neutral200,
     borderRadius: 12,
     paddingHorizontal: 16,
     height: 56,
     fontSize: 15,
-    color: '#1e293b',
+    color: palette.neutral800,
     fontWeight: '500',
   },
   hint: {
     fontSize: 12,
-    color: '#94a3b8',
+    color: palette.brand400,
     marginTop: 8,
     marginLeft: 4,
     lineHeight: 16,
   },
   saveButton: {
-    backgroundColor: '#2563eb',
+    backgroundColor: palette.brand600,
     height: 56,
     borderRadius: 16,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#2563eb',
+    shadowColor: palette.brand600,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 8,
@@ -260,6 +261,6 @@ const styles = StyleSheet.create({
   saveButtonText: {
     color: '#ffffff',
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: '700',
   },
 });

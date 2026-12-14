@@ -52,6 +52,7 @@ import NeonPill from '../../components/NeonPill';
 import GlassCard from '../../components/GlassCard';
 import AnimatedPressable from '../../components/AnimatedPressable';
 
+import { palette, alpha } from '../../theme/palette';
 const { width } = Dimensions.get('window');
 
 export default function CustomerDashboardView() {
@@ -214,7 +215,7 @@ export default function CustomerDashboardView() {
       <CyberGlowBackground>
         <View style={styles.loadingContainer}>
           <GlassCard style={styles.errorCard}>
-            <HelpCircle size={48} color="#ef4444" />
+            <HelpCircle size={48} color={palette.danger500} />
             <Text style={[styles.errorTitle, { color: colors.text }]}>{t('common.error') || 'Terjadi Kesalahan'}</Text>
             <Text style={[styles.errorMessage, { color: colors.textSecondary }]}>{error}</Text>
             <AnimatedPressable style={styles.retryButton} onPress={fetchStats}>
@@ -233,8 +234,8 @@ export default function CustomerDashboardView() {
     return (
       <CyberGlowBackground>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color="#d946ef" />
-          <Text style={{ marginTop: 14, color: isDark ? '#cbd5e1' : '#64748b', fontWeight: '700' }}>
+          <ActivityIndicator size="large" color={palette.brand500} />
+          <Text style={{ marginTop: 14, color: isDark ? palette.neutral300 : palette.brand600, fontWeight: '700' }}>
             {t('common.loading') || 'Memuat...'}
           </Text>
         </View>
@@ -264,12 +265,12 @@ export default function CustomerDashboardView() {
           {user?.avatar ? (
             <Image source={{ uri: resolveUrl(user.avatar) }} style={styles.avatarMini} />
           ) : (
-            <UserIcon size={18} color={isDark ? '#e2e8f0' : colors.text} />
+            <UserIcon size={18} color={isDark ? palette.neutral200 : colors.text} />
           )}
         </AnimatedPressable>
 
         <View style={styles.navTitleBox}>
-          <Text style={[styles.navSubtitle, { color: isDark ? '#c026d3' : colors.primary }]}>
+          <Text style={[styles.navSubtitle, { color: isDark ? palette.brand600 : colors.primary }]}>
             {t('dashboard.welcome') || 'SELAMAT DATANG'}
           </Text>
           <Text style={[styles.navTitle, { color: colors.text }]} numberOfLines={1}>
@@ -287,14 +288,14 @@ export default function CustomerDashboardView() {
           ]}
           onPress={() => navigation.navigate('Notification')}
         >
-          <Bell size={18} color={isDark ? '#e2e8f0' : colors.text} />
+          <Bell size={18} color={isDark ? palette.neutral200 : colors.text} />
         </AnimatedPressable>
       </View>
 
       <ScrollView
         style={styles.fullScrollView}
         contentContainerStyle={{ paddingBottom: 60 }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#d946ef" />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={palette.brand500} />}
         showsVerticalScrollIndicator={false}
       >
         {/* CENTERPIECE: Circular Hero Connection Meter */}
@@ -315,7 +316,7 @@ export default function CustomerDashboardView() {
                 active={true}
                 icon={CreditCard}
                 onPress={handlePayNow}
-                gradientColors={['#ef4444', '#dc2626']}
+                gradientColors={[palette.danger500, palette.danger600]}
               />
             ) : (
               <NeonPill
@@ -323,7 +324,7 @@ export default function CustomerDashboardView() {
                 active={true}
                 icon={ShieldCheck}
                 onPress={() => navigation.navigate('PaymentHistory', { username: user?.username, name: stats?.name })}
-                gradientColors={['#10b981', '#059669']}
+                gradientColors={[palette.success500, palette.success600]}
               />
             )}
             <NeonPill
@@ -359,13 +360,13 @@ export default function CustomerDashboardView() {
           <GlassCard
             interactive
             onPress={() => navigation.navigate('PaymentHistory', { username: user?.username, name: stats?.name })}
-            borderGlowColor={isUnpaid ? 'rgba(239, 68, 68, 0.45)' : 'rgba(16, 185, 129, 0.35)'}
+            borderGlowColor={isUnpaid ? alpha(palette.danger500, 0.45) : alpha(palette.success500, 0.35)}
             style={styles.cardSpacing}
           >
             <View style={styles.billingHeader}>
               <View style={styles.billingTitleRow}>
-                <View style={[styles.pillIcon, { backgroundColor: isUnpaid ? 'rgba(239, 68, 68, 0.15)' : 'rgba(16, 185, 129, 0.15)' }]}>
-                  <CreditCard size={18} color={isUnpaid ? '#ef4444' : '#10b981'} />
+                <View style={[styles.pillIcon, { backgroundColor: isUnpaid ? alpha(palette.danger500, 0.15) : alpha(palette.success500, 0.15) }]}>
+                  <CreditCard size={18} color={isUnpaid ? palette.danger500 : palette.success500} />
                 </View>
                 <View>
                   <Text style={[styles.cardTitle, { color: colors.text }]}>{t('dashboard.billingStatus')}</Text>
@@ -374,8 +375,8 @@ export default function CustomerDashboardView() {
                   </Text>
                 </View>
               </View>
-              <View style={[styles.statusBadge, { backgroundColor: isUnpaid ? 'rgba(239, 68, 68, 0.15)' : 'rgba(16, 185, 129, 0.15)' }]}>
-                <Text style={[styles.statusBadgeText, { color: isUnpaid ? '#ef4444' : '#10b981' }]}>
+              <View style={[styles.statusBadge, { backgroundColor: isUnpaid ? alpha(palette.danger500, 0.15) : alpha(palette.success500, 0.15) }]}>
+                <Text style={[styles.statusBadgeText, { color: isUnpaid ? palette.danger500 : palette.success500 }]}>
                   {isUnpaid ? t('dashboard.unpaid') : t('dashboard.paid')}
                 </Text>
               </View>
@@ -384,7 +385,7 @@ export default function CustomerDashboardView() {
             <View style={[styles.billingBodyInner, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.03)' }]}>
               <View style={{ flex: 1 }}>
                 <View style={styles.periodRow}>
-                  <Clock size={13} color={isDark ? '#94a3b8' : '#64748b'} />
+                  <Clock size={13} color={isDark ? palette.brand400 : palette.brand600} />
                   <Text style={[styles.periodText, { color: colors.textSecondary }]}>
                     {t('users.period') || 'Periode'}: {getMonthName(stats?.billing?.month)} {stats?.billing?.year || ''}
                   </Text>
@@ -399,7 +400,7 @@ export default function CustomerDashboardView() {
               {isUnpaid ? (
                 <AnimatedPressable onPress={handlePayNow} style={styles.payNowNeonButton}>
                   <LinearGradient
-                    colors={['#ef4444', '#dc2626']}
+                    colors={[palette.danger500, palette.danger600]}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 0 }}
                     style={styles.payNowGradient}
@@ -408,7 +409,7 @@ export default function CustomerDashboardView() {
                   </LinearGradient>
                 </AnimatedPressable>
               ) : (
-                <ChevronRight size={20} color={isDark ? '#94a3b8' : '#64748b'} />
+                <ChevronRight size={20} color={isDark ? palette.brand400 : palette.brand600} />
               )}
             </View>
           </GlassCard>
@@ -416,7 +417,7 @@ export default function CustomerDashboardView() {
           {/* Customer Profile & Quota Info */}
           <GlassCard style={styles.cardSpacing}>
             <View style={styles.cardHeaderRow}>
-              <LayoutDashboard size={18} color={isDark ? '#c026d3' : colors.primary} />
+              <LayoutDashboard size={18} color={isDark ? palette.brand600 : colors.primary} />
               <Text style={[styles.cardTitle, { color: colors.text }]}>
                 {t('users.customerInfo') || 'INFORMASI PELANGGAN'}
               </Text>
@@ -424,8 +425,8 @@ export default function CustomerDashboardView() {
 
             <View style={styles.infoGrid}>
               <View style={styles.infoRow}>
-                <View style={[styles.infoIconBox, { backgroundColor: 'rgba(59, 130, 246, 0.15)' }]}>
-                  <UserIcon size={16} color="#3b82f6" />
+                <View style={[styles.infoIconBox, { backgroundColor: alpha(palette.brand500, 0.15) }]}>
+                  <UserIcon size={16} color={palette.brand500} />
                 </View>
                 <View style={styles.infoTextContainer}>
                   <Text style={[styles.infoLabel, { color: colors.textSecondary }]}>{t('users.id') || 'ID Pelanggan'}</Text>
@@ -436,14 +437,14 @@ export default function CustomerDashboardView() {
               <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]} />
 
               <View style={styles.infoRow}>
-                <View style={[styles.infoIconBox, { backgroundColor: 'rgba(192, 38, 211, 0.15)' }]}>
-                  <Zap size={16} color="#c026d3" />
+                <View style={[styles.infoIconBox, { backgroundColor: alpha(palette.brand600, 0.15) }]}>
+                  <Zap size={16} color={palette.brand600} />
                 </View>
                 <View style={styles.infoTextContainer}>
                   <Text style={[styles.infoLabel, { color: colors.textSecondary }]}>{t('users.servicePackage') || 'Paket Layanan'}</Text>
                   <Text style={[styles.infoValue, { color: colors.text }]}>
                     {stats?.profileName || '-'} 
-                    <Text style={{ color: isDark ? '#cbd5e1' : '#64748b', fontSize: 13, fontWeight: '600' }}>
+                    <Text style={{ color: isDark ? palette.neutral300 : palette.brand600, fontSize: 13, fontWeight: '600' }}>
                       {' '}(Rp {(stats?.profilePrice || 0).toLocaleString()})
                     </Text>
                   </Text>
@@ -453,8 +454,8 @@ export default function CustomerDashboardView() {
               <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]} />
 
               <View style={styles.infoRow}>
-                <View style={[styles.infoIconBox, { backgroundColor: 'rgba(16, 185, 129, 0.15)' }]}>
-                  <Activity size={16} color="#10b981" />
+                <View style={[styles.infoIconBox, { backgroundColor: alpha(palette.success500, 0.15) }]}>
+                  <Activity size={16} color={palette.success500} />
                 </View>
                 <View style={styles.infoTextContainer}>
                   <Text style={[styles.infoLabel, { color: colors.textSecondary }]}>{t('users.usageThisMonth') || 'Pemakaian Bulan Ini'}</Text>
@@ -467,8 +468,8 @@ export default function CustomerDashboardView() {
               <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]} />
 
               <View style={styles.infoRow}>
-                <View style={[styles.infoIconBox, { backgroundColor: 'rgba(239, 68, 68, 0.15)' }]}>
-                  <MapPin size={16} color="#ef4444" />
+                <View style={[styles.infoIconBox, { backgroundColor: alpha(palette.danger500, 0.15) }]}>
+                  <MapPin size={16} color={palette.danger500} />
                 </View>
                 <View style={styles.infoTextContainer}>
                   <Text style={[styles.infoLabel, { color: colors.textSecondary }]}>{t('users.address') || 'Alamat'}</Text>
@@ -483,13 +484,13 @@ export default function CustomerDashboardView() {
           {/* Router / ONT Settings */}
           <GlassCard style={styles.cardSpacing}>
             <View style={styles.cardHeaderRow}>
-              <Wifi size={18} color={isDark ? '#06b6d4' : colors.primary} />
+              <Wifi size={18} color={isDark ? palette.accent500 : colors.primary} />
               <Text style={[styles.cardTitle, { color: colors.text }]}>{t('dashboard.routerSettings')}</Text>
             </View>
 
             {loadingDevice ? (
               <View style={{ paddingVertical: 18, alignItems: 'center' }}>
-                <ActivityIndicator color="#d946ef" size="small" />
+                <ActivityIndicator color={palette.brand500} size="small" />
                 <Text style={{ marginTop: 8, fontSize: 13, color: colors.textSecondary }}>
                   {t('dashboard.searchingRouter') || 'Mencari router...'}
                 </Text>
@@ -497,8 +498,8 @@ export default function CustomerDashboardView() {
             ) : device ? (
               <>
                 <View style={styles.deviceRow}>
-                  <View style={[styles.deviceIconCircle, { backgroundColor: 'rgba(6, 182, 212, 0.15)' }]}>
-                    <Wifi size={22} color="#06b6d4" />
+                  <View style={[styles.deviceIconCircle, { backgroundColor: alpha(palette.accent500, 0.15) }]}>
+                    <Wifi size={22} color={palette.accent500} />
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.infoLabel, { color: colors.textSecondary }]}>{t('dashboard.wifiName')}</Text>
@@ -519,43 +520,43 @@ export default function CustomerDashboardView() {
                     ]}
                     onPress={() => setWifiModalVisible(true)}
                   >
-                    <Settings size={18} color={isDark ? '#e2e8f0' : colors.text} />
+                    <Settings size={18} color={isDark ? palette.neutral200 : colors.text} />
                   </AnimatedPressable>
                 </View>
 
                 {((device.rx_power && device.rx_power !== '-') || (device.temp && device.temp !== '-')) && (
                   <View style={styles.metricRow}>
                     {device.rx_power && device.rx_power !== '-' && (
-                      <View style={[styles.metricBox, { backgroundColor: isDark ? 'rgba(16, 185, 129, 0.12)' : '#d1fae5', borderColor: '#10b981' }]}>
+                      <View style={[styles.metricBox, { backgroundColor: isDark ? alpha(palette.success500, 0.12) : palette.success100, borderColor: palette.success500 }]}>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                          <Signal size={12} color="#10b981" />
-                          <Text style={{ fontSize: 11, color: isDark ? '#34d399' : '#065f46', fontWeight: '700' }}>{t('genieacs.signal')}</Text>
+                          <Signal size={12} color={palette.success500} />
+                          <Text style={{ fontSize: 12, color: isDark ? palette.success400 : palette.success800, fontWeight: '700' }}>{t('genieacs.signal')}</Text>
                         </View>
-                        <Text style={{ fontSize: 14, fontWeight: '900', color: isDark ? '#ffffff' : '#065f46', marginTop: 2 }}>{device.rx_power} dBm</Text>
+                        <Text style={{ fontSize: 14, fontWeight: '800', color: isDark ? '#ffffff' : palette.success800, marginTop: 2 }}>{device.rx_power} dBm</Text>
                       </View>
                     )}
                     {device.temp && device.temp !== '-' && (
-                      <View style={[styles.metricBox, { backgroundColor: isDark ? 'rgba(245, 158, 11, 0.12)' : '#fef3c7', borderColor: '#f59e0b' }]}>
+                      <View style={[styles.metricBox, { backgroundColor: isDark ? alpha(palette.warning500, 0.12) : palette.warning100, borderColor: palette.warning500 }]}>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                          <Thermometer size={12} color="#f59e0b" />
-                          <Text style={{ fontSize: 11, color: isDark ? '#fbbf24' : '#92400e', fontWeight: '700' }}>{t('genieacs.temp')}</Text>
+                          <Thermometer size={12} color={palette.warning500} />
+                          <Text style={{ fontSize: 12, color: isDark ? palette.warning400 : palette.warning800, fontWeight: '700' }}>{t('genieacs.temp')}</Text>
                         </View>
-                        <Text style={{ fontSize: 14, fontWeight: '900', color: isDark ? '#ffffff' : '#92400e', marginTop: 2 }}>{device.temp}°C</Text>
+                        <Text style={{ fontSize: 14, fontWeight: '800', color: isDark ? '#ffffff' : palette.warning800, marginTop: 2 }}>{device.temp}°C</Text>
                       </View>
                     )}
                   </View>
                 )}
 
                 <View style={styles.deviceFooter}>
-                  <ShieldCheck size={15} color="#10b981" />
-                  <Text style={[styles.securityText, { color: isDark ? '#34d399' : '#059669' }]}>
+                  <ShieldCheck size={15} color={palette.success500} />
+                  <Text style={[styles.securityText, { color: isDark ? palette.success400 : palette.success600 }]}>
                     {t('dashboard.securityWpa2')}
                   </Text>
                 </View>
               </>
             ) : (
               <View style={{ paddingVertical: 16, alignItems: 'center' }}>
-                <Wifi size={28} color={isDark ? '#64748b' : '#94a3b8'} style={{ marginBottom: 6, opacity: 0.6 }} />
+                <Wifi size={28} color={isDark ? palette.brand600 : palette.brand400} style={{ marginBottom: 6, opacity: 0.6 }} />
                 <Text style={{ fontSize: 13, color: colors.textSecondary, fontWeight: '600' }}>
                   {t('dashboard.routerNotFound') || 'Router tidak terdeteksi'}
                 </Text>
@@ -567,13 +568,13 @@ export default function CustomerDashboardView() {
           <GlassCard style={styles.cardSpacing}>
             <View style={styles.sectionHeaderBetween}>
               <View style={styles.cardHeaderRow}>
-                <Bell size={18} color={isDark ? '#d946ef' : colors.primary} />
+                <Bell size={18} color={isDark ? palette.brand500 : colors.primary} />
                 <Text style={[styles.cardTitle, { color: colors.text }]}>
                   {t('notifications.title') || 'NOTIFIKASI TERBARU'}
                 </Text>
               </View>
               <AnimatedPressable onPress={() => navigation.navigate('Notification')}>
-                <Text style={{ fontSize: 12, color: isDark ? '#d946ef' : colors.primary, fontWeight: '800' }}>
+                <Text style={{ fontSize: 12, color: isDark ? palette.brand500 : colors.primary, fontWeight: '800' }}>
                   {t('dashboard.seeAll') || 'Lihat Semua'}
                 </Text>
               </AnimatedPressable>
@@ -596,12 +597,12 @@ export default function CustomerDashboardView() {
                   <Text style={[styles.notifTitle, { color: colors.text }]} numberOfLines={1}>
                     {n.notification?.title || t('notifications.system')}
                   </Text>
-                  <ChevronRight size={16} color={isDark ? '#94a3b8' : '#64748b'} />
+                  <ChevronRight size={16} color={isDark ? palette.brand400 : palette.brand600} />
                 </AnimatedPressable>
               ))
             ) : (
               <View style={styles.emptyNotifBox}>
-                <Clock size={18} color={isDark ? '#64748b' : '#94a3b8'} />
+                <Clock size={18} color={isDark ? palette.brand600 : palette.brand400} />
                 <Text style={[styles.emptyNotifText, { color: colors.textSecondary }]}>
                   {t('notifications.noNotifications') || 'Belum ada notifikasi terbaru.'}
                 </Text>
@@ -616,8 +617,8 @@ export default function CustomerDashboardView() {
               onPress={() => Linking.openURL('tel:08123456789')}
             >
               <GlassCard style={styles.supportCardCenter}>
-                <View style={[styles.supportIconCircle, { backgroundColor: 'rgba(217, 70, 239, 0.15)' }]}>
-                  <Phone size={22} color="#d946ef" />
+                <View style={[styles.supportIconCircle, { backgroundColor: alpha(palette.brand500, 0.15) }]}>
+                  <Phone size={22} color={palette.brand500} />
                 </View>
                 <Text style={[styles.supportTitle, { color: colors.text }]}>{t('dashboard.csPhone')}</Text>
               </GlassCard>
@@ -628,8 +629,8 @@ export default function CustomerDashboardView() {
               onPress={() => navigation.navigate('Ticket')}
             >
               <GlassCard style={styles.supportCardCenter}>
-                <View style={[styles.supportIconCircle, { backgroundColor: 'rgba(59, 130, 246, 0.15)' }]}>
-                  <HelpCircle size={22} color="#3b82f6" />
+                <View style={[styles.supportIconCircle, { backgroundColor: alpha(palette.brand500, 0.15) }]}>
+                  <HelpCircle size={22} color={palette.brand500} />
                 </View>
                 <Text style={[styles.supportTitle, { color: colors.text }]}>{t('dashboard.csTicket')}</Text>
               </GlassCard>
@@ -640,8 +641,8 @@ export default function CustomerDashboardView() {
               onPress={() => Linking.openURL('https://wa.me/628123456789')}
             >
               <GlassCard style={styles.supportCardCenter}>
-                <View style={[styles.supportIconCircle, { backgroundColor: 'rgba(16, 185, 129, 0.15)' }]}>
-                  <MessageSquare size={22} color="#10b981" />
+                <View style={[styles.supportIconCircle, { backgroundColor: alpha(palette.success500, 0.15) }]}>
+                  <MessageSquare size={22} color={palette.success500} />
                 </View>
                 <Text style={[styles.supportTitle, { color: colors.text }]}>{t('dashboard.whatsapp')}</Text>
               </GlassCard>
@@ -652,22 +653,22 @@ export default function CustomerDashboardView() {
           <GlassCard
             interactive
             onPress={() => logout()}
-            borderGlowColor="rgba(239, 68, 68, 0.3)"
+            borderGlowColor={alpha(palette.danger500, 0.3)}
             style={{ marginTop: 14 }}
           >
             <View style={styles.logoutRow}>
-              <View style={[styles.supportIconCircle, { backgroundColor: 'rgba(239, 68, 68, 0.15)', marginBottom: 0 }]}>
-                <LogOut size={20} color="#ef4444" />
+              <View style={[styles.supportIconCircle, { backgroundColor: alpha(palette.danger500, 0.15), marginBottom: 0 }]}>
+                <LogOut size={20} color={palette.danger500} />
               </View>
               <View style={{ flex: 1, marginLeft: 14 }}>
-                <Text style={{ fontSize: 15, fontWeight: '800', color: '#ef4444' }}>
+                <Text style={{ fontSize: 15, fontWeight: '800', color: palette.danger500 }}>
                   {t('common.logout') || 'Keluar'}
                 </Text>
-                <Text style={{ fontSize: 12, color: isDark ? '#f87171' : '#dc2626', fontWeight: '500' }}>
+                <Text style={{ fontSize: 12, color: isDark ? palette.danger400 : palette.danger600, fontWeight: '500' }}>
                   {t('dashboard.endSessionNow')}
                 </Text>
               </View>
-              <ChevronRight size={18} color="#ef4444" />
+              <ChevronRight size={18} color={palette.danger500} />
             </View>
           </GlassCard>
         </View>
@@ -685,11 +686,11 @@ export default function CustomerDashboardView() {
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
           <AnimatedPressable style={{ flex: 1 }} onPress={() => { Keyboard.dismiss(); setWifiModalVisible(false); }} />
-          <View style={[styles.modalContent, { backgroundColor: isDark ? '#0f1326' : colors.card, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border }]}>
+          <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral950 : colors.card, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border }]}>
             <View style={styles.modalHeader}>
               <Text style={[styles.modalTitle, { color: colors.text }]}>{t('genieacs.editWifiTitle')}</Text>
               <AnimatedPressable onPress={() => { Keyboard.dismiss(); setWifiModalVisible(false); }}>
-                <Text style={{ fontSize: 14, color: isDark ? '#cbd5e1' : '#64748b', fontWeight: '700' }}>{t('common.cancel')}</Text>
+                <Text style={{ fontSize: 14, color: isDark ? palette.neutral300 : palette.brand600, fontWeight: '700' }}>{t('common.cancel')}</Text>
               </AnimatedPressable>
             </View>
 
@@ -701,7 +702,7 @@ export default function CustomerDashboardView() {
                   value={ssid}
                   onChangeText={setSsid}
                   placeholder={t('dashboard.wifiPlaceholder')}
-                  placeholderTextColor={isDark ? '#64748b' : '#94a3b8'}
+                  placeholderTextColor={isDark ? palette.brand600 : palette.brand400}
                 />
               </View>
 
@@ -712,15 +713,15 @@ export default function CustomerDashboardView() {
                   value={password}
                   onChangeText={setPassword}
                   placeholder={t('dashboard.wifiPassPlaceholder')}
-                  placeholderTextColor={isDark ? '#64748b' : '#94a3b8'}
+                  placeholderTextColor={isDark ? palette.brand600 : palette.brand400}
                   secureTextEntry
                 />
-                <Text style={{ fontSize: 11, color: isDark ? '#94a3b8' : '#64748b', marginTop: 4 }}>{t('dashboard.wifiMin8')}</Text>
+                <Text style={{ fontSize: 12, color: isDark ? palette.brand400 : palette.brand600, marginTop: 4 }}>{t('dashboard.wifiMin8')}</Text>
               </View>
 
-              <View style={[styles.warningBox, { backgroundColor: isDark ? 'rgba(245, 158, 11, 0.12)' : '#fffbeb', borderColor: '#f59e0b' }]}>
-                <Zap size={16} color="#f59e0b" style={{ marginRight: 8, marginTop: 2 }} />
-                <Text style={{ flex: 1, fontSize: 12, color: isDark ? '#fbbf24' : '#b45309', lineHeight: 18 }}>
+              <View style={[styles.warningBox, { backgroundColor: isDark ? alpha(palette.warning500, 0.12) : palette.neutral50, borderColor: palette.warning500 }]}>
+                <Zap size={16} color={palette.warning500} style={{ marginRight: 8, marginTop: 2 }} />
+                <Text style={{ flex: 1, fontSize: 12, color: isDark ? palette.warning400 : palette.warning700, lineHeight: 18 }}>
                   {t('dashboard.wifiWarning')}
                 </Text>
               </View>
@@ -731,7 +732,7 @@ export default function CustomerDashboardView() {
                 style={{ marginTop: 8 }}
               >
                 <LinearGradient
-                  colors={['#d946ef', '#7c3aed']}
+                  colors={[palette.brand500, palette.brand600]}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 0 }}
                   style={styles.saveGradientBtn}
@@ -782,14 +783,14 @@ const styles = StyleSheet.create({
     marginHorizontal: 10,
   },
   navSubtitle: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
     letterSpacing: 1.2,
     textTransform: 'uppercase',
   },
   navTitle: {
     fontSize: 17,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: -0.3,
   },
   pillsContainer: {
@@ -824,7 +825,7 @@ const styles = StyleSheet.create({
     letterSpacing: -0.2,
   },
   cardSubtitle: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '500',
     marginTop: 1,
   },
@@ -852,7 +853,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   statusBadgeText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
     letterSpacing: 0.5,
   },
@@ -874,8 +875,8 @@ const styles = StyleSheet.create({
   },
   billingAmount: {
     fontSize: 18,
-    fontWeight: '900',
-    color: '#ef4444',
+    fontWeight: '800',
+    color: palette.danger500,
     marginTop: 4,
     letterSpacing: -0.4,
   },
@@ -913,7 +914,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   infoLabel: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
   },
   infoValue: {
@@ -942,7 +943,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   deviceSub: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '500',
     marginTop: 2,
   },
@@ -967,7 +968,7 @@ const styles = StyleSheet.create({
     borderTopColor: 'rgba(255, 255, 255, 0.08)',
   },
   securityText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
   },
   notifItem: {
@@ -983,10 +984,10 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: '#64748b',
+    backgroundColor: palette.brand600,
   },
   notifDotActive: {
-    backgroundColor: '#d946ef',
+    backgroundColor: palette.brand500,
   },
   notifTitle: {
     flex: 1,
@@ -1056,7 +1057,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   retryButton: {
-    backgroundColor: '#d946ef',
+    backgroundColor: palette.brand500,
     paddingHorizontal: 28,
     paddingVertical: 12,
     borderRadius: 20,
@@ -1070,7 +1071,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   logoutSmallText: {
-    color: '#ef4444',
+    color: palette.danger500,
     fontSize: 13,
     fontWeight: '700',
   },

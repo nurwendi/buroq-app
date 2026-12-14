@@ -25,6 +25,7 @@ import Animated, { SlideInDown, SlideOutDown, Easing } from 'react-native-reanim
 import { BlurView } from 'expo-blur';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { palette, alpha } from '../theme/palette';
 const { width } = Dimensions.get('window');
 
 interface Props {
@@ -83,7 +84,7 @@ export default function AppLauncherModal({ visible, onClose }: Props) {
             exiting={SlideOutDown.duration(300).easing(Easing.in(Easing.poly(4)))}
             style={styles.modalContentWrapper}
           >
-            <BlurView intensity={90} tint={isDark ? "dark" : "light"} style={[styles.modalContent, { backgroundColor: isDark ? (Platform.OS === 'android' ? colors.card : 'rgba(15, 23, 42, 0.92)') : (Platform.OS === 'android' ? '#ffffff' : 'rgba(255, 255, 255, 0.85)'), borderColor: colors.border }, { paddingBottom: insets.bottom + 120 }]}>
+            <BlurView intensity={90} tint={isDark ? "dark" : "light"} style={[styles.modalContent, { backgroundColor: isDark ? (Platform.OS === 'android' ? colors.card : alpha(palette.neutral900, 0.92)) : (Platform.OS === 'android' ? '#ffffff' : 'rgba(255, 255, 255, 0.85)'), borderColor: colors.border }, { paddingBottom: insets.bottom + 120 }]}>
             <View style={styles.header}>
               <Text style={[styles.title, { color: colors.text }]}>{t('menu.applications')}</Text>
             </View>
@@ -97,8 +98,8 @@ export default function AppLauncherModal({ visible, onClose }: Props) {
                     style={styles.gridItem}
                     onPress={() => handleNavigate(item.nav)}
                   >
-                    <View style={[styles.iconContainer, { backgroundColor: isDark ? colors.surface : '#eff6ff', borderColor: colors.border }]}>
-                      <Icon size={32} color="#2563eb" />
+                    <View style={[styles.iconContainer, { backgroundColor: isDark ? colors.surface : palette.neutral100, borderColor: colors.border }]}>
+                      <Icon size={32} color={palette.brand600} />
                     </View>
                     <Text style={[styles.itemText, { color: colors.text }]} numberOfLines={1}>{item.name}</Text>
                   </TouchableOpacity>
@@ -157,7 +158,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: '800',
-    color: '#0f172a',
+    color: palette.neutral900,
     letterSpacing: 2,
     textTransform: 'uppercase',
   },
@@ -172,19 +173,19 @@ const styles = StyleSheet.create({
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: '#1e293b',
+    backgroundColor: palette.neutral800,
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
+    shadowOpacity: 0.18,
     shadowRadius: 8,
     elevation: 8,
     marginBottom: 8,
   },
   closeText: {
     fontSize: 12,
-    color: '#64748b',
+    color: palette.brand600,
     fontWeight: '600',
   },
   gridContainer: {
@@ -207,7 +208,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.5)',
-    shadowColor: '#3b82f6',
+    shadowColor: palette.brand500,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
@@ -215,7 +216,7 @@ const styles = StyleSheet.create({
   },
   itemText: {
     fontSize: 13, // Slightly larger
-    color: '#475569',
+    color: palette.brand700,
     fontWeight: '600',
     textAlign: 'center',
   }

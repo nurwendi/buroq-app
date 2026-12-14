@@ -27,6 +27,7 @@ import { COLORS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 
+import { palette, alpha } from '../theme/palette';
 const { width } = Dimensions.get('window');
 
 export type AlertType = 'success' | 'error' | 'warning' | 'info';
@@ -52,35 +53,35 @@ export interface GlassAlertProps {
 const TYPE_CONFIG = {
   success: {
     icon: CheckCircle2,
-    color: '#10b981',
-    bgColorLight: 'rgba(16, 185, 129, 0.12)',
-    bgColorDark: 'rgba(16, 185, 129, 0.22)',
-    borderColorLight: 'rgba(16, 185, 129, 0.25)',
-    borderColorDark: 'rgba(16, 185, 129, 0.4)',
+    color: palette.success500,
+    bgColorLight: alpha(palette.success500, 0.12),
+    bgColorDark: alpha(palette.success500, 0.22),
+    borderColorLight: alpha(palette.success500, 0.25),
+    borderColorDark: alpha(palette.success500, 0.4),
   },
   error: {
     icon: XCircle,
-    color: '#ef4444',
-    bgColorLight: 'rgba(239, 68, 68, 0.12)',
-    bgColorDark: 'rgba(239, 68, 68, 0.22)',
-    borderColorLight: 'rgba(239, 68, 68, 0.25)',
-    borderColorDark: 'rgba(239, 68, 68, 0.4)',
+    color: palette.danger500,
+    bgColorLight: alpha(palette.danger500, 0.12),
+    bgColorDark: alpha(palette.danger500, 0.22),
+    borderColorLight: alpha(palette.danger500, 0.25),
+    borderColorDark: alpha(palette.danger500, 0.4),
   },
   warning: {
     icon: AlertTriangle,
-    color: '#f59e0b',
-    bgColorLight: 'rgba(245, 158, 11, 0.12)',
-    bgColorDark: 'rgba(245, 158, 11, 0.22)',
-    borderColorLight: 'rgba(245, 158, 11, 0.25)',
-    borderColorDark: 'rgba(245, 158, 11, 0.4)',
+    color: palette.warning500,
+    bgColorLight: alpha(palette.warning500, 0.12),
+    bgColorDark: alpha(palette.warning500, 0.22),
+    borderColorLight: alpha(palette.warning500, 0.25),
+    borderColorDark: alpha(palette.warning500, 0.4),
   },
   info: {
     icon: Info,
-    color: '#3b82f6',
-    bgColorLight: 'rgba(59, 130, 246, 0.12)',
-    bgColorDark: 'rgba(59, 130, 246, 0.22)',
-    borderColorLight: 'rgba(59, 130, 246, 0.25)',
-    borderColorDark: 'rgba(59, 130, 246, 0.4)',
+    color: palette.brand500,
+    bgColorLight: alpha(palette.brand500, 0.12),
+    bgColorDark: alpha(palette.brand500, 0.22),
+    borderColorLight: alpha(palette.brand500, 0.25),
+    borderColorDark: alpha(palette.brand500, 0.4),
   },
 };
 
@@ -112,16 +113,16 @@ export default function GlassAlert({
 
   // Glassmorphism styling based on theme
   const blurTint = isDark ? 'dark' : 'light';
-  const containerBg = isDark ? 'rgba(15, 23, 42, 0.78)' : 'rgba(255, 255, 255, 0.78)';
+  const containerBg = isDark ? alpha(palette.neutral900, 0.78) : 'rgba(255, 255, 255, 0.78)';
   const containerBorder = isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255, 255, 255, 0.65)';
-  const titleColor = isDark ? '#f8fafc' : '#0f172a';
-  const messageColor = isDark ? '#cbd5e1' : '#475569';
+  const titleColor = isDark ? palette.neutral50 : palette.neutral900;
+  const messageColor = isDark ? palette.neutral300 : palette.brand700;
   const iconBg = isDark ? config.bgColorDark : config.bgColorLight;
   const iconBorder = isDark ? config.borderColorDark : config.borderColorLight;
 
-  const cancelButtonBg = isDark ? 'rgba(30, 41, 59, 0.7)' : 'rgba(255, 255, 255, 0.75)';
-  const cancelButtonBorder = isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(226, 232, 240, 0.8)';
-  const cancelButtonText = isDark ? '#94a3b8' : '#64748b';
+  const cancelButtonBg = isDark ? alpha(palette.neutral800, 0.7) : 'rgba(255, 255, 255, 0.75)';
+  const cancelButtonBorder = isDark ? 'rgba(255, 255, 255, 0.12)' : alpha(palette.neutral200, 0.8);
+  const cancelButtonText = isDark ? palette.brand400 : palette.brand600;
 
   return (
     <Modal
@@ -140,7 +141,7 @@ export default function GlassAlert({
           <TouchableOpacity 
             style={[
               styles.backdrop,
-              { backgroundColor: isDark ? 'rgba(0, 0, 0, 0.65)' : 'rgba(15, 23, 42, 0.4)' }
+              { backgroundColor: isDark ? 'rgba(0, 0, 0, 0.65)' : alpha(palette.neutral900, 0.4) }
             ]} 
             activeOpacity={1} 
             onPress={onClose}
@@ -182,7 +183,7 @@ export default function GlassAlert({
                     btnBorder = cancelButtonBorder;
                     btnTextColor = cancelButtonText;
                   } else if (isDestructive) {
-                    btnBg = '#ef4444';
+                    btnBg = palette.danger500;
                   }
 
                   return (
@@ -238,7 +239,7 @@ export default function GlassAlert({
               onPress={onClose}
               hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             >
-              <X size={18} color={isDark ? '#94a3b8' : COLORS.slate[400]} />
+              <X size={18} color={isDark ? palette.brand400 : COLORS.slate[400]} />
             </TouchableOpacity>
           </BlurView>
         </Animated.View>
@@ -266,7 +267,7 @@ const styles = StyleSheet.create({
       ios: {
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 12 },
-        shadowOpacity: 0.35,
+        shadowOpacity: 0.18,
         shadowRadius: 24,
       },
       android: {

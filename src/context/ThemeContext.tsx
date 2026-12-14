@@ -17,7 +17,10 @@ const THEME_STORAGE_KEY = '@app_theme_mode';
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+/**
+ * lockedMode: paksa mode tertentu (dipakai aplikasi pelanggan yang layarnya belum mendukung mode gelap).
+ */
+export const ThemeProvider: React.FC<{ children: ReactNode; lockedMode?: 'light' | 'dark' }> = ({ children, lockedMode }) => {
   const systemColorScheme = useColorScheme();
   const [themeMode, setThemeModeState] = useState<ThemeMode>('system');
   const [loaded, setLoaded] = useState(false);
@@ -48,9 +51,11 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     }
   };
 
-  const isDark = themeMode === 'system' 
-    ? systemColorScheme === 'dark' 
-    : themeMode === 'dark';
+  const isDark = lockedMode
+    ? lockedMode === 'dark'
+    : themeMode === 'system'
+      ? systemColorScheme === 'dark'
+      : themeMode === 'dark';
 
   // Synchronize global COLORS proxy
   setActiveThemeColors(isDark);

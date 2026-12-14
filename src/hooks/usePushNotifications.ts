@@ -6,6 +6,7 @@ import { navigateFromNotification } from '../navigation/navigationRef';
 import apiClient from '../api/client';
 import { CHAT_REPLY_ACTION, setupChatNotifications } from '../utils/ChatNotifications';
 
+import { palette, alpha } from '../theme/palette';
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldPlaySound: true,
@@ -86,13 +87,13 @@ export const usePushNotifications = (): PushNotificationState => {
         name: 'default',
         importance: Notifications.AndroidImportance.MAX,
         vibrationPattern: [0, 250, 250, 250],
-        lightColor: '#FF231F7C',
+        lightColor: alpha(palette.danger500, 0.49),
       }).then(() => setupChatNotifications());
       Notifications.setNotificationChannelAsync('pppoe_monitor', {
         name: 'Monitoring PPPoE',
         importance: Notifications.AndroidImportance.DEFAULT,
         vibrationPattern: [0, 250, 250, 250],
-        lightColor: '#10B981',
+        lightColor: palette.success500,
         sound: 'pppoe_notify.mp3',
       });
     }
