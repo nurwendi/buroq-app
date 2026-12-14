@@ -644,9 +644,7 @@ export default function ChatScreen() {
       ? selectedRoom.members && selectedRoom.members.length > 0
         ? selectedRoom.members.map((m) => m.fullName || m.username).join(', ')
         : `${selectedRoom.memberCount} ${t('chat.members')} • ${t('chat.groupSubtitle')}`
-      : selectedRoom.otherUser?.isTechnician
-      ? 'Teknisi'
-      : selectedRoom.otherUser?.role || '';
+      : selectedRoom.otherUser?.username || '';
 
     const canModerate =
       user?.role?.toLowerCase() === 'admin' || user?.role?.toLowerCase() === 'superadmin';
@@ -789,11 +787,6 @@ export default function ChatScreen() {
                             <Text style={[styles.waSenderName, { color: senderColor }]}>
                               {item.sender?.fullName || item.sender?.username}
                             </Text>
-                            {!!item.sender?.role && (
-                              <Text style={[styles.waSenderRole, { color: wa.textSecondary }]}>
-                                • {item.sender?.isTechnician ? 'Teknisi' : item.sender.role}
-                              </Text>
-                            )}
                           </View>
                         )}
 
@@ -1065,7 +1058,7 @@ export default function ChatScreen() {
               <Text style={[styles.infoHeroSub, { color: wa.textSecondary }]}>
                 {selectedRoom.isGroup
                   ? `${selectedRoom.memberCount} ${t('chat.members')}`
-                  : selectedRoom.otherUser?.role || ''}
+                  : selectedRoom.otherUser?.username || ''}
               </Text>
             </View>
 
@@ -1095,11 +1088,6 @@ export default function ChatScreen() {
                         </Text>
                         <Text style={[styles.contactSub, { color: wa.textSecondary }]}>
                           {member.username}
-                        </Text>
-                      </View>
-                      <View style={[styles.rolePill, { backgroundColor: `${wa.accent}18` }]}>
-                        <Text style={[styles.rolePillText, { color: wa.accent }]}>
-                          {member.isTechnician ? 'Teknisi' : member.role}
                         </Text>
                       </View>
                     </TouchableOpacity>
@@ -1261,11 +1249,6 @@ export default function ChatScreen() {
                   {member.username}
                 </Text>
               </View>
-              <View style={[styles.rolePill, { backgroundColor: `${wa.accent}18` }]}>
-                <Text style={[styles.rolePillText, { color: wa.accent }]}>
-                  {member.isTechnician ? 'Teknisi' : member.role}
-                </Text>
-              </View>
             </TouchableOpacity>
           )}
         />
@@ -1319,18 +1302,6 @@ export default function ChatScreen() {
                     <Text style={[styles.waChatName, { color: wa.textPrimary }]} numberOfLines={1}>
                       {name}
                     </Text>
-                    <View
-                      style={{
-                        backgroundColor: wa.chipActiveBg,
-                        paddingHorizontal: 8,
-                        paddingVertical: 2,
-                        borderRadius: 10,
-                      }}
-                    >
-                      <Text style={{ fontSize: 12, fontWeight: '700', color: wa.chipActiveText }}>
-                        {item.isTechnician ? 'Teknisi' : (item.role || '').toUpperCase()}
-                      </Text>
-                    </View>
                   </View>
                   <Text style={[styles.waPreviewText, { color: wa.textSecondary }]} numberOfLines={1}>
                     {item.username}
@@ -1625,11 +1596,6 @@ export default function ChatScreen() {
                   </Text>
                   <Text style={[styles.contactSub, { color: wa.textSecondary }]}>
                     {member.username}
-                  </Text>
-                </View>
-                <View style={[styles.rolePill, { backgroundColor: `${wa.accent}18` }]}>
-                  <Text style={[styles.rolePillText, { color: wa.accent }]}>
-                    {member.isTechnician ? 'Teknisi' : member.role}
                   </Text>
                 </View>
               </TouchableOpacity>
