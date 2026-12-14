@@ -13,6 +13,7 @@ import * as Application from 'expo-application';
 import { Download, Sparkles, X } from 'lucide-react-native';
 import apiClient from '../api/client';
 import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 
 interface UpdateInfo {
   appId: string;
@@ -27,6 +28,7 @@ interface UpdateInfo {
 
 export const AppUpdateChecker: React.FC<{ appId?: string }> = ({ appId = 'manager' }) => {
   const { colors, isDark } = useTheme();
+  const { t } = useLanguage();
   const [updateInfo, setUpdateInfo] = useState<UpdateInfo | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
   const [downloading, setDownloading] = useState(false);
@@ -109,14 +111,14 @@ export const AppUpdateChecker: React.FC<{ appId?: string }> = ({ appId = 'manage
             </TouchableOpacity>
           )}
 
-          <Text style={[styles.title, { color: colors.text }]}>Pembaruan Tersedia</Text>
+          <Text style={[styles.title, { color: colors.text }]}>{t('updater.title')}</Text>
           <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-            Versi baru <Text style={styles.boldVersion}>v{updateInfo.version}</Text> sudah siap diinstall untuk {updateInfo.appName}.
+            {t('updater.subtitlePrefix')}<Text style={styles.boldVersion}>v{updateInfo.version}</Text>{t('updater.subtitleMid')}{updateInfo.appName}.
           </Text>
 
           {/* Release Notes */}
           <View style={[styles.notesBox, { backgroundColor: isDark ? colors.surface : '#f9fafb', borderColor: colors.border }]}>
-            <Text style={[styles.notesLabel, { color: colors.text }]}>Yang Baru:</Text>
+            <Text style={[styles.notesLabel, { color: colors.text }]}>{t('updater.whatsNew')}</Text>
             <Text style={[styles.notesText, { color: colors.textSecondary }]}>{updateInfo.releaseNotes}</Text>
           </View>
 
@@ -131,7 +133,7 @@ export const AppUpdateChecker: React.FC<{ appId?: string }> = ({ appId = 'manage
             ) : (
               <>
                 <Download size={20} color="#ffffff" style={{ marginRight: 8 }} />
-                <Text style={styles.updateButtonText}>Unduh & Pasang Sekarang</Text>
+                <Text style={styles.updateButtonText}>{t('updater.installNow')}</Text>
               </>
             )}
           </TouchableOpacity>
@@ -141,7 +143,7 @@ export const AppUpdateChecker: React.FC<{ appId?: string }> = ({ appId = 'manage
               style={styles.laterButton}
               onPress={() => setModalVisible(false)}
             >
-              <Text style={[styles.laterButtonText, { color: colors.textSecondary }]}>Nanti Saja</Text>
+              <Text style={[styles.laterButtonText, { color: colors.textSecondary }]}>{t('updater.later')}</Text>
             </TouchableOpacity>
           )}
         </View>

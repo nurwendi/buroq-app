@@ -32,7 +32,7 @@ export default function TicketDetailScreen() {
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
   const ticketId = route.params?.ticketId;
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { user } = useAuth();
   const insets = useSafeAreaInsets();
 
@@ -52,7 +52,7 @@ export default function TicketDetailScreen() {
       if (!dateString) return '';
       const d = new Date(dateString);
       if (isNaN(d.getTime())) return '';
-      return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      return d.toLocaleTimeString(language === 'en' ? 'en-US' : 'id-ID', { hour: '2-digit', minute: '2-digit' });
     } catch (e) {
       return '';
     }
@@ -125,7 +125,7 @@ export default function TicketDetailScreen() {
         flatListRef.current?.scrollToEnd({ animated: true });
       }, 100);
     } catch (e: any) {
-      Alert.alert('Error', e.response?.data?.error || 'Gagal mengirim pesan.');
+      Alert.alert(t('common.error'), e.response?.data?.error || t('tickets.sendError'));
     } finally {
       setSending(false);
     }
@@ -133,21 +133,21 @@ export default function TicketDetailScreen() {
 
   const handleCloseTicket = async () => {
     Alert.alert(
-      'Konfirmasi',
-      'Apakah Anda yakin ingin menutup tiket komplain ini?',
+      t('tickets.closeTitle'),
+      t('tickets.closeConfirm'),
       [
-        { text: 'Batal', style: 'cancel' },
+        { text: t('common.cancel'), style: 'cancel' },
         {
-          text: 'Ya, Tutup',
+          text: t('tickets.yesClose'),
           style: 'destructive',
           onPress: async () => {
             try {
               await apiClient.patch(`/api/tickets/${ticketId}`, { status: 'closed' });
-              Alert.alert('Sukses', 'Tiket berhasil ditutup.');
+              Alert.alert(t('common.success'), t('tickets.closeSuccess'));
               fetchTicketDetails();
               fetchMessages(true);
             } catch (e: any) {
-              Alert.alert('Error', e.response?.data?.error || 'Gagal menutup tiket.');
+              Alert.alert(t('common.error'), e.response?.data?.error || t('tickets.closeError'));
             }
           },
         },
@@ -157,10 +157,10 @@ export default function TicketDetailScreen() {
 
   const getStatusLabel = (status: string) => {
     switch (status) {
-      case 'open': return 'Baru';
-      case 'in_progress': return 'Diproses';
-      case 'resolved': return 'Selesai';
-      case 'closed': return 'Tutup';
+      case 'open': return t('tickets.open');
+      case 'in_progress': return t('tickets.inProgress');
+      case 'resolved': return t('tickets.resolved');
+      case 'closed': return t('tickets.closed');
       default: return status;
     }
   };
@@ -173,7 +173,7 @@ export default function TicketDetailScreen() {
       <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
 
       <GradientHeader
-        title={ticket ? ticket.ticketId : 'Memuat...'}
+        title={ticket ? ticket.ticketId : t('common.loading')}
         onBackPress={() => navigation.goBack()}
       />
 
@@ -185,23 +185,23 @@ export default function TicketDetailScreen() {
         <View style={{ flex: 1 }}>
           {/* Ticket Info Card */}
           {ticket && (
-            <View style={styles.ticketInfoCard}>
+            <View style={[styles.ticketInfoCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.78)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
               <View style={styles.ticketHeaderRow}>
-                <Text style={styles.ticketTitle}>{ticket.title}</Text>
-                <View style={[styles.statusBadge, { backgroundColor: ticket.status === 'closed' ? '#f1f5f9' : '#eff6ff' }]}>
-                  <Text style={[styles.statusText, { color: ticket.status === 'closed' ? '#64748b' : '#2563eb' }]}>
+                <Text style={[styles.ticketTitle, { color: colors.text }]}>{ticket.title}</Text>
+                <View style={[styles.statusBadge, { backgroundColor: ticket.status === 'closed' ? (isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9') : (isDark ? 'rgba(37, 99, 235, 0.2)' : '#eff6ff') }]}>
+                  <Text style={[styles.statusText, { color: ticket.status === 'closed' ? colors.textSecondary : (isDark ? '#60a5fa' : '#2563eb') }]}>
                     {getStatusLabel(ticket.status)}
                   </Text>
                 </View>
               </View>
-              <Text style={styles.ticketDesc}>
-                <Text style={{ fontWeight: '700' }}>Deskripsi: </Text>
+              <Text style={[styles.ticketDesc, { color: colors.textSecondary }]}>
+                <Text style={{ fontWeight: '700', color: colors.text }}>{t('tickets.descPrefix')}</Text>
                 {ticket.description}
               </Text>
 
               {user?.role === 'customer' && ticket.status !== 'closed' && ticket.status !== 'resolved' && (
-                <TouchableOpacity style={styles.closeTicketBtn} onPress={handleCloseTicket}>
-                  <Text style={styles.closeTicketText}>Selesaikan & Tutup Tiket</Text>
+                <TouchableOpacity style={[styles.closeTicketBtn, { backgroundColor: isDark ? 'rgba(239,68,68,0.15)' : '#fef2f2', borderColor: isDark ? 'rgba(239,68,68,0.35)' : '#fee2e2' }]} onPress={handleCloseTicket}>
+                  <Text style={[styles.closeTicketText, isDark && { color: '#f87171' }]}>{t('tickets.resolveAndCloseBtn')}</Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -227,21 +227,21 @@ export default function TicketDetailScreen() {
 
               if (isSystem) {
                 return (
-                  <View style={styles.systemMessageContainer}>
-                    <Text style={styles.systemMessageText}>{item.message}</Text>
+                  <View style={[styles.systemMessageContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f1f5f9', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0', borderWidth: 1 }]}>
+                    <Text style={[styles.systemMessageText, { color: colors.textSecondary }]}>{item.message}</Text>
                   </View>
                 );
               }
 
               return (
                 <View style={[styles.messageWrapper, isMe ? styles.messageMe : styles.messageOther]}>
-                  <Text style={styles.senderName}>{item.senderName}</Text>
-                  <View style={[styles.messageBubble, isMe ? styles.bubbleMe : styles.bubbleOther]}>
-                    <Text style={[styles.messageText, isMe ? styles.textMe : styles.textOther]}>
+                  <Text style={[styles.senderName, { color: colors.textSecondary }]}>{item.senderName}</Text>
+                  <View style={[styles.messageBubble, isMe ? [styles.bubbleMe, { backgroundColor: colors.primary }] : [styles.bubbleOther, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.85)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : '#e2e8f0' }]]}>
+                    <Text style={[styles.messageText, isMe ? styles.textMe : [styles.textOther, { color: colors.text }]]}>
                       {item.message}
                     </Text>
                   </View>
-                  <Text style={styles.messageTime}>{formatTime(item.createdAt)}</Text>
+                  <Text style={[styles.messageTime, { color: colors.textSecondary }]}>{formatTime(item.createdAt)}</Text>
                 </View>
               );
             }}
@@ -254,13 +254,15 @@ export default function TicketDetailScreen() {
                 styles.footerInputRow,
                 {
                   bottom: keyboardHeight + insets.bottom,
+                  backgroundColor: isDark ? '#0f172a' : '#ffffff',
+                  borderTopColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0',
                 },
               ]}
             >
               <TextInput
                 ref={inputRef}
-                style={styles.textInput}
-                placeholder="Tulis balasan..."
+                style={[styles.textInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255,255,255,0.12)' : '#cbd5e1', color: colors.text }]}
+                placeholder={t('tickets.replyPlaceholder')}
                 value={replyText}
                 onChangeText={setReplyText}
                 placeholderTextColor="#94a3b8"
@@ -283,8 +285,8 @@ export default function TicketDetailScreen() {
               </TouchableOpacity>
             </View>
           ) : (
-            <View style={[styles.closedBanner, { bottom: insets.bottom }]}>
-              <Text style={styles.closedBannerText}>Percakapan ditutup.</Text>
+            <View style={[styles.closedBanner, { bottom: insets.bottom, backgroundColor: isDark ? '#0f172a' : '#f1f5f9', borderTopColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
+              <Text style={[styles.closedBannerText, { color: colors.textSecondary }]}>{t('tickets.conversationClosed')}</Text>
             </View>
           )}
         </View>
@@ -296,7 +298,7 @@ export default function TicketDetailScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
   },
   centerContainer: {
     flex: 1,

@@ -21,12 +21,16 @@ import * as Notifications from 'expo-notifications';
 import { Bell, Info, AlertTriangle, CheckCircle, Wifi, Megaphone, X } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import apiClient from '../api/client';
+import { useTheme } from '../context/ThemeContext';
+import { useAuth } from '../context/AuthContext';
+import { navigateFromNotification } from '../navigation/navigationRef';
 
 const { width } = Dimensions.get('window');
 
 export default function NativeNotificationHandler() {
-  const navigation = useNavigation<any>();
   const insets = useSafeAreaInsets();
+  const { isDark, colors } = useTheme();
+  const { user } = useAuth();
   const [notification, setNotification] = useState<any | null>(null);
   const translateY = useSharedValue(-200);
   const opacity = useSharedValue(0);
@@ -51,7 +55,14 @@ export default function NativeNotificationHandler() {
       content: {
         title: data.notification?.title || 'Pesan Baru',
         body: data.notification?.message || '',
-        data: data,
+        data: {
+          screen: 'Notification',
+          recipientId: data.id,
+          notificationId: data.notification?.id,
+          ticketId: data.notification?.ticketId,
+          type: data.notification?.type,
+          title: data.notification?.title,
+        },
         sound: true,
         priority: Notifications.AndroidNotificationPriority.MAX,
       },
@@ -68,6 +79,7 @@ export default function NativeNotificationHandler() {
   }, [insets.top]);
 
   useEffect(() => {
+    if (!user) return;
     let lastId = '';
     
     const checkNotifications = async (): Promise<void> => {
@@ -89,7 +101,7 @@ export default function NativeNotificationHandler() {
     }, 10000); // Check every 10s
     
     return () => clearInterval(interval);
-  }, [showNotification]);
+  }, [showNotification, user]);
 
   const animatedStyle = useAnimatedStyle(() => {
     return {
@@ -114,10 +126,21 @@ export default function NativeNotificationHandler() {
     <Animated.View style={[styles.container, animatedStyle, { top: 0 }]}>
       <TouchableOpacity 
         activeOpacity={0.9} 
-        style={styles.content}
+        style={[styles.content, { backgroundColor: isDark ? '#161b33' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.05)' }]}
         onPress={() => {
+          const current = notification;
           hideNotification();
-          navigation.navigate('Notification');
+          navigateFromNotification(
+            {
+              screen: 'Notification',
+              recipientId: current?.id,
+              notificationId: current?.notification?.id,
+              ticketId: current?.notification?.ticketId,
+              type: current?.notification?.type,
+            },
+            current?.notification?.title,
+            current?.notification?.message
+          );
         }}
       >
         <View style={styles.header}>
@@ -125,7 +148,7 @@ export default function NativeNotificationHandler() {
             <View style={styles.appIconContainer}>
                <Megaphone size={12} color="#ffffff" />
             </View>
-            <Text style={styles.appName}>BUROQ MANAGER</Text>
+            <Text style={[styles.appName, { color: colors.textSecondary }]}>BUROQ MANAGER</Text>
             <Text style={styles.dot}>•</Text>
             <Text style={styles.timeText}>sekarang</Text>
           </View>
@@ -135,14 +158,14 @@ export default function NativeNotificationHandler() {
         </View>
 
         <View style={styles.body}>
-          <View style={styles.iconContainer}>
+          <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#f8fafc' }]}>
             {getIcon()}
           </View>
           <View style={styles.textContainer}>
-            <Text style={styles.title} numberOfLines={1}>
+            <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>
               {notification.notification?.title || 'Pesan Baru'}
             </Text>
-            <Text style={styles.message} numberOfLines={2}>
+            <Text style={[styles.message, { color: colors.textSecondary }]} numberOfLines={2}>
               {notification.notification?.message}
             </Text>
           </View>

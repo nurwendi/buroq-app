@@ -1,6 +1,6 @@
-import React from 'react';
-import { StyleSheet, View, Text, Image, Platform } from 'react-native';
-import { User, ChevronRight, Clock, Shield, Globe, HardDrive, Banknote } from 'lucide-react-native';
+import React, { useEffect, useRef } from 'react';
+import { Animated, StyleSheet, View, Text, Image, Platform, Linking, TouchableOpacity } from 'react-native';
+import { User, ChevronRight, Clock, Shield, Globe, MessageCircle } from 'lucide-react-native';
 import { resolveUrl } from '../utils/url';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
@@ -10,15 +10,33 @@ import AnimatedPressable from './AnimatedPressable';
 interface CustomerItemProps {
   customer: any;
   onPress: (customer: any) => void;
+  index?: number;
 }
 
-function CustomerItemComponent({ customer, onPress }: CustomerItemProps) {
+function CustomerItemComponent({ customer, onPress, index = 0 }: CustomerItemProps) {
   const { t } = useLanguage();
   const { colors, isDark } = useTheme();
   const isOnline = !!customer.isOnline; 
   const hasDifferentUsername = customer.name && customer.username && customer.name.toLowerCase() !== customer.username.toLowerCase();
+  const enterAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.spring(enterAnim, {
+      toValue: 1,
+      delay: Math.min(index, 8) * 30,
+      speed: 20,
+      bounciness: 6,
+      useNativeDriver: true,
+    }).start();
+  }, [enterAnim, index]);
+
+  const translateY = enterAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [14, 0],
+  });
 
   return (
+    <Animated.View style={{ opacity: enterAnim, transform: [{ translateY }] }}>
     <AnimatedPressable 
       style={[
         styles.container, 
@@ -79,6 +97,19 @@ function CustomerItemComponent({ customer, onPress }: CustomerItemProps) {
         </View>
 
         <View style={styles.right}>
+          {!!customer.phone && (
+            <TouchableOpacity
+              onPress={() => {
+                const raw = String(customer.phone).replace(/[^0-9]/g, '');
+                const wa = raw.startsWith('0') ? `62${raw.slice(1)}` : raw;
+                Linking.openURL(`https://wa.me/${wa}`).catch(() => {});
+              }}
+              style={[styles.waBtn, { backgroundColor: isDark ? 'rgba(16, 185, 129, 0.16)' : '#ecfdf5' }]}
+              hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
+            >
+              <MessageCircle size={15} color="#10b981" />
+            </TouchableOpacity>
+          )}
           <View style={[styles.arrowIcon, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.slate[100] }]}>
             <ChevronRight size={16} color={isDark ? '#cbd5e1' : colors.textSecondary} />
           </View>
@@ -119,6 +150,7 @@ function CustomerItemComponent({ customer, onPress }: CustomerItemProps) {
         </View>
       )}
     </AnimatedPressable>
+    </Animated.View>
   );
 }
 
@@ -263,6 +295,16 @@ const styles = StyleSheet.create({
   },
   right: {
     paddingLeft: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  waBtn: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   arrowIcon: {
     width: 32,

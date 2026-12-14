@@ -12,25 +12,27 @@ import {
 import { ArrowLeft, Info, Heart, Shield, Globe } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
 export default function AboutScreen() {
   const navigation = useNavigation<any>();
   const { isDark, colors } = useTheme();
+  const { t } = useLanguage();
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
+      <View style={[styles.header, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
           <ArrowLeft size={24} color={isDark ? "#ffffff" : "#1e293b"} />
         </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: colors.text }]}>Tentang Aplikasi</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }]}>{t('about.title')}</Text>
         <View style={{ width: 40 }} />
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.heroSection}>
-          <View style={styles.logoContainer}>
+          <View style={[styles.logoContainer, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
             <Image 
               source={require('../../assets/icon.png')} 
               style={styles.logo}
@@ -38,58 +40,55 @@ export default function AboutScreen() {
             />
           </View>
           <Text style={[styles.appName, { color: colors.text }]}>Buroq Manager</Text>
-          <Text style={styles.appVersion}>Versi 1.2.0 (Build 23)</Text>
+          <Text style={[styles.appVersion, { color: colors.textSecondary }]}>{t('appSettings.version')} 1.2.3 (Build 26)</Text>
         </View>
 
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: isDark ? '#94a3b8' : '#475569' }]}>Misi Kami</Text>
+          <Text style={[styles.sectionTitle, { color: isDark ? '#94a3b8' : '#475569' }]}>{t('about.missionTitle')}</Text>
           <View style={[styles.card, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9' }]}>
             <Text style={[styles.description, { color: isDark ? '#cbd5e1' : '#334155' }]}>
-              PT. Buroq Sarana Informatika adalah perusahaan penyedia layanan internet (ISP).
-              Aplikasi Buroq Manager hadir untuk mempermudah manajemen operasional ISP di Indonesia. 
-              Fokus kami adalah pada Kecepatan, Keandalan, dan Kemudahan Penggunaan dalam mengelola infrastruktur 
-              dan penagihan pelanggan secara real-time.
+              {t('about.managerDesc')}
             </Text>
           </View>
         </View>
 
         <View style={styles.features}>
           <View style={[styles.featureItem, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9' }]}>
-             <View style={[styles.featureIcon, { backgroundColor: '#e0f2fe' }]}>
+             <View style={[styles.featureIcon, { backgroundColor: isDark ? 'rgba(37,99,235,0.2)' : '#e0f2fe' }]}>
                 <Shield size={20} color="#2563eb" />
              </View>
              <View style={styles.featureText}>
-                <Text style={[styles.featureTitle, { color: colors.text }]}>Aman & Privat</Text>
-                <Text style={[styles.featureDesc, { color: isDark ? '#94a3b8' : '#64748b' }]}>Data Anda dienkripsi dan hanya Anda yang memiliki kontrol penuh.</Text>
+                <Text style={[styles.featureTitle, { color: colors.text }]}>{t('about.feat1Title')}</Text>
+                <Text style={[styles.featureDesc, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('about.feat1Desc')}</Text>
              </View>
           </View>
 
           <View style={[styles.featureItem, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9' }]}>
-             <View style={[styles.featureIcon, { backgroundColor: '#fef3c7' }]}>
+             <View style={[styles.featureIcon, { backgroundColor: isDark ? 'rgba(245,158,11,0.2)' : '#fef3c7' }]}>
                 <Globe size={20} color="#d97706" />
              </View>
              <View style={styles.featureText}>
-                <Text style={[styles.featureTitle, { color: colors.text }]}>Dukungan Multi-NAS</Text>
-                <Text style={[styles.featureDesc, { color: isDark ? '#94a3b8' : '#64748b' }]}>Kelola banyak router MikroTik dari satu dashboard terpusat.</Text>
+                <Text style={[styles.featureTitle, { color: colors.text }]}>{t('about.feat2Title')}</Text>
+                <Text style={[styles.featureDesc, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('about.feat2Desc')}</Text>
              </View>
           </View>
 
           <View style={[styles.featureItem, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9' }]}>
-             <View style={[styles.featureIcon, { backgroundColor: '#f3e8ff' }]}>
+             <View style={[styles.featureIcon, { backgroundColor: isDark ? 'rgba(147,51,234,0.2)' : '#f3e8ff' }]}>
                 <Info size={20} color="#9333ea" />
              </View>
              <View style={styles.featureText}>
-                <Text style={[styles.featureTitle, { color: colors.text }]}>Update Berkala</Text>
-                <Text style={[styles.featureDesc, { color: isDark ? '#94a3b8' : '#64748b' }]}>Kami terus menambahkan fitur baru berdasarkan masukan dari komunitas.</Text>
+                <Text style={[styles.featureTitle, { color: colors.text }]}>{t('about.feat3Title')}</Text>
+                <Text style={[styles.featureDesc, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('about.feat3Desc')}</Text>
              </View>
           </View>
         </View>
 
         <View style={styles.footer}>
           <View style={styles.madeWith}>
-             <Text style={styles.madeWithText}>Dibuat dengan </Text>
+             <Text style={styles.madeWithText}>{t('about.madeWith')}</Text>
              <Heart size={14} color="#ef4444" fill="#ef4444" />
-             <Text style={styles.madeWithText}> di Indonesia</Text>
+             <Text style={styles.madeWithText}>{t('about.inIndonesia')}</Text>
           </View>
           <Text style={styles.copyright}>© 2026 PT. Buroq Sarana Informatika. All Rights Reserved.</Text>
         </View>
@@ -101,7 +100,7 @@ export default function AboutScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
   },
   header: {
     flexDirection: 'row',

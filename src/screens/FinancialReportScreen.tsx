@@ -360,7 +360,7 @@ export default function FinancialReportScreen() {
       {!data?.isAgentView && data?.staffBreakdown?.length > 0 && (
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
-            <Users size={18} color={COLORS.slate[800]} />
+            <Users size={18} color={colors.text} />
             <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('financial.staffPerformance') || 'Performa Staff'}</Text>
           </View>
           <View style={[styles.glassCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : 'rgba(255, 255, 255, 0.9)', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.6)' }]}>
@@ -387,7 +387,7 @@ export default function FinancialReportScreen() {
       )}
 
       <View style={styles.sectionHeader}>
-        <FileText size={18} color={COLORS.slate[800]} />
+        <FileText size={18} color={colors.text} />
         <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('financial.allPayments') || 'Detail Pembayaran'}</Text>
       </View>
     </View>
@@ -397,7 +397,7 @@ export default function FinancialReportScreen() {
     <View style={[styles.paymentCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : 'rgba(255, 255, 255, 0.95)', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.6)' }]}>
       <View style={styles.paymentMain}>
         <View style={styles.paymentLeft}>
-          <View style={[styles.statusIcon, { backgroundColor: item.status === 'completed' ? '#dcfce7' : '#fee2e2' }]}>
+          <View style={[styles.statusIcon, { backgroundColor: item.status === 'completed' ? (isDark ? 'rgba(16,185,129,0.2)' : '#dcfce7') : (isDark ? 'rgba(239,68,68,0.2)' : '#fee2e2') }]}>
             {item.status === 'completed' ? <CheckCircle2 size={16} color={COLORS.success} /> : <Clock size={16} color={COLORS.error} />}
           </View>
           <View style={{ flex: 1 }}>
@@ -448,7 +448,7 @@ export default function FinancialReportScreen() {
       />
 
       {/* Month & Year Selectors (Dropdowns) */}
-      <View style={styles.filterBar}>
+      <View style={[styles.filterBar, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.65)' : 'rgba(255,255,255,0.8)', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)' }]}>
         <View style={styles.dropdownContainer}>
            <TouchableOpacity 
              style={[styles.dropdownButton, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0,0,0,0.05)' }]} 
@@ -566,7 +566,7 @@ export default function FinancialReportScreen() {
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[COLORS.primary]} />}
           ListEmptyComponent={
             <View style={styles.emptyContainer}>
-              <PieChart size={64} color={COLORS.slate[200]} />
+              <PieChart size={64} color={colors.textSecondary} />
               <Text style={styles.emptyText}>{t('financial.noData') || 'Tidak ada data untuk periode ini'}</Text>
             </View>
           }

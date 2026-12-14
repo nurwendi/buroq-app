@@ -14,6 +14,7 @@ import {
 import { ArrowLeft, Globe, Save, RefreshCw } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { updateApiBaseUrl } from '../api/client';
@@ -22,6 +23,7 @@ import { CONFIG } from '../api/config';
 
 export default function ServerSettingsScreen() {
   const { isDark, colors } = useTheme();
+  const { t } = useLanguage();
   const navigation = useNavigation<any>();
   const { showAlert } = useAlert();
   const [loading, setLoading] = useState(true);
@@ -45,12 +47,12 @@ export default function ServerSettingsScreen() {
 
   const handleSave = async () => {
     if (!baseUrl.trim()) {
-      showAlert({ title: 'Error', message: 'URL Server tidak boleh kosong', type: 'error' });
+      showAlert({ title: t('common.error'), message: t('serverSettings.emptyError'), type: 'error' });
       return;
     }
 
     if (!baseUrl.startsWith('http')) {
-      showAlert({ title: 'Error', message: 'URL harus diawali dengan http:// atau https://', type: 'error' });
+      showAlert({ title: t('common.error'), message: t('serverSettings.protocolError'), type: 'error' });
       return;
     }
 
@@ -63,14 +65,14 @@ export default function ServerSettingsScreen() {
       updateApiBaseUrl(baseUrl.trim());
       
       showAlert({ 
-        title: 'Sukses', 
-        message: 'Pengaturan server telah diperbarui. Aplikasi akan menggunakan URL baru untuk permintaan selanjutnya.', 
+        title: t('common.success'), 
+        message: t('serverSettings.saveSuccess'), 
         type: 'success',
         onConfirm: () => navigation.goBack() 
       });
     } catch (e) {
       console.error('Failed to save server settings', e);
-      showAlert({ title: 'Error', message: 'Gagal menyimpan pengaturan', type: 'error' });
+      showAlert({ title: t('common.error'), message: t('common.saveError'), type: 'error' });
     } finally {
       setSaving(false);
     }
@@ -78,17 +80,17 @@ export default function ServerSettingsScreen() {
 
   const handleReset = () => {
     showAlert({
-      title: 'Reset ke Default',
-      message: 'Apakah Anda ingin mengembalikan URL server ke nilai bawaan?',
+      title: t('serverSettings.resetTitle'),
+      message: t('serverSettings.resetConfirm'),
       type: 'warning',
-      confirmText: 'Ya, Reset',
+      confirmText: t('serverSettings.resetYes'),
       onConfirm: () => setBaseUrl(CONFIG.API_BASE_URL)
     });
   };
 
   if (loading) {
     return (
-      <View style={styles.center}>
+      <View style={[styles.center, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
         <ActivityIndicator size="large" color="#2563eb" />
       </View>
     );
@@ -96,28 +98,28 @@ export default function ServerSettingsScreen() {
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <ArrowLeft size={24} color="#1e293b" />
+      <View style={[styles.header, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.8)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9' }]}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#f1f5f9' }]}>
+          <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Pengaturan Server</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }]}>{t('serverSettings.title')}</Text>
         <TouchableOpacity onPress={handleReset} style={styles.resetButton}>
-          <RefreshCw size={20} color="#64748b" />
+          <RefreshCw size={20} color={colors.textSecondary} />
         </TouchableOpacity>
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.infoCard}>
-          <View style={styles.iconCircle}>
-            <Globe size={24} color="#2563eb" />
+        <View style={[styles.infoCard, isDark && { backgroundColor: 'rgba(37, 99, 235, 0.14)', borderColor: 'rgba(59, 130, 246, 0.35)' }]}>
+          <View style={[styles.iconCircle, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#ffffff' }]}>
+            <Globe size={24} color={isDark ? '#60a5fa' : '#2563eb'} />
           </View>
-          <Text style={styles.infoText}>
-            Ubah URL di bawah ini jika Anda ingin menghubungkan aplikasi ke server backend yang berbeda (misalnya server lokal atau staging).
+          <Text style={[styles.infoText, isDark && { color: '#bfdbfe' }]}>
+            {t('serverSettings.info')}
           </Text>
         </View>
 
         <View style={styles.formGroup}>
-          <Text style={[styles.label, { color: colors.text }]}>API Base URL</Text>
+          <Text style={[styles.label, { color: colors.text }]}>{t('serverSettings.baseUrlLabel')}</Text>
           <TextInput
             style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
             value={baseUrl}
@@ -128,7 +130,7 @@ export default function ServerSettingsScreen() {
             autoCorrect={false}
           />
           <Text style={styles.hint}>
-            Pastikan URL menyertakan protokol (http/https) dan tanpa garis miring (/) di akhir.
+            {t('serverSettings.hint')}
           </Text>
         </View>
 
@@ -142,7 +144,7 @@ export default function ServerSettingsScreen() {
           ) : (
             <>
               <Save size={20} color="#ffffff" style={{ marginRight: 8 }} />
-              <Text style={styles.saveButtonText}>Simpan Perubahan</Text>
+              <Text style={styles.saveButtonText}>{t('serverSettings.saveBtn')}</Text>
             </>
           )}
         </TouchableOpacity>
@@ -154,7 +156,7 @@ export default function ServerSettingsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
   },
   center: {
     flex: 1,

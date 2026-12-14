@@ -33,17 +33,17 @@ export default function ChangePasswordScreen() {
 
   const handleChangePassword = async () => {
     if (!form.currentPassword || !form.newPassword || !form.confirmPassword) {
-      Alert.alert('Error', t('common.allFieldsRequired') || 'Semua field wajib diisi');
+      Alert.alert(t('common.error'), t('common.allFieldsRequired') || 'Semua field wajib diisi');
       return;
     }
 
     if (form.newPassword !== form.confirmPassword) {
-      Alert.alert('Error', t('auth.passwordMismatch') || 'Konfirmasi password baru tidak cocok');
+      Alert.alert(t('common.error'), t('auth.passwordMismatch') || 'Konfirmasi password baru tidak cocok');
       return;
     }
 
     if (form.newPassword.length < 6) {
-      Alert.alert('Error', t('auth.passwordTooShort') || 'Password baru minimal 6 karakter');
+      Alert.alert(t('common.error'), t('auth.passwordTooShort') || 'Password baru minimal 6 karakter');
       return;
     }
 
@@ -58,7 +58,7 @@ export default function ChangePasswordScreen() {
       ]);
     } catch (e: any) {
       console.error('Change password failed:', e);
-      Alert.alert('Error', e.response?.data?.error || t('auth.changePasswordFailed') || 'Gagal mengubah password.');
+      Alert.alert(t('common.error'), e.response?.data?.error || t('auth.changePasswordFailed') || 'Gagal mengubah password.');
     } finally {
       setLoading(false);
     }
@@ -83,7 +83,7 @@ export default function ChangePasswordScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <View style={[styles.infoCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#eff6ff', borderColor: isDark ? 'rgba(59, 130, 246, 0.3)' : '#bfdbfe' }]}>
-            <View style={styles.iconCircle}>
+            <View style={[styles.iconCircle, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
               <ShieldCheck size={24} color="#2563eb" />
             </View>
             <View style={styles.infoTextContainer}>
@@ -110,7 +110,7 @@ export default function ChangePasswordScreen() {
               </View>
             </View>
 
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]} />
 
             <View style={styles.formGroup}>
               <Text style={[styles.label, { color: colors.text }]}>{t('auth.newPassword') || 'Password Baru'}</Text>
@@ -127,7 +127,7 @@ export default function ChangePasswordScreen() {
               </View>
             </View>
 
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]} />
 
             <View style={styles.formGroup}>
               <Text style={[styles.label, { color: colors.text }]}>{t('auth.confirmNewPassword') || 'Konfirmasi Password Baru'}</Text>
@@ -167,7 +167,7 @@ export default function ChangePasswordScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
   },
   content: {
     padding: 24,

@@ -21,7 +21,8 @@ import {
   ArrowUpRight, 
   HelpCircle, 
   Map, 
-  Bell 
+  Bell,
+  Activity
 } from 'lucide-react-native';
 import DonutChart from '../../components/DonutChart';
 import FinancialWidget from '../../components/FinancialWidget';
@@ -29,6 +30,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useNavigation } from '@react-navigation/native';
 import apiClient from '../../api/client';
+import { syncWidgetStats } from '../../utils/widgetSync';
 import StatCard from '../../components/StatCard';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAlert } from '../../context/AlertContext';
@@ -76,6 +78,7 @@ export default function StaffDashboardView() {
       const totalCustomers = dashData.totalCustomers ?? 0;
       const pppoeActive  = dashData.pppoeActive  ?? 0;
       const pppoeOffline = dashData.pppoeOffline ?? Math.max(0, totalCustomers - pppoeActive);
+      syncWidgetStats(totalCustomers, pppoeActive, pppoeOffline);
 
       setStats({
         ...dashData,
@@ -165,26 +168,31 @@ export default function StaffDashboardView() {
         <View style={styles.pillsContainer}>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.pillsScroll}>
             <NeonPill
-              label="Pelanggan"
+              label={t('sidebar.users')}
               active={true}
               badge={stats.totalCustomers}
               onPress={() => navigation.navigate('CustomerList', { filter: 'all' })}
               gradientColors={['#d946ef', '#7c3aed']}
             />
             <NeonPill
-              label="Online"
+              label={t('users.online')}
               badge={stats.pppoeActive}
               onPress={() => navigation.navigate('CustomerList', { filter: 'online' })}
             />
             <NeonPill
-              label="Offline"
+              label={t('users.offline')}
               badge={stats.pppoeOffline}
               onPress={() => navigation.navigate('CustomerList', { filter: 'offline' })}
             />
             <NeonPill
-              label="Peta Pelanggan"
+              label={t('menu.customerMap')}
               icon={Map}
               onPress={() => navigation.navigate('MapScreen')}
+            />
+            <NeonPill
+              label={t('monitor.title') || 'Monitor'}
+              icon={Activity}
+              onPress={() => navigation.navigate('PppoeNotify')}
             />
           </ScrollView>
         </View>
@@ -265,58 +273,7 @@ export default function StaffDashboardView() {
               </View>
             )}
           </View>
-
-          {/* Main Menu Grid with AnimatedPressable */}
-          <View style={styles.cardSpacing}>
-            <View style={styles.sectionHeader}>
-              <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('dashboard.mainMenu')}</Text>
-            </View>
-            <View style={styles.menuGrid}>
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('CustomerForm', { mode: 'add' })}>
-                <View style={[styles.gridIconBox, { backgroundColor: '#10b981' }]}>
-                  <UserPlus size={24} color="#ffffff" />
-                </View>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('users.addUser')}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('CustomerList')}>
-                <View style={[styles.gridIconBox, { backgroundColor: '#6366f1' }]}>
-                  <Users size={24} color="#ffffff" />
-                </View>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('sidebar.users') || 'Pelanggan'}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('MapScreen')}>
-                <View style={[styles.gridIconBox, { backgroundColor: '#0284c7' }]}>
-                  <Map size={24} color="#ffffff" />
-                </View>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('dashboard.customerMap') || 'Peta'}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('PendingRegistrations')}>
-                <View style={[styles.gridIconBox, { backgroundColor: '#f59e0b' }]}>
-                  <ClipboardCheck size={24} color="#ffffff" />
-                </View>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('sidebar.approvals') || 'Persetujuan'}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('BillingTab')}>
-                <View style={[styles.gridIconBox, { backgroundColor: '#ea580c' }]}>
-                  <CreditCard size={24} color="#ffffff" />
-                </View>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('sidebar.billing')}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('Ticket')}>
-                <View style={[styles.gridIconBox, { backgroundColor: '#db2777' }]}>
-                  <HelpCircle size={24} color="#ffffff" />
-                </View>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>Tiket</Text>
-              </AnimatedPressable>
-            </View>
-          </View>
-
-          {/* Recent Invoices */}
+{/* Recent Invoices */}
           <GlassCard style={styles.cardSpacing}>
             <View style={styles.sectionHeaderBetween}>
               <View>

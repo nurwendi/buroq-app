@@ -4,6 +4,7 @@ import { TrendingUp, Wallet, DollarSign, AlertCircle } from 'lucide-react-native
 import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
 import { COLORS } from '../constants/theme';
+import { useLanguage } from '../context/LanguageContext';
 
 interface FinancialWidgetProps {
   grossRevenue: number;
@@ -32,6 +33,7 @@ export default function FinancialWidget({
   unpaidLabel,
 }: FinancialWidgetProps) {
   const navigation = useNavigation<any>();
+  const { t } = useLanguage();
 
   return (
     <TouchableOpacity
@@ -56,7 +58,7 @@ export default function FinancialWidget({
             <TrendingUp size={18} color="#fff" />
           </View>
           <Text style={styles.title}>{title}</Text>
-          <Text style={styles.tapHint}>{'Tap → Detail'}</Text>
+          <Text style={styles.tapHint}>{t('dashboard.tapDetail')}</Text>
         </View>
 
         {/* Main value — gross revenue */}

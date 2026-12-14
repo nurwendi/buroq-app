@@ -44,14 +44,14 @@ export default function BillingScreen() {
           <GlassCard 
             interactive
             borderGlowColor={isDark ? 'rgba(16, 185, 129, 0.35)' : undefined}
-            onPress={() => navigation.navigate('PaymentHistory', { name: 'Tagihan Lunas' })}
+            onPress={() => navigation.navigate('PaymentHistory', { name: t('billing.paidBills') })}
           >
             <View style={styles.cardInner}>
               <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(16, 185, 129, 0.18)' : '#dcfce7' }]}>
                 <CreditCard size={28} color="#10b981" />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={[styles.cardTitle, { color: colors.text }]}>{t('financial.paid') || 'Tagihan Lunas'}</Text>
+                <Text style={[styles.cardTitle, { color: colors.text }]}>{t('billing.paidBills')}</Text>
                 <Text style={[styles.cardDesc, { color: colors.textSecondary }]}>{t('billing.historyDesc')}</Text>
               </View>
               <ChevronRight size={20} color={isDark ? '#cbd5e1' : colors.textSecondary} />

@@ -45,8 +45,8 @@ export default function ProfileScreen() {
   };
 
   return (
-    <CyberGlowBackground style={styles.safeArea}>
-      <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
+    <CyberGlowBackground style={[styles.safeArea, { backgroundColor: 'transparent' }]}>
+      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
       <GradientHeader 
         title={t('sidebar.profile')}
         subtitle={user?.fullName || user?.username}
@@ -56,7 +56,7 @@ export default function ProfileScreen() {
       />
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={[styles.header, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 24, marginHorizontal: 16, marginTop: 12, borderWidth: 1 }]}>
-          <View style={styles.avatarWrapper}>
+          <View style={[styles.avatarWrapper, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
             {user?.photo || user?.avatar || user?.profilePicture ? (
               <Image 
                 source={{ uri: resolveUrl(user?.photo || user?.avatar || user?.profilePicture) }} 
@@ -69,9 +69,9 @@ export default function ProfileScreen() {
             )}
           </View>
           <Text style={[styles.name, { color: colors.text }]}>{user?.fullName || user?.username}</Text>
-          <View style={styles.roleBadge}>
-            <Shield size={14} color={COLORS.primary} />
-            <Text style={styles.roleText}>{user?.role?.toUpperCase() || t('sidebar.users').toUpperCase()}</Text>
+          <View style={[styles.roleBadge, isDark && { backgroundColor: 'rgba(217, 70, 239, 0.16)', borderColor: 'rgba(217, 70, 239, 0.35)' }]}>
+            <Shield size={14} color={colors.primary} />
+            <Text style={[styles.roleText, { color: colors.primary }]}>{user?.role?.toUpperCase() || t('sidebar.users').toUpperCase()}</Text>
           </View>
         </View>
 
@@ -79,7 +79,7 @@ export default function ProfileScreen() {
           <Text style={[styles.sectionTitle, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('profile.accountInfo')}</Text>
           <View style={[styles.infoCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9' }]}>
             <View style={styles.infoRow}>
-              <View style={styles.infoIcon}>
+              <View style={[styles.infoIcon, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
                 <User size={18} color="#64748b" />
               </View>
               <View style={styles.infoText}>
@@ -87,24 +87,24 @@ export default function ProfileScreen() {
                 <Text style={[styles.infoValue, { color: colors.text }]}>{user?.username || '-'}</Text>
               </View>
             </View>
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#f8fafc' }]} />
             <View style={styles.infoRow}>
-              <View style={styles.infoIcon}>
+              <View style={[styles.infoIcon, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
                 <Phone size={18} color="#64748b" />
               </View>
               <View style={styles.infoText}>
                 <Text style={styles.infoLabel}>{t('profile.phoneNumber')}</Text>
-                <Text style={styles.infoValue}>{user?.phone || '-'}</Text>
+                <Text style={[styles.infoValue, { color: isDark ? '#f8fafc' : '#0f172a' }]}>{user?.phone || '-'}</Text>
               </View>
             </View>
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#f8fafc' }]} />
             <View style={styles.infoRow}>
-              <View style={styles.infoIcon}>
+              <View style={[styles.infoIcon, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
                 <Mail size={18} color="#64748b" />
               </View>
               <View style={styles.infoText}>
                 <Text style={styles.infoLabel}>{t('profile.email')}</Text>
-                <Text style={styles.infoValue}>{user?.email || '-'}</Text>
+                <Text style={[styles.infoValue, { color: isDark ? '#f8fafc' : '#0f172a' }]}>{user?.email || '-'}</Text>
               </View>
             </View>
           </View>
@@ -114,11 +114,11 @@ export default function ProfileScreen() {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>{t('profile.settings')}</Text>
             <TouchableOpacity 
-              style={styles.menuItem}
+              style={[styles.menuItem, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}
               onPress={() => navigation.navigate('Settings')}
             >
-              <View style={[styles.menuIcon, { backgroundColor: '#eff6ff' }]}>
-                <User size={20} color="#2563eb" />
+              <View style={[styles.menuIcon, { backgroundColor: isDark ? 'rgba(37, 99, 235, 0.18)' : '#eff6ff' }]}>
+                <User size={20} color={isDark ? '#60a5fa' : '#2563eb'} />
               </View>
               <Text style={[styles.menuLabel, { color: colors.text }]}>{t('profile.editProfile')}</Text>
               <ChevronRight size={20} color="#cbd5e1" />
@@ -131,7 +131,7 @@ export default function ProfileScreen() {
           <Text style={styles.logoutText}>{t('common.logout')}</Text>
         </TouchableOpacity>
 
-        <Text style={styles.version}>{t('appSettings.version')} v1.2.0 (Build 23)</Text>
+        <Text style={[styles.version, { color: colors.textSecondary }]}>{t('appSettings.version')} v1.2.1 (Build 24)</Text>
       </ScrollView>
     </CyberGlowBackground>
   );

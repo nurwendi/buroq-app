@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { View, StyleSheet, TouchableOpacity, Text, Platform, ActivityIndicator } from 'react-native';
+import React, { useState, useEffect, useMemo } from 'react';
+import { View, StyleSheet, TouchableOpacity, Text, Platform, ActivityIndicator, ScrollView, Linking } from 'react-native';
 import { ArrowLeft, RefreshCw, AlertCircle } from 'lucide-react-native';
 import { WebView } from 'react-native-webview';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -27,217 +27,15 @@ export default function MapScreen({ navigation }: any) {
   const { t } = useLanguage();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [mapHtml, setMapHtml] = useState('');
+  const [rawCustomers, setRawCustomers] = useState<any[]>([]);
+  const [statusFilter, setStatusFilter] = useState<'all' | 'online' | 'offline' | 'isolir' | 'weak_signal'>('all');
 
   const fetchData = async () => {
     setLoading(true);
     setError('');
     try {
       const customersData = await customerService.getMapCustomers();
-
-      const markers: any[] = [];
-      let centerLat = -6.200000;
-      let centerLng = 106.816666;
-
-      if (customersData && Array.isArray(customersData)) {
-        customersData.forEach((c: any) => {
-          if (c?.coordinates) {
-            const parts = c.coordinates.split(',');
-            if (parts.length === 2) {
-              const latStr = parts[0].trim();
-              const lngStr = parts[1].trim();
-              const lat = parseFloat(latStr);
-              const lng = parseFloat(lngStr);
-              if (!isNaN(lat) && !isNaN(lng)) {
-                const isOnline = Boolean(c.isOnline);
-                const isIsolir = Boolean(c.isIsolir || c.disabled);
-                
-                let statusColor = 'emerald';
-                let statusText = 'Aktif';
-
-                if (isIsolir) {
-                    statusColor = 'orange';
-                    statusText = 'Isolir';
-                } else if (!isOnline) {
-                    statusColor = 'rose';
-                    statusText = 'Offline';
-                }
-
-                let colorClass = 'fill-emerald-500';
-                let pulseClass = 'bg-emerald-500';
-
-                if (statusColor === 'rose') {
-                  colorClass = 'fill-rose-500';
-                  pulseClass = 'bg-rose-500';
-                } else if (statusColor === 'orange') {
-                  colorClass = 'fill-orange-500';
-                  pulseClass = 'bg-orange-500';
-                }
-
-                let badgeClass = 'bg-green-100 text-green-700';
-                if (statusColor === 'rose') badgeClass = 'bg-red-100 text-red-700';
-                if (statusColor === 'orange') badgeClass = 'bg-orange-100 text-orange-700';
-
-                const rxPower = c.rx_power || '-';
-                const safeName = escapeHtml(c.name || '-');
-                const safeUsername = escapeHtml(c.username || '-');
-                const safePhone = escapeHtml(c.phone || '-');
-                const safeAddress = escapeHtml(c.address || '-');
-                const safeRxPower = escapeHtml(rxPower);
-                const rxDisplay = rxPower !== '-' ? `${safeRxPower} dBm` : '-';
-                
-                const markerHtml = `
-                  <div class="relative flex items-center justify-center w-10 h-10">
-                    <span class="absolute inline-flex h-full w-full rounded-full ${pulseClass} opacity-30 animate-ping" style="animation-duration: 2.5s;"></span>
-                    <span class="absolute inline-flex h-8 w-8 rounded-full ${pulseClass} opacity-10"></span>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" class="text-white ${colorClass} filter drop-shadow transition-all duration-300">
-                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" stroke="currentColor" stroke-width="1.5"/>
-                    </svg>
-                  </div>
-                `;
-
-                const popupHtml = `
-                  <div class="popup-container">
-                    <h3>${safeName} | ${safeUsername}</h3>
-                    <div class="popup-content">
-                      <p><strong>No. HP:</strong> ${safePhone}</p>
-                      <p><strong>Redaman:</strong> ${rxDisplay}</p>
-                      <p><strong>Alamat:</strong> ${safeAddress}</p>
-                      <p class="status-row">
-                        <strong>Status:</strong>
-                        <span class="status-badge ${badgeClass}">${statusText}</span>
-                      </p>
-                    </div>
-                  </div>
-                `;
-
-                markers.push(`
-                  var customIcon = L.divIcon({
-                    className: 'custom-leaflet-marker-wrapper',
-                    html: ${JSON.stringify(markerHtml)},
-                    iconSize: [40, 40],
-                    iconAnchor: [20, 40],
-                    popupAnchor: [0, -40]
-                  });
-                  var marker = L.marker([${lat}, ${lng}], {icon: customIcon})
-                   .bindPopup(${JSON.stringify(popupHtml)});
-                  markersGroup.addLayer(marker);
-                `);
-
-                // Update center to last valid point
-                centerLat = lat;
-                centerLng = lng;
-              }
-            }
-          }
-        });
-      }
-
-      const html = `
-        <!DOCTYPE html>
-        <html>
-        <head>
-          <meta charset="utf-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-          <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-          <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
-          <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
-          <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-          <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
-          <script src="https://cdn.tailwindcss.com"></script>
-          <style>
-            body { padding: 0; margin: 0; }
-            #map { height: 100vh; width: 100vw; }
-            .custom-leaflet-marker-wrapper {
-              background: transparent;
-              border: none;
-            }
-            .leaflet-popup-content-wrapper {
-              box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-              border-radius: 8px;
-            }
-            .leaflet-popup-content {
-              margin: 12px 16px !important;
-            }
-            .popup-container h3 {
-              font-weight: bold;
-              font-size: 14px;
-              margin: 0 0 4px 0;
-              padding-bottom: 4px;
-              border-bottom: 1px solid #e2e8f0;
-            }
-            .popup-content {
-              font-size: 12px;
-              margin-top: 8px;
-            }
-            .popup-content p {
-              margin: 4px 0;
-            }
-            .status-row {
-              margin-top: 8px !important;
-              padding-top: 4px;
-              border-top: 1px dashed #e2e8f0;
-            }
-            .status-badge {
-              padding: 2px 6px;
-              border-radius: 4px;
-              font-size: 10px;
-              font-weight: bold;
-            }
-            .drop-shadow { filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
-          </style>
-        </head>
-        <body>
-          <div id="map"></div>
-          <script>
-            var map = L.map('map').setView([${centerLat}, ${centerLng}], 12);
-            
-            var googleJalan = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
-                attribution: '&copy; Google Maps'
-            });
-            
-            var googleSatelit = L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
-                attribution: '&copy; Google Maps'
-            });
-            
-            var googleHybrid = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
-                attribution: '&copy; Google Maps'
-            });
-            
-            var osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap contributors'
-            });
-
-            googleJalan.addTo(map); // default
-
-            var baseMaps = {
-                "Google Maps (Jalan)": googleJalan,
-                "Google Maps (Satelit)": googleSatelit,
-                "Google Maps (Hybrid)": googleHybrid,
-                "OpenStreetMap": osm
-            };
-
-            L.control.layers(baseMaps).addTo(map);
-            
-            var markersGroup = L.markerClusterGroup({
-              chunkedLoading: true,
-              maxClusterRadius: 50
-            });
-
-            ${markers.join('\n')}
-            
-            map.addLayer(markersGroup);
-
-            // Auto fit bounds if multiple markers exist
-            if(markersGroup.getBounds().isValid()) {
-                map.fitBounds(markersGroup.getBounds(), {padding: [30, 30]});
-            }
-          </script>
-        </body>
-        </html>
-      `;
-
-      setMapHtml(html);
+      setRawCustomers(Array.isArray(customersData) ? customersData : []);
     } catch (err: any) {
       console.error(err);
       setError("Gagal: " + (err.message || String(err)));
@@ -250,6 +48,145 @@ export default function MapScreen({ navigation }: any) {
     fetchData();
   }, []);
 
+  const counts = useMemo(() => {
+    let all = 0, online = 0, offline = 0, isolir = 0, weak_signal = 0;
+    for (const c of rawCustomers) {
+      if (!c?.coordinates) continue;
+      const parts = String(c.coordinates).split(',');
+      if (parts.length !== 2 || isNaN(parseFloat(parts[0])) || isNaN(parseFloat(parts[1]))) continue;
+      all++;
+      const isOnline = Boolean(c.isOnline);
+      const isIsolir = Boolean(c.isIsolir || c.disabled);
+      if (isIsolir) isolir++;
+      else if (isOnline) online++;
+      else offline++;
+      if (c.rx_power !== null && c.rx_power !== undefined && c.rx_power !== '-' && parseFloat(c.rx_power) < -25) {
+        weak_signal++;
+      }
+    }
+    return { all, online, offline, isolir, weak_signal };
+  }, [rawCustomers]);
+
+  const mapHtml = useMemo(() => {
+    const markers: string[] = [];
+    let centerLat = -6.200000;
+    let centerLng = 106.816666;
+
+    for (const c of rawCustomers) {
+      if (!c?.coordinates) continue;
+      const parts = String(c.coordinates).split(',');
+      if (parts.length !== 2) continue;
+      const lat = parseFloat(parts[0].trim());
+      const lng = parseFloat(parts[1].trim());
+      if (isNaN(lat) || isNaN(lng)) continue;
+
+      const isOnline = Boolean(c.isOnline);
+      const isIsolir = Boolean(c.isIsolir || c.disabled);
+      const isWeak = c.rx_power !== null && c.rx_power !== undefined && c.rx_power !== '-' && parseFloat(c.rx_power) < -25;
+
+      if (statusFilter === 'online' && (isIsolir || !isOnline)) continue;
+      if (statusFilter === 'offline' && (isIsolir || isOnline)) continue;
+      if (statusFilter === 'isolir' && !isIsolir) continue;
+      if (statusFilter === 'weak_signal' && !isWeak) continue;
+
+      let statusColor = 'emerald';
+      let statusText = 'Aktif';
+      let colorClass = 'fill-emerald-500';
+      let badgeClass = 'bg-green-100 text-green-700';
+
+      if (isIsolir) {
+        statusColor = 'orange';
+        statusText = 'Isolir';
+        colorClass = 'fill-orange-500';
+        badgeClass = 'bg-orange-100 text-orange-700';
+      } else if (!isOnline) {
+        statusColor = 'rose';
+        statusText = 'Offline';
+        colorClass = 'fill-rose-500';
+        badgeClass = 'bg-red-100 text-red-700';
+      }
+
+      const safeName = escapeHtml(c.name || '-');
+      const safeUser = escapeHtml(c.username || '-');
+      const safeAddr = escapeHtml(c.address || '-');
+      const safeRx = escapeHtml(c.rx_power || '-');
+
+      const markerHtml = `
+        <div class="relative flex items-center justify-center w-10 h-10 -mt-8 -ml-5">
+          ${statusColor === 'emerald' ? '<div class="absolute w-8 h-8 bg-emerald-400 rounded-full animate-ping opacity-30"></div>' : ''}
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" class="text-white ${colorClass} filter drop-shadow">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </div>
+      `;
+
+      const popupHtml = `
+        <div class="popup-container">
+          <h3>${safeName}</h3>
+          <div class="popup-content">
+            <p><strong>PPPoE:</strong> ${safeUser}</p>
+            <p><strong>Status:</strong> <span class="px-2 py-0.5 rounded text-xs font-bold ${badgeClass}">${statusText}</span></p>
+            <p><strong>Redaman:</strong> ${safeRx} dBm</p>
+            <p><strong>Alamat:</strong> ${safeAddr}</p>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}" style="display:inline-block;margin-top:8px;padding:6px 10px;background:#2563eb;color:#fff;border-radius:6px;text-decoration:none;font-weight:bold;font-size:11px;">Buka Google Maps</a>
+          </div>
+        </div>
+      `;
+
+      markers.push(`
+        var customIcon = L.divIcon({
+          className: 'custom-leaflet-marker-wrapper',
+          html: ${JSON.stringify(markerHtml)},
+          iconSize: [40, 40],
+          iconAnchor: [20, 40],
+          popupAnchor: [0, -40]
+        });
+        var marker = L.marker([${lat}, ${lng}], {icon: customIcon}).bindPopup(${JSON.stringify(popupHtml)});
+        markersGroup.addLayer(marker);
+      `);
+      centerLat = lat;
+      centerLng = lng;
+    }
+
+    return `
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+        <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+        <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <style>
+          body { padding: 0; margin: 0; }
+          #map { height: 100vh; width: 100vw; }
+          .custom-leaflet-marker-wrapper { background: transparent; border: none; }
+          .leaflet-popup-content { margin: 12px 16px !important; }
+          .popup-container h3 { font-weight: bold; font-size: 14px; margin: 0 0 4px 0; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0; }
+          .popup-content { font-size: 12px; margin-top: 8px; }
+          .popup-content p { margin: 4px 0; }
+        </style>
+      </head>
+      <body>
+        <div id="map"></div>
+        <script>
+          var map = L.map('map').setView([${centerLat}, ${centerLng}], 13);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+          var markersGroup = L.markerClusterGroup();
+          ${markers.join('\n')}
+          map.addLayer(markersGroup);
+          if (markersGroup.getLayers().length > 0) {
+            map.fitBounds(markersGroup.getBounds(), { padding: [30, 30], maxZoom: 16 });
+          }
+        </script>
+      </body>
+      </html>
+    `;
+  }, [rawCustomers, statusFilter]);
+
   return (
     <CyberGlowBackground style={styles.container}>
       <View style={[styles.header, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.8)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
@@ -257,12 +194,44 @@ export default function MapScreen({ navigation }: any) {
           <ArrowLeft size={24} color={isDark ? "#ffffff" : "#0f172a"} />
         </TouchableOpacity>
         <Text style={[styles.headerTitle, { color: colors.text }]}>{t('dashboard.customerMap') || 'Peta Pelanggan'}</Text>
-        <TouchableOpacity onPress={fetchData} style={styles.refreshButton}>
+        <TouchableOpacity onPress={fetchData} style={[styles.refreshButton, { backgroundColor: isDark ? 'rgba(59, 130, 246, 0.18)' : '#eff6ff' }]}>
           <RefreshCw size={20} color="#3b82f6" />
         </TouchableOpacity>
       </View>
 
-      <View style={styles.content}>
+      <View style={{ paddingVertical: 8, paddingHorizontal: 12, backgroundColor: isDark ? 'rgba(16, 20, 38, 0.7)' : '#f8fafc', borderBottomWidth: 1, borderBottomColor: isDark ? 'rgba(255,255,255,0.06)' : '#e2e8f0' }}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+          {[
+            { key: 'all', label: `Semua (${counts.all})`, color: '#3b82f6' },
+            { key: 'online', label: `Online (${counts.online})`, color: '#10b981' },
+            { key: 'offline', label: `Offline (${counts.offline})`, color: '#ef4444' },
+            { key: 'isolir', label: `Isolir (${counts.isolir})`, color: '#f97316' },
+            { key: 'weak_signal', label: `Redaman Buruk (${counts.weak_signal})`, color: '#9333ea' },
+          ].map((item) => {
+            const active = statusFilter === item.key;
+            return (
+              <TouchableOpacity
+                key={item.key}
+                onPress={() => setStatusFilter(item.key as any)}
+                style={{
+                  paddingHorizontal: 12,
+                  paddingVertical: 6,
+                  borderRadius: 16,
+                  backgroundColor: active ? item.color : (isDark ? 'rgba(255,255,255,0.08)' : '#ffffff'),
+                  borderWidth: 1,
+                  borderColor: active ? item.color : (isDark ? 'rgba(255,255,255,0.12)' : '#cbd5e1'),
+                }}
+              >
+                <Text style={{ fontSize: 12, fontWeight: '700', color: active ? '#ffffff' : (isDark ? '#e2e8f0' : '#334155') }}>
+                  {item.label}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </ScrollView>
+      </View>
+
+      <View style={[styles.content, { backgroundColor: isDark ? '#0f172a' : '#f8fafc' }]}>
         {loading ? (
           <View style={styles.centerContainer}>
             <ActivityIndicator size="large" color="#3b82f6" />
@@ -278,11 +247,19 @@ export default function MapScreen({ navigation }: any) {
           </View>
         ) : (
           <WebView
-            source={{ html: mapHtml }}
+            source={{ html: mapHtml, baseUrl: 'https://bbs.buroqnet.id' }}
+            mixedContentMode="always"
             style={styles.webview}
             javaScriptEnabled={true}
             domStorageEnabled={true}
             originWhitelist={['*']}
+            onShouldStartLoadWithRequest={(req) => {
+              if (req.url && req.url.includes('google.com/maps')) {
+                Linking.openURL(req.url).catch(() => {});
+                return false;
+              }
+              return true;
+            }}
           />
         )}
       </View>
@@ -293,7 +270,7 @@ export default function MapScreen({ navigation }: any) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: 'transparent',
   },
   header: {
     flexDirection: 'row',

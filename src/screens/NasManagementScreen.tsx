@@ -95,37 +95,37 @@ export default function NasManagementScreen() {
   };
 
   const renderNasItem = ({ item }: any) => (
-    <View style={[styles.nasCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
+    <View style={[styles.nasCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.75)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
       <View style={styles.nasHeader}>
-        <View style={styles.nasIconContainer}>
-          <Server size={20} color={COLORS.primary} />
+        <View style={[styles.nasIconContainer, { backgroundColor: isDark ? 'rgba(217, 70, 239, 0.16)' : COLORS.primaryLight, borderColor: isDark ? 'rgba(217, 70, 239, 0.3)' : '#dbeafe' }]}>
+          <Server size={20} color={colors.primary} />
         </View>
         <View style={styles.nasInfo}>
           <Text style={[styles.nasName, { color: colors.text }]}>{item.nasname}</Text>
-          <Text style={styles.nasShortname}>{item.shortname || '-'}</Text>
+          <Text style={[styles.nasShortname, { color: colors.textSecondary }]}>{item.shortname || '-'}</Text>
         </View>
         <View style={styles.nasActions}>
           <TouchableOpacity 
             onPress={() => { setForm(item); setModalVisible(true); }} 
-            style={styles.actionButton}
+            style={[styles.actionButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}
           >
-            <Edit2 size={18} color={COLORS.slate[500]} />
+            <Edit2 size={18} color={colors.textSecondary} />
           </TouchableOpacity>
         </View>
       </View>
-      <View style={styles.nasFooter}>
-        <View style={styles.secretBadge}>
-          <Shield size={12} color={COLORS.primary} style={{ marginRight: 4 }} />
-          <Text style={styles.secretText}>{item.secret}</Text>
+      <View style={[styles.nasFooter, { borderTopColor: isDark ? 'rgba(255,255,255,0.08)' : COLORS.slate[50] }]}>
+        <View style={[styles.secretBadge, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
+          <Shield size={12} color={colors.primary} style={{ marginRight: 4 }} />
+          <Text style={[styles.secretText, { color: colors.textSecondary }]}>{item.secret}</Text>
         </View>
-        <Text style={styles.nasDescription} numberOfLines={1}>{item.description || t('nas.noDesc')}</Text>
+        <Text style={[styles.nasDescription, { color: colors.textSecondary }]} numberOfLines={1}>{item.description || t('nas.noDesc')}</Text>
       </View>
     </View>
   );
 
   return (
-    <CyberGlowBackground style={styles.container}>
-      <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
+    <CyberGlowBackground style={[styles.container, { backgroundColor: 'transparent' }]}>
+      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
       <GradientHeader 
         title={t('nas.title')}
         subtitle={nasList.length > 0 ? `${nasList.length} ${t('nas.countSuffix') || 'Routers'}` : t('nas.subtitle')}
@@ -135,9 +135,9 @@ export default function NasManagementScreen() {
         rightElement={
           <TouchableOpacity 
             onPress={() => { resetForm(); setModalVisible(true); }} 
-            style={styles.headerAddBtn}
+            style={[styles.headerAddBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.primaryLight, borderColor: isDark ? 'rgba(255,255,255,0.2)' : '#dbeafe' }]}
           >
-            <Plus size={24} color={COLORS.primary} />
+            <Plus size={24} color={isDark ? '#ffffff' : COLORS.primary} />
           </TouchableOpacity>
         }
       />
@@ -184,46 +184,46 @@ export default function NasManagementScreen() {
             
             <ScrollView style={styles.formContent} showsVerticalScrollIndicator={false}>
               <View style={styles.inputGroup}>
-                <Text style={styles.label}>{t('nas.ipAddress')}</Text>
+                <Text style={[styles.label, { color: colors.textSecondary }]}>{t('nas.ipAddress')}</Text>
                 <TextInput
-                  style={styles.input}
+                  style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100], color: colors.text }]}
                   value={form.nasname}
                   onChangeText={(text) => setForm({ ...form, nasname: text })}
                   placeholder="192.168.88.1"
-                  placeholderTextColor={COLORS.slate[400]}
+                  placeholderTextColor="#94a3b8"
                 />
               </View>
 
               <View style={styles.inputGroup}>
-                <Text style={styles.label}>{t('nas.secret')}</Text>
+                <Text style={[styles.label, { color: colors.textSecondary }]}>{t('nas.secret')}</Text>
                 <TextInput
-                  style={styles.input}
+                  style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100], color: colors.text }]}
                   value={form.secret}
                   onChangeText={(text) => setForm({ ...form, secret: text })}
                   placeholder="radius-secret"
-                  placeholderTextColor={COLORS.slate[400]}
+                  placeholderTextColor="#94a3b8"
                 />
               </View>
 
               <View style={styles.inputGroup}>
-                <Text style={styles.label}>{t('nas.shortname')}</Text>
+                <Text style={[styles.label, { color: colors.textSecondary }]}>{t('nas.shortname')}</Text>
                 <TextInput
-                  style={styles.input}
+                  style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100], color: colors.text }]}
                   value={form.shortname}
                   onChangeText={(text) => setForm({ ...form, shortname: text })}
                   placeholder="mikrotik-pusat"
-                  placeholderTextColor={COLORS.slate[400]}
+                  placeholderTextColor="#94a3b8"
                 />
               </View>
 
               <View style={styles.inputGroup}>
-                <Text style={styles.label}>{t('nas.description')}</Text>
+                <Text style={[styles.label, { color: colors.textSecondary }]}>{t('nas.description')}</Text>
                 <TextInput
-                  style={[styles.input, styles.textArea]}
+                  style={[styles.input, styles.textArea, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100], color: colors.text }]}
                   value={form.description}
                   onChangeText={(text) => setForm({ ...form, description: text })}
                   placeholder="Keterangan router..."
-                  placeholderTextColor={COLORS.slate[400]}
+                  placeholderTextColor="#94a3b8"
                   multiline
                 />
               </View>

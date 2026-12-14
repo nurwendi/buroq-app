@@ -17,6 +17,7 @@ import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 import { User, Lock, Eye, EyeOff, Settings } from 'lucide-react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Reanimated, { SlideInDown } from 'react-native-reanimated';
@@ -45,6 +46,8 @@ export default function LoginScreen() {
 
   const { login } = useAuth();
   const { t } = useLanguage();
+  const { isDark, colors } = useTheme();
+  const darkCard = isDark || Boolean(loginBgUrl);
 
   useEffect(() => {
     loadServerUrl();
@@ -120,7 +123,7 @@ export default function LoginScreen() {
 
   return (
     <CyberGlowBackground>
-      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+      <StatusBar barStyle={darkCard ? "light-content" : "dark-content"} translucent backgroundColor="transparent" />
       
       {loginBgUrl ? (
         <View style={StyleSheet.absoluteFill}>
@@ -148,7 +151,7 @@ export default function LoginScreen() {
               }
             ]}
           >
-            <View style={styles.formCard}>
+            <View style={[styles.formCard, !darkCard && { backgroundColor: '#ffffff', borderColor: '#e2e8f0', shadowColor: '#64748b', shadowOpacity: 0.12 }]}>
               <View style={styles.header}>
                 <Image 
                   source={{ uri: logoUrl }} 
@@ -157,38 +160,38 @@ export default function LoginScreen() {
                 />
               </View>
 
-              <View style={styles.inputContainer}>
-                <View style={styles.iconWrapper}>
-                  <User size={18} color="#d946ef" />
+              <View style={[styles.inputContainer, !darkCard && { backgroundColor: '#f8fafc', borderColor: '#e2e8f0' }]}>
+                <View style={[styles.iconWrapper, !darkCard && { backgroundColor: '#eff6ff' }]}>
+                  <User size={18} color={darkCard ? "#d946ef" : "#2563eb"} />
                 </View>
                 <TextInput
-                  style={styles.input}
+                  style={[styles.input, !darkCard && { color: '#0f172a' }]}
                   placeholder={t('login.usernamePlaceholder')}
-                  placeholderTextColor="rgba(255, 255, 255, 0.45)"
+                  placeholderTextColor={darkCard ? "rgba(255, 255, 255, 0.45)" : "#94a3b8"}
                   value={username}
                   onChangeText={setUsername}
                   autoCapitalize="none"
-                  keyboardAppearance="dark"
+                  keyboardAppearance={darkCard ? "dark" : "light"}
                 />
               </View>
 
-              <View style={styles.inputContainer}>
-                <View style={styles.iconWrapper}>
-                  <Lock size={18} color="#7c3aed" />
+              <View style={[styles.inputContainer, !darkCard && { backgroundColor: '#f8fafc', borderColor: '#e2e8f0' }]}>
+                <View style={[styles.iconWrapper, !darkCard && { backgroundColor: '#eff6ff' }]}>
+                  <Lock size={18} color={darkCard ? "#7c3aed" : "#2563eb"} />
                 </View>
                 <TextInput
-                  style={styles.input}
+                  style={[styles.input, !darkCard && { color: '#0f172a' }]}
                   placeholder={t('login.passwordPlaceholder')}
-                  placeholderTextColor="rgba(255, 255, 255, 0.45)"
+                  placeholderTextColor={darkCard ? "rgba(255, 255, 255, 0.45)" : "#94a3b8"}
                   value={password}
                   onChangeText={setPassword}
                   secureTextEntry={!showPassword}
-                  keyboardAppearance="dark"
+                  keyboardAppearance={darkCard ? "dark" : "light"}
                 />
                 <AnimatedPressable onPress={() => setShowPassword(!showPassword)} style={styles.eyeIcon}>
                   {showPassword ? 
-                    <EyeOff size={18} color="#cbd5e1" /> : 
-                    <Eye size={18} color="#cbd5e1" />
+                    <EyeOff size={18} color={darkCard ? "#cbd5e1" : "#64748b"} /> : 
+                    <Eye size={18} color={darkCard ? "#cbd5e1" : "#64748b"} />
                   }
                 </AnimatedPressable>
               </View>
@@ -205,10 +208,10 @@ export default function LoginScreen() {
                 style={{ marginTop: 10 }}
               >
                 <LinearGradient
-                  colors={['#d946ef', '#7c3aed']}
+                  colors={darkCard ? ['#d946ef', '#7c3aed'] : ['#2563eb', '#4f46e5']}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 0 }}
-                  style={styles.loginGradient}
+                  style={[styles.loginGradient, !darkCard && { shadowColor: '#2563eb' }]}
                 >
                   {loading ? (
                     <ActivityIndicator color="#ffffff" />
@@ -222,8 +225,8 @@ export default function LoginScreen() {
                 onPress={() => setShowServerSetting(!showServerSetting)}
                 style={styles.settingsToggle}
               >
-                <Settings size={15} color="rgba(255, 255, 255, 0.6)" />
-                <Text style={styles.settingsText}>
+                <Settings size={15} color={darkCard ? "rgba(255, 255, 255, 0.6)" : "#64748b"} />
+                <Text style={[styles.settingsText, !darkCard && { color: '#64748b' }]}>
                   {showServerSetting ? t('login.closeServerSettings') : t('login.serverSettings')}
                 </Text>
               </AnimatedPressable>
@@ -231,17 +234,17 @@ export default function LoginScreen() {
               {showServerSetting && (
                 <Reanimated.View 
                   entering={SlideInDown.duration(300)}
-                  style={styles.serverBox}
+                  style={[styles.serverBox, !darkCard && { backgroundColor: '#f8fafc', borderColor: '#e2e8f0' }]}
                 >
                   <TextInput
-                    style={styles.serverInput}
+                    style={[styles.serverInput, !darkCard && { color: '#0f172a' }]}
                     placeholder={t('login.serverUrlPlaceholder')}
-                    placeholderTextColor="rgba(255, 255, 255, 0.4)"
+                    placeholderTextColor={darkCard ? "rgba(255, 255, 255, 0.4)" : "#94a3b8"}
                     value={serverUrl}
                     onChangeText={setServerUrl}
                     autoCapitalize="none"
                     keyboardType="url"
-                    keyboardAppearance="dark"
+                    keyboardAppearance={darkCard ? "dark" : "light"}
                   />
                 </Reanimated.View>
               )}

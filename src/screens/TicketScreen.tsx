@@ -41,7 +41,7 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 export default function TicketScreen() {
   const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { user } = useAuth();
   
   const [tickets, setTickets] = useState<any[]>([]);
@@ -90,7 +90,7 @@ export default function TicketScreen() {
       if (!dateString) return '-';
       const d = new Date(dateString);
       if (isNaN(d.getTime())) return '-';
-      return d.toLocaleDateString('id-ID');
+      return d.toLocaleDateString(language === 'en' ? 'en-US' : 'id-ID');
     } catch (e) {
       return '-';
     }
@@ -118,20 +118,20 @@ export default function TicketScreen() {
 
   const handleCreateTicket = async () => {
     if (!newTicket.title.trim() || !newTicket.description.trim()) {
-      Alert.alert('Error', 'Judul dan Deskripsi wajib diisi.');
+      Alert.alert(t('common.error'), t('tickets.requiredError'));
       return;
     }
 
     setIsSubmitting(true);
     try {
       await apiClient.post('/api/tickets', newTicket);
-      Alert.alert('Sukses', 'Tiket komplain berhasil dibuat.');
+      Alert.alert(t('common.success'), t('tickets.createSuccess'));
       setCreateModalVisible(false);
       setNewTicket({ title: '', category: 'teknis', description: '', priority: 'medium' });
       fetchTickets();
     } catch (error: any) {
       console.error('Failed to create ticket:', error);
-      Alert.alert('Error', error.response?.data?.error || 'Gagal membuat tiket.');
+      Alert.alert(t('common.error'), error.response?.data?.error || t('tickets.createError'));
     } finally {
       setIsSubmitting(false);
     }
@@ -140,44 +140,44 @@ export default function TicketScreen() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'open':
-        return { bg: '#eff6ff', text: '#2563eb', label: 'Baru' };
+        return { bg: isDark ? 'rgba(37, 99, 235, 0.2)' : '#eff6ff', text: isDark ? '#60a5fa' : '#2563eb', label: t('tickets.open') };
       case 'in_progress':
-        return { bg: '#fffbeb', text: '#d97706', label: 'Diproses' };
+        return { bg: isDark ? 'rgba(245, 158, 11, 0.2)' : '#fffbeb', text: isDark ? '#fbbf24' : '#d97706', label: t('tickets.inProgress') };
       case 'resolved':
-        return { bg: '#ecfdf5', text: '#10b981', label: 'Selesai' };
+        return { bg: isDark ? 'rgba(16, 185, 129, 0.2)' : '#ecfdf5', text: isDark ? '#34d399' : '#10b981', label: t('tickets.resolved') };
       case 'closed':
-        return { bg: '#f1f5f9', text: '#64748b', label: 'Tutup' };
+        return { bg: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', text: isDark ? '#94a3b8' : '#64748b', label: t('tickets.closed') };
       default:
-        return { bg: '#f1f5f9', text: '#64748b', label: status };
+        return { bg: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', text: isDark ? '#94a3b8' : '#64748b', label: status };
     }
   };
 
   const getCategoryLabel = (category: string) => {
     switch (category) {
-      case 'teknis': return 'Teknis';
-      case 'tagihan': return 'Tagihan';
-      default: return 'Umum';
+      case 'teknis': return t('tickets.catTech');
+      case 'tagihan': return t('tickets.catBilling');
+      default: return t('tickets.catGeneral');
     }
   };
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <SafeAreaView style={{ backgroundColor: COLORS.primary }} />
+      <View />
       <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
       
       <GradientHeader 
-        title="Tiket Komplain" 
+        title={t('tickets.title')} 
         onBackPress={() => navigation.goBack()}
       />
 
       <View style={styles.content}>
         {/* Search & Filter Bar */}
         <View style={styles.searchBarContainer}>
-          <View style={styles.searchBar}>
+          <View style={[styles.searchBar, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
             <Search size={18} color="#94a3b8" />
             <TextInput
               style={[styles.searchInput, { color: colors.text }]}
-              placeholder="Cari tiket..."
+              placeholder={t('tickets.searchPlaceholder')}
               value={searchTerm}
               onChangeText={setSearchTerm}
               placeholderTextColor="#94a3b8"
@@ -189,18 +189,22 @@ export default function TicketScreen() {
         <View style={styles.filterScrollContainer}>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterScroll}>
             {[
-              { id: 'all', label: 'Semua' },
-              { id: 'open', label: 'Baru' },
-              { id: 'in_progress', label: 'Diproses' },
-              { id: 'resolved', label: 'Selesai' },
-              { id: 'closed', label: 'Tutup' }
+              { id: 'all', label: t('tickets.all') },
+              { id: 'open', label: t('tickets.open') },
+              { id: 'in_progress', label: t('tickets.inProgress') },
+              { id: 'resolved', label: t('tickets.resolved') },
+              { id: 'closed', label: t('tickets.closed') }
             ].map(f => (
               <TouchableOpacity
                 key={f.id}
-                style={[styles.filterChip, statusFilter === f.id && styles.filterChipActive]}
+                style={[
+                  styles.filterChip,
+                  { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : '#e2e8f0' },
+                  statusFilter === f.id && [styles.filterChipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
+                ]}
                 onPress={() => setStatusFilter(f.id)}
               >
-                <Text style={[styles.filterChipText, statusFilter === f.id && styles.filterChipTextActive]}>
+                <Text style={[styles.filterChipText, { color: colors.textSecondary }, statusFilter === f.id && styles.filterChipTextActive]}>
                   {f.label}
                 </Text>
               </TouchableOpacity>
@@ -216,7 +220,7 @@ export default function TicketScreen() {
         ) : filteredTickets.length === 0 ? (
           <View style={styles.centerContainer}>
             <HelpCircle size={48} color="#cbd5e1" style={{ marginBottom: 12 }} />
-            <Text style={styles.emptyText}>Tidak ada tiket komplain ditemukan.</Text>
+            <Text style={styles.emptyText}>{t('tickets.empty')}</Text>
           </View>
         ) : (
           <FlatList
@@ -241,9 +245,9 @@ export default function TicketScreen() {
                   <Text style={[styles.ticketTitle, { color: colors.text }]} numberOfLines={1}>{item.title}</Text>
                   <Text style={[styles.ticketDesc, { color: isDark ? '#cbd5e1' : '#64748b' }]} numberOfLines={2}>{item.description}</Text>
 
-                  <View style={styles.ticketFooter}>
+                  <View style={[styles.ticketFooter, { borderTopColor: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9' }]}>
                     <Text style={styles.ticketInfo}>
-                      {getCategoryLabel(item.category)} • Priority: {item.priority}
+                      {getCategoryLabel(item.category)} • {t('tickets.priority')}: {item.priority}
                     </Text>
                     <Text style={styles.ticketDate}>
                       {formatDate(item.createdAt)}
@@ -251,7 +255,7 @@ export default function TicketScreen() {
                   </View>
                   {item.customer && user?.role !== 'customer' && (
                     <Text style={styles.customerName}>
-                      Pelanggan: {item.customer.name || item.customer.username}
+                      {t('tickets.customerPrefix')}: {item.customer.name || item.customer.username}
                     </Text>
                   )}
                 </TouchableOpacity>
@@ -264,7 +268,7 @@ export default function TicketScreen() {
       {/* FAB to create ticket (for Customer only) */}
       {user?.role === 'customer' && (
         <TouchableOpacity
-          style={styles.fab}
+          style={[styles.fab, { backgroundColor: colors.primary }]}
           onPress={() => setCreateModalVisible(true)}
         >
           <Plus size={24} color="#ffffff" />
@@ -291,7 +295,7 @@ export default function TicketScreen() {
           />
           <View style={[styles.modalContent, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.3)' : '#e2e8f0', borderWidth: isDark ? 1 : 0 }]}>
             <View style={styles.modalHeader}>
-              <Text style={[styles.modalTitle, { color: colors.text }]}>Buat Tiket Baru</Text>
+              <Text style={[styles.modalTitle, { color: colors.text }]}>{t('tickets.createTitle')}</Text>
               <TouchableOpacity onPress={() => {
                 Keyboard.dismiss();
                 setCreateModalVisible(false);
@@ -305,12 +309,12 @@ export default function TicketScreen() {
               keyboardShouldPersistTaps="handled"
               showsVerticalScrollIndicator={false}
             >
-              <Text style={[styles.fieldLabel, { color: colors.text }]}>Kategori</Text>
+              <Text style={[styles.fieldLabel, { color: colors.text }]}>{t('tickets.categoryLabel')}</Text>
               <View style={styles.categoryRow}>
                 {[
-                  { id: 'teknis', label: 'Teknis' },
-                  { id: 'tagihan', label: 'Tagihan' },
-                  { id: 'umum', label: 'Umum' }
+                  { id: 'teknis', label: t('tickets.catTech') },
+                  { id: 'tagihan', label: t('tickets.catBilling') },
+                  { id: 'umum', label: t('tickets.catGeneral') }
                 ].map(cat => (
                   <TouchableOpacity
                     key={cat.id}
@@ -332,20 +336,20 @@ export default function TicketScreen() {
                 ))}
               </View>
 
-              <Text style={[styles.fieldLabel, { color: colors.text }]}>Judul Komplain</Text>
+              <Text style={[styles.fieldLabel, { color: colors.text }]}>{t('tickets.subjectLabel')}</Text>
               <TextInput
                 style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
-                placeholder="Contoh: WiFi Lambat / Internet Putus"
+                placeholder={t('tickets.subjectPlaceholder')}
                 value={newTicket.title}
                 onChangeText={text => setNewTicket({ ...newTicket, title: text })}
                 placeholderTextColor="#94a3b8"
                 returnKeyType="next"
               />
 
-              <Text style={[styles.fieldLabel, { color: colors.text }]}>Deskripsi Masalah</Text>
+              <Text style={[styles.fieldLabel, { color: colors.text }]}>{t('tickets.descLabel')}</Text>
               <TextInput
                 style={[styles.modalInput, styles.multilineInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
-                placeholder="Jelaskan kendala Anda secara detail..."
+                placeholder={t('tickets.descPlaceholder')}
                 value={newTicket.description}
                 onChangeText={text => setNewTicket({ ...newTicket, description: text })}
                 multiline
@@ -362,7 +366,7 @@ export default function TicketScreen() {
                 {isSubmitting ? (
                   <ActivityIndicator color="#ffffff" size="small" />
                 ) : (
-                  <Text style={styles.submitButtonText}>Kirim Tiket</Text>
+                  <Text style={styles.submitButtonText}>{t('tickets.submitBtn')}</Text>
                 )}
               </TouchableOpacity>
             </ScrollView>
@@ -376,7 +380,7 @@ export default function TicketScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8fafc'
+    backgroundColor: 'transparent'
   },
   content: {
     flex: 1

@@ -41,8 +41,9 @@ import {
   Users,
   Banknote,
   Globe,
-  Trash2
-} from 'lucide-react-native';
+  Trash2,
+  KeyRound,
+  RotateCcw, Receipt } from 'lucide-react-native';
 
 import apiClient from '../api/client';
 import { useLanguage } from '../context/LanguageContext';
@@ -69,6 +70,9 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
   // WiFi Modal State
   const [wifiModalVisible, setWifiModalVisible] = useState(false);
+  const [resetModalVisible, setResetModalVisible] = useState(false);
+  const [newPasswordInput, setNewPasswordInput] = useState('');
+  const [isResettingDefault, setIsResettingDefault] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [wifiForm, setWifiForm] = useState({
     ssid: '',
@@ -117,7 +121,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         });
       }
     } catch (e) {
-      console.error('Failed to fetch GenieACS data', e);
+      console.error('Failed to fetch Buroq ACS data', e);
     } finally {
       setLoadingAcs(false);
     }
@@ -226,6 +230,44 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
     }
   };
 
+  const handleResetPassword = async (resetToDefault = false) => {
+    if (!resetToDefault && !newPasswordInput) {
+      showAlert({ title: t('common.error'), message: t('auth.passwordTooShort') || 'Password baru minimal 4 karakter', type: 'error' });
+      return;
+    }
+    if (!resetToDefault && newPasswordInput.length < 4) {
+      showAlert({ title: t('common.error'), message: t('auth.passwordTooShort') || 'Password baru minimal 4 karakter', type: 'error' });
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const res = await apiClient.post('/api/customers/reset-password', {
+        customerId: customer.customerId || customer.id,
+        username: customer.username,
+        newPassword: resetToDefault ? undefined : newPasswordInput,
+        resetToDefault: resetToDefault
+      });
+
+      showAlert({
+        title: t('common.success'),
+        message: res.data?.message || t('users.resetPasswordSuccess'),
+        type: 'success'
+      });
+      setResetModalVisible(false);
+      setNewPasswordInput('');
+    } catch (e: any) {
+      console.error('Reset password error:', e);
+      showAlert({
+        title: t('common.error'),
+        message: e.response?.data?.error || 'Gagal mereset password pelanggan',
+        type: 'error'
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   const handleDeleteCustomer = async () => {
     showAlert({
       title: t('users.deleteConfirmTitle'),
@@ -284,21 +326,21 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         rightElement={
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <TouchableOpacity
-              style={styles.iconButton}
+              style={[styles.iconButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : '#eff6ff', borderColor: isDark ? 'rgba(255,255,255,0.2)' : '#dbeafe' }]}
               onPress={() => navigation.navigate('CustomerForm', { 
                 customer: stats ? { ...customer, ...stats } : customer, 
                 mode: 'edit' 
               })}
             >
-              <Edit size={22} color="#2563eb" />
+              <Edit size={22} color={isDark ? '#ffffff' : '#2563eb'} />
             </TouchableOpacity>
             {(['admin', 'manager', 'staff', 'agent', 'technician', 'superadmin'].includes(currentUser?.role)) && (
 
               <TouchableOpacity
-                style={[styles.iconButton, { borderColor: '#fee2e2', backgroundColor: '#fef2f2' }]}
+                style={[styles.iconButton, { borderColor: isDark ? 'rgba(239,68,68,0.4)' : '#fee2e2', backgroundColor: isDark ? 'rgba(239,68,68,0.18)' : '#fef2f2' }]}
                 onPress={handleDeleteCustomer}
               >
-                <Trash2 size={22} color="#ef4444" />
+                <Trash2 size={22} color={isDark ? '#f87171' : '#ef4444'} />
               </TouchableOpacity>
             )}
           </View>
@@ -320,14 +362,14 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         }
       >
         <View style={[styles.profileCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.3)' : '#f1f5f9', borderRadius: 24 }]}>
-          <View style={styles.avatar}>
+          <View style={[styles.avatar, { backgroundColor: isDark ? 'rgba(37, 99, 235, 0.2)' : '#eff6ff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : '#f8fafc' }]}>
             {customer.avatar ? (
               <Image 
                 source={{ uri: resolveUrl(customer.avatar) }} 
                 style={styles.avatarImage} 
               />
             ) : (
-              <Text style={styles.avatarText}>{(customer.name || customer.username).charAt(0).toUpperCase()}</Text>
+              <Text style={[styles.avatarText, isDark && { color: '#60a5fa' }]}>{(customer.name || customer.username).charAt(0).toUpperCase()}</Text>
             )}
           </View>
           <View style={styles.profileInfo}>
@@ -395,21 +437,21 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                 </View>
 
                 {stats?.session?.active && (
-                  <View style={styles.connectionActions}>
-                    <Text style={styles.ipText}>{stats.session.ipAddress}</Text>
+                  <View style={[styles.connectionActions, { borderTopColor: isDark ? 'rgba(255,255,255,0.08)' : '#f8fafc' }]}>
+                    <Text style={[styles.ipText, { color: colors.text }]}>{stats.session.ipAddress}</Text>
                     <TouchableOpacity 
-                      style={styles.dropSessionBtn}
+                      style={[styles.dropSessionBtn, isDark && { backgroundColor: 'rgba(239,68,68,0.15)', borderColor: 'rgba(239,68,68,0.35)' }]}
                       onPress={handleDropSession}
                     >
                       <Power size={14} color="#ef4444" />
                       <Text style={styles.dropSessionText}>{t('users.kick')}</Text>
                     </TouchableOpacity>
                     <TouchableOpacity 
-                      style={styles.openRouterBtn}
+                      style={[styles.openRouterBtn, isDark && { backgroundColor: 'rgba(37, 99, 235, 0.18)', borderColor: 'rgba(59, 130, 246, 0.35)' }]}
                       onPress={() => Linking.openURL(`http://${stats.session.ipAddress}`)}
                     >
-                      <ExternalLink size={14} color="#2563eb" />
-                      <Text style={styles.openRouterText}>{t('users.open')}</Text>
+                      <ExternalLink size={14} color={isDark ? '#60a5fa' : '#2563eb'} />
+                      <Text style={[styles.openRouterText, isDark && { color: '#60a5fa' }]}>{t('users.open')}</Text>
                     </TouchableOpacity>
                   </View>
                 )}
@@ -426,9 +468,14 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
             ) : (
               <View style={styles.billingCardContent}>
                 <View style={styles.billingMain}>
-                  <View style={[styles.billingBadge, stats?.billing?.status === 'unpaid' ? styles.badgeUnpaid : styles.badgePaid]}>
-                    <CreditCard size={14} color={stats?.billing?.status === 'unpaid' ? '#dc2626' : '#10b981'} />
-                    <Text style={[styles.billingBadgeText, { color: stats?.billing?.status === 'unpaid' ? '#991b1b' : '#065f46' }]}>
+                  <View style={[
+                    styles.billingBadge,
+                    stats?.billing?.status === 'unpaid'
+                      ? (isDark ? { backgroundColor: 'rgba(239,68,68,0.18)', borderWidth: 1, borderColor: 'rgba(239,68,68,0.35)' } : styles.badgeUnpaid)
+                      : (isDark ? { backgroundColor: 'rgba(16,185,129,0.18)', borderWidth: 1, borderColor: 'rgba(16,185,129,0.35)' } : styles.badgePaid)
+                  ]}>
+                    <CreditCard size={14} color={stats?.billing?.status === 'unpaid' ? (isDark ? '#f87171' : '#dc2626') : '#10b981'} />
+                    <Text style={[styles.billingBadgeText, { color: stats?.billing?.status === 'unpaid' ? (isDark ? '#fca5a5' : '#991b1b') : (isDark ? '#34d399' : '#065f46') }]}>
                       {stats?.billing?.status === 'unpaid' ? t('billing.unpaidBills') : t('billing.paid')}
                     </Text>
                   </View>
@@ -473,14 +520,19 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                   <Router size={20} color="#f97316" />
                   <Text style={[styles.acsModel, { color: colors.text }]}>{acsDevice.model || 'Unknown Device'}</Text>
                 </View>
-                <View style={[styles.badge, (Date.now() - new Date(acsDevice.lastInform).getTime()) < 300000 ? styles.badgeOnline : styles.badgeOffline]}>
-                  <Text style={[styles.badgeText, { color: (Date.now() - new Date(acsDevice.lastInform).getTime()) < 300000 ? '#065f46' : '#991b1b' }]}>
+                <View style={[
+                  styles.badge,
+                  (Date.now() - new Date(acsDevice.lastInform).getTime()) < 300000
+                    ? (isDark ? { backgroundColor: 'rgba(16,185,129,0.18)', borderWidth: 1, borderColor: 'rgba(16,185,129,0.35)' } : styles.badgeOnline)
+                    : (isDark ? { backgroundColor: 'rgba(239,68,68,0.18)', borderWidth: 1, borderColor: 'rgba(239,68,68,0.35)' } : styles.badgeOffline)
+                ]}>
+                  <Text style={[styles.badgeText, { color: (Date.now() - new Date(acsDevice.lastInform).getTime()) < 300000 ? (isDark ? '#34d399' : '#065f46') : (isDark ? '#fca5a5' : '#991b1b') }]}>
                     {(Date.now() - new Date(acsDevice.lastInform).getTime()) < 300000 ? t('genieacs.acsOk') : t('genieacs.acsMissed')}
                   </Text>
                 </View>
               </View>
 
-              <View style={styles.acsMetrics}>
+              <View style={[styles.acsMetrics, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
                 <View style={[styles.acsMetricItem, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderWidth: 1 }]}>
                   <View style={styles.acsMetricHeader}>
                     <Wifi size={14} color="#2563eb" />
@@ -510,23 +562,23 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
               <View style={styles.acsActions}>
                 <TouchableOpacity 
-                   style={styles.acsActionBtn}
+                   style={[styles.acsActionBtn, isDark && { backgroundColor: 'rgba(37, 99, 235, 0.18)', borderColor: 'rgba(59, 130, 246, 0.35)' }]}
                    onPress={() => setWifiModalVisible(true)}
                 >
-                  <Edit size={16} color="#2563eb" />
-                  <Text style={styles.acsActionText}>{t('users.wifiSettingsShort')}</Text>
+                  <Edit size={16} color={isDark ? '#60a5fa' : '#2563eb'} />
+                  <Text style={[styles.acsActionText, isDark && { color: '#60a5fa' }]}>{t('users.wifiSettingsShort')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity 
-                   style={[styles.acsActionBtn, styles.acsRebootBtn]}
+                   style={[styles.acsActionBtn, styles.acsRebootBtn, isDark && { backgroundColor: 'rgba(239,68,68,0.15)', borderColor: 'rgba(239,68,68,0.35)' }]}
                    onPress={handleReboot}
                 >
                   <Power size={16} color="#ef4444" />
-                  <Text style={[styles.acsActionText, styles.acsRebootText]}>{t('users.rebootShort')}</Text>
+                  <Text style={[styles.acsActionText, styles.acsRebootText, isDark && { color: '#f87171' }]}>{t('users.rebootShort')}</Text>
                 </TouchableOpacity>
               </View>
             </View>
           ) : (
-             <View style={styles.emptyAcs}>
+             <View style={[styles.emptyAcs, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
                <Info size={20} color="#94a3b8" />
                <Text style={styles.emptyAcsText}>{t('users.noAcsDevice')}</Text>
                <TouchableOpacity onPress={fetchAcsDevice} style={styles.refreshAcs}>
@@ -591,7 +643,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                     <Text style={[styles.infoValue, { color: colors.text }]}>{coordinates}</Text>
                   </View>
                   <TouchableOpacity 
-                    style={styles.mapButton}
+                    style={[styles.mapButton, isDark && { backgroundColor: 'rgba(37, 99, 235, 0.18)', borderColor: 'rgba(59, 130, 246, 0.35)' }]}
                     onPress={() => {
                       const coords = coordinates.replace(/\s/g, '');
                       const label = customer.name || customer.username;
@@ -602,8 +654,8 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                       if (url) Linking.openURL(url);
                     }}
                   >
-                    <Globe size={18} color="#2563eb" />
-                    <Text style={styles.mapButtonText}>{t('users.open')}</Text>
+                    <Globe size={18} color={isDark ? '#60a5fa' : '#2563eb'} />
+                    <Text style={[styles.mapButtonText, isDark && { color: '#60a5fa' }]}>{t('users.open')}</Text>
                   </TouchableOpacity>
                 </View>
                 <View style={{ marginTop: 12 }}>
@@ -653,16 +705,50 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
            onPress={() => navigation.navigate('PaymentHistory', { username: customer.username, name: customer.name })}
         >
           <View style={styles.menuLeft}>
-             <View style={[styles.menuIcon, { backgroundColor: '#f0f9ff' }]}>
+             <View style={[styles.menuIcon, { backgroundColor: isDark ? 'rgba(2, 132, 199, 0.18)' : '#f0f9ff' }]}>
                 <CreditCard size={20} color="#0284c7" />
              </View>
-             <Text style={styles.menuLabel}>{t('users.paymentHistory')}</Text>
+             <Text style={[styles.menuLabel, { color: isDark ? '#f8fafc' : '#0f172a' }]}>{t('users.paymentHistory')}</Text>
            </View>
           <ChevronRight size={20} color="#cbd5e1" />
         </TouchableOpacity>
 
+        <TouchableOpacity
+           style={[styles.menuItem, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 20, marginTop: 10 }]}
+           onPress={() => navigation.navigate('BillingSummary', { username: customer.username, name: customer.name })}
+        >
+          <View style={styles.menuLeft}>
+             <View style={[styles.menuIcon, { backgroundColor: isDark ? 'rgba(99, 102, 241, 0.18)' : '#eef2ff' }]}>
+                <Receipt size={20} color="#6366f1" />
+             </View>
+             <Text style={[styles.menuLabel, { color: isDark ? '#f8fafc' : '#0f172a' }]}>Ringkasan Tagihan</Text>
+           </View>
+          <ChevronRight size={20} color="#cbd5e1" />
+        </TouchableOpacity>
 
-         <View style={styles.usageBox}>
+        {['superadmin', 'admin', 'manager', 'editor', 'staff', 'agent', 'technician'].includes(currentUser?.role || '') && (
+          <TouchableOpacity
+             style={[styles.menuItem, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 20, marginTop: 10 }]}
+             onPress={() => {
+               setNewPasswordInput('');
+               setResetModalVisible(true);
+             }}
+          >
+            <View style={styles.menuLeft}>
+               <View style={[styles.menuIcon, { backgroundColor: isDark ? 'rgba(245, 158, 11, 0.18)' : '#fef3c7' }]}>
+                  <KeyRound size={20} color="#d97706" />
+               </View>
+               <View>
+                 <Text style={[styles.menuLabel, { color: colors.text }]}>{t('users.resetCustomerPassword') || 'Reset Password Akun'}</Text>
+                 <Text style={{ fontSize: 11, color: isDark ? '#94a3b8' : '#64748b', marginTop: 2 }}>Reset ke buroq atau buat password baru</Text>
+               </View>
+             </View>
+            <ChevronRight size={20} color="#cbd5e1" />
+          </TouchableOpacity>
+        )}
+
+
+         <View style={[styles.usageBox, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.85)' : '#0f172a', borderWidth: isDark ? 1 : 0, borderColor: 'rgba(255,255,255,0.12)' }]}>
             <Text style={styles.usageTitle}>{t('users.usageThisMonth')}</Text>
             {loading ? (
              <ActivityIndicator color="#2563eb" />
@@ -690,6 +776,86 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         </View>
       </ScrollView>
 
+      {/* Reset Customer Password Modal */}
+      <Modal visible={resetModalVisible} animationType="slide" transparent>
+        <KeyboardAvoidingView
+          style={styles.modalOverlay}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        >
+          <TouchableOpacity style={{ flex: 1 }} activeOpacity={1} onPress={() => { Keyboard.dismiss(); setResetModalVisible(false); }} />
+          <View style={[styles.modalContentFixed, { backgroundColor: isDark ? '#1e2238' : '#ffffff' }]}>
+            <View style={styles.modalHeader}>
+              <View>
+                <Text style={[styles.modalTitle, { color: colors.text }]}>{t('users.resetPasswordTitle') || 'Reset Password Akun'}</Text>
+                <Text style={styles.modalSubtitle}>{customer.name || customer.username} ({customer.customerId || '-'})</Text>
+              </View>
+              <TouchableOpacity onPress={() => { Keyboard.dismiss(); setResetModalVisible(false); }} style={[styles.modalCloseBtn, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
+                <CloseIcon size={24} color="#64748b" />
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.modalBody}>
+              <View style={[styles.infoBox, { backgroundColor: isDark ? 'rgba(234, 179, 8, 0.1)' : '#fefce8', borderColor: isDark ? 'rgba(234, 179, 8, 0.2)' : '#fef08a', borderWidth: 1 }]}>
+                <Info size={16} color="#ca8a04" />
+                <Text style={[styles.infoText, { color: isDark ? '#fef08a' : '#854d0e' }]}>
+                  {t('users.resetPasswordDesc') || 'Ganti atau reset password login aplikasi pelanggan ini.'}
+                </Text>
+              </View>
+
+              <Text style={[styles.inputLabel, { color: colors.text, marginTop: 12 }]}>{t('users.enterNewPassword') || 'Password Baru'}</Text>
+              <TextInput
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : '#f8fafc', color: colors.text, borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : '#e2e8f0' }]}
+                value={newPasswordInput}
+                onChangeText={setNewPasswordInput}
+                placeholder="Masukkan password baru (min. 4 karakter)"
+                placeholderTextColor="#94a3b8"
+                autoCapitalize="none"
+              />
+
+              <TouchableOpacity
+                style={[styles.saveButtonModal, { backgroundColor: '#2563eb', marginTop: 12 }, isSubmitting && { opacity: 0.7 }]}
+                onPress={() => handleResetPassword(false)}
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? (
+                  <ActivityIndicator color="#fff" />
+                ) : (
+                  <>
+                    <KeyRound size={18} color="#fff" />
+                    <Text style={styles.saveButtonText}>{t('users.setCustomPassword') || 'Simpan Password Baru'}</Text>
+                  </>
+                )}
+              </TouchableOpacity>
+
+              <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: 16 }}>
+                <View style={{ flex: 1, height: 1, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.1)' : '#e2e8f0' }} />
+                <Text style={{ marginHorizontal: 10, fontSize: 12, color: '#94a3b8', fontWeight: 'bold' }}>ATAU</Text>
+                <View style={{ flex: 1, height: 1, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.1)' : '#e2e8f0' }} />
+              </View>
+
+              <TouchableOpacity
+                style={[styles.saveButtonModal, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderWidth: 1, borderColor: isDark ? 'rgba(255, 255, 255, 0.15)' : '#cbd5e1' }, isSubmitting && { opacity: 0.7 }]}
+                onPress={() => {
+                  showAlert({
+                    title: t('users.resetPasswordTitle') || 'Reset Password',
+                    message: t('users.confirmResetToBuroq') || 'Yakin ingin mereset password akun pelanggan ini ke "buroq"?',
+                    type: 'warning',
+                    confirmText: 'Reset ke buroq',
+                    onConfirm: () => handleResetPassword(true)
+                  });
+                }}
+                disabled={isSubmitting}
+              >
+                <RotateCcw size={18} color={isDark ? '#e2e8f0' : '#475569'} />
+                <Text style={[styles.saveButtonText, { color: isDark ? '#e2e8f0' : '#475569', marginLeft: 8 }]}>
+                  {t('users.resetToDefaultBuroq') || 'Buat Kode Aktivasi Baru'}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </KeyboardAvoidingView>
+      </Modal>
+
       {/* WiFi Edit Modal */}
       <Modal visible={wifiModalVisible} animationType="slide" transparent>
         <KeyboardAvoidingView
@@ -697,28 +863,28 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
           <TouchableOpacity style={{ flex: 1 }} activeOpacity={1} onPress={() => { Keyboard.dismiss(); setWifiModalVisible(false); }} />
-          <View style={styles.modalContentFixed}>
+          <View style={[styles.modalContentFixed, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.35)' : '#e2e8f0', borderWidth: 1 }]}>
             <View style={styles.modalHeader}>
               <View>
                 <Text style={[styles.modalTitle, { color: colors.text }]}>{t('genieacs.editWifiTitle')}</Text>
                 <Text style={styles.modalSubtitle}>{t('genieacs.router')}: {acsDevice?.model}</Text>
               </View>
-              <TouchableOpacity onPress={() => { Keyboard.dismiss(); setWifiModalVisible(false); }} style={styles.modalCloseBtn}>
-                <CloseIcon size={24} color="#64748b" />
+              <TouchableOpacity onPress={() => { Keyboard.dismiss(); setWifiModalVisible(false); }} style={[styles.modalCloseBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#f1f5f9' }]}>
+                <CloseIcon size={24} color={colors.textSecondary} />
               </TouchableOpacity>
             </View>
 
             <View style={styles.modalBody}>
-              <View style={styles.infoBox}>
-                <Info size={16} color="#0369a1" />
-                <Text style={styles.infoText}>
+              <View style={[styles.infoBox, isDark && { backgroundColor: 'rgba(2, 132, 199, 0.16)', borderColor: 'rgba(56, 189, 248, 0.3)' }]}>
+                <Info size={16} color={isDark ? '#38bdf8' : '#0369a1'} />
+                <Text style={[styles.infoText, isDark && { color: '#bae6fd' }]}>
                   {t('genieacs.wifiNote')}
                 </Text>
               </View>
 
               <Text style={[styles.inputLabel, { color: colors.text }]}>{t('genieacs.ssid')} ({t('dashboard.wifiName')})</Text>
               <TextInput
-                style={styles.modalInput}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255,255,255,0.12)' : '#e2e8f0', color: colors.text }]}
                 value={wifiForm.ssid}
                 onChangeText={(text) => setWifiForm({...wifiForm, ssid: text})}
                 placeholder={t('genieacs.ssidPlaceholder') || 'Masukkan SSID'}
@@ -728,7 +894,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
               <Text style={[styles.inputLabel, { color: colors.text }]}>{t('genieacs.newPassword')} ({t('dashboard.wifiMin8')})</Text>
               <TextInput
-                style={styles.modalInput}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255,255,255,0.12)' : '#e2e8f0', color: colors.text }]}
                 value={wifiForm.password}
                 onChangeText={(text) => setWifiForm({...wifiForm, password: text})}
                 placeholder={t('genieacs.leaveEmpty') || 'Biarkan kosong jika tidak diubah'}
@@ -763,7 +929,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
   },
   iconButton: {
     width: 44,

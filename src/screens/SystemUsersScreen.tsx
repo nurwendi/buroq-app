@@ -252,28 +252,28 @@ export default function SystemUsersScreen() {
         </View>
       </View>
 
-      <View style={styles.userFooter}>
+      <View style={[styles.userFooter, { borderTopColor: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9' }]}>
         <View style={{ flex: 1 }}>
           {item.phone && (
             <View style={styles.contactItem}>
-              <Phone size={14} color="#64748b" />
-              <Text style={styles.contactText}>{item.phone}</Text>
+              <Phone size={14} color={colors.textSecondary} />
+              <Text style={[styles.contactText, { color: colors.textSecondary }]}>{item.phone}</Text>
             </View>
           )}
           {item.address && (
             <View style={styles.contactItem}>
-              <Text style={[styles.contactText, { marginLeft: 20 }]}>{item.address}</Text>
+              <Text style={[styles.contactText, { marginLeft: 20, color: colors.textSecondary }]}>{item.address}</Text>
             </View>
           )}
           <View style={styles.roleCapabilities}>
             {item.isAgent && (
-              <View style={[styles.capabilityBadge, { backgroundColor: '#fef3c7' }]}>
-                <Text style={{ fontSize: 10, color: '#92400e', fontWeight: 'bold' }}>{t('systemUsers.asAgent').toUpperCase()} ({item.agentRate || 0}%)</Text>
+              <View style={[styles.capabilityBadge, { backgroundColor: isDark ? 'rgba(245, 158, 11, 0.2)' : '#fef3c7' }]}>
+                <Text style={{ fontSize: 10, color: isDark ? '#fcd34d' : '#92400e', fontWeight: 'bold' }}>{t('systemUsers.asAgent').toUpperCase()} ({item.agentRate || 0}%)</Text>
               </View>
             )}
             {item.isTechnician && (
-              <View style={[styles.capabilityBadge, { backgroundColor: '#e0e7ff' }]}>
-                <Text style={{ fontSize: 10, color: '#3730a3', fontWeight: 'bold' }}>{t('systemUsers.asTechnician').toUpperCase()} ({item.technicianRate || 0}%)</Text>
+              <View style={[styles.capabilityBadge, { backgroundColor: isDark ? 'rgba(99, 102, 241, 0.22)' : '#e0e7ff' }]}>
+                <Text style={{ fontSize: 10, color: isDark ? '#a5b4fc' : '#3730a3', fontWeight: 'bold' }}>{t('systemUsers.asTechnician').toUpperCase()} ({item.technicianRate || 0}%)</Text>
               </View>
             )}
           </View>
@@ -281,10 +281,10 @@ export default function SystemUsersScreen() {
 
         {(currentUser?.role === 'superadmin' || currentUser?.role === 'admin') && item.role !== 'superadmin' && (
           <View style={styles.actions}>
-            <TouchableOpacity onPress={() => handleOpenModal(item)} style={styles.actionBtn}>
-              <Edit size={18} color="#2563eb" />
+            <TouchableOpacity onPress={() => handleOpenModal(item)} style={[styles.actionBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
+              <Edit size={18} color={colors.primary} />
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => handleDelete(item.id)} style={styles.actionBtn}>
+            <TouchableOpacity onPress={() => handleDelete(item.id)} style={[styles.actionBtn, { backgroundColor: isDark ? 'rgba(239,68,68,0.12)' : COLORS.slate[50], borderColor: isDark ? 'rgba(239,68,68,0.3)' : COLORS.slate[100] }]}>
               <Trash2 size={18} color="#ef4444" />
             </TouchableOpacity>
           </View>
@@ -294,8 +294,8 @@ export default function SystemUsersScreen() {
   );
 
   return (
-    <CyberGlowBackground style={styles.container}>
-      <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
+    <CyberGlowBackground style={[styles.container, { backgroundColor: 'transparent' }]}>
+      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
       <GradientHeader 
         title={t('systemUsers.title')}
         role={currentUser?.role?.toUpperCase()}
@@ -303,8 +303,8 @@ export default function SystemUsersScreen() {
         onBackPress={() => navigation.goBack()}
       />
 
-      <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f1f5f9' }]}>
-        <View style={styles.searchBar}>
+      <View style={[styles.searchContainer, { backgroundColor: 'transparent' }]}>
+        <View style={[styles.searchBar, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
           <Search size={20} color="#94a3b8" />
           <TextInput
             style={[styles.searchInput, { color: colors.text }]}
@@ -395,7 +395,7 @@ export default function SystemUsersScreen() {
 
               <Text style={[styles.label, { color: colors.text }]}>{t('users.address')}</Text>
               <TextInput
-                style={[styles.modalInput, { height: 80, textAlignVertical: 'top', paddingTop: 12 }]}
+                style={[styles.modalInput, { height: 80, textAlignVertical: 'top', paddingTop: 12, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                 value={formData.address}
                 onChangeText={(text) => setFormData({...formData, address: text})}
                 multiline
@@ -431,38 +431,39 @@ export default function SystemUsersScreen() {
 
               <Text style={[styles.label, { color: colors.text }]}>{t('systemUsers.systemRole')}</Text>
               <TouchableOpacity
-                style={styles.dropdownTrigger}
+                style={[styles.dropdownTrigger, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : COLORS.slate[100] }]}
                 onPress={() => setRoleModalVisible(true)}
               >
-                <Text style={styles.dropdownTriggerText}>
+                <Text style={[styles.dropdownTriggerText, { color: colors.text }]}>
                   {formData.role === 'staff' ? "Staff (Agent/Technician)" : t(`systemUsers.roles.${formData.role}`)}
                 </Text>
-                <ChevronDown size={20} color={COLORS.slate[400]} />
+                <ChevronDown size={20} color={colors.textSecondary} />
               </TouchableOpacity>
-              <Text style={styles.roleHint}>{t('systemUsers.adminHint')}</Text>
+              <Text style={[styles.roleHint, { color: colors.textSecondary }]}>{t('systemUsers.adminHint')}</Text>
 
-              <View style={styles.businessRoleContainer}>
-                <Text style={styles.businessRoleTitle}>{t('systemUsers.businessRole')}</Text>
+              <View style={[styles.businessRoleContainer, { borderTopColor: isDark ? 'rgba(255,255,255,0.1)' : COLORS.slate[100] }]}>
+                <Text style={[styles.businessRoleTitle, { color: colors.text }]}>{t('systemUsers.businessRole')}</Text>
                 
                 <TouchableOpacity 
                   style={styles.businessRoleOption} 
                   onPress={() => setFormData({...formData, isAgent: !formData.isAgent})}
                 >
-                  <View style={[styles.customCheckbox, formData.isAgent && styles.customCheckboxActive]}>
-                    {formData.isAgent && <CheckCircle2 size={16} color={COLORS.white} />}
+                  <View style={[styles.customCheckbox, { borderColor: isDark ? 'rgba(255,255,255,0.25)' : COLORS.slate[300] }, formData.isAgent && [styles.customCheckboxActive, { backgroundColor: colors.primary, borderColor: colors.primary }]]}>
+                    {formData.isAgent && <CheckCircle2 size={16} color="#ffffff" />}
                   </View>
-                  <Text style={styles.businessRoleLabel}>{t('systemUsers.asAgent')}</Text>
+                  <Text style={[styles.businessRoleLabel, { color: colors.text }]}>{t('systemUsers.asAgent')}</Text>
                 </TouchableOpacity>
 
                 {formData.isAgent && (
                   <View style={styles.commissionInputWrapper}>
-                    <Text style={styles.labelSmall}>{t('users.agentRate')}</Text>
+                    <Text style={[styles.labelSmall, { color: colors.textSecondary }]}>{t('users.agentRate')}</Text>
                     <TextInput
-                      style={styles.modalInputSmall}
+                      style={[styles.modalInputSmall, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100], color: colors.text }]}
                       value={formData.agentRate}
                       onChangeText={(text) => setFormData({...formData, agentRate: text})}
                       keyboardType="numeric"
                       placeholder="0"
+                      placeholderTextColor="#94a3b8"
                     />
                   </View>
                 )}
@@ -471,21 +472,22 @@ export default function SystemUsersScreen() {
                   style={styles.businessRoleOption} 
                   onPress={() => setFormData({...formData, isTechnician: !formData.isTechnician})}
                 >
-                  <View style={[styles.customCheckbox, formData.isTechnician && styles.customCheckboxActive]}>
-                    {formData.isTechnician && <CheckCircle2 size={16} color={COLORS.white} />}
+                  <View style={[styles.customCheckbox, { borderColor: isDark ? 'rgba(255,255,255,0.25)' : COLORS.slate[300] }, formData.isTechnician && [styles.customCheckboxActive, { backgroundColor: colors.primary, borderColor: colors.primary }]]}>
+                    {formData.isTechnician && <CheckCircle2 size={16} color="#ffffff" />}
                   </View>
-                  <Text style={styles.businessRoleLabel}>{t('systemUsers.asTechnician')}</Text>
+                  <Text style={[styles.businessRoleLabel, { color: colors.text }]}>{t('systemUsers.asTechnician')}</Text>
                 </TouchableOpacity>
 
                 {formData.isTechnician && (
                   <View style={styles.commissionInputWrapper}>
-                    <Text style={styles.labelSmall}>{t('users.technicianRate')}</Text>
+                    <Text style={[styles.labelSmall, { color: colors.textSecondary }]}>{t('users.technicianRate')}</Text>
                     <TextInput
-                      style={styles.modalInputSmall}
+                      style={[styles.modalInputSmall, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100], color: colors.text }]}
                       value={formData.technicianRate}
                       onChangeText={(text) => setFormData({...formData, technicianRate: text})}
                       keyboardType="numeric"
                       placeholder="0"
+                      placeholderTextColor="#94a3b8"
                     />
                   </View>
                 )}
@@ -518,8 +520,8 @@ export default function SystemUsersScreen() {
       <Modal visible={roleModalVisible} transparent animationType="fade">
         <TouchableWithoutFeedback onPress={() => setRoleModalVisible(false)}>
           <View style={styles.roleModalOverlay}>
-            <View style={styles.roleSelectionBox}>
-              <Text style={styles.roleModalTitle}>{t('systemUsers.selectRole') || 'Select System Role'}</Text>
+            <View style={[styles.roleSelectionBox, { backgroundColor: isDark ? '#101426' : COLORS.white, borderWidth: 1, borderColor: isDark ? 'rgba(217, 70, 239, 0.4)' : COLORS.slate[100] }]}>
+              <Text style={[styles.roleModalTitle, { color: colors.text }]}>{t('systemUsers.selectRole') || 'Select System Role'}</Text>
               {['admin', 'manager', 'staff', 'partner', 'viewer'].filter(r => {
                 if (currentUser?.role === 'superadmin') return true;
                 if (currentUser?.role === 'admin') return r !== 'admin' && r !== 'superadmin';
@@ -527,16 +529,16 @@ export default function SystemUsersScreen() {
               }).map((r) => (
                 <TouchableOpacity 
                    key={r} 
-                   style={[styles.roleSelectItem, formData.role === r && styles.roleSelectItemActive]}
+                   style={[styles.roleSelectItem, formData.role === r && { backgroundColor: isDark ? 'rgba(217, 70, 239, 0.18)' : '#f1f5f9' }]}
                    onPress={() => {
                      setFormData({...formData, role: r});
                      setRoleModalVisible(false);
                    }}
                 >
-                  <Text style={[styles.roleSelectText, formData.role === r && styles.roleSelectTextActive]}>
+                  <Text style={[styles.roleSelectText, { color: colors.textSecondary }, formData.role === r && { color: colors.primary, fontWeight: '800' }]}>
                     {r === 'staff' ? "Staff (Agent/Technician)" : t(`systemUsers.roles.${r}`)}
                   </Text>
-                  {formData.role === r && <CheckCircle2 size={18} color="#2563eb" />}
+                  {formData.role === r && <CheckCircle2 size={18} color={colors.primary} />}
                 </TouchableOpacity>
               ))}
             </View>

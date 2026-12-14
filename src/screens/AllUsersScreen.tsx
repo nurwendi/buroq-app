@@ -244,33 +244,33 @@ export default function AllUsersScreen() {
         </View>
       </View>
 
-      <View style={styles.cardInfoGrid}>
+      <View style={[styles.cardInfoGrid, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#f8fafc', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0', borderWidth: 1 }]}>
         <View style={styles.infoRow}>
           <Shield size={14} color="#94a3b8" />
           <Text style={styles.infoLabel}>{t('users.prefix')}:</Text>
-          <Text style={styles.infoValue}>{item.prefix || '-'}</Text>
+          <Text style={[styles.infoValue, { color: colors.text }]}>{item.prefix || '-'}</Text>
         </View>
         <View style={styles.infoRow}>
           <Phone size={14} color="#94a3b8" />
           <Text style={styles.infoLabel}>{t('users.phone')}:</Text>
-          <Text style={styles.infoValue}>{item.phone || '-'}</Text>
+          <Text style={[styles.infoValue, { color: colors.text }]}>{item.phone || '-'}</Text>
         </View>
         {item.agentNumber && (
           <View style={styles.infoRow}>
             <Hash size={14} color="#94a3b8" />
             <Text style={styles.infoLabel}>Agent ID:</Text>
-            <Text style={styles.infoValue}>{item.agentNumber}</Text>
+            <Text style={[styles.infoValue, { color: colors.text }]}>{item.agentNumber}</Text>
           </View>
         )}
       </View>
 
       {(currentUser?.role === 'superadmin' || currentUser?.role === 'admin') && item.role !== 'superadmin' && (
-        <View style={styles.cardFooter}>
-          <TouchableOpacity onPress={() => handleOpenModal(item)} style={styles.actionBtn}>
-            <Edit size={16} color="#475569" />
-            <Text style={styles.actionBtnText}>{t('common.edit') || 'Edit'}</Text>
+        <View style={[styles.cardFooter, { borderTopColor: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9' }]}>
+          <TouchableOpacity onPress={() => handleOpenModal(item)} style={[styles.actionBtn, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255,255,255,0.12)' : '#e2e8f0' }]}>
+            <Edit size={16} color={colors.textSecondary} />
+            <Text style={[styles.actionBtnText, { color: colors.text }]}>{t('common.edit') || 'Edit'}</Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => handleDelete(item.id)} style={[styles.actionBtn, styles.deleteBtn]}>
+          <TouchableOpacity onPress={() => handleDelete(item.id)} style={[styles.actionBtn, styles.deleteBtn, isDark && { backgroundColor: 'rgba(239,68,68,0.14)', borderColor: 'rgba(239,68,68,0.35)' }]}>
             <Trash2 size={16} color="#ef4444" />
           </TouchableOpacity>
         </View>
@@ -280,11 +280,11 @@ export default function AllUsersScreen() {
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <ArrowLeft size={24} color="#1e293b" />
+      <View style={[styles.header, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.8)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9' }]}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255,255,255,0.12)' : '#e2e8f0' }]}>
+          <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
-        <Text style={styles.title}>{t('users.allSystemUsers')}</Text>
+        <Text style={[styles.title, { color: isDark ? '#f8fafc' : '#0f172a' }]}>{t('users.allSystemUsers')}</Text>
         {(currentUser?.role === 'superadmin' || currentUser?.role === 'admin') ? (
           <TouchableOpacity onPress={() => handleOpenModal()} style={styles.addButton}>
             <Plus size={24} color="#ffffff" />
@@ -294,8 +294,8 @@ export default function AllUsersScreen() {
         )}
       </View>
 
-      <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f1f5f9' }]}>
-        <View style={styles.searchBar}>
+      <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.5)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9' }]}>
+        <View style={[styles.searchBar, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
           <Search size={20} color="#94a3b8" />
           <TextInput
             style={[styles.searchInput, { color: colors.text }]}
@@ -439,10 +439,14 @@ export default function AllUsersScreen() {
                 {roles.map((r) => (
                   <TouchableOpacity 
                     key={r}
-                    style={[styles.roleChip, formData.role === r && styles.roleChipActive]}
+                    style={[
+                      styles.roleChip,
+                      { borderColor: isDark ? 'rgba(255,255,255,0.12)' : '#e2e8f0', backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : 'transparent' },
+                      formData.role === r && [styles.roleChipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
+                    ]}
                     onPress={() => setFormData({...formData, role: r})}
                   >
-                    <Text style={[styles.roleChipText, formData.role === r && styles.roleChipTextActive]}>
+                    <Text style={[styles.roleChipText, { color: colors.textSecondary }, formData.role === r && styles.roleChipTextActive]}>
                       {r.toUpperCase()}
                     </Text>
                   </TouchableOpacity>
@@ -478,7 +482,7 @@ export default function AllUsersScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
   },
   header: {
     flexDirection: 'row',

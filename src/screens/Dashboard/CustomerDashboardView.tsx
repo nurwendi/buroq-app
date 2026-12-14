@@ -35,8 +35,7 @@ import {
   LayoutDashboard,
   LogOut,
   MapPin,
-  User as UserIcon
-} from 'lucide-react-native';
+  User as UserIcon, Receipt } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -80,8 +79,8 @@ export default function CustomerDashboardView() {
       const response = await apiClient.get('/api/customer/stats');
       setStats(response.data);
       if (response.data?.device) {
-        setDevice((prev: any) => prev || response.data.device);
-        setSsid((prev) => prev || response.data.device.ssid || '');
+        setDevice(response.data.device);
+        setSsid(response.data.device.ssid && response.data.device.ssid !== '-' ? response.data.device.ssid : '');
       } else {
         fetchDevice();
       }
@@ -109,15 +108,16 @@ export default function CustomerDashboardView() {
   const fetchDevice = async () => {
     try {
       setLoadingDevice(true);
-      const res = await apiClient.get('/api/genieacs/device');
-      if (res.data?.device) {
-        setDevice(res.data.device);
-        if (res.data.device.ssid) {
-          setSsid(res.data.device.ssid);
+      const res = await apiClient.get('/api/genieacs/devices');
+      const dev = Array.isArray(res.data) ? res.data[0] : res.data?.device;
+      if (dev) {
+        setDevice(dev);
+        if (dev.ssid && dev.ssid !== '-') {
+          setSsid(dev.ssid);
         }
       }
     } catch (e) {
-      console.log('Failed to fetch device info');
+      console.log('Failed to fetch Buroq ACS device info');
     } finally {
       setLoadingDevice(false);
     }
@@ -159,7 +159,7 @@ export default function CustomerDashboardView() {
   };
 
   const handlePayNow = async () => {
-    const invoiceNumber = stats?.billing?.invoice;
+    const invoiceNumber = stats?.billing?.firstPendingInvoiceNumber || stats?.billing?.invoice;
     const amount = stats?.billing?.amount;
     if (!invoiceNumber || !amount) {
       showAlert({
@@ -319,7 +319,7 @@ export default function CustomerDashboardView() {
               />
             ) : (
               <NeonPill
-                label="Status Tagihan: LUNAS"
+                label={t('dashboard.billingPaidBadge')}
                 active={true}
                 icon={ShieldCheck}
                 onPress={() => navigation.navigate('PaymentHistory', { username: user?.username, name: stats?.name })}
@@ -332,12 +332,17 @@ export default function CustomerDashboardView() {
               onPress={() => setWifiModalVisible(true)}
             />
             <NeonPill
+              label="Ringkasan Tagihan"
+              icon={Receipt}
+              onPress={() => navigation.navigate('BillingSummary', { username: user?.username, name: stats?.name, allowPay: true })}
+            />
+            <NeonPill
               label={t('sidebar.history') || 'Riwayat Bayar'}
               icon={Clock}
               onPress={() => navigation.navigate('PaymentHistory', { username: user?.username, name: stats?.name })}
             />
             <NeonPill
-              label="Tiket Bantuan"
+              label={t('dashboard.supportTicket')}
               icon={HelpCircle}
               onPress={() => navigation.navigate('Ticket')}
             />
@@ -524,7 +529,7 @@ export default function CustomerDashboardView() {
                       <View style={[styles.metricBox, { backgroundColor: isDark ? 'rgba(16, 185, 129, 0.12)' : '#d1fae5', borderColor: '#10b981' }]}>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                           <Signal size={12} color="#10b981" />
-                          <Text style={{ fontSize: 11, color: isDark ? '#34d399' : '#065f46', fontWeight: '700' }}>Sinyal Optik</Text>
+                          <Text style={{ fontSize: 11, color: isDark ? '#34d399' : '#065f46', fontWeight: '700' }}>{t('genieacs.signal')}</Text>
                         </View>
                         <Text style={{ fontSize: 14, fontWeight: '900', color: isDark ? '#ffffff' : '#065f46', marginTop: 2 }}>{device.rx_power} dBm</Text>
                       </View>
@@ -533,7 +538,7 @@ export default function CustomerDashboardView() {
                       <View style={[styles.metricBox, { backgroundColor: isDark ? 'rgba(245, 158, 11, 0.12)' : '#fef3c7', borderColor: '#f59e0b' }]}>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                           <Thermometer size={12} color="#f59e0b" />
-                          <Text style={{ fontSize: 11, color: isDark ? '#fbbf24' : '#92400e', fontWeight: '700' }}>Suhu Modem</Text>
+                          <Text style={{ fontSize: 11, color: isDark ? '#fbbf24' : '#92400e', fontWeight: '700' }}>{t('genieacs.temp')}</Text>
                         </View>
                         <Text style={{ fontSize: 14, fontWeight: '900', color: isDark ? '#ffffff' : '#92400e', marginTop: 2 }}>{device.temp}°C</Text>
                       </View>
@@ -626,7 +631,7 @@ export default function CustomerDashboardView() {
                 <View style={[styles.supportIconCircle, { backgroundColor: 'rgba(59, 130, 246, 0.15)' }]}>
                   <HelpCircle size={22} color="#3b82f6" />
                 </View>
-                <Text style={[styles.supportTitle, { color: colors.text }]}>Tiket CS</Text>
+                <Text style={[styles.supportTitle, { color: colors.text }]}>{t('dashboard.csTicket')}</Text>
               </GlassCard>
             </AnimatedPressable>
 

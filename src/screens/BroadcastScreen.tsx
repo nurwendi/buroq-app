@@ -100,7 +100,7 @@ export default function BroadcastScreen() {
   };
 
   return (
-    <CyberGlowBackground style={styles.safeArea}>
+    <CyberGlowBackground style={[styles.safeArea, { backgroundColor: 'transparent' }]}>
       <GradientHeader 
         title={t('broadcast.title')}
         role={role.toUpperCase()}
@@ -139,6 +139,7 @@ export default function BroadcastScreen() {
               <TextInput
                 style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                 placeholder={t('broadcast.usernamePlaceholder')}
+                placeholderTextColor="#94a3b8"
                 value={targetUsername}
                 onChangeText={setTargetUsername}
                 autoCapitalize="none"
@@ -178,6 +179,7 @@ export default function BroadcastScreen() {
             <TextInput
               style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
               placeholder={t('broadcast.notifTitlePlaceholder')}
+              placeholderTextColor="#94a3b8"
               value={title}
               onChangeText={setTitle}
             />
@@ -188,6 +190,7 @@ export default function BroadcastScreen() {
             <TextInput
               style={[styles.input, styles.textArea, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
               placeholder={t('broadcast.messagePlaceholder')}
+              placeholderTextColor="#94a3b8"
               value={message}
               onChangeText={setMessage}
               multiline
@@ -200,7 +203,7 @@ export default function BroadcastScreen() {
             style={[
       styles.sendBtn,
       isDark && { backgroundColor: '#d946ef', shadowColor: '#d946ef' },
-      (!message.trim() || !title.trim() || loading) && styles.sendBtnDisabled
+      (!message.trim() || !title.trim() || loading) && [styles.sendBtnDisabled, isDark && { backgroundColor: 'rgba(255,255,255,0.12)' }]
     ]}
             onPress={handleSend}
             disabled={!message.trim() || !title.trim() || loading}

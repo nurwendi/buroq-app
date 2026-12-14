@@ -38,6 +38,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import apiClient from '../../api/client';
+import { syncWidgetStats } from '../../utils/widgetSync';
 import StatCard from '../../components/StatCard';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAlert } from '../../context/AlertContext';
@@ -110,6 +111,7 @@ export default function AdminDashboardView() {
         pppoeActive,
         pppoeOffline,
       });
+      syncWidgetStats(totalCustomers, pppoeActive, pppoeOffline);
     } catch (e: any) {
       console.error('Failed to fetch admin stats', e);
       showAlert({
@@ -217,6 +219,11 @@ export default function AdminDashboardView() {
               label={t('financial.unpaid') || 'Tagihan'}
               badge={stats.totalUnpaid > 0 ? '!' : 0}
               onPress={() => navigation.navigate('UnpaidBills')}
+            />
+            <NeonPill
+              label={t('monitor.title') || 'Monitor'}
+              icon={Activity}
+              onPress={() => navigation.navigate('PppoeNotify')}
             />
           </ScrollView>
         </View>
@@ -371,72 +378,7 @@ export default function AdminDashboardView() {
               })}
             </View>
           )}
-
-          {/* Main Menu Grid with AnimatedPressable */}
-          <View style={styles.cardSpacing}>
-            <View style={styles.sectionHeader}>
-              <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('dashboard.mainMenu')}</Text>
-            </View>
-            <View style={styles.menuGrid}>
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('CustomerForm', { mode: 'add' })}>
-                <LinearGradient colors={['#34d399', '#10b981']} style={styles.gridIconBox}>
-                  <UserPlus size={24} color="#ffffff" />
-                </LinearGradient>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('common.add')}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('CustomerList')}>
-                <LinearGradient colors={['#818cf8', '#6366f1']} style={styles.gridIconBox}>
-                  <Users size={24} color="#ffffff" />
-                </LinearGradient>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('sidebar.users')}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('MapScreen')}>
-                <LinearGradient colors={['#38bdf8', '#0284c7']} style={styles.gridIconBox}>
-                  <Map size={24} color="#ffffff" />
-                </LinearGradient>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('dashboard.customerMap') || 'Peta'}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('PendingRegistrations')}>
-                <LinearGradient colors={['#fbbf24', '#f59e0b']} style={styles.gridIconBox}>
-                  <ClipboardCheck size={24} color="#ffffff" />
-                </LinearGradient>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('sidebar.approvals') || 'Persetujuan'}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('BillingTab')}>
-                <LinearGradient colors={['#fb923c', '#ea580c']} style={styles.gridIconBox}>
-                  <CreditCard size={24} color="#ffffff" />
-                </LinearGradient>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('sidebar.billing')}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('Broadcast')}>
-                <LinearGradient colors={['#f43f5e', '#e11d48']} style={styles.gridIconBox}>
-                  <Megaphone size={24} color="#ffffff" />
-                </LinearGradient>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('sidebar.broadcast')}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('SystemUsers')}>
-                <LinearGradient colors={['#22d3ee', '#0891b2']} style={styles.gridIconBox}>
-                  <Shield size={24} color="#ffffff" />
-                </LinearGradient>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('appSettings.systemUsers')}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('Ticket')}>
-                <LinearGradient colors={['#e879f9', '#c026d3']} style={styles.gridIconBox}>
-                  <HelpCircle size={24} color="#ffffff" />
-                </LinearGradient>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>Tiket</Text>
-              </AnimatedPressable>
-            </View>
-          </View>
-
-          {/* Recent Invoices */}
+{/* Recent Invoices */}
           <GlassCard style={styles.cardSpacing}>
             <View style={styles.sectionHeaderBetween}>
               <View>

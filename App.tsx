@@ -14,10 +14,19 @@ import { usePushNotifications } from './src/hooks/usePushNotifications';
 import apiClient from './src/api/client';
 import { registerBackgroundNotificationTask } from './src/utils/BackgroundService';
 import { AppUpdateChecker } from './src/components/AppUpdateChecker';
+import {
+  navigationRef,
+  setNotificationAuthReady,
+  flushPendingNotificationNavigation,
+} from './src/navigation/navigationRef';
 
 const PushTokenHandler = () => {
   const { user, token } = useAuth();
   const { expoPushToken } = usePushNotifications();
+
+  useEffect(() => {
+    setNotificationAuthReady(Boolean(user));
+  }, [user]);
 
   useEffect(() => {
     if (user && token && expoPushToken?.data) {
@@ -48,7 +57,11 @@ const ThemedNavigationContainer = () => {
   };
 
   return (
-    <NavigationContainer theme={customNavigationTheme}>
+    <NavigationContainer
+      ref={navigationRef}
+      theme={customNavigationTheme}
+      onReady={() => flushPendingNotificationNavigation()}
+    >
       <Navigation />
       <StatusBar style={isDark ? 'light' : 'dark'} />
     </NavigationContainer>

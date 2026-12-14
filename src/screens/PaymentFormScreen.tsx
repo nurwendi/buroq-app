@@ -72,6 +72,9 @@ export default function PaymentFormScreen() {
   const [billingStatus, setBillingStatus] = useState<'paid' | 'unpaid' | null>(
      initialCustomer?.billing?.status || null
   );
+  // Data tagihan resmi pelanggan: nominal TIDAK diketik manual, selalu dari tagihan periode terpilih
+  const [openInvoices, setOpenInvoices] = useState<any[]>([]);
+  const [profilePrice, setProfilePrice] = useState<number>(0);
   const [method, setMethod] = useState('cash');
   const [notes, setNotes] = useState('');
   const [selectedMonth, setSelectedMonth] = useState(
@@ -134,20 +137,16 @@ export default function PaymentFormScreen() {
       const bStatus = response.data?.billing?.status;
       setBillingStatus(bStatus || null);
 
-      if (bStatus === 'paid') {
-        setAmount('0');
-      } else if (response.data?.billing?.amount !== undefined) {
-        setAmount(String(response.data.billing.amount));
-      } else {
-        setAmount('0');
-      }
-      
-      // Also reset period to current unless explicitly passed from initial params
-      if (!initialMonth && initialMonth !== 0) {
-        setSelectedMonth(new Date().getMonth());
-      }
-      if (!initialYear) {
-        setSelectedYear(new Date().getFullYear());
+      const invoices = response.data?.billing?.summary?.outstandingInvoices || [];
+      setOpenInvoices(invoices);
+      setProfilePrice(Number(response.data?.profilePrice) || 0);
+
+      // Default periode = tagihan PALING LAMA yang belum lunas (kecuali periode dikirim dari layar sebelumnya)
+      const oldest = invoices[0];
+      const useInitialPeriod = (initialMonth !== undefined && initialMonth !== null) && !!initialYear;
+      if (!useInitialPeriod) {
+        setSelectedMonth(oldest ? oldest.month : new Date().getMonth());
+        setSelectedYear(oldest ? oldest.year : new Date().getFullYear());
       }
     } catch (e) {
       console.error('Failed to fetch billing stats', e);
@@ -155,6 +154,19 @@ export default function PaymentFormScreen() {
       setLoading(false);
     }
   };
+
+  // Nominal otomatis mengikuti tagihan resmi periode terpilih (tidak bisa diubah petugas)
+  useEffect(() => {
+    if (!selectedCustomer || initialAmount) return;
+    const inv = openInvoices.find((i: any) => i.month === selectedMonth && i.year === selectedYear);
+    if (inv) {
+      setAmount(String(inv.amount));
+    } else if (profilePrice > 0) {
+      setAmount(String(profilePrice));
+    } else {
+      setAmount('0');
+    }
+  }, [openInvoices, profilePrice, selectedMonth, selectedYear, selectedCustomer]);
 
   useEffect(() => {
     if (searchText.length > 2) {
@@ -260,8 +272,8 @@ export default function PaymentFormScreen() {
   const { user } = useAuth();
 
   return (
-    <CyberGlowBackground style={styles.container}>
-      <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
+    <CyberGlowBackground style={[styles.container, { backgroundColor: 'transparent' }]}>
+      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
       <GradientHeader 
         title={t('billing.recordPayment')}
         subtitle={selectedCustomer ? `${t('billing.selected')}: ${selectedCustomer.name}` : t('billing.selectCustomer')}
@@ -269,8 +281,8 @@ export default function PaymentFormScreen() {
         userAvatar={resolveUrl(user?.avatar)}
         onBackPress={() => navigation.goBack()}
         rightElement={
-          <TouchableOpacity onPress={() => setPrinterModalVisible(true)} style={styles.headerBtn}>
-            <Settings size={22} color={COLORS.primary} />
+          <TouchableOpacity onPress={() => setPrinterModalVisible(true)} style={[styles.headerBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.primaryLight, borderColor: isDark ? 'rgba(255,255,255,0.2)' : '#dbeafe' }]}>
+            <Settings size={22} color={isDark ? '#ffffff' : COLORS.primary} />
           </TouchableOpacity>
         }
       />
@@ -286,8 +298,8 @@ export default function PaymentFormScreen() {
             <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('billing.selectCustomer')}</Text>
             {selectedCustomer ? (
               <View style={[styles.selectedCustomerCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.75)' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.35)' : '#e2e8f0', borderRadius: 22 }]}>
-                 <View style={styles.customerIcon}>
-                   <User size={24} color={COLORS.primary} />
+                 <View style={[styles.customerIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : COLORS.white }]}>
+                   <User size={24} color={colors.primary} />
                  </View>
                  <View style={{ flex: 1 }}>
                     <Text style={[styles.customerName, { color: colors.text }]}>{selectedCustomer.name}</Text>
@@ -350,19 +362,22 @@ export default function PaymentFormScreen() {
 
                 <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.text }]}>{t('billing.paymentAmount')}</Text>
-              <View style={styles.inputWrapper}>
-                <View style={styles.iconBox}>
-                  <Banknote size={20} color={COLORS.slate[500]} />
+              <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0' }]}>
+                <View style={[styles.iconBox, { borderRightColor: isDark ? 'rgba(255, 255, 255, 0.1)' : COLORS.slate[200] }]}>
+                  <Banknote size={20} color={colors.textSecondary} />
                 </View>
                 <TextInput 
-                  style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
-                  value={amount}
-                  onChangeText={setAmount}
-                  placeholder="Contoh: 150000"
-                  keyboardType="numeric"
+                  style={[styles.input, { color: colors.text, opacity: 0.8 }]}
+                  value={amount ? `Rp ${Number(amount).toLocaleString('id-ID')}` : ''}
+                  editable={false}
+                  placeholder="Otomatis dari tagihan"
                   placeholderTextColor={COLORS.slate[400]}
                 />
               </View>
+              <Text style={{ fontSize: 11, color: colors.textSecondary, marginTop: 4 }}>
+                Nominal otomatis sesuai tagihan periode terpilih dan tidak bisa diubah.
+                {openInvoices.length > 1 ? ` Pelanggan punya ${openInvoices.length} tagihan terbuka.` : ''}
+              </Text>
             </View>
 
             <View style={styles.inputGroup}>
@@ -396,8 +411,8 @@ export default function PaymentFormScreen() {
                     style={[styles.inputWrapper, { flex: 1.5, marginRight: 10, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0' }]}
                     onPress={() => setMonthModalVisible(true)}
                  >
-                    <View style={styles.iconBox}>
-                      <Calendar size={20} color={COLORS.slate[500]} />
+                    <View style={[styles.iconBox, { borderRightColor: isDark ? 'rgba(255, 255, 255, 0.1)' : COLORS.slate[200] }]}>
+                      <Calendar size={20} color={colors.textSecondary} />
                     </View>
                     <Text style={[styles.dropdownValue, { color: colors.text }]}>{months[selectedMonth]}</Text>
                     <ChevronDown size={18} color={COLORS.slate[400]} style={{ marginRight: 16 }} />
@@ -415,8 +430,8 @@ export default function PaymentFormScreen() {
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.text }]}>{t('billing.notesOptional')}</Text>
               <View style={[styles.inputWrapper, { height: 100, alignItems: 'flex-start', paddingTop: 10, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0' }]}>
-                <View style={[styles.iconBox, { height: 40 }]}>
-                  <FileText size={20} color={COLORS.slate[500]} />
+                <View style={[styles.iconBox, { height: 40, borderRightColor: isDark ? 'rgba(255, 255, 255, 0.1)' : COLORS.slate[200] }]}>
+                  <FileText size={20} color={colors.textSecondary} />
                 </View>
                 <TextInput 
                   style={[styles.input, { height: '100%', textAlignVertical: 'top', color: colors.text }]}
@@ -454,17 +469,17 @@ export default function PaymentFormScreen() {
 
         {/* Success Overlay */}
         {showSuccess && (
-          <View style={styles.successOverlay}>
+          <View style={[styles.successOverlay, { backgroundColor: isDark ? 'rgba(7, 8, 20, 0.92)' : 'rgba(255,255,255,0.95)' }]}>
              <View style={[styles.successCard, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(16, 185, 129, 0.4)' : '#e2e8f0', borderWidth: 1 }]}>
                 <CheckCircle2 size={70} color={COLORS.success} />
                 <Text style={[styles.successTitle, { color: colors.text }]}>{t('billing.paymentSuccess')}</Text>
-                <Text style={styles.successSub}>{t('billing.dataSavedServer')}</Text>
+                <Text style={[styles.successSub, { color: colors.textSecondary }]}>{t('billing.dataSavedServer')}</Text>
                 
                 <View style={[styles.invoicePreview, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderWidth: 1 }]}>
-                   <Text style={styles.previewLabel}>{t('billing.invoice')}</Text>
+                   <Text style={[styles.previewLabel, { color: colors.textSecondary }]}>{t('billing.invoice')}</Text>
                    <Text style={[styles.previewValue, { color: colors.text }]}>{lastPayment?.invoiceNumber}</Text>
-                   <View style={styles.previewDivider} />
-                   <Text style={styles.previewLabel}>{t('billing.totalPay')}</Text>
+                   <View style={[styles.previewDivider, { backgroundColor: colors.border }]} />
+                   <Text style={[styles.previewLabel, { color: colors.textSecondary }]}>{t('billing.totalPay')}</Text>
                    <Text style={styles.previewAmount}>Rp {lastPayment?.amount?.toLocaleString()}</Text>
                 </View>
 
@@ -475,13 +490,13 @@ export default function PaymentFormScreen() {
                    </TouchableOpacity>
                    
                    <TouchableOpacity 
-                     style={styles.doneBtn} 
+                     style={[styles.doneBtn, { borderColor: colors.border }]} 
                      onPress={() => {
                         setShowSuccess(false);
                         navigation.goBack();
                      }}
                    >
-                      <Text style={styles.doneBtnText}>{t('billing.done')}</Text>
+                      <Text style={[styles.doneBtnText, { color: colors.textSecondary }]}>{t('billing.done')}</Text>
                    </TouchableOpacity>
                 </View>
              </View>
@@ -510,14 +525,22 @@ export default function PaymentFormScreen() {
                   {months.map((m, idx) => (
                     <TouchableOpacity 
                       key={m} 
-                      style={[styles.selectionItem, selectedMonth === idx && styles.selectionItemActive]}
+                      style={[
+                        styles.selectionItem,
+                        { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderWidth: 1 },
+                        selectedMonth === idx && (isDark ? { backgroundColor: 'rgba(217, 70, 239, 0.2)', borderColor: '#d946ef' } : styles.selectionItemActive)
+                      ]}
                       onPress={() => {
                         setSelectedMonth(idx);
                         setMonthModalVisible(false);
                       }}
                     >
-                      <Text style={[styles.selectionText, selectedMonth === idx && styles.selectionTextActive]}>{m}</Text>
-                      {selectedMonth === idx && <CheckCircle2 size={18} color={COLORS.primary} />}
+                      <Text style={[
+                        styles.selectionText,
+                        { color: isDark ? '#ffffff' : COLORS.slate[700] },
+                        selectedMonth === idx && (isDark ? { color: '#f0abfc', fontWeight: '800' } : styles.selectionTextActive)
+                      ]}>{m}</Text>
+                      {selectedMonth === idx && <CheckCircle2 size={18} color={colors.primary} />}
                     </TouchableOpacity>
                   ))}
                 </ScrollView>

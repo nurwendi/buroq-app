@@ -20,6 +20,7 @@ import {
   Gauge, 
   Search, 
   Plus,
+  Bell,
   Trash2,
   Edit,
   Save,
@@ -211,46 +212,46 @@ export default function PppoeProfilesScreen() {
   };
 
   const renderItem = ({ item }: { item: any }) => (
-    <View style={styles.card}>
+    <View style={[styles.card, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
       <View style={styles.cardHeader}>
-        <View style={styles.iconContainer}>
-          <Gauge size={22} color="#2563eb" />
+        <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(37, 99, 235, 0.18)' : '#eff6ff' }]}>
+          <Gauge size={22} color={isDark ? '#60a5fa' : '#2563eb'} />
         </View>
         <View style={styles.nameContainer}>
           <Text style={[styles.profileName, { color: colors.text }]}>{item.name}</Text>
-          <Text style={styles.priceText}>
+          <Text style={[styles.priceText, isDark && { color: '#60a5fa' }]}>
             Rp {parseInt(item.price || 0).toLocaleString('id-ID')}
           </Text>
         </View>
         <View style={styles.actions}>
-          <TouchableOpacity onPress={() => handleOpenModal(item)} style={styles.actionBtn}>
-            <Edit size={16} color="#64748b" />
+          <TouchableOpacity onPress={() => handleOpenModal(item)} style={[styles.actionBtn, { borderColor: colors.border, backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'transparent' }]}>
+            <Edit size={16} color={colors.textSecondary} />
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => handleDelete(item)} style={[styles.actionBtn, styles.deleteBtn]}>
+          <TouchableOpacity onPress={() => handleDelete(item)} style={[styles.actionBtn, styles.deleteBtn, isDark && { backgroundColor: 'rgba(239,68,68,0.14)', borderColor: 'rgba(239,68,68,0.35)' }]}>
             <Trash2 size={16} color="#ef4444" />
           </TouchableOpacity>
         </View>
       </View>
 
-      <View style={styles.cardBody}>
+      <View style={[styles.cardBody, { borderTopColor: colors.border }]}>
         <View style={styles.speedSection}>
           <View style={styles.speedItem}>
-            <View style={[styles.miniIcon, { backgroundColor: '#f0fdf4' }]}>
+            <View style={[styles.miniIcon, { backgroundColor: isDark ? 'rgba(16,185,129,0.18)' : '#f0fdf4' }]}>
                <ArrowDownCircle size={14} color="#10b981" />
             </View>
             <View>
-               <Text style={styles.speedLabel}>Download</Text>
-               <Text style={styles.speedValue}>{item.speedDown} Kbps</Text>
+               <Text style={[styles.speedLabel, { color: colors.textSecondary }]}>Download</Text>
+               <Text style={[styles.speedValue, { color: colors.text }]}>{item.speedDown} Kbps</Text>
             </View>
           </View>
-          <View style={styles.speedDivider} />
+          <View style={[styles.speedDivider, { backgroundColor: colors.border }]} />
           <View style={styles.speedItem}>
-            <View style={[styles.miniIcon, { backgroundColor: '#eff6ff' }]}>
+            <View style={[styles.miniIcon, { backgroundColor: isDark ? 'rgba(59,130,246,0.18)' : '#eff6ff' }]}>
                <ArrowUpCircle size={14} color="#3b82f6" />
             </View>
             <View>
-               <Text style={styles.speedLabel}>Upload</Text>
-               <Text style={styles.speedValue}>{item.speedUp} Kbps</Text>
+               <Text style={[styles.speedLabel, { color: colors.textSecondary }]}>Upload</Text>
+               <Text style={[styles.speedValue, { color: colors.text }]}>{item.speedUp} Kbps</Text>
             </View>
           </View>
         </View>
@@ -259,35 +260,61 @@ export default function PppoeProfilesScreen() {
           <View style={styles.poolEntry}>
             <MapPin size={12} color="#94a3b8" />
             <Text style={styles.poolLabel}>Local:</Text>
-            <Text style={styles.poolValue}>{item.localAddress || '-'}</Text>
+            <Text style={[styles.poolValue, { color: colors.textSecondary }]}>{item.localAddress || '-'}</Text>
           </View>
           <View style={styles.poolEntry}>
             <MapPin size={12} color="#94a3b8" />
             <Text style={styles.poolLabel}>Remote:</Text>
-            <Text style={styles.poolValue}>{item.remoteAddress || '-'}</Text>
+            <Text style={[styles.poolValue, { color: colors.textSecondary }]}>{item.remoteAddress || '-'}</Text>
           </View>
         </View>
       </View>
     </View>
   );
 
+
+  const handleApplyNotify = async () => {
+    try {
+      setLoading(true);
+      const res = await apiClient.post('/api/pppoe/profiles/apply-notify');
+      showAlert({
+        title: 'Berhasil',
+        message: `Script notifikasi PPPoE berhasil diterapkan ke ${res.data?.updated ?? 0} profil (owner: ${res.data?.owner || '-'}).`,
+        type: 'success',
+      });
+    } catch (err: any) {
+      showAlert({
+        title: 'Gagal',
+        message: err?.response?.data?.error || err.message || 'Gagal menerapkan script notifikasi',
+        type: 'error',
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <ArrowLeft size={24} color="#1e293b" />
+      <View style={[styles.header, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.8)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : '#e2e8f0' }]}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { borderColor: colors.border, backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : 'transparent' }]}>
+          <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
-        <Text style={styles.title}>{t('pppoe.title')}</Text>
-        <TouchableOpacity onPress={() => handleOpenModal()} style={styles.addButton}>
-          <Plus size={24} color="#ffffff" />
-        </TouchableOpacity>
+        <Text style={[styles.title, { color: colors.text, flex: 1, marginHorizontal: 12 }]} numberOfLines={1}>{t('pppoe.title')}</Text>
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          <TouchableOpacity onPress={handleApplyNotify} style={[styles.addButton, { backgroundColor: '#f59e0b', shadowColor: '#f59e0b' }]}>
+            <Bell size={20} color="#ffffff" />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => handleOpenModal()} style={styles.addButton}>
+            <Plus size={24} color="#ffffff" />
+          </TouchableOpacity>
+        </View>
       </View>
 
-      <View style={styles.searchContainer}>
-        <View style={styles.searchBar}>
+      <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
+        <View style={[styles.searchBar, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
           <Search size={18} color="#94a3b8" />
           <TextInput
-            style={styles.searchInput}
+            style={[styles.searchInput, { color: isDark ? '#f8fafc' : '#0f172a' }]}
             placeholder={t('pppoe.searchPlaceholder')}
             value={searchTerm}
             onChangeText={setSearchTerm}
@@ -333,7 +360,7 @@ export default function PppoeProfilesScreen() {
             </View>
 
             <ScrollView style={styles.modalBody} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-              <Text style={styles.label}>{t('pppoe.name')}</Text>
+              <Text style={[styles.label, { color: isDark ? '#f8fafc' : '#0f172a' }]}>{t('pppoe.name')}</Text>
               <TextInput
                 style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                 value={formData.name}
@@ -343,7 +370,7 @@ export default function PppoeProfilesScreen() {
 
               <View style={styles.gridRow}>
                 <View style={styles.gridCol}>
-                  <Text style={styles.label}>{t('pppoe.localAddress')}</Text>
+                  <Text style={[styles.label, { color: isDark ? '#f8fafc' : '#0f172a' }]}>{t('pppoe.localAddress')}</Text>
                   <TextInput
                     style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                     value={formData.localAddress}
@@ -352,7 +379,7 @@ export default function PppoeProfilesScreen() {
                   />
                 </View>
                 <View style={styles.gridCol}>
-                  <Text style={styles.label}>{t('pppoe.remoteAddress')}</Text>
+                  <Text style={[styles.label, { color: isDark ? '#f8fafc' : '#0f172a' }]}>{t('pppoe.remoteAddress')}</Text>
                   <TextInput
                     style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                     value={formData.remoteAddress}
@@ -364,7 +391,7 @@ export default function PppoeProfilesScreen() {
 
               <View style={styles.gridRow}>
                 <View style={styles.gridCol}>
-                  <Text style={styles.label}>{t('pppoe.download')}</Text>
+                  <Text style={[styles.label, { color: isDark ? '#f8fafc' : '#0f172a' }]}>{t('pppoe.download')}</Text>
                   <TextInput
                     style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                     value={formData.speedDown}
@@ -373,7 +400,7 @@ export default function PppoeProfilesScreen() {
                   />
                 </View>
                 <View style={styles.gridCol}>
-                  <Text style={styles.label}>{t('pppoe.upload')}</Text>
+                  <Text style={[styles.label, { color: isDark ? '#f8fafc' : '#0f172a' }]}>{t('pppoe.upload')}</Text>
                   <TextInput
                     style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                     value={formData.speedUp}
@@ -383,7 +410,7 @@ export default function PppoeProfilesScreen() {
                 </View>
               </View>
 
-              <Text style={styles.label}>{t('pppoe.price')}</Text>
+              <Text style={[styles.label, { color: isDark ? '#f8fafc' : '#0f172a' }]}>{t('pppoe.price')}</Text>
               <TextInput
                 style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
                 value={formData.price}
@@ -420,7 +447,7 @@ export default function PppoeProfilesScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
   },
   header: {
     flexDirection: 'row',
@@ -431,13 +458,13 @@ const styles = StyleSheet.create({
     paddingBottom: 16,
     backgroundColor: '#ffffff',
     borderBottomWidth: 1,
-    borderBottomColor: '#f1f5f9',
+    borderBottomColor: 'rgba(148, 163, 184, 0.15)',
   },
   backButton: {
     width: 44,
     height: 44,
     borderRadius: 12,
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
     borderWidth: 1,
     borderColor: '#e2e8f0',
     justifyContent: 'center',
@@ -466,12 +493,12 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     backgroundColor: '#ffffff',
     borderBottomWidth: 1,
-    borderBottomColor: '#f1f5f9',
+    borderBottomColor: 'rgba(148, 163, 184, 0.15)',
   },
   searchBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#f1f5f9',
+    backgroundColor: 'rgba(148, 163, 184, 0.15)',
     paddingHorizontal: 16,
     borderRadius: 16,
     height: 48,
@@ -498,7 +525,7 @@ const styles = StyleSheet.create({
     padding: 20,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: '#f1f5f9',
+    borderColor: 'rgba(148, 163, 184, 0.15)',
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -548,7 +575,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 12,
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
@@ -567,7 +594,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
     borderRadius: 16,
     padding: 12,
     marginBottom: 12,
@@ -677,14 +704,14 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   modalInput: {
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
     borderRadius: 16,
     paddingHorizontal: 16,
     height: 56,
     fontSize: 15,
     color: '#0f172a',
     borderWidth: 1,
-    borderColor: '#f1f5f9',
+    borderColor: 'rgba(148, 163, 184, 0.15)',
     fontWeight: '500',
   },
   gridRow: {

@@ -13,6 +13,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import AnimatedPressable from './AnimatedPressable';
 import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 
 interface CircularHeroMeterProps {
   status: 'online' | 'offline' | 'unpaid' | 'active';
@@ -37,6 +38,7 @@ export default function CircularHeroMeter({
   onPress,
 }: CircularHeroMeterProps) {
   const { isDark, colors } = useTheme();
+  const { t } = useLanguage();
 
   // Reanimated pulse for outer aura
   const pulseScale = useSharedValue(1);
@@ -166,7 +168,7 @@ export default function CircularHeroMeter({
                 { color: isOnline ? (isDark ? '#34d399' : '#059669') : '#ef4444' },
               ]}
             >
-              {isOnline ? 'CONNECTED' : 'OFFLINE'}
+              {isOnline ? t('dashboard.connected') : t('users.offline').toUpperCase()}
             </Text>
           </View>
 

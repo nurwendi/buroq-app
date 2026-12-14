@@ -66,13 +66,13 @@ export default function LogsScreen() {
     const isConnected = item.status === 'connected';
     
     return (
-      <View style={styles.logItem}>
-        <View style={[styles.statusIcon, { backgroundColor: isConnected ? '#ecfdf5' : '#fef2f2' }]}>
+      <View style={[styles.logItem, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
+        <View style={[styles.statusIcon, { backgroundColor: isConnected ? (isDark ? 'rgba(16,185,129,0.18)' : '#ecfdf5') : (isDark ? 'rgba(239,68,68,0.18)' : '#fef2f2') }]}>
           {isConnected ? <Wifi size={18} color="#10b981" /> : <WifiOff size={18} color="#ef4444" />}
         </View>
         <View style={styles.logDetails}>
           <View style={styles.logHeader}>
-            <Text style={styles.username}>{item.username || t('common.system')}</Text>
+            <Text style={[styles.username, { color: isDark ? '#f8fafc' : '#0f172a' }]}>{item.username || t('common.system')}</Text>
             <View style={styles.timeWrapper}>
               <Clock size={10} color="#94a3b8" />
               <Text style={styles.timeText}>
@@ -80,7 +80,7 @@ export default function LogsScreen() {
               </Text>
             </View>
           </View>
-          <Text style={styles.message}>{item.message}</Text>
+          <Text style={[styles.message, { color: colors.textSecondary }]}>{item.message}</Text>
           <Text style={styles.dateText}>
             {new Date(item.time).toLocaleDateString(language === 'id' ? 'id-ID' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' })}
           </Text>
@@ -101,18 +101,18 @@ export default function LogsScreen() {
       />
 
       <View style={styles.searchContainer}>
-        <View style={styles.searchBar}>
+        <View style={[styles.searchBar, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
           <Search size={20} color="#94a3b8" />
           <TextInput
-            style={styles.searchInput}
+            style={[styles.searchInput, { color: isDark ? '#f8fafc' : '#0f172a' }]}
             placeholder={t('systemUsers.searchPlaceholder')}
             value={searchTerm}
             onChangeText={setSearchTerm}
             placeholderTextColor="#94a3b8"
           />
         </View>
-        <TouchableOpacity onPress={onRefresh} style={styles.refreshBtn}>
-          <ClipboardList size={22} color="#2563eb" />
+        <TouchableOpacity onPress={onRefresh} style={[styles.refreshBtn, { backgroundColor: isDark ? 'rgba(37, 99, 235, 0.18)' : '#eff6ff', borderColor: isDark ? 'rgba(59, 130, 246, 0.35)' : '#dbeafe' }]}>
+          <ClipboardList size={22} color={isDark ? '#60a5fa' : '#2563eb'} />
         </TouchableOpacity>
       </View>
 
@@ -132,7 +132,7 @@ export default function LogsScreen() {
           ListEmptyComponent={
             <View style={styles.emptyState}>
               <ClipboardList size={48} color="#cbd5e1" />
-              <Text style={styles.emptyTitle}>{t('logs.noLogs')}</Text>
+              <Text style={[styles.emptyTitle, { color: isDark ? '#f8fafc' : '#0f172a' }]}>{t('logs.noLogs')}</Text>
               <Text style={styles.emptyText}>{t('logs.noLogsDesc')}</Text>
             </View>
           }
@@ -145,7 +145,7 @@ export default function LogsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
   },
   searchContainer: {
     paddingHorizontal: 20,

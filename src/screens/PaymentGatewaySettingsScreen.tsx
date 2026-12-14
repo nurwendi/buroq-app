@@ -22,11 +22,13 @@ import {
 } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import apiClient from '../api/client';
 
 export default function PaymentGatewaySettingsScreen() {
   const { isDark, colors } = useTheme();
+  const { t } = useLanguage();
   const navigation = useNavigation<any>();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -49,7 +51,7 @@ export default function PaymentGatewaySettingsScreen() {
       }
     } catch (e) {
       console.error('Failed to fetch gateway config', e);
-      Alert.alert('Error', 'Gagal memuat konfigurasi payment gateway');
+      Alert.alert(t('common.error'), t('paymentGateway.fetchError'));
     } finally {
       setLoading(false);
     }
@@ -63,11 +65,11 @@ export default function PaymentGatewaySettingsScreen() {
     setSaving(true);
     try {
       await apiClient.post('/api/settings/payment-gateway', config);
-      Alert.alert('Sukses', 'Konfigurasi berhasil disimpan');
+      Alert.alert(t('common.success'), t('paymentGateway.saveSuccess'));
       fetchConfig();
     } catch (e) {
       console.error('Failed to save settings', e);
-      Alert.alert('Error', 'Gagal menyimpan konfigurasi');
+      Alert.alert(t('common.error'), t('paymentGateway.saveError'));
     } finally {
       setSaving(false);
     }
@@ -75,7 +77,7 @@ export default function PaymentGatewaySettingsScreen() {
 
   if (loading) {
     return (
-      <View style={styles.center}>
+      <View style={[styles.center, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
         <ActivityIndicator size="large" color="#2563eb" />
       </View>
     );
@@ -83,43 +85,43 @@ export default function PaymentGatewaySettingsScreen() {
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <ArrowLeft size={24} color="#1e293b" />
+      <View style={[styles.header, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.8)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9' }]}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#f1f5f9' }]}>
+          <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Payment Gateway</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }]}>{t('paymentGateway.title')}</Text>
         <View style={{ width: 40 }} />
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.infoCard}>
-          <View style={styles.iconCircle}>
+        <View style={[styles.infoCard, isDark && { backgroundColor: 'rgba(245, 158, 11, 0.14)', borderColor: 'rgba(245, 158, 11, 0.35)' }]}>
+          <View style={[styles.iconCircle, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#ffffff' }]}>
             <Zap size={24} color="#f59e0b" />
           </View>
           <View style={styles.infoTextContainer}>
-            <Text style={styles.infoTitle}>Integrasi Otomatis</Text>
-            <Text style={styles.infoDesc}>
-              Hubungkan sistem billing dengan Midtrans untuk memproses pembayaran QRIS, Virtual Account, dan E-Wallet secara real-time.
+            <Text style={[styles.infoTitle, isDark && { color: '#fcd34d' }]}>{t('paymentGateway.autoIntegration')}</Text>
+            <Text style={[styles.infoDesc, isDark && { color: '#fde68a' }]}>
+              {t('paymentGateway.autoIntegrationDesc')}
             </Text>
           </View>
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Provider & Mode</Text>
+          <Text style={styles.sectionTitle}>{t('paymentGateway.providerMode')}</Text>
           <View style={[styles.card, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
             <View style={styles.inputGroup}>
-              <Text style={[styles.label, { color: colors.text }]}>Provider</Text>
-              <View style={styles.selectBox}>
-                <Text style={styles.selectText}>Midtrans (Official)</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('paymentGateway.provider')}</Text>
+              <View style={[styles.selectBox, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
+                <Text style={[styles.selectText, { color: isDark ? '#f8fafc' : '#0f172a' }]}>Midtrans (Official)</Text>
               </View>
             </View>
 
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9' }]} />
 
             <View style={styles.switchRow}>
               <View>
-                <Text style={[styles.label, { color: colors.text }]}>Sandbox Mode</Text>
-                <Text style={styles.subLabel}>Gunakan untuk testing (Tanpa uang asli)</Text>
+                <Text style={[styles.label, { color: colors.text }]}>{t('paymentGateway.sandboxMode')}</Text>
+                <Text style={styles.subLabel}>{t('paymentGateway.sandboxDesc')}</Text>
               </View>
               <Switch 
                 value={config.isSandbox}
@@ -131,7 +133,7 @@ export default function PaymentGatewaySettingsScreen() {
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Kredensial API</Text>
+          <Text style={styles.sectionTitle}>{t('paymentGateway.apiCredentials')}</Text>
           <View style={[styles.card, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.text }]}>Merchant ID</Text>
@@ -144,14 +146,14 @@ export default function PaymentGatewaySettingsScreen() {
               />
             </View>
 
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9' }]} />
 
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.text }]}>Client Key</Text>
-              <View style={styles.inputWithIcon}>
+              <View style={[styles.inputWithIcon, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
                 <Lock size={18} color="#94a3b8" style={styles.inputIcon} />
                 <TextInput 
-                  style={styles.flexInput}
+                  style={[styles.flexInput, { color: isDark ? '#f8fafc' : '#0f172a' }]}
                   value={config.clientKey}
                   onChangeText={(text) => setConfig({...config, clientKey: text})}
                   placeholder="SB-Mid-client-..."
@@ -161,14 +163,14 @@ export default function PaymentGatewaySettingsScreen() {
               </View>
             </View>
 
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9' }]} />
 
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.text }]}>Server Key</Text>
-              <View style={styles.inputWithIcon}>
+              <View style={[styles.inputWithIcon, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
                 <ShieldCheck size={18} color="#94a3b8" style={styles.inputIcon} />
                 <TextInput 
-                  style={styles.flexInput}
+                  style={[styles.flexInput, { color: isDark ? '#f8fafc' : '#0f172a' }]}
                   value={config.serverKey}
                   onChangeText={(text) => setConfig({...config, serverKey: text})}
                   placeholder="SB-Mid-server-..."
@@ -181,8 +183,7 @@ export default function PaymentGatewaySettingsScreen() {
         </View>
 
         <Text style={styles.noteText}>
-          Pastikan kredensial yang Anda masukkan sesuai dengan Dashboard Midtrans Anda. 
-          Server Key digunakan untuk mengotorisasi transaksi di sisi server.
+          {t('paymentGateway.note')}
         </Text>
 
         <TouchableOpacity 
@@ -195,7 +196,7 @@ export default function PaymentGatewaySettingsScreen() {
           ) : (
             <>
               <Save size={20} color="#fff" />
-              <Text style={styles.saveButtonText}>Simpan Konfigurasi</Text>
+              <Text style={styles.saveButtonText}>{t('paymentGateway.saveBtn')}</Text>
             </>
           )}
         </TouchableOpacity>
@@ -207,7 +208,7 @@ export default function PaymentGatewaySettingsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
   },
   center: {
     flex: 1,

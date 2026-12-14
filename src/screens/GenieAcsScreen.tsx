@@ -47,11 +47,11 @@ export default function GenieAcsScreen({ navigation }: any) {
   const fetchDevices = async (query = '') => {
     setLoading(true);
     try {
-      const url = query ? `/api/genieacs/devices?search=${query}` : '/api/genieacs/devices';
+      const url = query ? `/api/genieacs/devices?search=${encodeURIComponent(query)}` : '/api/genieacs/devices';
       const res = await apiClient.get(url);
       setDevices(res.data || []);
     } catch (e) {
-      console.error('GenieACS fetch error:', e);
+      console.error('Buroq ACS fetch error:', e);
       setDevices([]);
     } finally {
       setLoading(false);
@@ -123,6 +123,7 @@ export default function GenieAcsScreen({ navigation }: any) {
               if (res.status === 200) {
                 Alert.alert(t('common.success'), t('genieacs.wifiSuccess'));
                 setEditingDevice(null);
+                fetchDevices(search);
               } else {
                 Alert.alert(t('common.error'), t('genieacs.wifiError'));
               }
@@ -144,54 +145,54 @@ export default function GenieAcsScreen({ navigation }: any) {
       <View style={[styles.deviceCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
         <View style={styles.cardHeader}>
           <View style={styles.modelInfo}>
-            <View style={styles.iconContainer}>
+            <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(249, 115, 22, 0.18)' : '#fff7ed' }]}>
               <Router size={22} color="#f97316" />
             </View>
             <View style={styles.modelTextContainer}>
-              <Text style={styles.modelName} numberOfLines={1}>{item.model || t('genieacs.unknownDevice')}</Text>
+              <Text style={[styles.modelName, { color: colors.text }]} numberOfLines={1}>{item.model || t('genieacs.unknownDevice')}</Text>
               <Text style={styles.manufacturer}>{item.manufacturer}</Text>
             </View>
           </View>
-          <View style={[styles.statusBadge, isOnline ? styles.onlineBadge : styles.offlineBadge]}>
+          <View style={[styles.statusBadge, isOnline ? { backgroundColor: isDark ? 'rgba(16,185,129,0.18)' : '#f0fdf4' } : { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#f8fafc', borderWidth: 1, borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#f1f5f9' }]}>
             <View style={[styles.statusDot, { backgroundColor: isOnline ? '#10b981' : '#94a3b8' }]} />
-            <Text style={[styles.statusText, isOnline ? styles.onlineText : styles.offlineText]}>
+            <Text style={[styles.statusText, { color: isOnline ? (isDark ? '#34d399' : '#15803d') : colors.textSecondary }]}>
               {isOnline ? t('genieacs.online') : t('genieacs.offline')}
             </Text>
           </View>
         </View>
 
-        <View style={styles.metadataGrid}>
+        <View style={[styles.metadataGrid, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#f8fafc', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0', borderWidth: 1 }]}>
           <View style={styles.metadataItem}>
             <View style={styles.metadataLabelRow}>
                <Text style={styles.metadataLabel}>{t('genieacs.user')}</Text>
             </View>
-            <Text style={styles.metadataValue}>{item.pppoe_user || '-'}</Text>
+            <Text style={[styles.metadataValue, { color: colors.text }]}>{item.pppoe_user || '-'}</Text>
           </View>
-          <View style={styles.metadataDivider} />
+          <View style={[styles.metadataDivider, { backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]} />
           <View style={styles.metadataItem}>
             <View style={styles.metadataLabelRow}>
                <Text style={styles.metadataLabel}>{t('genieacs.ip')}</Text>
             </View>
-            <Text style={styles.metadataValue}>{item.ip || '-'}</Text>
+            <Text style={[styles.metadataValue, { color: colors.text }]}>{item.ip || '-'}</Text>
           </View>
         </View>
 
         <View style={styles.snRow}>
            <Text style={styles.snLabel}>{t('genieacs.sn')}:</Text>
-           <Text style={styles.snValue}>{item.serial}</Text>
+           <Text style={[styles.snValue, { color: colors.textSecondary }]}>{item.serial}</Text>
         </View>
 
         <View style={styles.metricsContainer}>
-          <View style={styles.metricCard}>
-            <View style={[styles.metricIconBox, { backgroundColor: '#eff6ff' }]}>
+          <View style={[styles.metricCard, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#f1f5f9' }]}>
+            <View style={[styles.metricIconBox, { backgroundColor: isDark ? 'rgba(59, 130, 246, 0.18)' : '#eff6ff' }]}>
                <Wifi size={14} color="#3b82f6" />
             </View>
-            <Text style={styles.metricMainText} numberOfLines={1}>{item.ssid || '-'}</Text>
+            <Text style={[styles.metricMainText, { color: colors.text }]} numberOfLines={1}>{item.ssid || '-'}</Text>
             <Text style={styles.metricSubText}>SSID</Text>
           </View>
           
-          <View style={styles.metricCard}>
-            <View style={[styles.metricIconBox, { backgroundColor: isNaN(rx) || rx < -25 ? '#fff1f2' : '#f0fdf4' }]}>
+          <View style={[styles.metricCard, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#f1f5f9' }]}>
+            <View style={[styles.metricIconBox, { backgroundColor: isNaN(rx) || rx < -25 ? (isDark ? 'rgba(239,68,68,0.18)' : '#fff1f2') : (isDark ? 'rgba(16,185,129,0.18)' : '#f0fdf4') }]}>
                <Signal size={14} color={rxColor} />
             </View>
             <Text style={[styles.metricMainText, { color: rxColor }]}>
@@ -200,11 +201,11 @@ export default function GenieAcsScreen({ navigation }: any) {
             <Text style={styles.metricSubText}>dBm</Text>
           </View>
 
-          <View style={styles.metricCard}>
-            <View style={[styles.metricIconBox, { backgroundColor: '#fdf2f8' }]}>
-               <Thermometer size={14} color="#db2777" />
+          <View style={[styles.metricCard, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#f1f5f9' }]}>
+            <View style={[styles.metricIconBox, { backgroundColor: isDark ? 'rgba(219, 39, 119, 0.18)' : '#fdf2f8' }]}>
+               <Thermometer size={14} color={isDark ? '#f472b6' : '#db2777'} />
             </View>
-            <Text style={styles.metricMainText}>
+            <Text style={[styles.metricMainText, { color: colors.text }]}>
               {item.temp !== '-' ? item.temp + '°' : '-'}
             </Text>
             <Text style={styles.metricSubText}>Temp</Text>
@@ -213,14 +214,14 @@ export default function GenieAcsScreen({ navigation }: any) {
 
         <View style={styles.cardActions}>
           <TouchableOpacity 
-            style={[styles.actionButton, styles.wifiButton]}
+            style={[styles.actionButton, styles.wifiButton, isDark && { backgroundColor: 'rgba(37, 99, 235, 0.18)', borderColor: 'rgba(59, 130, 246, 0.35)' }]}
             onPress={() => openEditWifi(item)}
           >
-            <Wifi size={16} color="#2563eb" />
-            <Text style={styles.wifiButtonText}>{t('users.wifiSettingsShort')}</Text>
+            <Wifi size={16} color={isDark ? '#60a5fa' : '#2563eb'} />
+            <Text style={[styles.wifiButtonText, isDark && { color: '#60a5fa' }]}>{t('users.wifiSettingsShort')}</Text>
           </TouchableOpacity>
           <TouchableOpacity 
-            style={[styles.actionButton, styles.rebootButton]}
+            style={[styles.actionButton, styles.rebootButton, isDark && { backgroundColor: 'rgba(239, 68, 68, 0.15)', borderColor: 'rgba(239, 68, 68, 0.35)' }]}
             onPress={() => handleReboot(item.id, item.serial)}
           >
             <Power size={16} color="#ef4444" />
@@ -232,18 +233,18 @@ export default function GenieAcsScreen({ navigation }: any) {
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <ArrowLeft size={24} color="#1e293b" />
+      <View style={[styles.header, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.8)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : '#e2e8f0' }]}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255,255,255,0.12)' : '#e2e8f0' }]}>
+          <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>{t('genieacs.title')}</Text>
-        <TouchableOpacity onPress={() => fetchDevices(search)} style={styles.refreshButton}>
+        <Text style={[styles.headerTitle, { color: isDark ? '#f8fafc' : '#0f172a' }]}>{t('genieacs.title')}</Text>
+        <TouchableOpacity onPress={() => fetchDevices(search)} style={[styles.refreshButton, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
           <Hourglass size={20} color="#2563eb" />
         </TouchableOpacity>
       </View>
 
-      <View style={styles.searchSection}>
-        <View style={styles.searchBar}>
+      <View style={[styles.searchSection, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.5)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : '#e2e8f0' }]}>
+        <View style={[styles.searchBar, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0' }]}>
           <Search size={18} color="#94a3b8" />
           <TextInput
             style={[styles.searchInput, { color: colors.text }]}
@@ -253,6 +254,11 @@ export default function GenieAcsScreen({ navigation }: any) {
             onSubmitEditing={() => fetchDevices(search)}
             placeholderTextColor="#94a3b8"
           />
+          {search.length > 0 && (
+            <TouchableOpacity onPress={() => { setSearch(''); fetchDevices(''); }} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+              <CloseIcon size={18} color="#94a3b8" />
+            </TouchableOpacity>
+          )}
         </View>
       </View>
 
@@ -266,6 +272,10 @@ export default function GenieAcsScreen({ navigation }: any) {
           keyExtractor={(item) => item.id}
           renderItem={renderDeviceItem}
           contentContainerStyle={styles.listContent}
+          initialNumToRender={10}
+          maxToRenderPerBatch={10}
+          windowSize={5}
+          removeClippedSubviews={Platform.OS === 'android'}
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
           }
@@ -294,40 +304,42 @@ export default function GenieAcsScreen({ navigation }: any) {
               </TouchableOpacity>
             </View>
             
-            <View style={styles.snBadge}>
-              <Text style={styles.snBadgeText}>{t('genieacs.sn')}: {editingDevice?.serial}</Text>
+            <View style={[styles.snBadge, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#f1f5f9' }]}>
+              <Text style={[styles.snBadgeText, { color: colors.textSecondary }]}>{t('genieacs.sn')}: {editingDevice?.serial}</Text>
             </View>
 
-            <Text style={styles.modalSubtitle}>
+            <Text style={[styles.modalSubtitle, { color: colors.textSecondary }]}>
               {t('genieacs.wifiNote')}
             </Text>
 
             <View style={styles.formGroup}>
-              <Text style={styles.label}>{t('genieacs.ssidName')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('genieacs.ssidName')}</Text>
               <TextInput
-                style={styles.input}
+                style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255,255,255,0.12)' : '#e2e8f0', color: colors.text }]}
                 value={wifiForm.ssid}
                 onChangeText={(text) => setWifiForm({ ...wifiForm, ssid: text })}
+                placeholderTextColor="#94a3b8"
               />
             </View>
 
             <View style={styles.formGroup}>
-              <Text style={styles.label}>{t('genieacs.newPassword')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('genieacs.newPassword')}</Text>
               <TextInput
-                style={styles.input}
+                style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255,255,255,0.12)' : '#e2e8f0', color: colors.text }]}
                 value={wifiForm.password}
                 onChangeText={(text) => setWifiForm({ ...wifiForm, password: text })}
                 placeholder={t('genieacs.leaveEmpty')}
+                placeholderTextColor="#94a3b8"
                 secureTextEntry
               />
             </View>
 
             <View style={styles.modalActions}>
               <TouchableOpacity 
-                style={styles.cancelButton} 
+                style={[styles.cancelButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#f1f5f9' }]} 
                 onPress={() => setEditingDevice(null)}
               >
-                <Text style={styles.cancelButtonText}>{t('common.cancel')}</Text>
+                <Text style={[styles.cancelButtonText, { color: colors.textSecondary }]}>{t('common.cancel')}</Text>
               </TouchableOpacity>
               <TouchableOpacity 
                 style={styles.saveButton} 
@@ -346,7 +358,7 @@ export default function GenieAcsScreen({ navigation }: any) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
   },
   header: {
     flexDirection: 'row',

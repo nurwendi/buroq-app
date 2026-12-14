@@ -25,6 +25,7 @@ import {
 } from 'lucide-react-native';
 import { COLORS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 
 const { width } = Dimensions.get('window');
 
@@ -95,6 +96,7 @@ export default function GlassAlert({
   theme = 'auto',
 }: GlassAlertProps) {
   const systemColorScheme = useColorScheme();
+  const { t } = useLanguage();
   if (!visible) return null;
 
   const isDark = theme === 'auto' ? systemColorScheme === 'dark' : theme === 'dark';
@@ -210,7 +212,7 @@ export default function GlassAlert({
                     onPress={onClose}
                     activeOpacity={0.85}
                   >
-                    <Text style={[styles.cancelButtonText, { color: cancelButtonText }]}>Batal</Text>
+                    <Text style={[styles.cancelButtonText, { color: cancelButtonText }]}>{t('common.cancel')}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity 
                     style={[styles.confirmButton, { backgroundColor: config.color }]} 
@@ -226,7 +228,7 @@ export default function GlassAlert({
                   onPress={onClose}
                   activeOpacity={0.85}
                 >
-                  <Text style={styles.confirmButtonText}>Mengerti</Text>
+                  <Text style={styles.confirmButtonText}>{t('common.confirm')}</Text>
                 </TouchableOpacity>
               )}
             </View>

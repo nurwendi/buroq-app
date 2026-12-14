@@ -1,6 +1,8 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CONFIG } from '../api/config';
+import { clearWidgetStats } from '../utils/widgetSync';
+import * as Notifications from 'expo-notifications';
 import apiClient, { updateApiBaseUrl } from '../api/client';
 
 interface AuthContextType {
@@ -59,6 +61,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+
+
   const login = async (username: string, password?: string) => {
     try {
       console.log('Attempting login for:', username);
@@ -93,6 +97,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         // Optional: call API logout
       await AsyncStorage.removeItem(CONFIG.TOKEN_KEY);
       await AsyncStorage.removeItem(CONFIG.USER_KEY);
+      clearWidgetStats();
       setToken(null);
       setUser(null);
     } catch (e) {

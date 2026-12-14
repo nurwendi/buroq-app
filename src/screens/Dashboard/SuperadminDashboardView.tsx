@@ -34,6 +34,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAlert } from '../../context/AlertContext';
 import apiClient from '../../api/client';
+import { syncWidgetStats } from '../../utils/widgetSync';
 import StatCard from '../../components/StatCard';
 import { resolveUrl } from '../../utils/url';
 import CyberGlowBackground from '../../components/CyberGlowBackground';
@@ -100,6 +101,11 @@ export default function SuperadminDashboardView() {
         pppoeActive:               dashData.pppoeActive  || 0,
         pppoeOffline:              dashData.pppoeOffline || 0,
       });
+      syncWidgetStats(
+        adminData.totalCustomers || dashData.totalCustomers || 0,
+        dashData.pppoeActive || 0,
+        dashData.pppoeOffline || 0
+      );
 
       apiClient.get('/api/admin/system-info')
         .then(res => setSystemInfo(res.data))
@@ -194,29 +200,29 @@ export default function SuperadminDashboardView() {
         <View style={styles.pillsContainer}>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.pillsScroll}>
             <NeonPill
-              label="Semua Pelanggan"
+              label={t('dashboard.allCustomers')}
               active={true}
               badge={stats.totalCustomers}
               onPress={() => navigation.navigate('CustomerList', { filter: 'all' })}
               gradientColors={['#d946ef', '#7c3aed']}
             />
             <NeonPill
-              label="Online"
+              label={t('users.online')}
               badge={stats.pppoeActive}
               onPress={() => navigation.navigate('CustomerList', { filter: 'online' })}
             />
             <NeonPill
-              label="Offline"
+              label={t('users.offline')}
               badge={stats.pppoeOffline}
               onPress={() => navigation.navigate('CustomerList', { filter: 'offline' })}
             />
             <NeonPill
-              label="Peta Pelanggan"
+              label={t('menu.customerMap')}
               icon={Map}
               onPress={() => navigation.navigate('MapScreen')}
             />
             <NeonPill
-              label="Semua User"
+              label={t('menu.allUsers')}
               icon={Shield}
               onPress={() => navigation.navigate('AllUsers')}
             />
@@ -232,7 +238,7 @@ export default function SuperadminDashboardView() {
                 <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('dashboard.serverStatus')}</Text>
               </View>
               <Text style={{ fontSize: 11, fontWeight: '700', color: isDark ? '#34d399' : '#059669' }}>
-                RUNNING
+                {t('dashboard.running')}
               </Text>
             </View>
 
@@ -327,6 +333,22 @@ export default function SuperadminDashboardView() {
             <View style={{ gap: 10 }}>
               <GlassCard
                 interactive
+                onPress={() => navigation.navigate('PppoeNotify')}
+              >
+                <View style={styles.listRow}>
+                  <View style={[styles.menuListIconWrapper, { backgroundColor: 'rgba(16, 185, 129, 0.15)' }]}>
+                    <Activity size={20} color="#10b981" />
+                  </View>
+                  <View style={{ flex: 1, marginLeft: 12 }}>
+                    <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('monitor.title')}</Text>
+                    <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('monitor.subtitle')}</Text>
+                  </View>
+                  <ChevronRight size={18} color={isDark ? '#94a3b8' : '#64748b'} />
+                </View>
+              </GlassCard>
+
+              <GlassCard
+                interactive
                 onPress={() => navigation.navigate('SuperadminCustomerList')}
               >
                 <View style={styles.listRow}>
@@ -351,7 +373,7 @@ export default function SuperadminDashboardView() {
                   </View>
                   <View style={{ flex: 1, marginLeft: 12 }}>
                     <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('dashboard.customerMap') || 'Peta Pelanggan'}</Text>
-                    <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>Lihat sebaran lokasi pelanggan</Text>
+                    <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('dashboard.customerMapSubtitle')}</Text>
                   </View>
                   <ChevronRight size={18} color={isDark ? '#94a3b8' : '#64748b'} />
                 </View>
@@ -414,8 +436,8 @@ export default function SuperadminDashboardView() {
                     <HelpCircle size={20} color="#f43f5e" />
                   </View>
                   <View style={{ flex: 1, marginLeft: 12 }}>
-                    <Text style={[styles.menuListTitle, { color: colors.text }]}>Tiket Komplain</Text>
-                    <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>Lihat & balas tiket komplain</Text>
+                    <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('tickets.title')}</Text>
+                    <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('tickets.subtitle')}</Text>
                   </View>
                   <ChevronRight size={18} color={isDark ? '#94a3b8' : '#64748b'} />
                 </View>

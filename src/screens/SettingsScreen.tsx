@@ -275,7 +275,7 @@ export default function SettingsScreen() {
         </View>
 
         {/* Setting Groups: System Infrastructure */}
-        {(user?.role === 'superadmin' || user?.role === 'admin') && (
+        {(user?.role === 'superadmin' || user?.role === 'admin' || user?.role === 'manager') && (
           <>
             <Text style={[styles.sectionTitle, { color: isDark ? '#94a3b8' : COLORS.slate[400] }]}>
               {t('appSettings.systemInfra') || 'Sistem & Infrastruktur'}
@@ -378,7 +378,7 @@ export default function SettingsScreen() {
         </TouchableOpacity>
 
         <Text style={[styles.versionText, { color: isDark ? '#64748b' : COLORS.slate[400] }]}>
-          {t('appSettings.version') || 'Versi'} v1.2.0 (Build 23)
+          {t('appSettings.version') || 'Versi'} v1.2.3 (Build 26)
         </Text>
 
       </ScrollView>
@@ -412,9 +412,9 @@ export default function SettingsScreen() {
             </View>
 
             {([
-              { mode: 'dark' as ThemeMode, label: 'Mode Gelap (Cyber Aurora)', desc: 'Tampilan neon cosmic dengan aksen aurora fuchsia & cyan', icon: Moon, color: '#d946ef' },
-              { mode: 'light' as ThemeMode, label: 'Mode Terang (Light)', desc: 'Tampilan bersih, cerah dan kontras', icon: Sun, color: '#f59e0b' },
-              { mode: 'system' as ThemeMode, label: 'Ikuti Pengaturan Sistem', desc: 'Menyesuaikan otomatis dengan tema HP Anda', icon: Smartphone, color: '#06b6d4' }
+              { mode: 'dark' as ThemeMode, label: t('appSettings.themeDark'), desc: t('appSettings.themeDarkDesc'), icon: Moon, color: '#d946ef' },
+              { mode: 'light' as ThemeMode, label: t('appSettings.themeLight'), desc: t('appSettings.themeLightDesc'), icon: Sun, color: '#f59e0b' },
+              { mode: 'system' as ThemeMode, label: t('appSettings.themeSystem'), desc: t('appSettings.themeSystemDesc'), icon: Smartphone, color: '#06b6d4' }
             ]).map((item) => {
               const active = themeMode === item.mode;
               const IconComp = item.icon;
@@ -482,8 +482,8 @@ export default function SettingsScreen() {
             </View>
 
             {([
-              { code: 'id' as const, label: 'Bahasa Indonesia', flag: '🇮🇩', desc: 'Bahasa Indonesia resmi' },
-              { code: 'en' as const, label: 'English', flag: '🇬🇧', desc: 'English interface' }
+              { code: 'id' as const, label: 'Bahasa Indonesia', flag: '🇮🇩', desc: t('appSettings.langIdDesc') },
+              { code: 'en' as const, label: 'English', flag: '🇬🇧', desc: t('appSettings.langEnDesc') }
             ]).map((item) => {
               const active = language === item.code;
               return (

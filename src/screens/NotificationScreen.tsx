@@ -23,9 +23,10 @@ import {
   Info, 
   Search,
   Filter,
-  CheckCheck
+  CheckCheck,
+  ChevronRight
 } from 'lucide-react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import apiClient from '../api/client';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
@@ -37,6 +38,7 @@ import { resolveUrl } from '../utils/url';
 export default function NotificationScreen() {
   const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
+  const route = useRoute<any>();
   const { t } = useLanguage();
   const { user } = useAuth();
   const [notifications, setNotifications] = useState<any[]>([]);
@@ -44,12 +46,14 @@ export default function NotificationScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [activeFilter, setActiveFilter] = useState('all'); // all, unread, read
   const [searchTerm, setSearchTerm] = useState('');
+  const [selectedNotifId, setSelectedNotifId] = useState<string | null>(null);
 
   const fetchNotifications = async () => {
     try {
       const res = await apiClient.get('/api/notifications?limit=100');
       if (Array.isArray(res.data)) {
         setNotifications(res.data);
+        return res.data;
       }
     } catch (error) {
       console.error('Failed to fetch notifications:', error);
@@ -57,11 +61,43 @@ export default function NotificationScreen() {
       setLoading(false);
       setRefreshing(false);
     }
+    return [];
   };
 
   useEffect(() => {
     fetchNotifications();
   }, []);
+
+  useEffect(() => {
+    const targetRecipientId = route.params?.recipientId;
+    const targetNotificationId = route.params?.notificationId;
+    const targetTitle = route.params?.title;
+    const targetTs = route.params?.ts;
+
+    if (!targetRecipientId && !targetNotificationId && !targetTitle && !targetTs) {
+      return;
+    }
+
+    setActiveFilter('all');
+    setSearchTerm('');
+
+    (async () => {
+      const list = await fetchNotifications();
+      const source = list.length > 0 ? list : notifications;
+      const matched =
+        source.find((n: any) => targetRecipientId && String(n.id) === String(targetRecipientId)) ||
+        source.find((n: any) => targetNotificationId && String(n.notification?.id) === String(targetNotificationId)) ||
+        source.find((n: any) => targetTitle && n.notification?.title === targetTitle) ||
+        source[0];
+
+      if (matched) {
+        setSelectedNotifId(matched.id);
+        if (!matched.isRead) {
+          markRead(matched.id);
+        }
+      }
+    })();
+  }, [route.params?.ts, route.params?.recipientId, route.params?.notificationId]);
 
   const onRefresh = () => {
     setRefreshing(true);
@@ -97,10 +133,10 @@ export default function NotificationScreen() {
 
   const getBadgeStyles = (type: string) => {
     switch (type) {
-      case 'success': return { bg: '#ecfdf5', text: '#059669' };
-      case 'error': return { bg: '#fef2f2', text: '#dc2626' };
-      case 'alert': return { bg: '#fffbeb', text: '#d97706' };
-      default: return { bg: '#eff6ff', text: '#2563eb' };
+      case 'success': return { bg: isDark ? 'rgba(16,185,129,0.2)' : '#ecfdf5', text: isDark ? '#34d399' : '#059669' };
+      case 'error': return { bg: isDark ? 'rgba(239,68,68,0.2)' : '#fef2f2', text: isDark ? '#f87171' : '#dc2626' };
+      case 'alert': return { bg: isDark ? 'rgba(245,158,11,0.2)' : '#fffbeb', text: isDark ? '#fbbf24' : '#d97706' };
+      default: return { bg: isDark ? 'rgba(59,130,246,0.2)' : '#eff6ff', text: isDark ? '#60a5fa' : '#2563eb' };
     }
   };
 
@@ -118,8 +154,6 @@ export default function NotificationScreen() {
   });
 
   const unreadCount = notifications.filter(n => !n.isRead).length;
-
-  const [selectedNotifId, setSelectedNotifId] = useState<string | null>(null);
 
   const toggleExpand = (id: string, isRead: boolean) => {
     if (selectedNotifId === id) {
@@ -140,11 +174,11 @@ export default function NotificationScreen() {
         subtitle={unreadCount > 0 ? `${unreadCount} ${t('notifications.unreadSuffix') || 'unread'}` : t('notifications.allCaughtUp')}
         role={user?.role?.toUpperCase()}
         userAvatar={resolveUrl(user?.avatar)}
-        onBackPress={() => navigation.goBack()}
+        onBackPress={navigation.canGoBack() ? () => navigation.goBack() : undefined}
         rightElement={
           unreadCount > 0 ? (
-            <TouchableOpacity onPress={markAllRead} style={styles.iconButton}>
-              <CheckCheck size={22} color="#2563eb" />
+            <TouchableOpacity onPress={markAllRead} style={[styles.iconButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : '#eff6ff', borderColor: isDark ? 'rgba(255,255,255,0.2)' : '#dbeafe' }]}>
+              <CheckCheck size={22} color={isDark ? '#ffffff' : '#2563eb'} />
             </TouchableOpacity>
           ) : undefined
         }
@@ -162,14 +196,14 @@ export default function NotificationScreen() {
           />
         </View>
 
-        <View style={styles.tabContainer}>
+        <View style={[styles.tabContainer, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#f1f5f9' }]}>
           {['all', 'unread', 'read'].map((f) => (
             <TouchableOpacity 
               key={f} 
               onPress={() => setActiveFilter(f)}
-              style={[styles.tab, activeFilter === f && styles.activeTab]}
+              style={[styles.tab, activeFilter === f && [styles.activeTab, { backgroundColor: isDark ? 'rgba(217, 70, 239, 0.2)' : '#ffffff' }]]}
             >
-              <Text style={[styles.tabText, activeFilter === f && styles.activeTabText]}>
+              <Text style={[styles.tabText, { color: colors.textSecondary }, activeFilter === f && { color: colors.primary }]}>
                 {f === 'all' ? t('notifications.all') : f === 'unread' ? t('notifications.unread') : t('notifications.read')}
               </Text>
             </TouchableOpacity>
@@ -187,8 +221,8 @@ export default function NotificationScreen() {
           contentContainerStyle={styles.emptyContainer}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
         >
-          <Bell size={64} color="#e2e8f0" />
-          <Text style={styles.emptyTitle}>{t('notifications.noNotifications')}</Text>
+          <Bell size={64} color={isDark ? '#334155' : '#cbd5e1'} />
+          <Text style={[styles.emptyTitle, { color: isDark ? '#f8fafc' : '#0f172a' }]}>{t('notifications.noNotifications')}</Text>
           <Text style={styles.emptySubtitle}>
             {searchTerm ? t('notifications.noSearchFound') : t('notifications.noNewNews')}
           </Text>
@@ -205,17 +239,28 @@ export default function NotificationScreen() {
             return (
               <TouchableOpacity 
                 key={n.id} 
-                style={[styles.card, !n.isRead && styles.unreadCard, isExpanded && styles.expandedCard]}
+                style={[
+                  styles.card,
+                  {
+                    backgroundColor: !n.isRead
+                      ? (isDark ? 'rgba(37, 99, 235, 0.14)' : '#f8faff')
+                      : (isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff'),
+                    borderColor: !n.isRead
+                      ? (isDark ? 'rgba(59, 130, 246, 0.4)' : '#dbeafe')
+                      : (isDark ? 'rgba(255, 255, 255, 0.1)' : '#e2e8f0'),
+                  },
+                  isExpanded && styles.expandedCard
+                ]}
                 onPress={() => toggleExpand(n.id, n.isRead)}
                 activeOpacity={0.7}
               >
                 <View style={styles.cardHeader}>
-                  <View style={styles.cardIcon}>
+                  <View style={[styles.cardIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#f8fafc' }]}>
                     {getTypeIcon(n.notification?.type)}
                   </View>
                   <View style={styles.cardInfo}>
                     <View style={styles.cardHeaderMain}>
-                      <Text style={[styles.cardTitle, !n.isRead && styles.unreadText]} numberOfLines={1}>
+                      <Text style={[styles.cardTitle, { color: colors.textSecondary }, !n.isRead && [styles.unreadText, { color: colors.text }]]} numberOfLines={1}>
                         {n.notification?.title || t('notifications.system')}
                       </Text>
                       <View style={[styles.typeBadge, { backgroundColor: badge.bg }]}>
@@ -235,13 +280,44 @@ export default function NotificationScreen() {
                   {n.notification?.message}
                 </Text>
 
+                {(n.notification?.ticketId || /pendaftaran baru|permintaan edit|permintaan hapus/i.test(n.notification?.title || '')) && (
+                  <TouchableOpacity
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      alignSelf: 'flex-start',
+                      gap: 6,
+                      paddingVertical: 7,
+                      paddingHorizontal: 12,
+                      borderRadius: 10,
+                      marginBottom: 14,
+                      backgroundColor: isDark ? 'rgba(217, 70, 239, 0.18)' : '#eff6ff',
+                      borderWidth: 1,
+                      borderColor: isDark ? 'rgba(217, 70, 239, 0.35)' : '#dbeafe',
+                    }}
+                    onPress={() => {
+                      if (!n.isRead) markRead(n.id);
+                      if (n.notification?.ticketId) {
+                        navigation.navigate('TicketDetail', { ticketId: n.notification.ticketId });
+                      } else {
+                        navigation.navigate('PendingRegistrations');
+                      }
+                    }}
+                  >
+                    <Text style={{ fontSize: 12, fontWeight: '800', color: colors.primary }}>
+                      {n.notification?.ticketId ? t('notifications.openTicket') : t('notifications.openApproval')}
+                    </Text>
+                    <ChevronRight size={14} color={colors.primary} />
+                  </TouchableOpacity>
+                )}
+
                 <View style={[styles.cardFooter, { borderTopColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
                   <View style={styles.senderBox}>
                     {n.notification?.sender?.avatar ? (
-                      <View style={styles.avatarMini} /> // No Image for now to avoid issues, placeholder
+                      <View style={[styles.avatarMini, { backgroundColor: isDark ? '#334155' : '#e2e8f0' }]} />
                     ) : (
-                      <View style={styles.initialsMini}>
-                        <Text style={styles.initialsMiniText}>
+                      <View style={[styles.initialsMini, { backgroundColor: isDark ? 'rgba(59, 130, 246, 0.2)' : '#eff6ff' }]}>
+                        <Text style={[styles.initialsMiniText, { color: isDark ? '#60a5fa' : '#2563eb' }]}>
                           {(n.notification?.sender?.fullName || 'S')[0]}
                         </Text>
                       </View>
@@ -256,7 +332,7 @@ export default function NotificationScreen() {
                       <Text style={styles.markReadText}>{t('notifications.markAsRead')}</Text>
                     </TouchableOpacity>
                   ) : (
-                    <Text style={styles.readIndicator}>{isExpanded ? 'Tutup' : 'Selengkapnya'}</Text>
+                    <Text style={styles.readIndicator}>{isExpanded ? t('common.close') : t('notifications.readMore')}</Text>
                   )}
                 </View>
               </TouchableOpacity>
@@ -271,7 +347,7 @@ export default function NotificationScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
   },
   iconButton: {
     width: 44,
@@ -286,12 +362,12 @@ const styles = StyleSheet.create({
   filtersWrapper: {
     paddingHorizontal: 20,
     paddingVertical: 16,
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
   },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#f1f5f9',
+    backgroundColor: 'rgba(148, 163, 184, 0.15)',
     borderRadius: 12,
     paddingHorizontal: 16,
     height: 52,
@@ -306,7 +382,7 @@ const styles = StyleSheet.create({
   },
   tabContainer: {
     flexDirection: 'row',
-    backgroundColor: '#f1f5f9',
+    backgroundColor: 'rgba(148, 163, 184, 0.15)',
     padding: 4,
     borderRadius: 16,
   },
@@ -317,7 +393,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   activeTab: {
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
@@ -373,12 +449,12 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   card: {
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
     borderRadius: 12,
     padding: 20,
     marginBottom: 16,
     borderWidth: 1.2,
-    borderColor: '#f1f5f9',
+    borderColor: 'rgba(148, 163, 184, 0.15)',
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -404,12 +480,12 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 16,
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 16,
     borderWidth: 1,
-    borderColor: '#f1f5f9',
+    borderColor: 'rgba(148, 163, 184, 0.15)',
   },
   cardInfo: {
     flex: 1,
@@ -434,7 +510,7 @@ const styles = StyleSheet.create({
   expandedCard: {
     borderColor: '#3b82f6',
     borderWidth: 2,
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
   },
   typeBadge: {
     paddingHorizontal: 10,

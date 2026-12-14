@@ -31,7 +31,14 @@ TaskManager.defineTask(BACKGROUND_NOTIFICATION_TASK, async () => {
           content: {
             title: topNotification.title || 'Notifikasi Baru',
             body: topNotification.message || 'Anda mendapatkan pesan baru.',
-            data: { id: topNotification.id, type: topNotification.type },
+            data: {
+              screen: 'Notification',
+              recipientId: notifications[0].id,
+              notificationId: topNotification.id,
+              ticketId: topNotification.ticketId,
+              type: topNotification.type,
+              title: topNotification.title,
+            },
             sound: 'default',
           },
           trigger: null, // show immediately

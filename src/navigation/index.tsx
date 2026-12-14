@@ -1,5 +1,5 @@
 import React from 'react';
-import { createStackNavigator } from '@react-navigation/stack';
+import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import LoginScreen from '../screens/LoginScreen';
@@ -26,7 +26,8 @@ export default function Navigation() {
     <Stack.Navigator 
       screenOptions={{ 
         headerShown: false,
-        cardStyle: { backgroundColor: colors.background }
+        cardStyle: { backgroundColor: colors.background },
+        ...TransitionPresets.FadeFromBottomAndroid,
       }}
     >
       {user ? (

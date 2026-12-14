@@ -45,44 +45,55 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import { useTheme } from '../context/ThemeContext';
 import { COLORS } from '../constants/theme';
 
-const InputField = ({ label, icon: Icon, value, onChangeText, placeholder, secureTextEntry = false, keyboardType = 'default', rightIcon: RightIcon, onRightIconPress, editable = true, multiline = false }: any) => (
-  <View style={styles.inputGroup}>
-    <Text style={styles.label}>{label}</Text>
-    <View style={[styles.inputWrapper, !editable && styles.inputWrapperDisabled, multiline && styles.inputWrapperMultiline]}>
-      <View style={[styles.iconBox, multiline && { height: 56, justifyContent: 'center' }]}>
-        <Icon size={20} color={editable ? COLORS.slate[500] : COLORS.slate[400]} />
+const InputField = ({ label, icon: Icon, value, onChangeText, placeholder, secureTextEntry = false, keyboardType = 'default', rightIcon: RightIcon, onRightIconPress, editable = true, multiline = false }: any) => {
+  const { isDark, colors } = useTheme();
+  return (
+    <View style={styles.inputGroup}>
+      <Text style={[styles.label, { color: colors.textSecondary }]}>{label}</Text>
+      <View style={[
+        styles.inputWrapper,
+        { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : COLORS.slate[100] },
+        !editable && { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.03)' : COLORS.slate[100], borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : COLORS.slate[200] },
+        multiline && styles.inputWrapperMultiline
+      ]}>
+        <View style={[styles.iconBox, { borderRightColor: isDark ? 'rgba(255, 255, 255, 0.1)' : COLORS.slate[100] }, multiline && { height: 56, justifyContent: 'center' }]}>
+          <Icon size={20} color={editable ? colors.textSecondary : COLORS.slate[400]} />
+        </View>
+        <TextInput 
+          style={[styles.input, { color: colors.text }, !editable && styles.inputDisabled, multiline && { height: 100, paddingTop: 16, textAlignVertical: 'top' }]}
+          value={value}
+          onChangeText={onChangeText}
+          placeholder={placeholder}
+          secureTextEntry={secureTextEntry}
+          keyboardType={keyboardType}
+          placeholderTextColor={isDark ? '#64748b' : COLORS.slate[400]}
+          editable={editable}
+          multiline={multiline}
+        />
+        {RightIcon && editable && (
+          <TouchableOpacity 
+            style={[styles.rightIconBox, { borderLeftColor: isDark ? 'rgba(255, 255, 255, 0.1)' : COLORS.slate[100] }]} 
+            onPress={onRightIconPress}
+          >
+            <RightIcon size={20} color={colors.primary} />
+          </TouchableOpacity>
+        )}
       </View>
-      <TextInput 
-        style={[styles.input, !editable && styles.inputDisabled, multiline && { height: 100, paddingTop: 16, textAlignVertical: 'top' }]}
-        value={value}
-        onChangeText={onChangeText}
-        placeholder={placeholder}
-        secureTextEntry={secureTextEntry}
-        keyboardType={keyboardType}
-        placeholderTextColor={COLORS.slate[400]}
-        editable={editable}
-        multiline={multiline}
-      />
-      {RightIcon && editable && (
-        <TouchableOpacity 
-          style={styles.rightIconBox} 
-          onPress={onRightIconPress}
-        >
-          <RightIcon size={20} color={COLORS.primary} />
-        </TouchableOpacity>
-      )}
     </View>
-  </View>
-);
+  );
+};
 
-const SectionHeader = ({ title, icon: Icon }: any) => (
-  <View style={styles.sectionHeader}>
-    <View style={styles.sectionIcon}>
-      <Icon size={18} color={COLORS.primary} />
+const SectionHeader = ({ title, icon: Icon }: any) => {
+  const { isDark, colors } = useTheme();
+  return (
+    <View style={styles.sectionHeader}>
+      <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : '#e2e8f0' }]}>
+        <Icon size={18} color={colors.primary} />
+      </View>
+      <Text style={[styles.sectionTitle, { color: isDark ? '#e879f9' : COLORS.primaryDark }]}>{title}</Text>
     </View>
-    <Text style={styles.sectionTitle}>{title}</Text>
-  </View>
-);
+  );
+};
 
 export default function CustomerFormScreen() {
   const { isDark, colors } = useTheme();
@@ -374,10 +385,10 @@ export default function CustomerFormScreen() {
 
   if (fetchingData) {
     return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color={COLORS.primary} />
-        <Text style={styles.loadingText}>{t('users.loadingForm')}</Text>
-      </View>
+      <CyberGlowBackground style={[styles.loadingContainer, { backgroundColor: 'transparent' }]}>
+        <ActivityIndicator size="large" color={colors.primary} />
+        <Text style={[styles.loadingText, { color: colors.textSecondary }]}>{t('users.loadingForm')}</Text>
+      </CyberGlowBackground>
     );
   }
 
@@ -405,7 +416,7 @@ export default function CustomerFormScreen() {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          <View style={styles.formCard}>
+          <View style={[styles.formCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.78)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : COLORS.slate[100] }]}>
             
             <SectionHeader title={t('users.pppoeCredentials')} icon={Key} />
             
@@ -427,25 +438,26 @@ export default function CustomerFormScreen() {
             />
 
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>{t('users.profile')}</Text>
+              <Text style={[styles.label, { color: colors.textSecondary }]}>{t('users.profile')}</Text>
               <TouchableOpacity 
-                style={[styles.inputWrapper, { paddingRight: 12 }]}
+                style={[styles.inputWrapper, { paddingRight: 12, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : COLORS.slate[100] }]}
                 onPress={() => setShowProfilePicker(true)}
               >
-                <View style={styles.iconBox}>
-                  <Package size={20} color={COLORS.slate[500]} />
+                <View style={[styles.iconBox, { borderRightColor: isDark ? 'rgba(255, 255, 255, 0.1)' : COLORS.slate[100] }]}>
+                  <Package size={20} color={colors.textSecondary} />
                 </View>
                 <Text style={[
                   styles.input, 
-                  !formData.profile && { color: COLORS.slate[400] }
+                  { color: colors.text },
+                  !formData.profile && { color: isDark ? '#64748b' : COLORS.slate[400] }
                 ]}>
                   {formData.profile || t('users.profilePlaceholder')}
                 </Text>
-                <ChevronDown size={20} color={COLORS.slate[400]} />
+                <ChevronDown size={20} color={colors.textSecondary} />
               </TouchableOpacity>
             </View>
 
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : COLORS.slate[100] }]} />
 
             <SectionHeader title={t('users.customerInfo')} icon={Info} />
 
@@ -476,7 +488,7 @@ export default function CustomerFormScreen() {
               keyboardType="numeric"
             />
 
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : COLORS.slate[100] }]} />
 
             <InputField 
               label={t('users.whatsappNumber')} 
@@ -523,67 +535,89 @@ export default function CustomerFormScreen() {
               multiline
             />
 
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : COLORS.slate[100] }]} />
 
             <SectionHeader title={t('users.targetRouter')} icon={Server} />
             <View style={styles.inputGroupSpecial}>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll}>
-                 {routers.map((r) => (
+                 {routers.map((r) => {
+                   const active = formData.routerIds?.includes(r.id);
+                   return (
                    <TouchableOpacity 
                       key={r.id} 
-                      style={[styles.chip, formData.routerIds?.includes(r.id) && styles.chipActive]}
+                      style={[
+                        styles.chip,
+                        { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] },
+                        active && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
+                      ]}
                       onPress={() => {
                         setFormData({ ...formData, routerIds: [r.id] });
                       }}
                    >
-                      <Text style={[styles.chipText, formData.routerIds?.includes(r.id) && styles.chipTextActive]}>{r.name}</Text>
-                      {formData.routerIds?.includes(r.id) && <Check size={14} color={COLORS.white} style={{ marginLeft: 4 }} />}
+                      <Text style={[styles.chipText, { color: colors.textSecondary }, active && styles.chipTextActive]}>{r.name}</Text>
+                      {active && <Check size={14} color="#ffffff" style={{ marginLeft: 4 }} />}
                    </TouchableOpacity>
-                 ))}
+                 )})}
               </ScrollView>
             </View>
 
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : COLORS.slate[100] }]} />
 
             <SectionHeader title={t('users.assignment')} icon={Users} />
 
             <View style={styles.inputGroupSpecial}>
-              <Text style={styles.label}>{t('users.selectSales')}</Text>
+              <Text style={[styles.label, { color: colors.textSecondary }]}>{t('users.selectSales')}</Text>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll}>
                   <TouchableOpacity 
-                      style={[styles.chip, !formData.agentId && styles.chipActive]}
+                      style={[
+                        styles.chip,
+                        { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] },
+                        !formData.agentId && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
+                      ]}
                       onPress={() => setFormData({ ...formData, agentId: '' })}
                    >
-                      <Text style={[styles.chipText, !formData.agentId && styles.chipTextActive]}>{t('users.noAgent')}</Text>
+                      <Text style={[styles.chipText, { color: colors.textSecondary }, !formData.agentId && styles.chipTextActive]}>{t('users.noAgent')}</Text>
                   </TouchableOpacity>
                   {agents.map((a) => (
                    <TouchableOpacity 
                       key={a.id} 
-                      style={[styles.chip, formData.agentId === a.id && styles.chipActive]}
+                      style={[
+                        styles.chip,
+                        { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] },
+                        formData.agentId === a.id && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
+                      ]}
                       onPress={() => setFormData({ ...formData, agentId: a.id })}
                    >
-                      <Text style={[styles.chipText, formData.agentId === a.id && styles.chipTextActive]}>{a.fullName || a.username}</Text>
+                      <Text style={[styles.chipText, { color: colors.textSecondary }, formData.agentId === a.id && styles.chipTextActive]}>{a.fullName || a.username}</Text>
                    </TouchableOpacity>
                  ))}
               </ScrollView>
             </View>
 
             <View style={styles.inputGroupSpecial}>
-              <Text style={styles.label}>{t('users.selectTechnician')}</Text>
+              <Text style={[styles.label, { color: colors.textSecondary }]}>{t('users.selectTechnician')}</Text>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll}>
                   <TouchableOpacity 
-                      style={[styles.chip, !formData.technicianId && styles.chipActive]}
+                      style={[
+                        styles.chip,
+                        { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] },
+                        !formData.technicianId && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
+                      ]}
                       onPress={() => setFormData({ ...formData, technicianId: '' })}
                    >
-                      <Text style={[styles.chipText, !formData.technicianId && styles.chipTextActive]}>{t('users.noTechnician')}</Text>
+                      <Text style={[styles.chipText, { color: colors.textSecondary }, !formData.technicianId && styles.chipTextActive]}>{t('users.noTechnician')}</Text>
                   </TouchableOpacity>
                   {technicians.map((t) => (
                    <TouchableOpacity 
                       key={t.id} 
-                      style={[styles.chip, formData.technicianId === t.id && styles.chipActive]}
+                      style={[
+                        styles.chip,
+                        { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] },
+                        formData.technicianId === t.id && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
+                      ]}
                       onPress={() => setFormData({ ...formData, technicianId: t.id })}
                    >
-                      <Text style={[styles.chipText, formData.technicianId === t.id && styles.chipTextActive]}>{t.fullName || t.username}</Text>
+                      <Text style={[styles.chipText, { color: colors.textSecondary }, formData.technicianId === t.id && styles.chipTextActive]}>{t.fullName || t.username}</Text>
                    </TouchableOpacity>
                  ))}
               </ScrollView>
@@ -673,7 +707,7 @@ export default function CustomerFormScreen() {
               )}
               ListEmptyComponent={
                 <View style={styles.emptyContainer}>
-                  <Package size={48} color={COLORS.slate[200]} />
+                  <Package size={48} color={colors.textSecondary} />
                   <Text style={styles.emptyText}>{t('common.noData')}</Text>
                 </View>
               }
@@ -688,7 +722,7 @@ export default function CustomerFormScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.white,
+    backgroundColor: 'transparent',
   },
   loadingContainer: {
     flex: 1,

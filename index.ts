@@ -1,6 +1,7 @@
 import 'react-native-gesture-handler';
 import { registerRootComponent } from 'expo';
 import './src/utils/BackgroundService';
+import './src/utils/ChatNotifications';
 
 import App from './App';
 
