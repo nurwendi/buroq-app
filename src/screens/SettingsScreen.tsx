@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { getWidgetTheme, setWidgetTheme, isWidgetSupported, WidgetThemeMode } from '../utils/widgetSync';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Platform, Modal } from 'react-native';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -25,6 +26,8 @@ import {
   Sun,
   Smartphone,
   Check,
+  LayoutGrid,
+  Droplets,
   X as CloseIcon
 } from 'lucide-react-native';
 import { resolveUrl } from '../utils/url';
@@ -34,6 +37,7 @@ import AnimatedPressable from '../components/AnimatedPressable';
 import { StatusBar } from 'react-native';
 import { COLORS } from '../constants/theme';
 
+import { palette, alpha } from '../theme/palette';
 export default function SettingsScreen() {
   const { user, logout } = useAuth();
   const { t, language, setLanguage } = useLanguage();
@@ -44,6 +48,16 @@ export default function SettingsScreen() {
   const [printerModalVisible, setPrinterModalVisible] = useState(false);
   const [themeModalVisible, setThemeModalVisible] = useState(false);
   const [langModalVisible, setLangModalVisible] = useState(false);
+  const [widgetModalVisible, setWidgetModalVisible] = useState(false);
+  const [widgetTheme, setWidgetThemeState] = useState<WidgetThemeMode>('system');
+  const widgetSupported = isWidgetSupported();
+  useEffect(() => { if (widgetSupported) getWidgetTheme().then(setWidgetThemeState); }, [widgetSupported]);
+  const WIDGET_THEMES: { mode: WidgetThemeMode; label: string; desc: string; icon: any; color: string }[] = [
+    { mode: 'system', label: 'Ikuti sistem', desc: 'Terang atau gelap mengikuti pengaturan HP', icon: Smartphone, color: palette.accent500 },
+    { mode: 'light', label: 'Terang', desc: 'Latar putih, teks gelap', icon: Sun, color: palette.warning500 },
+    { mode: 'dark', label: 'Gelap', desc: 'Latar gelap, teks terang', icon: Moon, color: palette.brand500 },
+    { mode: 'transparent', label: 'Transparan', desc: 'Menyatu dengan wallpaper', icon: Droplets, color: palette.brand400 },
+  ];
 
   const handleBackup = async () => {
     showAlert({
@@ -81,12 +95,12 @@ export default function SettingsScreen() {
   const getThemeIcon = (mode: ThemeMode) => {
     switch (mode) {
       case 'dark':
-        return <Moon size={20} color="#d946ef" />;
+        return <Moon size={20} color={palette.brand500} />;
       case 'light':
-        return <Sun size={20} color="#f59e0b" />;
+        return <Sun size={20} color={palette.warning500} />;
       case 'system':
       default:
-        return <Smartphone size={20} color="#06b6d4" />;
+        return <Smartphone size={20} color={palette.accent500} />;
     }
   };
 
@@ -106,11 +120,11 @@ export default function SettingsScreen() {
         <View style={[
           styles.profileCard, 
           { 
-            backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : colors.card,
-            borderColor: isDark ? 'rgba(217, 70, 239, 0.3)' : colors.border
+            backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : colors.card,
+            borderColor: isDark ? alpha(palette.brand500, 0.3) : colors.border
           }
         ]}>
-          <View style={[styles.avatar, { borderColor: isDark ? '#d946ef' : colors.primary }]}>
+          <View style={[styles.avatar, { borderColor: isDark ? palette.brand500 : colors.primary }]}>
             {user?.avatar ? (
               <Image 
                 source={{ uri: resolveUrl(user.avatar) }} 
@@ -125,11 +139,11 @@ export default function SettingsScreen() {
             <View style={[
               styles.roleBadge, 
               { 
-                backgroundColor: isDark ? 'rgba(217, 70, 239, 0.16)' : 'rgba(99, 102, 241, 0.12)',
-                borderColor: isDark ? 'rgba(217, 70, 239, 0.35)' : 'rgba(99, 102, 241, 0.25)'
+                backgroundColor: isDark ? alpha(palette.brand500, 0.16) : alpha(palette.brand600, 0.12),
+                borderColor: isDark ? alpha(palette.brand500, 0.35) : alpha(palette.brand600, 0.25)
               }
             ]}>
-              <Text style={[styles.roleText, { color: isDark ? '#f0abfc' : COLORS.primary }]}>
+              <Text style={[styles.roleText, { color: isDark ? palette.brand300 : COLORS.primary }]}>
                 {user?.role?.toUpperCase() || (t('sidebar.users') || 'USER').toUpperCase()}
               </Text>
             </View>
@@ -137,13 +151,13 @@ export default function SettingsScreen() {
         </View>
 
         {/* Setting Groups: Account & Security */}
-        <Text style={[styles.sectionTitle, { color: isDark ? '#94a3b8' : COLORS.slate[400] }]}>
+        <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.slate[400] }]}>
           {t('appSettings.accountSecurity') || 'Akun & Keamanan'}
         </Text>
         <View style={[
           styles.settingGroup, 
           { 
-            backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : colors.card,
+            backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : colors.card,
             borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border
           }
         ]}>
@@ -152,11 +166,11 @@ export default function SettingsScreen() {
             onPress={() => navigation.navigate('Profile')}
             activeOpacity={0.7}
           >
-            <View style={[styles.settingIcon, { backgroundColor: isDark ? 'rgba(99, 102, 241, 0.15)' : COLORS.primary + '10' }]}>
-              <User size={20} color={isDark ? '#818cf8' : COLORS.primary} />
+            <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.brand600, 0.15) : COLORS.primary + '10' }]}>
+              <User size={20} color={isDark ? palette.brand400 : COLORS.primary} />
             </View>
             <Text style={[styles.settingLabel, { color: colors.text }]}>{t('appSettings.editProfile') || 'Edit Profil'}</Text>
-            <ChevronRight size={20} color={isDark ? '#64748b' : COLORS.slate[300]} />
+            <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />
           </TouchableOpacity>
           
           <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]} />
@@ -166,22 +180,22 @@ export default function SettingsScreen() {
             onPress={() => navigation.navigate('ChangePassword')}
             activeOpacity={0.7}
           >
-            <View style={[styles.settingIcon, { backgroundColor: isDark ? 'rgba(245, 158, 11, 0.15)' : COLORS.warning + '10' }]}>
-              <Shield size={20} color={isDark ? '#fbbf24' : COLORS.warning} />
+            <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.warning500, 0.15) : COLORS.warning + '10' }]}>
+              <Shield size={20} color={isDark ? palette.warning400 : COLORS.warning} />
             </View>
             <Text style={[styles.settingLabel, { color: colors.text }]}>{t('appSettings.changePassword') || 'Ubah Kata Sandi'}</Text>
-            <ChevronRight size={20} color={isDark ? '#64748b' : COLORS.slate[300]} />
+            <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />
           </TouchableOpacity>
         </View>
 
         {/* Setting Groups: Application */}
-        <Text style={[styles.sectionTitle, { color: isDark ? '#94a3b8' : COLORS.slate[400] }]}>
+        <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.slate[400] }]}>
           {t('appSettings.application') || 'Aplikasi & Tampilan'}
         </Text>
         <View style={[
           styles.settingGroup, 
           { 
-            backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : colors.card,
+            backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : colors.card,
             borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border
           }
         ]}>
@@ -191,19 +205,42 @@ export default function SettingsScreen() {
             onPress={() => setThemeModalVisible(true)}
             activeOpacity={0.7}
           >
-            <View style={[styles.settingIcon, { backgroundColor: isDark ? 'rgba(217, 70, 239, 0.16)' : '#f5f3ff' }]}>
+            <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.brand500, 0.16) : palette.neutral100 }]}>
               {getThemeIcon(themeMode)}
             </View>
             <Text style={[styles.settingLabel, { color: colors.text }]}>{t('appSettings.theme') || 'Tema Tampilan'}</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Text style={[styles.languageValue, { color: isDark ? '#a78bfa' : COLORS.slate[400] }]}>
+              <Text style={[styles.languageValue, { color: isDark ? palette.brand400 : COLORS.slate[400] }]}>
                 {getThemeLabel(themeMode)}
               </Text>
-              <ChevronRight size={20} color={isDark ? '#64748b' : COLORS.slate[300]} />
+              <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />
             </View>
           </TouchableOpacity>
 
           <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]} />
+
+          {widgetSupported && (
+            <>
+              {/* Widget Theme Selector */}
+              <TouchableOpacity
+                style={styles.settingItem}
+                onPress={() => setWidgetModalVisible(true)}
+                activeOpacity={0.7}
+              >
+                <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.brand500, 0.16) : palette.neutral100 }]}>
+                  <LayoutGrid size={20} color={isDark ? palette.brand400 : palette.brand600} />
+                </View>
+                <Text style={[styles.settingLabel, { color: colors.text }]}>Tampilan widget</Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  <Text style={[styles.languageValue, { color: isDark ? palette.brand400 : COLORS.slate[400] }]}>
+                    {WIDGET_THEMES.find(w => w.mode === widgetTheme)?.label}
+                  </Text>
+                  <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />
+                </View>
+              </TouchableOpacity>
+              <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]} />
+            </>
+          )}
 
           {/* Language Selector */}
           <TouchableOpacity 
@@ -211,15 +248,15 @@ export default function SettingsScreen() {
             onPress={() => setLangModalVisible(true)}
             activeOpacity={0.7}
           >
-            <View style={[styles.settingIcon, { backgroundColor: isDark ? 'rgba(236, 72, 153, 0.15)' : '#fdf2f8' }]}>
-              <Languages size={20} color="#ec4899" />
+            <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.brand500, 0.15) : palette.neutral100 }]}>
+              <Languages size={20} color={palette.brand500} />
             </View>
             <Text style={[styles.settingLabel, { color: colors.text }]}>{t('appSettings.language') || 'Bahasa'}</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Text style={[styles.languageValue, { color: isDark ? '#f472b6' : COLORS.slate[400] }]}>
+              <Text style={[styles.languageValue, { color: isDark ? palette.brand400 : COLORS.slate[400] }]}>
                 {language === 'id' ? 'Bahasa Indonesia' : 'English'}
               </Text>
-              <ChevronRight size={20} color={isDark ? '#64748b' : COLORS.slate[300]} />
+              <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />
             </View>
           </TouchableOpacity>
 
@@ -231,11 +268,11 @@ export default function SettingsScreen() {
                 onPress={() => navigation.navigate('ServerSettings')}
                 activeOpacity={0.7}
               >
-                <View style={[styles.settingIcon, { backgroundColor: isDark ? 'rgba(124, 58, 237, 0.15)' : '#f5f3ff' }]}>
-                  <SettingsIcon size={20} color="#7c3aed" />
+                <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.brand600, 0.15) : palette.neutral100 }]}>
+                  <SettingsIcon size={20} color={palette.brand600} />
                 </View>
                 <Text style={[styles.settingLabel, { color: colors.text }]}>{t('appSettings.serverSettings') || 'Pengaturan Server'}</Text>
-                <ChevronRight size={20} color={isDark ? '#64748b' : COLORS.slate[300]} />
+                <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />
               </TouchableOpacity>
             </>
           )}
@@ -247,11 +284,11 @@ export default function SettingsScreen() {
             onPress={() => navigation.navigate('About')}
             activeOpacity={0.7}
           >
-            <View style={[styles.settingIcon, { backgroundColor: isDark ? 'rgba(16, 185, 129, 0.15)' : COLORS.success + '10' }]}>
-              <Info size={20} color="#10b981" />
+            <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.success500, 0.15) : COLORS.success + '10' }]}>
+              <Info size={20} color={palette.success500} />
             </View>
             <Text style={[styles.settingLabel, { color: colors.text }]}>{t('appSettings.aboutApp') || 'Tentang Aplikasi'}</Text>
-            <ChevronRight size={20} color={isDark ? '#64748b' : COLORS.slate[300]} />
+            <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />
           </TouchableOpacity>
           
           {user?.role !== 'customer' && (
@@ -262,28 +299,28 @@ export default function SettingsScreen() {
                 onPress={() => setPrinterModalVisible(true)}
                 activeOpacity={0.7}
               >
-                <View style={[styles.settingIcon, { backgroundColor: isDark ? 'rgba(6, 182, 212, 0.15)' : COLORS.success + '10' }]}>
-                  <Printer size={20} color="#06b6d4" />
+                <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.accent500, 0.15) : COLORS.success + '10' }]}>
+                  <Printer size={20} color={palette.accent500} />
                 </View>
                 <Text style={[styles.settingLabel, { color: colors.text }]}>
                   {t('appSettings.printerSettings') || t('billing.printerSettings') || 'Printer Settings'}
                 </Text>
-                <ChevronRight size={20} color={isDark ? '#64748b' : COLORS.slate[300]} />
+                <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />
               </TouchableOpacity>
             </>
           )}
         </View>
 
         {/* Setting Groups: System Infrastructure */}
-        {(user?.role === 'superadmin' || user?.role === 'admin') && (
+        {(user?.role === 'superadmin' || user?.role === 'admin' || user?.role === 'manager') && (
           <>
-            <Text style={[styles.sectionTitle, { color: isDark ? '#94a3b8' : COLORS.slate[400] }]}>
+            <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.slate[400] }]}>
               {t('appSettings.systemInfra') || 'Sistem & Infrastruktur'}
             </Text>
             <View style={[
               styles.settingGroup, 
               { 
-                backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : colors.card,
+                backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : colors.card,
                 borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border
               }
             ]}>
@@ -292,11 +329,11 @@ export default function SettingsScreen() {
                 onPress={() => navigation.navigate('SystemSettings')}
                 activeOpacity={0.7}
               >
-                <View style={[styles.settingIcon, { backgroundColor: isDark ? 'rgba(59, 130, 246, 0.15)' : COLORS.primary + '10' }]}>
-                  <Cog size={20} color="#3b82f6" />
+                <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.brand500, 0.15) : COLORS.primary + '10' }]}>
+                  <Cog size={20} color={palette.brand500} />
                 </View>
                 <Text style={[styles.settingLabel, { color: colors.text }]}>{t('appSettings.systemSettings') || 'Pengaturan Sistem'}</Text>
-                <ChevronRight size={20} color={isDark ? '#64748b' : COLORS.slate[300]} />
+                <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />
               </TouchableOpacity>
 
               <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]} />
@@ -306,11 +343,11 @@ export default function SettingsScreen() {
                 onPress={() => navigation.navigate('SystemUsers')}
                 activeOpacity={0.7}
               >
-                <View style={[styles.settingIcon, { backgroundColor: isDark ? 'rgba(16, 185, 129, 0.15)' : '#f0fdf4' }]}>
-                  <User size={20} color="#10b981" />
+                <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.success500, 0.15) : palette.neutral50 }]}>
+                  <User size={20} color={palette.success500} />
                 </View>
                 <Text style={[styles.settingLabel, { color: colors.text }]}>{t('appSettings.systemUsers') || 'Manajemen User'}</Text>
-                <ChevronRight size={20} color={isDark ? '#64748b' : COLORS.slate[300]} />
+                <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />
               </TouchableOpacity>
 
               <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]} />
@@ -320,11 +357,11 @@ export default function SettingsScreen() {
                 onPress={() => navigation.navigate('NasManagement')}
                 activeOpacity={0.7}
               >
-                <View style={[styles.settingIcon, { backgroundColor: isDark ? 'rgba(168, 85, 247, 0.15)' : '#f5f3ff' }]}>
-                  <Server size={20} color="#a855f7" />
+                <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.brand500, 0.15) : palette.neutral100 }]}>
+                  <Server size={20} color={palette.brand500} />
                 </View>
                 <Text style={[styles.settingLabel, { color: colors.text }]}>{t('appSettings.nasManagement') || 'Manajemen Router NAS'}</Text>
-                <ChevronRight size={20} color={isDark ? '#64748b' : COLORS.slate[300]} />
+                <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />
               </TouchableOpacity>
 
               <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]} />
@@ -334,11 +371,11 @@ export default function SettingsScreen() {
                 onPress={() => navigation.navigate('PaymentGatewaySettings')}
                 activeOpacity={0.7}
               >
-                <View style={[styles.settingIcon, { backgroundColor: isDark ? 'rgba(236, 72, 153, 0.15)' : '#fdf2f8' }]}>
-                  <CreditCard size={20} color="#ec4899" />
+                <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.brand500, 0.15) : palette.neutral100 }]}>
+                  <CreditCard size={20} color={palette.brand500} />
                 </View>
                 <Text style={[styles.settingLabel, { color: colors.text }]}>{t('appSettings.paymentGateway') || 'Payment Gateway'}</Text>
-                <ChevronRight size={20} color={isDark ? '#64748b' : COLORS.slate[300]} />
+                <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />
               </TouchableOpacity>
 
               {user?.role === 'superadmin' && (
@@ -350,11 +387,11 @@ export default function SettingsScreen() {
                     disabled={backingUp}
                     activeOpacity={0.7}
                   >
-                    <View style={[styles.settingIcon, { backgroundColor: isDark ? 'rgba(16, 185, 129, 0.15)' : COLORS.success + '10' }]}>
-                      {backingUp ? <ActivityIndicator size="small" color="#10b981" /> : <Database size={20} color="#10b981" />}
+                    <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.success500, 0.15) : COLORS.success + '10' }]}>
+                      {backingUp ? <ActivityIndicator size="small" color={palette.success500} /> : <Database size={20} color={palette.success500} />}
                     </View>
                     <Text style={[styles.settingLabel, { color: colors.text }]}>{t('appSettings.backupTitle') || 'Database Backup'}</Text>
-                    <ChevronRight size={20} color={isDark ? '#64748b' : COLORS.slate[300]} />
+                    <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />
                   </TouchableOpacity>
                 </>
               )}
@@ -366,19 +403,19 @@ export default function SettingsScreen() {
           style={[
             styles.logoutButton, 
             { 
-              backgroundColor: isDark ? 'rgba(239, 68, 68, 0.12)' : '#fef2f2',
-              borderColor: isDark ? 'rgba(239, 68, 68, 0.35)' : '#fee2e2'
+              backgroundColor: isDark ? alpha(palette.danger500, 0.12) : palette.neutral100,
+              borderColor: isDark ? alpha(palette.danger500, 0.35) : palette.neutral200
             }
           ]} 
           onPress={logout}
           activeOpacity={0.8}
         >
-          <LogOut size={20} color="#ef4444" />
+          <LogOut size={20} color={palette.danger500} />
           <Text style={styles.logoutText}>{t('common.logout') || 'Keluar'}</Text>
         </TouchableOpacity>
 
-        <Text style={[styles.versionText, { color: isDark ? '#64748b' : COLORS.slate[400] }]}>
-          {t('appSettings.version') || 'Versi'} v1.2.0 (Build 23)
+        <Text style={[styles.versionText, { color: isDark ? palette.brand600 : COLORS.slate[400] }]}>
+          {t('appSettings.version') || 'Versi'} v1.2.3 (Build 26)
         </Text>
 
       </ScrollView>
@@ -398,8 +435,8 @@ export default function SettingsScreen() {
           <View style={[
             styles.modalContent, 
             { 
-              backgroundColor: isDark ? '#101426' : '#ffffff',
-              borderColor: isDark ? 'rgba(217, 70, 239, 0.3)' : '#e2e8f0'
+              backgroundColor: isDark ? palette.neutral900 : '#ffffff',
+              borderColor: isDark ? alpha(palette.brand500, 0.3) : palette.neutral200
             }
           ]}>
             <View style={styles.modalHeader}>
@@ -407,14 +444,14 @@ export default function SettingsScreen() {
                 {t('appSettings.selectTheme') || 'Pilih Tema Tampilan'}
               </Text>
               <TouchableOpacity onPress={() => setThemeModalVisible(false)}>
-                <CloseIcon size={20} color={isDark ? '#94a3b8' : COLORS.slate[400]} />
+                <CloseIcon size={20} color={isDark ? palette.brand400 : COLORS.slate[400]} />
               </TouchableOpacity>
             </View>
 
             {([
-              { mode: 'dark' as ThemeMode, label: 'Mode Gelap (Cyber Aurora)', desc: 'Tampilan neon cosmic dengan aksen aurora fuchsia & cyan', icon: Moon, color: '#d946ef' },
-              { mode: 'light' as ThemeMode, label: 'Mode Terang (Light)', desc: 'Tampilan bersih, cerah dan kontras', icon: Sun, color: '#f59e0b' },
-              { mode: 'system' as ThemeMode, label: 'Ikuti Pengaturan Sistem', desc: 'Menyesuaikan otomatis dengan tema HP Anda', icon: Smartphone, color: '#06b6d4' }
+              { mode: 'dark' as ThemeMode, label: t('appSettings.themeDark'), desc: t('appSettings.themeDarkDesc'), icon: Moon, color: palette.brand500 },
+              { mode: 'light' as ThemeMode, label: t('appSettings.themeLight'), desc: t('appSettings.themeLightDesc'), icon: Sun, color: palette.warning500 },
+              { mode: 'system' as ThemeMode, label: t('appSettings.themeSystem'), desc: t('appSettings.themeSystemDesc'), icon: Smartphone, color: palette.accent500 }
             ]).map((item) => {
               const active = themeMode === item.mode;
               const IconComp = item.icon;
@@ -424,8 +461,8 @@ export default function SettingsScreen() {
                   style={[
                     styles.optionRow,
                     active && {
-                      backgroundColor: isDark ? 'rgba(217, 70, 239, 0.12)' : 'rgba(99, 102, 241, 0.08)',
-                      borderColor: isDark ? '#d946ef' : COLORS.primary
+                      backgroundColor: isDark ? alpha(palette.brand500, 0.12) : alpha(palette.brand600, 0.08),
+                      borderColor: isDark ? palette.brand500 : COLORS.primary
                     }
                   ]}
                   onPress={async () => {
@@ -439,7 +476,58 @@ export default function SettingsScreen() {
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.optionLabel, { color: colors.text }]}>{item.label}</Text>
-                    <Text style={[styles.optionDesc, { color: isDark ? '#94a3b8' : '#64748b' }]}>{item.desc}</Text>
+                    <Text style={[styles.optionDesc, { color: isDark ? palette.brand400 : palette.brand600 }]}>{item.desc}</Text>
+                  </View>
+                  {active && (
+                    <View style={[styles.checkCircle, { backgroundColor: item.color }]}>
+                      <Check size={14} color="#ffffff" />
+                    </View>
+                  )}
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        </TouchableOpacity>
+      </Modal>
+
+      {/* Widget Theme Modal */}
+      <Modal
+        visible={widgetModalVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setWidgetModalVisible(false)}
+      >
+        <TouchableOpacity style={styles.modalOverlay} activeOpacity={1} onPress={() => setWidgetModalVisible(false)}>
+          <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.3) : palette.neutral200 }]}>
+            <View style={styles.modalHeader}>
+              <Text style={[styles.modalTitle, { color: colors.text }]}>Tampilan widget layar utama</Text>
+              <TouchableOpacity onPress={() => setWidgetModalVisible(false)}>
+                <CloseIcon size={20} color={isDark ? palette.brand400 : COLORS.slate[400]} />
+              </TouchableOpacity>
+            </View>
+            <Text style={[styles.optionDesc, { color: colors.textSecondary, marginBottom: 12 }]}>
+              Belum ada widget? Tekan lama layar utama HP → Widget → pilih "Buroq Manager".
+            </Text>
+            {WIDGET_THEMES.map((item) => {
+              const active = widgetTheme === item.mode;
+              const IconComp = item.icon;
+              return (
+                <TouchableOpacity
+                  key={item.mode}
+                  style={[styles.optionRow, active && { backgroundColor: isDark ? alpha(palette.brand500, 0.12) : alpha(palette.brand600, 0.08), borderColor: isDark ? palette.brand500 : COLORS.primary }]}
+                  onPress={() => {
+                    setWidgetTheme(item.mode);
+                    setWidgetThemeState(item.mode);
+                    setWidgetModalVisible(false);
+                  }}
+                  activeOpacity={0.8}
+                >
+                  <View style={[styles.optionIconBox, { backgroundColor: item.color + '22' }]}>
+                    <IconComp size={22} color={item.color} />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={[styles.optionLabel, { color: colors.text }]}>{item.label}</Text>
+                    <Text style={[styles.optionDesc, { color: isDark ? palette.brand400 : palette.brand600 }]}>{item.desc}</Text>
                   </View>
                   {active && (
                     <View style={[styles.checkCircle, { backgroundColor: item.color }]}>
@@ -468,8 +556,8 @@ export default function SettingsScreen() {
           <View style={[
             styles.modalContent, 
             { 
-              backgroundColor: isDark ? '#101426' : '#ffffff',
-              borderColor: isDark ? 'rgba(236, 72, 153, 0.3)' : '#e2e8f0'
+              backgroundColor: isDark ? palette.neutral900 : '#ffffff',
+              borderColor: isDark ? alpha(palette.brand500, 0.3) : palette.neutral200
             }
           ]}>
             <View style={styles.modalHeader}>
@@ -477,13 +565,13 @@ export default function SettingsScreen() {
                 {t('appSettings.selectLanguage') || 'Pilih Bahasa'}
               </Text>
               <TouchableOpacity onPress={() => setLangModalVisible(false)}>
-                <CloseIcon size={20} color={isDark ? '#94a3b8' : COLORS.slate[400]} />
+                <CloseIcon size={20} color={isDark ? palette.brand400 : COLORS.slate[400]} />
               </TouchableOpacity>
             </View>
 
             {([
-              { code: 'id' as const, label: 'Bahasa Indonesia', flag: '🇮🇩', desc: 'Bahasa Indonesia resmi' },
-              { code: 'en' as const, label: 'English', flag: '🇬🇧', desc: 'English interface' }
+              { code: 'id' as const, label: 'Bahasa Indonesia', flag: '🇮🇩', desc: t('appSettings.langIdDesc') },
+              { code: 'en' as const, label: 'English', flag: '🇬🇧', desc: t('appSettings.langEnDesc') }
             ]).map((item) => {
               const active = language === item.code;
               return (
@@ -492,8 +580,8 @@ export default function SettingsScreen() {
                   style={[
                     styles.optionRow,
                     active && {
-                      backgroundColor: isDark ? 'rgba(236, 72, 153, 0.12)' : 'rgba(99, 102, 241, 0.08)',
-                      borderColor: isDark ? '#ec4899' : COLORS.primary
+                      backgroundColor: isDark ? alpha(palette.brand500, 0.12) : alpha(palette.brand600, 0.08),
+                      borderColor: isDark ? palette.brand500 : COLORS.primary
                     }
                   ]}
                   onPress={async () => {
@@ -502,13 +590,13 @@ export default function SettingsScreen() {
                   }}
                   activeOpacity={0.8}
                 >
-                  <Text style={{ fontSize: 26, marginRight: 14 }}>{item.flag}</Text>
+                  <Text style={{ fontSize: 24, marginRight: 14 }}>{item.flag}</Text>
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.optionLabel, { color: colors.text }]}>{item.label}</Text>
-                    <Text style={[styles.optionDesc, { color: isDark ? '#94a3b8' : '#64748b' }]}>{item.desc}</Text>
+                    <Text style={[styles.optionDesc, { color: isDark ? palette.brand400 : palette.brand600 }]}>{item.desc}</Text>
                   </View>
                   {active && (
-                    <View style={[styles.checkCircle, { backgroundColor: '#ec4899' }]}>
+                    <View style={[styles.checkCircle, { backgroundColor: palette.brand500 }]}>
                       <Check size={14} color="#ffffff" />
                     </View>
                   )}
@@ -544,7 +632,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     ...Platform.select({
       ios: {
-        shadowColor: '#d946ef',
+        shadowColor: palette.brand500,
         shadowOffset: { width: 0, height: 6 },
         shadowOpacity: 0.2,
         shadowRadius: 14,
@@ -570,15 +658,15 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   avatarText: {
-    fontSize: 26,
-    fontWeight: '900',
+    fontSize: 24,
+    fontWeight: '800',
     color: '#ffffff',
   },
   profileInfo: {
     flex: 1,
   },
   name: {
-    fontSize: 19,
+    fontSize: 18,
     fontWeight: '800',
     letterSpacing: -0.3,
     marginBottom: 6,
@@ -591,13 +679,13 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   roleText: {
-    fontSize: 10.5,
+    fontSize: 12.5,
     fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: 0.8,
   },
   sectionTitle: {
-    fontSize: 11.5,
+    fontSize: 12.5,
     fontWeight: '800',
     marginBottom: 10,
     marginLeft: 8,
@@ -651,14 +739,14 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   logoutText: {
-    color: '#ef4444',
+    color: palette.danger500,
     fontSize: 16,
     fontWeight: '800',
     letterSpacing: 0.3,
   },
   versionText: {
     textAlign: 'center',
-    fontSize: 11.5,
+    fontSize: 12.5,
     fontWeight: '700',
     marginTop: 24,
     marginBottom: 20,
@@ -682,7 +770,7 @@ const styles = StyleSheet.create({
       ios: {
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 10 },
-        shadowOpacity: 0.3,
+        shadowOpacity: 0.18,
         shadowRadius: 20,
       },
       android: {

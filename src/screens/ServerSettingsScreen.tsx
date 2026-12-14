@@ -14,14 +14,17 @@ import {
 import { ArrowLeft, Globe, Save, RefreshCw } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { updateApiBaseUrl } from '../api/client';
 import { useAlert } from '../context/AlertContext';
 import { CONFIG } from '../api/config';
 
+import { palette, alpha } from '../theme/palette';
 export default function ServerSettingsScreen() {
   const { isDark, colors } = useTheme();
+  const { t } = useLanguage();
   const navigation = useNavigation<any>();
   const { showAlert } = useAlert();
   const [loading, setLoading] = useState(true);
@@ -45,12 +48,12 @@ export default function ServerSettingsScreen() {
 
   const handleSave = async () => {
     if (!baseUrl.trim()) {
-      showAlert({ title: 'Error', message: 'URL Server tidak boleh kosong', type: 'error' });
+      showAlert({ title: t('common.error'), message: t('serverSettings.emptyError'), type: 'error' });
       return;
     }
 
     if (!baseUrl.startsWith('http')) {
-      showAlert({ title: 'Error', message: 'URL harus diawali dengan http:// atau https://', type: 'error' });
+      showAlert({ title: t('common.error'), message: t('serverSettings.protocolError'), type: 'error' });
       return;
     }
 
@@ -63,14 +66,14 @@ export default function ServerSettingsScreen() {
       updateApiBaseUrl(baseUrl.trim());
       
       showAlert({ 
-        title: 'Sukses', 
-        message: 'Pengaturan server telah diperbarui. Aplikasi akan menggunakan URL baru untuk permintaan selanjutnya.', 
+        title: t('common.success'), 
+        message: t('serverSettings.saveSuccess'), 
         type: 'success',
         onConfirm: () => navigation.goBack() 
       });
     } catch (e) {
       console.error('Failed to save server settings', e);
-      showAlert({ title: 'Error', message: 'Gagal menyimpan pengaturan', type: 'error' });
+      showAlert({ title: t('common.error'), message: t('common.saveError'), type: 'error' });
     } finally {
       setSaving(false);
     }
@@ -78,57 +81,57 @@ export default function ServerSettingsScreen() {
 
   const handleReset = () => {
     showAlert({
-      title: 'Reset ke Default',
-      message: 'Apakah Anda ingin mengembalikan URL server ke nilai bawaan?',
+      title: t('serverSettings.resetTitle'),
+      message: t('serverSettings.resetConfirm'),
       type: 'warning',
-      confirmText: 'Ya, Reset',
+      confirmText: t('serverSettings.resetYes'),
       onConfirm: () => setBaseUrl(CONFIG.API_BASE_URL)
     });
   };
 
   if (loading) {
     return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color="#2563eb" />
+      <View style={[styles.center, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+        <ActivityIndicator size="large" color={palette.brand600} />
       </View>
     );
   }
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <ArrowLeft size={24} color="#1e293b" />
+      <View style={[styles.header, { backgroundColor: isDark ? alpha(palette.neutral900, 0.8) : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 }]}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral100 }]}>
+          <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Pengaturan Server</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }]}>{t('serverSettings.title')}</Text>
         <TouchableOpacity onPress={handleReset} style={styles.resetButton}>
-          <RefreshCw size={20} color="#64748b" />
+          <RefreshCw size={20} color={colors.textSecondary} />
         </TouchableOpacity>
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.infoCard}>
-          <View style={styles.iconCircle}>
-            <Globe size={24} color="#2563eb" />
+        <View style={[styles.infoCard, isDark && { backgroundColor: alpha(palette.brand600, 0.14), borderColor: alpha(palette.brand500, 0.35) }]}>
+          <View style={[styles.iconCircle, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#ffffff' }]}>
+            <Globe size={24} color={isDark ? palette.brand400 : palette.brand600} />
           </View>
-          <Text style={styles.infoText}>
-            Ubah URL di bawah ini jika Anda ingin menghubungkan aplikasi ke server backend yang berbeda (misalnya server lokal atau staging).
+          <Text style={[styles.infoText, isDark && { color: palette.brand200 }]}>
+            {t('serverSettings.info')}
           </Text>
         </View>
 
         <View style={styles.formGroup}>
-          <Text style={[styles.label, { color: colors.text }]}>API Base URL</Text>
+          <Text style={[styles.label, { color: colors.text }]}>{t('serverSettings.baseUrlLabel')}</Text>
           <TextInput
-            style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0', color: colors.text }]}
+            style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
             value={baseUrl}
             onChangeText={setBaseUrl}
             placeholder="https://api.example.com"
-            placeholderTextColor="#94a3b8"
+            placeholderTextColor={palette.brand400}
             autoCapitalize="none"
             autoCorrect={false}
           />
           <Text style={styles.hint}>
-            Pastikan URL menyertakan protokol (http/https) dan tanpa garis miring (/) di akhir.
+            {t('serverSettings.hint')}
           </Text>
         </View>
 
@@ -142,7 +145,7 @@ export default function ServerSettingsScreen() {
           ) : (
             <>
               <Save size={20} color="#ffffff" style={{ marginRight: 8 }} />
-              <Text style={styles.saveButtonText}>Simpan Perubahan</Text>
+              <Text style={styles.saveButtonText}>{t('serverSettings.saveBtn')}</Text>
             </>
           )}
         </TouchableOpacity>
@@ -154,13 +157,13 @@ export default function ServerSettingsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
   },
   center: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
   },
   header: {
     flexDirection: 'row',
@@ -170,18 +173,18 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     backgroundColor: '#ffffff',
     borderBottomWidth: 1,
-    borderBottomColor: '#f1f5f9',
+    borderBottomColor: palette.neutral100,
     paddingTop: Platform.OS === 'android' ? 40 : 12,
   },
   backButton: {
     padding: 8,
     borderRadius: 12,
-    backgroundColor: '#f1f5f9',
+    backgroundColor: palette.neutral100,
   },
   headerTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: '#1e293b',
+    fontWeight: '700',
+    color: palette.neutral800,
   },
   resetButton: {
     padding: 8,
@@ -190,7 +193,7 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   infoCard: {
-    backgroundColor: '#eff6ff',
+    backgroundColor: palette.neutral100,
     padding: 16,
     borderRadius: 12,
     flexDirection: 'row',
@@ -198,7 +201,7 @@ const styles = StyleSheet.create({
     marginBottom: 32,
     gap: 16,
     borderWidth: 1,
-    borderColor: '#dbeafe',
+    borderColor: palette.brand100,
   },
   iconCircle: {
     width: 48,
@@ -211,7 +214,7 @@ const styles = StyleSheet.create({
   infoText: {
     flex: 1,
     fontSize: 13,
-    color: '#1e40af',
+    color: palette.brand800,
     lineHeight: 18,
   },
   formGroup: {
@@ -220,36 +223,36 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#64748b',
+    color: palette.brand600,
     marginBottom: 8,
     marginLeft: 4,
   },
   input: {
     backgroundColor: '#ffffff',
     borderWidth: 1,
-    borderColor: '#e2e8f0',
+    borderColor: palette.neutral200,
     borderRadius: 12,
     paddingHorizontal: 16,
     height: 56,
     fontSize: 15,
-    color: '#1e293b',
+    color: palette.neutral800,
     fontWeight: '500',
   },
   hint: {
     fontSize: 12,
-    color: '#94a3b8',
+    color: palette.brand400,
     marginTop: 8,
     marginLeft: 4,
     lineHeight: 16,
   },
   saveButton: {
-    backgroundColor: '#2563eb',
+    backgroundColor: palette.brand600,
     height: 56,
     borderRadius: 16,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#2563eb',
+    shadowColor: palette.brand600,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 8,
@@ -258,6 +261,6 @@ const styles = StyleSheet.create({
   saveButtonText: {
     color: '#ffffff',
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: '700',
   },
 });

@@ -2,6 +2,7 @@ import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CONFIG } from './config';
 
+import { getToken } from '../utils/tokenStorage';
 const apiClient = axios.create({
   baseURL: CONFIG.API_BASE_URL,
   timeout: 30000, // 30s global timeout (DELETE needs more time for Mikrotik cleanup)
@@ -22,7 +23,7 @@ export const updateApiBaseUrl = (newUrl: string) => {
 // Add Interceptor to attach token to every request
 apiClient.interceptors.request.use(
   async (config) => {
-    const token = await AsyncStorage.getItem(CONFIG.TOKEN_KEY);
+    const token = await getToken();
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }

@@ -1,5 +1,16 @@
-import React from 'react';
-import { createStackNavigator } from '@react-navigation/stack';
+import React, { useEffect, useRef, useState } from 'react';
+import { Linking, Animated, AppState } from 'react-native';
+import apiClient from '../api/client';
+import { useNavigation } from '@react-navigation/native';
+import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Home, Users, LayoutGrid, MessageSquare, Settings, LucideIcon } from 'lucide-react-native';
+import { useTheme } from '../context/ThemeContext';
+import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
+import MenuScreen from '../screens/MenuScreen';
+import RouterManagementScreen from '../screens/RouterManagementScreen';
 
 import DashboardScreen from '../screens/DashboardScreen';
 import CustomerListScreen from '../screens/CustomerListScreen';
@@ -10,7 +21,7 @@ import CustomerDetailScreen from '../screens/CustomerDetailScreen';
 import CustomerFormScreen from '../screens/CustomerFormScreen';
 import PaymentFormScreen from '../screens/PaymentFormScreen';
 import PaymentHistoryScreen from '../screens/PaymentHistoryScreen';
-import NATScreen from '../screens/NATScreen';
+import BillingSummaryScreen from '../screens/BillingSummaryScreen';
 import AllUsersScreen from '../screens/AllUsersScreen';
 import FinancialReportScreen from '../screens/FinancialReportScreen';
 import PaymentGatewaySettingsScreen from '../screens/PaymentGatewaySettingsScreen';
@@ -29,19 +40,200 @@ import GenieAcsScreen from '../screens/GenieAcsScreen';
 import SuperadminCustomerListScreen from '../screens/SuperadminCustomerListScreen';
 import PendingRegistrationsScreen from '../screens/PendingRegistrationsScreen';
 import TicketScreen from '../screens/TicketScreen';
+import PppoeNotifyScreen from '../screens/PppoeNotifyScreen';
+import ChatScreen from '../screens/ChatScreen';
 import TicketDetailScreen from '../screens/TicketDetailScreen';
 import MapScreen from '../screens/MapScreen';
+
+import { palette } from '../theme/palette';
+function AnimatedTabIcon({
+  Icon,
+  color,
+  size,
+  focused,
+}: {
+  Icon: LucideIcon;
+  color: string;
+  size: number;
+  focused: boolean;
+}) {
+  const scale = useRef(new Animated.Value(focused ? 1.12 : 1)).current;
+  const translateY = useRef(new Animated.Value(focused ? -2 : 0)).current;
+
+  useEffect(() => {
+    Animated.parallel([
+      Animated.spring(scale, {
+        toValue: focused ? 1.14 : 1,
+        speed: 24,
+        bounciness: 9,
+        useNativeDriver: true,
+      }),
+      Animated.spring(translateY, {
+        toValue: focused ? -2 : 0,
+        speed: 24,
+        bounciness: 8,
+        useNativeDriver: true,
+      }),
+    ]).start();
+  }, [focused, scale, translateY]);
+
+  return (
+    <Animated.View style={{ transform: [{ scale }, { translateY }] }}>
+      <Icon size={size} color={color} />
+    </Animated.View>
+  );
+}
+
+const Tab = createBottomTabNavigator();
+
+function MainTabs() {
+  const { isDark, colors } = useTheme();
+  const { user } = useAuth();
+  const { t } = useLanguage();
+  const isCustomer = user?.role?.toLowerCase() === 'customer';
+  const insets = useSafeAreaInsets();
+  const [unreadChatCount, setUnreadChatCount] = useState(0);
+
+  useEffect(() => {
+    if (isCustomer) return;
+    let mounted = true;
+    const fetchUnreadChats = async () => {
+      if (AppState.currentState !== 'active') return;
+      try {
+        const res = await apiClient.get('/api/chat/rooms?summary=1');
+        if (!mounted) return;
+        setUnreadChatCount(Number(res.data?.totalUnread) || 0);
+      } catch {
+        // silent
+      }
+    };
+    fetchUnreadChats();
+    const timer = setInterval(fetchUnreadChats, 20000);
+    return () => {
+      mounted = false;
+      clearInterval(timer);
+    };
+  }, [isCustomer]);
+
+  return (
+    <Tab.Navigator
+      screenOptions={{
+        headerShown: false,
+        animation: 'shift',
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: isDark ? palette.brand400 : palette.brand600,
+        tabBarStyle: {
+          backgroundColor: isDark ? palette.neutral950 : '#ffffff',
+          borderTopColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200,
+          height: 60 + Math.max(insets.bottom, 6),
+          paddingBottom: Math.max(insets.bottom, 8),
+          paddingTop: 6,
+        },
+        tabBarLabelStyle: {
+          fontSize: 12,
+          fontWeight: '600',
+        },
+      }}
+    >
+      <Tab.Screen
+        name="DashboardTab"
+        component={DashboardScreen}
+        options={{
+          tabBarLabel: t('sidebar.dashboard'),
+          tabBarIcon: ({ color, size, focused }) => (
+            <AnimatedTabIcon Icon={Home} color={color} size={size} focused={focused} />
+          ),
+        }}
+      />
+      {!isCustomer && (
+        <Tab.Screen
+          name="CustomerListTab"
+          component={CustomerListScreen}
+          options={{
+            tabBarLabel: t('sidebar.users'),
+            tabBarIcon: ({ color, size, focused }) => (
+              <AnimatedTabIcon Icon={Users} color={color} size={size} focused={focused} />
+            ),
+          }}
+        />
+      )}
+      <Tab.Screen
+        name="MenuTab"
+        component={MenuScreen}
+        options={{
+          tabBarLabel: t('sidebar.menu'),
+          tabBarIcon: ({ color, size, focused }) => (
+            <AnimatedTabIcon Icon={LayoutGrid} color={color} size={size} focused={focused} />
+          ),
+        }}
+      />
+      {!isCustomer && (
+        <Tab.Screen
+          name="ChatTab"
+          component={ChatScreen}
+          listeners={({ navigation }) => ({
+            tabPress: (e) => {
+              e.preventDefault();
+              navigation.navigate('Chat');
+            },
+          })}
+          options={{
+            tabBarLabel: t('sidebar.chat') || 'Chat',
+            tabBarBadge: unreadChatCount > 0 ? (unreadChatCount > 99 ? '99+' : unreadChatCount) : undefined,
+            tabBarBadgeStyle: {
+              backgroundColor: palette.danger500,
+              color: '#ffffff',
+              fontSize: 12,
+              fontWeight: '800',
+            },
+            tabBarIcon: ({ color, size, focused }) => (
+              <AnimatedTabIcon Icon={MessageSquare} color={color} size={size} focused={focused} />
+            ),
+          }}
+        />
+      )}
+      <Tab.Screen
+        name="SettingsDockTab"
+        component={SettingsScreen}
+        options={{
+          tabBarLabel: t('sidebar.settings'),
+          tabBarIcon: ({ color, size, focused }) => (
+            <AnimatedTabIcon Icon={Settings} color={color} size={size} focused={focused} />
+          ),
+        }}
+      />
+    </Tab.Navigator>
+  );
+}
 
 const Stack = createStackNavigator();
 
 export default function MainStack() {
+  const navigation = useNavigation<any>();
+  const { colors } = useTheme();
+
+  useEffect(() => {
+    const handleUrl = (url: string | null) => {
+      if (url && url.includes('offline')) {
+        navigation.navigate('CustomerList', { initialFilter: 'offline' });
+      }
+    };
+
+    Linking.getInitialURL().then(handleUrl).catch(() => {});
+    const sub = Linking.addEventListener('url', (event) => handleUrl(event.url));
+    return () => sub.remove();
+  }, [navigation]);
+
   return (
     <Stack.Navigator
       screenOptions={{
         headerShown: false,
+        gestureEnabled: true,
+        cardStyle: { backgroundColor: colors.background },
+        ...TransitionPresets.SlideFromRightIOS,
       }}
     >
-      <Stack.Screen name="Home" component={DashboardScreen} />
+      <Stack.Screen name="Home" component={MainTabs} />
       <Stack.Screen name="CustomerList" component={CustomerListScreen} />
       <Stack.Screen name="CustomerDetail" component={CustomerDetailScreen} />
       <Stack.Screen name="CustomerForm" component={CustomerFormScreen} />
@@ -50,10 +242,12 @@ export default function MainStack() {
       <Stack.Screen name="Settings" component={SettingsScreen} />
       <Stack.Screen name="SystemUsers" component={SystemUsersScreen} />
       <Stack.Screen name="AllUsers" component={AllUsersScreen} />
-      <Stack.Screen name="NAT" component={NATScreen} />
       <Stack.Screen name="PaymentForm" component={PaymentFormScreen} />
       <Stack.Screen name="PaymentHistory" component={PaymentHistoryScreen} />
+      <Stack.Screen name="BillingSummary" component={BillingSummaryScreen} />
       <Stack.Screen name="Logs" component={LogsScreen} />
+      <Stack.Screen name="PppoeNotify" component={PppoeNotifyScreen} />
+      <Stack.Screen name="RouterManagement" component={RouterManagementScreen} />
       <Stack.Screen name="PppoeProfiles" component={PppoeProfilesScreen} />
       <Stack.Screen name="FinancialReport" component={FinancialReportScreen} />
       <Stack.Screen name="PaymentGatewaySettings" component={PaymentGatewaySettingsScreen} />
@@ -71,6 +265,7 @@ export default function MainStack() {
       <Stack.Screen name="SuperadminCustomerList" component={SuperadminCustomerListScreen} />
       <Stack.Screen name="PendingRegistrations" component={PendingRegistrationsScreen} />
       <Stack.Screen name="Ticket" component={TicketScreen} />
+      <Stack.Screen name="Chat" component={ChatScreen} />
       <Stack.Screen name="TicketDetail" component={TicketDetailScreen} />
     </Stack.Navigator>
   );

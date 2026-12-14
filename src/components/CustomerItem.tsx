@@ -1,31 +1,50 @@
-import React from 'react';
-import { StyleSheet, View, Text, Image, Platform } from 'react-native';
-import { User, ChevronRight, Clock, Shield, Globe, HardDrive, Banknote } from 'lucide-react-native';
+import React, { useEffect, useRef } from 'react';
+import { Animated, StyleSheet, View, Text, Image, Platform, Linking, TouchableOpacity } from 'react-native';
+import { User, ChevronRight, Clock, Shield, Globe, MessageCircle } from 'lucide-react-native';
 import { resolveUrl } from '../utils/url';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import { formatBytes } from '../utils/format';
 import AnimatedPressable from './AnimatedPressable';
 
+import { palette, alpha } from '../theme/palette';
 interface CustomerItemProps {
   customer: any;
   onPress: (customer: any) => void;
+  index?: number;
 }
 
-function CustomerItemComponent({ customer, onPress }: CustomerItemProps) {
+function CustomerItemComponent({ customer, onPress, index = 0 }: CustomerItemProps) {
   const { t } = useLanguage();
   const { colors, isDark } = useTheme();
   const isOnline = !!customer.isOnline; 
   const hasDifferentUsername = customer.name && customer.username && customer.name.toLowerCase() !== customer.username.toLowerCase();
+  const enterAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.spring(enterAnim, {
+      toValue: 1,
+      delay: Math.min(index, 8) * 30,
+      speed: 20,
+      bounciness: 6,
+      useNativeDriver: true,
+    }).start();
+  }, [enterAnim, index]);
+
+  const translateY = enterAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [14, 0],
+  });
 
   return (
+    <Animated.View style={{ opacity: enterAnim, transform: [{ translateY }] }}>
     <AnimatedPressable 
       style={[
         styles.container, 
         { 
-          backgroundColor: isDark ? 'rgba(18, 22, 42, 0.72)' : colors.card, 
+          backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : colors.card, 
           borderColor: customer.isIsolir 
-            ? 'rgba(239, 68, 68, 0.45)' 
+            ? alpha(palette.danger500, 0.45) 
             : isDark 
             ? 'rgba(255, 255, 255, 0.12)' 
             : colors.border 
@@ -44,10 +63,10 @@ function CustomerItemComponent({ customer, onPress }: CustomerItemProps) {
                   style={styles.avatarImage} 
                 />
               ) : (
-                <User size={22} color={isDark ? '#e2e8f0' : colors.textSecondary} />
+                <User size={22} color={isDark ? palette.neutral200 : colors.textSecondary} />
               )}
             </View>
-            <View style={[styles.statusIndicator, { backgroundColor: isOnline ? '#10b981' : (isDark ? '#64748b' : '#94a3b8'), borderColor: isDark ? '#101426' : colors.card }]} />
+            <View style={[styles.statusIndicator, { backgroundColor: isOnline ? palette.success500 : (isDark ? palette.brand600 : palette.brand400), borderColor: isDark ? palette.neutral900 : colors.card }]} />
           </View>
           <View style={styles.info}>
             <View style={styles.nameRow}>
@@ -59,14 +78,14 @@ function CustomerItemComponent({ customer, onPress }: CustomerItemProps) {
                )}
             </View>
             {hasDifferentUsername && (
-              <Text style={[styles.username, { color: colors.textSecondary }]} numberOfLines={1}>@{customer.username}</Text>
+              <Text style={[styles.username, { color: colors.textSecondary }]} numberOfLines={1}>{customer.username}</Text>
             )}
             
             <View style={styles.detailsRow}>
               {customer.profile && (
-                <View style={[styles.profileBadge, { backgroundColor: isDark ? 'rgba(192, 38, 211, 0.15)' : 'rgba(37, 99, 235, 0.12)', borderColor: isDark ? 'rgba(217, 70, 239, 0.3)' : 'rgba(37, 99, 235, 0.2)' }]}>
-                  <Globe size={10} color={isDark ? '#d946ef' : colors.primary} style={{ marginRight: 4 }} />
-                  <Text style={[styles.profileText, { color: isDark ? '#d946ef' : colors.primary }]}>{customer.profile}</Text>
+                <View style={[styles.profileBadge, { backgroundColor: isDark ? alpha(palette.brand600, 0.15) : alpha(palette.brand600, 0.12), borderColor: isDark ? alpha(palette.brand500, 0.3) : alpha(palette.brand600, 0.2) }]}>
+                  <Globe size={10} color={isDark ? palette.brand500 : colors.primary} style={{ marginRight: 4 }} />
+                  <Text style={[styles.profileText, { color: isDark ? palette.brand500 : colors.primary }]}>{customer.profile}</Text>
                 </View>
               )}
               {customer.customer_id && (
@@ -79,8 +98,21 @@ function CustomerItemComponent({ customer, onPress }: CustomerItemProps) {
         </View>
 
         <View style={styles.right}>
+          {!!customer.phone && (
+            <TouchableOpacity
+              onPress={() => {
+                const raw = String(customer.phone).replace(/[^0-9]/g, '');
+                const wa = raw.startsWith('0') ? `62${raw.slice(1)}` : raw;
+                Linking.openURL(`https://wa.me/${wa}`).catch(() => {});
+              }}
+              style={[styles.waBtn, { backgroundColor: isDark ? alpha(palette.success500, 0.16) : palette.neutral50 }]}
+              hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
+            >
+              <MessageCircle size={15} color={palette.success500} />
+            </TouchableOpacity>
+          )}
           <View style={[styles.arrowIcon, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.slate[100] }]}>
-            <ChevronRight size={16} color={isDark ? '#cbd5e1' : colors.textSecondary} />
+            <ChevronRight size={16} color={isDark ? palette.neutral300 : colors.textSecondary} />
           </View>
         </View>
       </View>
@@ -113,12 +145,13 @@ function CustomerItemComponent({ customer, onPress }: CustomerItemProps) {
            {customer.nominal && (
              <View style={styles.statItem}>
                 <Text style={[styles.statLabel, { color: colors.textSecondary }]}>TAGIHAN</Text>
-                <Text style={[styles.statValue, { color: '#ef4444' }]}>Rp {Number(customer.nominal).toLocaleString('id-ID')}</Text>
+                <Text style={[styles.statValue, { color: palette.danger500 }]}>Rp {Number(customer.nominal).toLocaleString('id-ID')}</Text>
              </View>
            )}
         </View>
       )}
     </AnimatedPressable>
+    </Animated.View>
   );
 }
 
@@ -164,7 +197,7 @@ const styles = StyleSheet.create({
   },
   isolirContainer: {
     borderLeftWidth: 4,
-    borderLeftColor: '#ef4444',
+    borderLeftColor: palette.danger500,
   },
   topRow: {
     flexDirection: 'row',
@@ -222,16 +255,16 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   isolirBadge: {
-    backgroundColor: 'rgba(239, 68, 68, 0.15)',
+    backgroundColor: alpha(palette.danger500, 0.15),
     paddingHorizontal: 6,
     paddingVertical: 1,
     borderRadius: 6,
     marginLeft: 8,
   },
   isolirBadgeText: {
-    fontSize: 9,
-    fontWeight: '900',
-    color: '#ef4444',
+    fontSize: 12,
+    fontWeight: '800',
+    color: palette.danger500,
   },
   detailsRow: {
     flexDirection: 'row',
@@ -248,7 +281,7 @@ const styles = StyleSheet.create({
     borderWidth: 0.5,
   },
   profileText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '700',
   },
   idBadge: {
@@ -258,11 +291,21 @@ const styles = StyleSheet.create({
     borderWidth: 0.5,
   },
   idText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '700',
   },
   right: {
     paddingLeft: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  waBtn: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   arrowIcon: {
     width: 32,
@@ -284,7 +327,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   statusFooterText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '700',
   },
   statsRow: {
@@ -297,7 +340,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   statLabel: {
-    fontSize: 9,
+    fontSize: 12,
     fontWeight: '700',
     textTransform: 'uppercase',
     marginBottom: 2,

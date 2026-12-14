@@ -8,7 +8,6 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   RefreshControl,
-  Alert,
   Modal,
   SafeAreaView,
   Platform
@@ -34,7 +33,11 @@ import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
+import { palette, alpha } from '../theme/palette';
+import { useAlert } from '../context/AlertContext';
+import { alertButtons } from '../utils/alertButtons';
 export default function GenieAcsScreen({ navigation }: any) {
+  const { showAlert } = useAlert();
   const { isDark, colors } = useTheme();
   const { t } = useLanguage();
   const [devices, setDevices] = useState<any[]>([]);
@@ -47,11 +50,11 @@ export default function GenieAcsScreen({ navigation }: any) {
   const fetchDevices = async (query = '') => {
     setLoading(true);
     try {
-      const url = query ? `/api/genieacs/devices?search=${query}` : '/api/genieacs/devices';
+      const url = query ? `/api/genieacs/devices?search=${encodeURIComponent(query)}` : '/api/genieacs/devices';
       const res = await apiClient.get(url);
       setDevices(res.data || []);
     } catch (e) {
-      console.error('GenieACS fetch error:', e);
+      console.error('Buroq ACS fetch error:', e);
       setDevices([]);
     } finally {
       setLoading(false);
@@ -69,10 +72,7 @@ export default function GenieAcsScreen({ navigation }: any) {
   };
 
   const handleReboot = async (deviceId: string, serial: string) => {
-    Alert.alert(
-      t('common.confirm'),
-      t('genieacs.rebootConfirm', { sn: serial }),
-      [
+    showAlert({ title: t('common.confirm'), message: t('genieacs.rebootConfirm', { sn: serial }), type: 'warning', buttons: alertButtons([
         { text: t('common.cancel'), style: 'cancel' },
         {
           text: t('common.yes'),
@@ -81,17 +81,16 @@ export default function GenieAcsScreen({ navigation }: any) {
             try {
               const res = await apiClient.post('/api/genieacs/reboot', { deviceId });
               if (res.status === 200) {
-                Alert.alert(t('common.success'), t('genieacs.rebootSuccess'));
+                showAlert({ title: t('common.success'), message: t('genieacs.rebootSuccess'), type: 'success' });
               } else {
-                Alert.alert(t('common.error'), t('genieacs.rebootError'));
+                showAlert({ title: t('common.error'), message: t('genieacs.rebootError'), type: 'error' });
               }
             } catch (e: any) {
-              Alert.alert(t('common.error'), e.message);
+              showAlert({ title: t('common.error'), message: e.message, type: 'error' });
             }
           }
         }
-      ]
-    );
+      ]) });
   };
 
   const openEditWifi = (device: any) => {
@@ -101,14 +100,11 @@ export default function GenieAcsScreen({ navigation }: any) {
 
   const handleSaveWifi = async () => {
     if (!wifiForm.ssid) {
-      Alert.alert(t('common.error'), t('genieacs.ssidRequired'));
+      showAlert({ title: t('common.error'), message: t('genieacs.ssidRequired'), type: 'error' });
       return;
     }
 
-    Alert.alert(
-      t('common.confirm'),
-      t('genieacs.wifiConfirm'),
-      [
+    showAlert({ title: t('common.confirm'), message: t('genieacs.wifiConfirm'), type: 'warning', buttons: alertButtons([
         { text: t('common.cancel'), style: 'cancel' },
         {
           text: t('common.save'),
@@ -121,77 +117,77 @@ export default function GenieAcsScreen({ navigation }: any) {
               });
 
               if (res.status === 200) {
-                Alert.alert(t('common.success'), t('genieacs.wifiSuccess'));
+                showAlert({ title: t('common.success'), message: t('genieacs.wifiSuccess'), type: 'success' });
                 setEditingDevice(null);
+                fetchDevices(search);
               } else {
-                Alert.alert(t('common.error'), t('genieacs.wifiError'));
+                showAlert({ title: t('common.error'), message: t('genieacs.wifiError'), type: 'error' });
               }
             } catch (e: any) {
-              Alert.alert(t('common.error'), e.message);
+              showAlert({ title: t('common.error'), message: e.message, type: 'error' });
             }
           }
         }
-      ]
-    );
+      ]) });
   };
 
   const renderDeviceItem = ({ item }: { item: any }) => {
     const isOnline = (Date.now() - new Date(item.lastInform).getTime()) < 300000;
     const rx = parseFloat(item.rx_power);
-    const rxColor = !isNaN(rx) && rx < -25 ? '#ef4444' : '#10b981';
+    const rxColor = !isNaN(rx) && rx < -25 ? palette.danger500 : palette.success500;
 
     return (
-      <View style={[styles.deviceCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
+      <View style={[styles.deviceCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 22 }]}>
         <View style={styles.cardHeader}>
           <View style={styles.modelInfo}>
-            <View style={styles.iconContainer}>
-              <Router size={22} color="#f97316" />
+            <View style={[styles.iconContainer, { backgroundColor: isDark ? alpha(palette.warning600, 0.18) : palette.neutral50 }]}>
+              <Router size={22} color={palette.warning600} />
             </View>
             <View style={styles.modelTextContainer}>
-              <Text style={styles.modelName} numberOfLines={1}>{item.model || t('genieacs.unknownDevice')}</Text>
+              <Text style={[styles.modelName, { color: colors.text }]} numberOfLines={1}>{item.model || t('genieacs.unknownDevice')}</Text>
               <Text style={styles.manufacturer}>{item.manufacturer}</Text>
             </View>
           </View>
-          <View style={[styles.statusBadge, isOnline ? styles.onlineBadge : styles.offlineBadge]}>
-            <View style={[styles.statusDot, { backgroundColor: isOnline ? '#10b981' : '#94a3b8' }]} />
-            <Text style={[styles.statusText, isOnline ? styles.onlineText : styles.offlineText]}>
+          <View style={[styles.statusBadge, isOnline ? { backgroundColor: isDark ? alpha(palette.success500, 0.18) : palette.neutral50 } : { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderWidth: 1, borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral100 }]}>
+            <View style={[styles.statusDot, { backgroundColor: isOnline ? palette.success500 : palette.brand400 }]} />
+            <Text style={[styles.statusText, { color: isOnline ? (isDark ? palette.success400 : palette.success700) : colors.textSecondary }]}>
               {isOnline ? t('genieacs.online') : t('genieacs.offline')}
             </Text>
           </View>
         </View>
 
-        <View style={styles.metadataGrid}>
+        <View style={[styles.metadataGrid, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200, borderWidth: 1 }]}>
           <View style={styles.metadataItem}>
             <View style={styles.metadataLabelRow}>
                <Text style={styles.metadataLabel}>{t('genieacs.user')}</Text>
             </View>
-            <Text style={styles.metadataValue}>{item.pppoe_user || '-'}</Text>
+            <Text style={[styles.metadataValue, { color: colors.text }]}>{item.pppoe_user || '-'}</Text>
           </View>
-          <View style={styles.metadataDivider} />
+          <View style={[styles.metadataDivider, { backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]} />
           <View style={styles.metadataItem}>
             <View style={styles.metadataLabelRow}>
                <Text style={styles.metadataLabel}>{t('genieacs.ip')}</Text>
             </View>
-            <Text style={styles.metadataValue}>{item.ip || '-'}</Text>
+            <Text style={[styles.metadataValue, { color: colors.text }]}>{item.ip || '-'}</Text>
           </View>
         </View>
 
         <View style={styles.snRow}>
            <Text style={styles.snLabel}>{t('genieacs.sn')}:</Text>
-           <Text style={styles.snValue}>{item.serial}</Text>
+           <Text style={[styles.snValue, { color: colors.textSecondary }]}>{item.serial}</Text>
         </View>
 
         <View style={styles.metricsContainer}>
-          <View style={styles.metricCard}>
-            <View style={[styles.metricIconBox, { backgroundColor: '#eff6ff' }]}>
-               <Wifi size={14} color="#3b82f6" />
+          <View style={[styles.metricCard, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral100 }]}>
+            <View style={[styles.metricIconBox, { backgroundColor: isDark ? alpha(palette.brand500, 0.18) : palette.neutral100 }]}>
+               <Wifi size={14} color={palette.brand500} />
             </View>
-            <Text style={styles.metricMainText} numberOfLines={1}>{item.ssid || '-'}</Text>
+            <Text style={[styles.metricMainText, { color: colors.text }]} numberOfLines={1}>{item.ssid || '-'}</Text>
             <Text style={styles.metricSubText}>SSID</Text>
           </View>
           
-          <View style={styles.metricCard}>
-            <View style={[styles.metricIconBox, { backgroundColor: isNaN(rx) || rx < -25 ? '#fff1f2' : '#f0fdf4' }]}>
+          <View style={[styles.metricCard, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral100 }]}>
+            <View style={[styles.metricIconBox, { backgroundColor: isNaN(rx) || rx < -25 ? (isDark ? alpha(palette.danger500, 0.18) : palette.neutral100) : (isDark ? alpha(palette.success500, 0.18) : palette.neutral50) }]}>
                <Signal size={14} color={rxColor} />
             </View>
             <Text style={[styles.metricMainText, { color: rxColor }]}>
@@ -200,11 +196,11 @@ export default function GenieAcsScreen({ navigation }: any) {
             <Text style={styles.metricSubText}>dBm</Text>
           </View>
 
-          <View style={styles.metricCard}>
-            <View style={[styles.metricIconBox, { backgroundColor: '#fdf2f8' }]}>
-               <Thermometer size={14} color="#db2777" />
+          <View style={[styles.metricCard, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral100 }]}>
+            <View style={[styles.metricIconBox, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral100 }]}>
+               <Thermometer size={14} color={isDark ? palette.brand400 : palette.brand600} />
             </View>
-            <Text style={styles.metricMainText}>
+            <Text style={[styles.metricMainText, { color: colors.text }]}>
               {item.temp !== '-' ? item.temp + '°' : '-'}
             </Text>
             <Text style={styles.metricSubText}>Temp</Text>
@@ -213,17 +209,17 @@ export default function GenieAcsScreen({ navigation }: any) {
 
         <View style={styles.cardActions}>
           <TouchableOpacity 
-            style={[styles.actionButton, styles.wifiButton]}
+            style={[styles.actionButton, styles.wifiButton, isDark && { backgroundColor: alpha(palette.brand600, 0.18), borderColor: alpha(palette.brand500, 0.35) }]}
             onPress={() => openEditWifi(item)}
           >
-            <Wifi size={16} color="#2563eb" />
-            <Text style={styles.wifiButtonText}>{t('users.wifiSettingsShort')}</Text>
+            <Wifi size={16} color={isDark ? palette.brand400 : palette.brand600} />
+            <Text style={[styles.wifiButtonText, isDark && { color: palette.brand400 }]}>{t('users.wifiSettingsShort')}</Text>
           </TouchableOpacity>
           <TouchableOpacity 
-            style={[styles.actionButton, styles.rebootButton]}
+            style={[styles.actionButton, styles.rebootButton, isDark && { backgroundColor: alpha(palette.danger500, 0.15), borderColor: alpha(palette.danger500, 0.35) }]}
             onPress={() => handleReboot(item.id, item.serial)}
           >
-            <Power size={16} color="#ef4444" />
+            <Power size={16} color={palette.danger500} />
           </TouchableOpacity>
         </View>
       </View>
@@ -232,33 +228,38 @@ export default function GenieAcsScreen({ navigation }: any) {
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <ArrowLeft size={24} color="#1e293b" />
+      <View style={[styles.header, { backgroundColor: isDark ? alpha(palette.neutral900, 0.8) : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral200 }]}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200 }]}>
+          <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>{t('genieacs.title')}</Text>
-        <TouchableOpacity onPress={() => fetchDevices(search)} style={styles.refreshButton}>
-          <Hourglass size={20} color="#2563eb" />
+        <Text style={[styles.headerTitle, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{t('genieacs.title')}</Text>
+        <TouchableOpacity onPress={() => fetchDevices(search)} style={[styles.refreshButton, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+          <Hourglass size={20} color={palette.brand600} />
         </TouchableOpacity>
       </View>
 
-      <View style={styles.searchSection}>
-        <View style={styles.searchBar}>
-          <Search size={18} color="#94a3b8" />
+      <View style={[styles.searchSection, { backgroundColor: isDark ? alpha(palette.neutral900, 0.5) : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral200 }]}>
+        <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+          <Search size={18} color={palette.brand400} />
           <TextInput
             style={[styles.searchInput, { color: colors.text }]}
             placeholder={t('genieacs.placeholder')}
             value={search}
             onChangeText={setSearch}
             onSubmitEditing={() => fetchDevices(search)}
-            placeholderTextColor="#94a3b8"
+            placeholderTextColor={palette.brand400}
           />
+          {search.length > 0 && (
+            <TouchableOpacity onPress={() => { setSearch(''); fetchDevices(''); }} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+              <CloseIcon size={18} color={palette.brand400} />
+            </TouchableOpacity>
+          )}
         </View>
       </View>
 
       {loading && !refreshing ? (
         <View style={styles.center}>
-          <ActivityIndicator size="large" color="#2563eb" />
+          <ActivityIndicator size="large" color={palette.brand600} />
         </View>
       ) : (
         <FlatList
@@ -266,12 +267,16 @@ export default function GenieAcsScreen({ navigation }: any) {
           keyExtractor={(item) => item.id}
           renderItem={renderDeviceItem}
           contentContainerStyle={styles.listContent}
+          initialNumToRender={10}
+          maxToRenderPerBatch={10}
+          windowSize={5}
+          removeClippedSubviews={Platform.OS === 'android'}
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
           }
           ListEmptyComponent={
             <View style={styles.emptyContainer}>
-              <Router size={48} color="#cbd5e1" />
+              <Router size={48} color={palette.neutral300} />
               <Text style={styles.emptyText}>{t('genieacs.noDevices')}</Text>
             </View>
           }
@@ -286,48 +291,50 @@ export default function GenieAcsScreen({ navigation }: any) {
         onRequestClose={() => setEditingDevice(null)}
       >
         <View style={styles.modalOverlay}>
-          <View style={[styles.modalContent, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.4)' : '#e2e8f0', borderWidth: 1 }]}>
+          <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : palette.neutral200, borderWidth: 1 }]}>
             <View style={styles.modalHeader}>
               <Text style={[styles.modalTitle, { color: colors.text }]}>{t('genieacs.editWifiTitle')}</Text>
               <TouchableOpacity onPress={() => setEditingDevice(null)}>
-                <CloseIcon size={24} color="#64748b" />
+                <CloseIcon size={24} color={palette.brand600} />
               </TouchableOpacity>
             </View>
             
-            <View style={styles.snBadge}>
-              <Text style={styles.snBadgeText}>{t('genieacs.sn')}: {editingDevice?.serial}</Text>
+            <View style={[styles.snBadge, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral100 }]}>
+              <Text style={[styles.snBadgeText, { color: colors.textSecondary }]}>{t('genieacs.sn')}: {editingDevice?.serial}</Text>
             </View>
 
-            <Text style={styles.modalSubtitle}>
+            <Text style={[styles.modalSubtitle, { color: colors.textSecondary }]}>
               {t('genieacs.wifiNote')}
             </Text>
 
             <View style={styles.formGroup}>
-              <Text style={styles.label}>{t('genieacs.ssidName')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('genieacs.ssidName')}</Text>
               <TextInput
-                style={styles.input}
+                style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200, color: colors.text }]}
                 value={wifiForm.ssid}
                 onChangeText={(text) => setWifiForm({ ...wifiForm, ssid: text })}
+                placeholderTextColor={palette.brand400}
               />
             </View>
 
             <View style={styles.formGroup}>
-              <Text style={styles.label}>{t('genieacs.newPassword')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('genieacs.newPassword')}</Text>
               <TextInput
-                style={styles.input}
+                style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200, color: colors.text }]}
                 value={wifiForm.password}
                 onChangeText={(text) => setWifiForm({ ...wifiForm, password: text })}
                 placeholder={t('genieacs.leaveEmpty')}
+                placeholderTextColor={palette.brand400}
                 secureTextEntry
               />
             </View>
 
             <View style={styles.modalActions}>
               <TouchableOpacity 
-                style={styles.cancelButton} 
+                style={[styles.cancelButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral100 }]} 
                 onPress={() => setEditingDevice(null)}
               >
-                <Text style={styles.cancelButtonText}>{t('common.cancel')}</Text>
+                <Text style={[styles.cancelButtonText, { color: colors.textSecondary }]}>{t('common.cancel')}</Text>
               </TouchableOpacity>
               <TouchableOpacity 
                 style={styles.saveButton} 
@@ -346,7 +353,7 @@ export default function GenieAcsScreen({ navigation }: any) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
   },
   header: {
     flexDirection: 'row',
@@ -357,28 +364,28 @@ const styles = StyleSheet.create({
     paddingBottom: 16,
     backgroundColor: '#ffffff',
     borderBottomWidth: 1,
-    borderBottomColor: '#f1f5f9',
+    borderBottomColor: palette.neutral100,
   },
   backButton: {
     width: 44,
     height: 44,
     borderRadius: 12,
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     borderWidth: 1,
-    borderColor: '#e2e8f0',
+    borderColor: palette.neutral200,
     justifyContent: 'center',
     alignItems: 'center',
   },
   headerTitle: {
     fontSize: 20,
     fontWeight: '800',
-    color: '#0f172a',
+    color: palette.neutral900,
   },
   refreshButton: {
     width: 44,
     height: 44,
     borderRadius: 12,
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -387,12 +394,12 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     backgroundColor: '#ffffff',
     borderBottomWidth: 1,
-    borderBottomColor: '#f1f5f9',
+    borderBottomColor: palette.neutral100,
   },
   searchBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#f1f5f9',
+    backgroundColor: palette.neutral100,
     paddingHorizontal: 16,
     borderRadius: 16,
     height: 48,
@@ -401,7 +408,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 12,
     fontSize: 15,
-    color: '#0f172a',
+    color: palette.neutral900,
     fontWeight: '500',
   },
   listContent: {
@@ -414,7 +421,7 @@ const styles = StyleSheet.create({
     padding: 20,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -443,7 +450,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 16,
-    backgroundColor: '#fff7ed',
+    backgroundColor: palette.neutral50,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -453,12 +460,12 @@ const styles = StyleSheet.create({
   modelName: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#0f172a',
+    color: palette.neutral900,
     letterSpacing: -0.3,
   },
   manufacturer: {
-    fontSize: 11,
-    color: '#94a3b8',
+    fontSize: 12,
+    color: palette.brand400,
     fontWeight: '600',
     textTransform: 'uppercase',
     marginTop: 2,
@@ -472,12 +479,12 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   onlineBadge: {
-    backgroundColor: '#f0fdf4',
+    backgroundColor: palette.neutral50,
   },
   offlineBadge: {
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     borderWidth: 1,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
   },
   statusDot: {
     width: 6,
@@ -485,19 +492,19 @@ const styles = StyleSheet.create({
     borderRadius: 3,
   },
   statusText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
     textTransform: 'uppercase',
   },
   onlineText: {
-    color: '#15803d',
+    color: palette.success700,
   },
   offlineText: {
-    color: '#64748b',
+    color: palette.brand600,
   },
   metadataGrid: {
     flexDirection: 'row',
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     borderRadius: 16,
     padding: 16,
     marginBottom: 12,
@@ -512,20 +519,20 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   metadataLabel: {
-    fontSize: 10,
-    color: '#94a3b8',
+    fontSize: 12,
+    color: palette.brand400,
     fontWeight: '700',
     textTransform: 'uppercase',
   },
   metadataValue: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#334155',
+    color: palette.brand900,
   },
   metadataDivider: {
     width: 1,
     height: '100%',
-    backgroundColor: '#e2e8f0',
+    backgroundColor: palette.neutral200,
     marginHorizontal: 16,
   },
   snRow: {
@@ -537,12 +544,12 @@ const styles = StyleSheet.create({
   },
   snLabel: {
     fontSize: 12,
-    color: '#94a3b8',
+    color: palette.brand400,
     fontWeight: '600',
   },
   snValue: {
     fontSize: 12,
-    color: '#475569',
+    color: palette.brand700,
     fontWeight: '700',
   },
   metricsContainer: {
@@ -554,7 +561,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#ffffff',
     borderWidth: 1,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
     borderRadius: 16,
     padding: 12,
     alignItems: 'center',
@@ -570,11 +577,11 @@ const styles = StyleSheet.create({
   metricMainText: {
     fontSize: 14,
     fontWeight: '800',
-    color: '#0f172a',
+    color: palette.neutral900,
   },
   metricSubText: {
-    fontSize: 10,
-    color: '#94a3b8',
+    fontSize: 12,
+    color: palette.brand400,
     fontWeight: '600',
     marginTop: 2,
   },
@@ -593,18 +600,18 @@ const styles = StyleSheet.create({
   },
   wifiButton: {
     flex: 1,
-    backgroundColor: '#eff6ff',
-    borderColor: '#dbeafe',
+    backgroundColor: palette.neutral100,
+    borderColor: palette.brand100,
   },
   wifiButtonText: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#2563eb',
+    color: palette.brand600,
   },
   rebootButton: {
     width: 48,
-    backgroundColor: '#fff1f2',
-    borderColor: '#ffe4e6',
+    backgroundColor: palette.neutral100,
+    borderColor: palette.neutral200,
   },
   center: {
     flex: 1,
@@ -618,12 +625,12 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 16,
-    color: '#94a3b8',
+    color: palette.brand400,
     fontWeight: '600',
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(15, 23, 42, 0.4)',
+    backgroundColor: alpha(palette.neutral900, 0.4),
     justifyContent: 'flex-end',
   },
   modalContent: {
@@ -653,12 +660,12 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 22,
     fontWeight: '800',
-    color: '#0f172a',
+    color: palette.neutral900,
     letterSpacing: -0.5,
   },
   snBadge: {
     alignSelf: 'flex-start',
-    backgroundColor: '#f1f5f9',
+    backgroundColor: palette.neutral100,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 8,
@@ -667,11 +674,11 @@ const styles = StyleSheet.create({
   snBadgeText: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#475569',
+    color: palette.brand700,
   },
   modalSubtitle: {
     fontSize: 14,
-    color: '#64748b',
+    color: palette.brand600,
     lineHeight: 20,
     marginBottom: 32,
     fontWeight: '500',
@@ -682,18 +689,18 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#334155',
+    color: palette.brand900,
     marginBottom: 8,
   },
   input: {
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     borderRadius: 16,
     paddingHorizontal: 16,
     height: 56,
     fontSize: 15,
-    color: '#0f172a',
+    color: palette.neutral900,
     borderWidth: 1,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
     fontWeight: '500',
   },
   modalActions: {
@@ -708,12 +715,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 16,
-    backgroundColor: '#f1f5f9',
+    backgroundColor: palette.neutral100,
   },
   cancelButtonText: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#475569',
+    color: palette.brand700,
   },
   saveButton: {
     flex: 2,
@@ -721,11 +728,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 16,
-    backgroundColor: '#2563eb',
+    backgroundColor: palette.brand600,
     elevation: 4,
-    shadowColor: '#2563eb',
+    shadowColor: palette.brand600,
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
+    shadowOpacity: 0.18,
     shadowRadius: 8,
   },
   saveButtonText: {

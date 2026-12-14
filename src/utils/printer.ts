@@ -156,7 +156,7 @@ export const printReceipt = async (data: ReceiptData) => {
 ${data.customerId ? `<L>ID Pel.   : ${data.customerId}\n` : ''}<L>Tanggal   : ${data.date}
 <L>Metode    : ${data.paymentMethod}
 ${data.period ? `<L>Periode   : ${data.period}\n` : ''}${data.status ? `<L>Status    : ${data.status.toUpperCase() === 'PAID' ? 'LUNAS' : 'BELUM BAYAR'}\n` : ''}<C>${divider}
-<C><B>Rp ${(Number(data.amount) || 0).toLocaleString()}</B>
+<C><B>Rp ${(Number(data.amount) || 0).toLocaleString('id-ID')}</B>
 <C>${divider}
 ${data.agentFullName ? `<L>Petugas   : ${data.agentFullName}\n` : ''}${data.agentPhone ? `<L>No HP     : ${data.agentPhone}\n` : ''}<C>${divider}
 <C>Terima kasih telah berlangganan
@@ -217,10 +217,10 @@ export const printReport = async (monthName: string, year: number, data: any) =>
 <C>${safeMonth} ${safeYear}
 <C>${divider}
 <L>${data?.isAgentView ? 'Nama Petugas' : 'Nama Owner'} : ${data?.ownerName || '-'}
-<L>Billing/Rev : Rp ${(summary.totalRevenue || 0).toLocaleString()}
-<L>Belum Bayar : Rp ${(summary.totalUnpaid || 0).toLocaleString()}
-${data?.isAgentView ? `<L>Pend. Admin : Rp ${((summary.totalRevenue || 0) - (summary.totalCommissions || 0)).toLocaleString()}\n` : ''}${data?.isAgentView ? '' : `<L>Komisi Agen : Rp ${(summary.totalCommissions || 0).toLocaleString()}\n`}${(!data?.isAgentView && summary.totalExpenses > 0) ? `<L>Pengeluaran : Rp ${(summary.totalExpenses || 0).toLocaleString()}\n` : ''}<C>${divider}
-<L>${data?.isAgentView ? 'KOMISI SAYA' : 'NET OWNER'}  : Rp ${(summary.netIncome || 0).toLocaleString()}
+<L>Billing/Rev : Rp ${(summary.totalRevenue || 0).toLocaleString('id-ID')}
+<L>Belum Bayar : Rp ${(summary.totalUnpaid || 0).toLocaleString('id-ID')}
+${data?.isAgentView ? `<L>Pend. Admin : Rp ${((summary.totalRevenue || 0) - (summary.totalCommissions || 0)).toLocaleString('id-ID')}\n` : ''}${data?.isAgentView ? '' : `<L>Komisi Agen : Rp ${(summary.totalCommissions || 0).toLocaleString('id-ID')}\n`}${(!data?.isAgentView && summary.totalExpenses > 0) ? `<L>Pengeluaran : Rp ${(summary.totalExpenses || 0).toLocaleString('id-ID')}\n` : ''}<C>${divider}
+<L>${data?.isAgentView ? 'KOMISI SAYA' : 'NET OWNER'}  : Rp ${(summary.netIncome || 0).toLocaleString('id-ID')}
 <C>${divider}
 ${!data?.isAgentView && data?.staffBreakdown?.length > 0 ? '<C><B>PERFORMA STAFF</B>\n' : ''}`;
 

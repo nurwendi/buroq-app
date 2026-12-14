@@ -1,5 +1,12 @@
-import React from 'react';
-import { Pressable, PressableProps, StyleProp, ViewStyle } from 'react-native';
+import React, { useRef, useCallback } from 'react';
+import {
+  Animated,
+  Pressable,
+  PressableProps,
+  StyleProp,
+  ViewStyle,
+  GestureResponderEvent,
+} from 'react-native';
 
 interface AnimatedPressableProps extends PressableProps {
   children?: React.ReactNode;
@@ -9,24 +16,73 @@ interface AnimatedPressableProps extends PressableProps {
   stiffness?: number;
 }
 
+const AnimatedPressableBase = Animated.createAnimatedComponent(Pressable);
+
 export default function AnimatedPressable({
   children,
   style,
-  scaleTo = 0.97,
+  scaleTo = 0.96,
+  onPressIn,
+  onPressOut,
   ...rest
 }: AnimatedPressableProps) {
+  const scale = useRef(new Animated.Value(1)).current;
+  const opacity = useRef(new Animated.Value(1)).current;
+
+  const handlePressIn = useCallback(
+    (e: GestureResponderEvent) => {
+      Animated.parallel([
+        Animated.spring(scale, {
+          toValue: scaleTo,
+          speed: 32,
+          bounciness: 4,
+          useNativeDriver: true,
+        }),
+        Animated.timing(opacity, {
+          toValue: 0.88,
+          duration: 90,
+          useNativeDriver: true,
+        }),
+      ]).start();
+      onPressIn?.(e);
+    },
+    [scale, opacity, scaleTo, onPressIn]
+  );
+
+  const handlePressOut = useCallback(
+    (e: GestureResponderEvent) => {
+      Animated.parallel([
+        Animated.spring(scale, {
+          toValue: 1,
+          speed: 22,
+          bounciness: 7,
+          useNativeDriver: true,
+        }),
+        Animated.timing(opacity, {
+          toValue: 1,
+          duration: 140,
+          useNativeDriver: true,
+        }),
+      ]).start();
+      onPressOut?.(e);
+    },
+    [scale, opacity, onPressOut]
+  );
+
   return (
-    <Pressable
+    <AnimatedPressableBase
       {...rest}
-      style={({ pressed }) => [
+      onPressIn={handlePressIn}
+      onPressOut={handlePressOut}
+      style={[
         style,
-        pressed && {
-          transform: [{ scale: scaleTo }],
-          opacity: 0.88,
+        {
+          transform: [{ scale }],
+          opacity,
         },
       ]}
     >
       {children}
-    </Pressable>
+    </AnimatedPressableBase>
   );
 }

@@ -35,9 +35,11 @@ import { LinearGradient } from 'expo-linear-gradient';
 import DonutChart from '../../components/DonutChart';
 import FinancialWidget from '../../components/FinancialWidget';
 import { useNavigation } from '@react-navigation/native';
+import GettingStartedCard from '../../components/GettingStartedCard';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import apiClient from '../../api/client';
+import { syncWidgetStats } from '../../utils/widgetSync';
 import StatCard from '../../components/StatCard';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAlert } from '../../context/AlertContext';
@@ -47,6 +49,7 @@ import NeonPill from '../../components/NeonPill';
 import GlassCard from '../../components/GlassCard';
 import AnimatedPressable from '../../components/AnimatedPressable';
 
+import { palette, alpha } from '../../theme/palette';
 export default function AdminDashboardView() {
   const { user, logout } = useAuth();
   const { isDark, colors } = useTheme();
@@ -110,6 +113,7 @@ export default function AdminDashboardView() {
         pppoeActive,
         pppoeOffline,
       });
+      syncWidgetStats(totalCustomers, pppoeActive, pppoeOffline);
     } catch (e: any) {
       console.error('Failed to fetch admin stats', e);
       showAlert({
@@ -151,14 +155,14 @@ export default function AdminDashboardView() {
           {user?.avatar ? (
             <Image source={{ uri: resolveUrl(user.avatar) }} style={styles.avatarMini} />
           ) : (
-            <Text style={{ fontSize: 16, fontWeight: '900', color: isDark ? '#ffffff' : colors.text }}>
+            <Text style={{ fontSize: 16, fontWeight: '800', color: isDark ? '#ffffff' : colors.text }}>
               {(user?.fullName || user?.username || 'A').charAt(0).toUpperCase()}
             </Text>
           )}
         </AnimatedPressable>
 
         <View style={styles.navTitleBox}>
-          <Text style={[styles.navSubtitle, { color: isDark ? '#c026d3' : colors.primary }]}>
+          <Text style={[styles.navSubtitle, { color: isDark ? palette.brand600 : colors.primary }]}>
             ADMINISTRATOR
           </Text>
           <Text style={[styles.navTitle, { color: colors.text }]} numberOfLines={1}>
@@ -176,14 +180,14 @@ export default function AdminDashboardView() {
           ]}
           onPress={() => navigation.navigate('Notification')}
         >
-          <Bell size={18} color={isDark ? '#e2e8f0' : colors.text} />
+          <Bell size={18} color={isDark ? palette.neutral200 : colors.text} />
         </AnimatedPressable>
       </View>
 
       <ScrollView
         style={styles.fullScrollView}
         contentContainerStyle={{ paddingBottom: 60 }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#d946ef" />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={palette.brand500} />}
         showsVerticalScrollIndicator={false}
       >
         {/* Filter Pills Row */}
@@ -194,7 +198,7 @@ export default function AdminDashboardView() {
               active={true}
               badge={stats.totalCustomers}
               onPress={() => navigation.navigate('CustomerList', { filter: 'all' })}
-              gradientColors={['#d946ef', '#7c3aed']}
+              gradientColors={[palette.brand500, palette.brand600]}
             />
             <NeonPill
               label={t('dashboard.pppoeActive') || 'Online'}
@@ -218,21 +222,28 @@ export default function AdminDashboardView() {
               badge={stats.totalUnpaid > 0 ? '!' : 0}
               onPress={() => navigation.navigate('UnpaidBills')}
             />
+            <NeonPill
+              label={t('monitor.title') || 'Monitor'}
+              icon={Activity}
+              onPress={() => navigation.navigate('PppoeNotify')}
+            />
           </ScrollView>
         </View>
 
         <View style={styles.bodyContent}>
+          {!loadingStats && <GettingStartedCard totalCustomers={stats.totalCustomers} systemUserCount={(stats as any).systemUserCount} />}
+
           {/* CENTERPIECE: Donut Chart Hero in Cyber-Aurora Glow Frame */}
           <GlassCard
             interactive
             onPress={() => navigation.navigate('CustomerList', { filter: 'all' })}
-            borderGlowColor={isDark ? 'rgba(217, 70, 239, 0.35)' : undefined}
+            borderGlowColor={isDark ? alpha(palette.brand500, 0.35) : undefined}
             style={styles.chartCardWrapper}
           >
             {/* Ambient Halo behind the chart */}
             <View style={styles.chartGlowAura} pointerEvents="none">
               <LinearGradient
-                colors={['rgba(217, 70, 239, 0.22)', 'rgba(6, 182, 212, 0.15)', 'transparent']}
+                colors={[alpha(palette.brand500, 0.22), alpha(palette.accent500, 0.15), 'transparent']}
                 style={StyleSheet.absoluteFill}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
@@ -241,10 +252,10 @@ export default function AdminDashboardView() {
 
             <View style={styles.chartHeaderRow}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                <Users size={18} color={isDark ? '#d946ef' : colors.primary} />
+                <Users size={18} color={isDark ? palette.brand500 : colors.primary} />
                 <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('dashboard.customerStatus')}</Text>
               </View>
-              <Text style={{ fontSize: 12, color: isDark ? '#d946ef' : colors.primary, fontWeight: '800' }}>
+              <Text style={{ fontSize: 12, color: isDark ? palette.brand500 : colors.primary, fontWeight: '800' }}>
                 {t('dashboard.seeAll') || 'Detail'}
               </Text>
             </View>
@@ -257,8 +268,8 @@ export default function AdminDashboardView() {
                 centerLabel={t('users.all') || 'Semua'}
                 darkBackground={isDark}
                 segments={[
-                  { value: stats?.pppoeActive  || 0, color: '#34d399', label: t('dashboard.pppoeActive')  || 'Online' },
-                  { value: stats?.pppoeOffline || 0, color: '#f87171', label: t('dashboard.pppoeOffline') || 'Offline' },
+                  { value: stats?.pppoeActive  || 0, color: palette.success400, label: t('dashboard.pppoeActive')  || 'Online' },
+                  { value: stats?.pppoeOffline || 0, color: palette.danger400, label: t('dashboard.pppoeOffline') || 'Offline' },
                 ]}
               />
             </View>
@@ -286,7 +297,7 @@ export default function AdminDashboardView() {
                       title={t('dashboard.pendingApproval') || 'Persetujuan User'}
                       value={stats?.pendingRegistrationsCount || 0}
                       icon={UserPlus}
-                      color="#f59e0b"
+                      color={palette.warning500}
                       subtitle={t('dashboard.awaitingValidation') || 'Menunggu Validasi'}
                       onPress={() => navigation.navigate('PendingRegistrations')}
                     />
@@ -298,7 +309,7 @@ export default function AdminDashboardView() {
                       title={t('dashboard.pendingPayments') || 'Tagihan Pending'}
                       value={stats?.pendingPaymentsCount || 0}
                       icon={CreditCard}
-                      color="#3b82f6"
+                      color={palette.brand500}
                       subtitle={t('dashboard.invoicesWaiting') || 'Menunggu Bayar'}
                       onPress={() => navigation.navigate('UnpaidBills')}
                     />
@@ -313,7 +324,7 @@ export default function AdminDashboardView() {
             <View style={styles.cardSpacing}>
               <View style={styles.sectionHeader}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                  <Activity size={18} color={isDark ? '#06b6d4' : colors.primary} />
+                  <Activity size={18} color={isDark ? palette.accent500 : colors.primary} />
                   <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('routers.title') || 'STATUS ROUTER'}</Text>
                 </View>
               </View>
@@ -329,16 +340,16 @@ export default function AdminDashboardView() {
                   <GlassCard key={router.id} style={{ marginBottom: 10 }}>
                     <View style={styles.routerInternalHeader}>
                       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                        <View style={[styles.statusDotSmall, { backgroundColor: isOnline ? '#10b981' : '#ef4444' }]} />
+                        <View style={[styles.statusDotSmall, { backgroundColor: isOnline ? palette.success500 : palette.danger500 }]} />
                         <Text style={[styles.routerNameText, { color: colors.text }]}>{router.name || 'Router'}</Text>
                         {isOnline && router.identity && (
-                          <Text style={[styles.routerIdBadge, { color: isDark ? '#93c5fd' : '#2563eb' }]}>
+                          <Text style={[styles.routerIdBadge, { color: isDark ? palette.brand300 : palette.brand600 }]}>
                             🆔 {router.identity}
                           </Text>
                         )}
                       </View>
-                      <View style={[styles.onlinePillBadge, { backgroundColor: isOnline ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)' }]}>
-                        <Text style={{ fontSize: 10, fontWeight: '800', color: isOnline ? '#10b981' : '#ef4444' }}>
+                      <View style={[styles.onlinePillBadge, { backgroundColor: isOnline ? alpha(palette.success500, 0.15) : alpha(palette.danger500, 0.15) }]}>
+                        <Text style={{ fontSize: 12, fontWeight: '800', color: isOnline ? palette.success500 : palette.danger500 }}>
                           {isOnline ? 'Online' : 'Offline'}
                         </Text>
                       </View>
@@ -349,19 +360,19 @@ export default function AdminDashboardView() {
                         <View>
                           <View style={styles.barLabelRow}>
                             <Text style={[styles.barLabel, { color: colors.textSecondary }]}>CPU Load</Text>
-                            <Text style={[styles.barValue, { color: cpuLoad > 80 ? '#ef4444' : (isDark ? '#38bdf8' : colors.primary) }]}>{cpuLoad}%</Text>
+                            <Text style={[styles.barValue, { color: cpuLoad > 80 ? palette.danger500 : (isDark ? palette.accent500 : colors.primary) }]}>{cpuLoad}%</Text>
                           </View>
-                          <View style={[styles.barTrack, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#e2e8f0' }]}>
-                            <View style={[styles.barFill, { width: `${cpuLoad}%`, backgroundColor: cpuLoad > 80 ? '#ef4444' : '#06b6d4' }]} />
+                          <View style={[styles.barTrack, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral200 }]}>
+                            <View style={[styles.barFill, { width: `${cpuLoad}%`, backgroundColor: cpuLoad > 80 ? palette.danger500 : palette.accent500 }]} />
                           </View>
                         </View>
                         <View>
                           <View style={styles.barLabelRow}>
                             <Text style={[styles.barLabel, { color: colors.textSecondary }]}>RAM ({formatMB(router.memoryUsed)})</Text>
-                            <Text style={[styles.barValue, { color: '#a78bfa' }]}>{memPct}%</Text>
+                            <Text style={[styles.barValue, { color: palette.brand400 }]}>{memPct}%</Text>
                           </View>
-                          <View style={[styles.barTrack, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#e2e8f0' }]}>
-                            <View style={[styles.barFill, { width: `${memPct}%`, backgroundColor: '#8b5cf6' }]} />
+                          <View style={[styles.barTrack, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral200 }]}>
+                            <View style={[styles.barFill, { width: `${memPct}%`, backgroundColor: palette.brand500 }]} />
                           </View>
                         </View>
                       </View>
@@ -371,72 +382,7 @@ export default function AdminDashboardView() {
               })}
             </View>
           )}
-
-          {/* Main Menu Grid with AnimatedPressable */}
-          <View style={styles.cardSpacing}>
-            <View style={styles.sectionHeader}>
-              <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('dashboard.mainMenu')}</Text>
-            </View>
-            <View style={styles.menuGrid}>
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('CustomerForm', { mode: 'add' })}>
-                <LinearGradient colors={['#34d399', '#10b981']} style={styles.gridIconBox}>
-                  <UserPlus size={24} color="#ffffff" />
-                </LinearGradient>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('common.add')}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('CustomerList')}>
-                <LinearGradient colors={['#818cf8', '#6366f1']} style={styles.gridIconBox}>
-                  <Users size={24} color="#ffffff" />
-                </LinearGradient>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('sidebar.users')}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('MapScreen')}>
-                <LinearGradient colors={['#38bdf8', '#0284c7']} style={styles.gridIconBox}>
-                  <Map size={24} color="#ffffff" />
-                </LinearGradient>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('dashboard.customerMap') || 'Peta'}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('PendingRegistrations')}>
-                <LinearGradient colors={['#fbbf24', '#f59e0b']} style={styles.gridIconBox}>
-                  <ClipboardCheck size={24} color="#ffffff" />
-                </LinearGradient>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('sidebar.approvals') || 'Persetujuan'}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('BillingTab')}>
-                <LinearGradient colors={['#fb923c', '#ea580c']} style={styles.gridIconBox}>
-                  <CreditCard size={24} color="#ffffff" />
-                </LinearGradient>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('sidebar.billing')}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('Broadcast')}>
-                <LinearGradient colors={['#f43f5e', '#e11d48']} style={styles.gridIconBox}>
-                  <Megaphone size={24} color="#ffffff" />
-                </LinearGradient>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('sidebar.broadcast')}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('SystemUsers')}>
-                <LinearGradient colors={['#22d3ee', '#0891b2']} style={styles.gridIconBox}>
-                  <Shield size={24} color="#ffffff" />
-                </LinearGradient>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>{t('appSettings.systemUsers')}</Text>
-              </AnimatedPressable>
-
-              <AnimatedPressable style={styles.gridItem} onPress={() => navigation.navigate('Ticket')}>
-                <LinearGradient colors={['#e879f9', '#c026d3']} style={styles.gridIconBox}>
-                  <HelpCircle size={24} color="#ffffff" />
-                </LinearGradient>
-                <Text style={[styles.gridLabel, { color: colors.text }]} numberOfLines={2}>Tiket</Text>
-              </AnimatedPressable>
-            </View>
-          </View>
-
-          {/* Recent Invoices */}
+{/* Recent Invoices */}
           <GlassCard style={styles.cardSpacing}>
             <View style={styles.sectionHeaderBetween}>
               <View>
@@ -444,7 +390,7 @@ export default function AdminDashboardView() {
                 <Text style={[styles.sectionSubtitle, { color: colors.textSecondary }]}>{t('dashboard.latestPaid') || 'Transaksi terbayar terakhir'}</Text>
               </View>
               <AnimatedPressable onPress={() => navigation.navigate('FinancialReport')}>
-                <Text style={{ fontSize: 12, color: isDark ? '#d946ef' : colors.primary, fontWeight: '800' }}>
+                <Text style={{ fontSize: 12, color: isDark ? palette.brand500 : colors.primary, fontWeight: '800' }}>
                   {t('dashboard.seeAll') || 'Semua'}
                 </Text>
               </AnimatedPressable>
@@ -453,8 +399,8 @@ export default function AdminDashboardView() {
             {(stats?.recentTransactions || []).length > 0 ? (
               stats.recentTransactions.slice(0, 5).map((item: any) => (
                 <View key={item.id} style={[styles.transactionItem, { borderBottomColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)' }]}>
-                  <View style={[styles.txAvatarCircle, { backgroundColor: isDark ? 'rgba(217, 70, 239, 0.18)' : '#eff6ff' }]}>
-                    <Text style={[styles.txAvatarText, { color: isDark ? '#d946ef' : colors.primary }]}>
+                  <View style={[styles.txAvatarCircle, { backgroundColor: isDark ? alpha(palette.brand500, 0.18) : palette.neutral100 }]}>
+                    <Text style={[styles.txAvatarText, { color: isDark ? palette.brand500 : colors.primary }]}>
                       {item.customerName ? String(item.customerName).charAt(0).toUpperCase() : '?'}
                     </Text>
                   </View>
@@ -466,12 +412,12 @@ export default function AdminDashboardView() {
                       </Text>
                     )}
                     <View style={styles.txMethodRow}>
-                      <ArrowUpRight size={11} color="#10b981" />
-                      <Text style={[styles.txMethodText, { color: isDark ? '#34d399' : '#059669' }]}>{(item.method || 'CASH').toUpperCase()}</Text>
+                      <ArrowUpRight size={11} color={palette.success500} />
+                      <Text style={[styles.txMethodText, { color: isDark ? palette.success400 : palette.success600 }]}>{(item.method || 'CASH').toUpperCase()}</Text>
                     </View>
                   </View>
                   <View style={{ alignItems: 'flex-end' }}>
-                    <Text style={[styles.transactionAmount, { color: isDark ? '#34d399' : '#059669', backgroundColor: isDark ? 'rgba(16, 185, 129, 0.15)' : '#ecfdf5' }]}>
+                    <Text style={[styles.transactionAmount, { color: isDark ? palette.success400 : palette.success600, backgroundColor: isDark ? alpha(palette.success500, 0.15) : palette.neutral50 }]}>
                       Rp {(item.amount || 0).toLocaleString('id-ID')}
                     </Text>
                     <Text style={[styles.transactionDate, { color: colors.textSecondary }]}>
@@ -493,19 +439,19 @@ export default function AdminDashboardView() {
             >
               <View style={styles.listRow}>
                 <View style={[styles.menuListIconWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)' }]}>
-                  <Settings size={20} color={isDark ? '#e2e8f0' : colors.text} />
+                  <Settings size={20} color={isDark ? palette.neutral200 : colors.text} />
                 </View>
                 <View style={{ flex: 1, marginLeft: 12 }}>
                   <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('sidebar.settings')}</Text>
                   <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('dashboard.systemAppConfig')}</Text>
                 </View>
-                <ChevronRight size={18} color={isDark ? '#94a3b8' : '#64748b'} />
+                <ChevronRight size={18} color={isDark ? palette.brand400 : palette.brand600} />
               </View>
             </GlassCard>
 
             <GlassCard
               interactive
-              borderGlowColor="rgba(239, 68, 68, 0.3)"
+              borderGlowColor={alpha(palette.danger500, 0.3)}
               onPress={() => {
                 showAlert({
                   title: t('profile.logoutConfirmTitle'),
@@ -517,14 +463,14 @@ export default function AdminDashboardView() {
               }}
             >
               <View style={styles.listRow}>
-                <View style={[styles.menuListIconWrapper, { backgroundColor: 'rgba(239, 68, 68, 0.15)' }]}>
-                  <LogOut size={20} color="#ef4444" />
+                <View style={[styles.menuListIconWrapper, { backgroundColor: alpha(palette.danger500, 0.15) }]}>
+                  <LogOut size={20} color={palette.danger500} />
                 </View>
                 <View style={{ flex: 1, marginLeft: 12 }}>
-                  <Text style={[styles.menuListTitle, { color: '#ef4444' }]}>{t('common.logout') || 'Keluar'}</Text>
-                  <Text style={[styles.menuListSubtitle, { color: isDark ? '#f87171' : '#dc2626' }]}>{t('dashboard.endSessionNow')}</Text>
+                  <Text style={[styles.menuListTitle, { color: palette.danger500 }]}>{t('common.logout') || 'Keluar'}</Text>
+                  <Text style={[styles.menuListSubtitle, { color: isDark ? palette.danger400 : palette.danger600 }]}>{t('dashboard.endSessionNow')}</Text>
                 </View>
-                <ChevronRight size={18} color="#ef4444" />
+                <ChevronRight size={18} color={palette.danger500} />
               </View>
             </GlassCard>
           </View>
@@ -533,8 +479,8 @@ export default function AdminDashboardView() {
 
       {loadingStats && !refreshing && (
         <View style={styles.loadingOverlay}>
-          <ActivityIndicator size="large" color="#d946ef" />
-          <Text style={[styles.loadingText, { color: isDark ? '#e2e8f0' : colors.text }]}>{t('common.loading')}</Text>
+          <ActivityIndicator size="large" color={palette.brand500} />
+          <Text style={[styles.loadingText, { color: isDark ? palette.neutral200 : colors.text }]}>{t('common.loading')}</Text>
         </View>
       )}
     </CyberGlowBackground>
@@ -572,14 +518,14 @@ const styles = StyleSheet.create({
     marginHorizontal: 10,
   },
   navSubtitle: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
     letterSpacing: 1.2,
     textTransform: 'uppercase',
   },
   navTitle: {
     fontSize: 17,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: -0.3,
   },
   pillsContainer: {
@@ -629,7 +575,7 @@ const styles = StyleSheet.create({
     letterSpacing: -0.2,
   },
   sectionSubtitle: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '500',
     marginTop: 2,
   },
@@ -649,7 +595,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   routerIdBadge: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '700',
   },
   onlinePillBadge: {
@@ -664,12 +610,12 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   barLabel: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '700',
     textTransform: 'uppercase',
   },
   barValue: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '800',
   },
   barTrack: {
@@ -697,14 +643,14 @@ const styles = StyleSheet.create({
     borderRadius: 29,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#c026d3',
+    shadowColor: palette.brand600,
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
+    shadowOpacity: 0.18,
     shadowRadius: 8,
     elevation: 4,
   },
   gridLabel: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
     textAlign: 'center',
   },
@@ -730,7 +676,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   txInvoiceNumber: {
-    fontSize: 10,
+    fontSize: 12,
     marginTop: 1,
   },
   txMethodRow: {
@@ -740,7 +686,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   txMethodText: {
-    fontSize: 9,
+    fontSize: 12,
     fontWeight: '800',
   },
   transactionAmount: {
@@ -751,7 +697,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   transactionDate: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '500',
     marginTop: 3,
   },
@@ -776,13 +722,13 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   menuListSubtitle: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '500',
     marginTop: 2,
   },
   loadingOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(7, 8, 20, 0.75)',
+    backgroundColor: alpha(palette.neutral950, 0.75),
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 1000,

@@ -6,6 +6,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../context/ThemeContext';
 import AnimatedPressable from './AnimatedPressable';
 
+import { palette, alpha } from '../theme/palette';
 interface GradientHeaderProps {
   title?: string;
   subtitle?: string;
@@ -40,7 +41,7 @@ export default function GradientHeader({
       styles.container, 
       { 
         height: headerHeight,
-        backgroundColor: isDark ? 'rgba(7, 8, 20, 0.92)' : colors.card,
+        backgroundColor: isDark ? alpha(palette.neutral950, 0.92) : colors.card,
         borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border
       }
     ]}>
@@ -64,7 +65,7 @@ export default function GradientHeader({
               {userAvatar ? (
                  <Image source={{ uri: userAvatar }} style={[styles.avatarImage, isDark && styles.avatarGlowDark]} />
               ) : (
-                 <View style={[styles.avatarPlaceholder, { backgroundColor: isDark ? '#7c3aed' : colors.primary }]}>
+                 <View style={[styles.avatarPlaceholder, { backgroundColor: isDark ? palette.brand600 : colors.primary }]}>
                     <Text style={styles.avatarInitial}>
                       {subtitle ? subtitle.charAt(0).toUpperCase() : 'U'}
                     </Text>
@@ -75,7 +76,7 @@ export default function GradientHeader({
             <View style={styles.titleContainer}>
               <Text style={[styles.titleText, { color: colors.text }]} numberOfLines={1}>{title}</Text>
               {role ? (
-                <Text style={[styles.roleText, { color: isDark ? '#c026d3' : colors.primary }]}>{role}</Text>
+                <Text style={[styles.roleText, { color: isDark ? palette.brand600 : colors.primary }]}>{role}</Text>
               ) : subtitle ? (
                 <Text style={[styles.subtitleText, { color: colors.textSecondary }]} numberOfLines={1}>{subtitle}</Text>
               ) : null}
@@ -96,7 +97,7 @@ export default function GradientHeader({
               ]}
               onPress={() => navigation.navigate('Notification')}
             >
-              <Bell size={19} color={isDark ? '#e2e8f0' : colors.textSecondary} />
+              <Bell size={19} color={isDark ? palette.neutral200 : colors.textSecondary} />
             </AnimatedPressable>
           )}
         </View>
@@ -151,7 +152,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255, 255, 255, 0.2)',
   },
   avatarGlowDark: {
-    borderColor: '#c026d3',
+    borderColor: palette.brand600,
   },
   avatarPlaceholder: {
     width: 44,
@@ -164,7 +165,7 @@ const styles = StyleSheet.create({
   },
   avatarInitial: {
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     color: '#ffffff',
   },
   titleContainer: {
@@ -173,7 +174,7 @@ const styles = StyleSheet.create({
   },
   titleText: {
     fontSize: 20,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: -0.5,
   },
   subtitleText: {
@@ -182,7 +183,7 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   roleText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: 1,
@@ -197,7 +198,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     ...Platform.select({
       ios: {
-        shadowColor: '#c026d3',
+        shadowColor: palette.brand600,
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.15,
         shadowRadius: 4,

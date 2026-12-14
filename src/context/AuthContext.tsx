@@ -1,8 +1,11 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CONFIG } from '../api/config';
+import { clearWidgetStats } from '../utils/widgetSync';
+import * as Notifications from 'expo-notifications';
 import apiClient, { updateApiBaseUrl } from '../api/client';
 
+import { getToken, setToken, removeToken } from '../utils/tokenStorage';
 interface AuthContextType {
   user: any;
   token: string | null;
@@ -29,7 +32,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         updateApiBaseUrl(savedUrl);
       }
 
-      const storedToken = await AsyncStorage.getItem(CONFIG.TOKEN_KEY);
+      const storedToken = await getToken();
       const storedUser = await AsyncStorage.getItem(CONFIG.USER_KEY);
       
       if (storedToken && storedUser) {
@@ -59,6 +62,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+
+
   const login = async (username: string, password?: string) => {
     try {
       console.log('Attempting login for:', username);
@@ -76,7 +81,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         throw new Error('Data login tidak lengkap dari server.');
       }
       
-      await AsyncStorage.setItem(CONFIG.TOKEN_KEY, userToken);
+      await setToken(userToken);
       await AsyncStorage.setItem(CONFIG.USER_KEY, JSON.stringify(userData));
       
       setToken(userToken);
@@ -91,8 +96,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const logout = async () => {
     try {
         // Optional: call API logout
-      await AsyncStorage.removeItem(CONFIG.TOKEN_KEY);
+      await removeToken();
       await AsyncStorage.removeItem(CONFIG.USER_KEY);
+      clearWidgetStats();
       setToken(null);
       setUser(null);
     } catch (e) {

@@ -5,13 +5,14 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import apiClient, { updateApiBaseUrl } from '../api/client';
 import { CONFIG } from '../api/config';
 
+import { getToken } from './tokenStorage';
 const BACKGROUND_NOTIFICATION_TASK = 'BACKGROUND_NOTIFICATION_TASK';
 const LAST_NOTIFICATION_ID_KEY = 'last_notification_id';
 
 // Define the task
 TaskManager.defineTask(BACKGROUND_NOTIFICATION_TASK, async () => {
   try {
-    const token = await AsyncStorage.getItem(CONFIG.TOKEN_KEY);
+    const token = await getToken();
     if (!token) return BackgroundFetch.BackgroundFetchResult.NoData;
 
     const savedUrl = await AsyncStorage.getItem(CONFIG.SERVER_URL_KEY);
@@ -31,7 +32,14 @@ TaskManager.defineTask(BACKGROUND_NOTIFICATION_TASK, async () => {
           content: {
             title: topNotification.title || 'Notifikasi Baru',
             body: topNotification.message || 'Anda mendapatkan pesan baru.',
-            data: { id: topNotification.id, type: topNotification.type },
+            data: {
+              screen: 'Notification',
+              recipientId: notifications[0].id,
+              notificationId: topNotification.id,
+              ticketId: topNotification.ticketId,
+              type: topNotification.type,
+              title: topNotification.title,
+            },
             sound: 'default',
           },
           trigger: null, // show immediately

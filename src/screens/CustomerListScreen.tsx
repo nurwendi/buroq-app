@@ -1,18 +1,23 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { 
-  StyleSheet, 
-  View, 
-  Text, 
-  FlatList, 
-  TextInput, 
-  ActivityIndicator, 
-  RefreshControl, 
-  Platform, 
-  ScrollView, 
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import {
+  StyleSheet,
+  View,
+  Text,
+  FlatList,
+  TextInput,
+  ActivityIndicator,
+  RefreshControl,
+  Platform,
+  ScrollView,
   StatusBar,
-  InteractionManager
+  InteractionManager,
+  Animated,
+  useWindowDimensions,
+  NativeSyntheticEvent,
+  NativeScrollEvent,
 } from 'react-native';
-import { Search, Users, Plus } from 'lucide-react-native';
+import { Search, Users, Plus, X, RotateCcw, ArrowUpDown } from 'lucide-react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LinearGradient } from 'expo-linear-gradient';
 import { customerService } from '../services/customerService';
 import { pppoeService } from '../services/pppoeService';
@@ -24,17 +29,66 @@ import GradientHeader from '../components/GradientHeader';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import NeonPill from '../components/NeonPill';
 import AnimatedPressable from '../components/AnimatedPressable';
+import { CustomerListSkeleton } from '../components/SkeletonLoader';
+
+import { palette, alpha } from '../theme/palette';
+const FILTER_TABS = ['all', 'online', 'offline', 'isolir', 'unpaid'] as const;
+type FilterKey = (typeof FILTER_TABS)[number];
+type SortKey = 'default' | 'name' | 'nominal';
+const CUSTOMERS_CACHE_KEY = '@buroq_customers_cache_v1';
+
+const TAB_GRADIENTS: Record<FilterKey, readonly [string, string]> = {
+  all: [palette.brand500, palette.brand600],
+  online: [palette.success500, palette.success600],
+  offline: [palette.brand600, palette.brand700],
+  isolir: [palette.danger500, palette.danger600],
+  unpaid: [palette.warning500, palette.warning600],
+};
+
+const TAB_ACCENT_COLORS: Record<FilterKey, string> = {
+  all: palette.brand500,
+  online: palette.success500,
+  offline: palette.brand600,
+  isolir: palette.danger500,
+  unpaid: palette.warning500,
+};
+
+function normalizeFilterParam(raw: any): FilterKey {
+  if (raw === 'online' || raw === 'offline' || raw === 'isolir' || raw === 'unpaid' || raw === 'all') {
+    return raw;
+  }
+  return 'all';
+}
 
 export default function CustomerListScreen({ navigation, route }: any) {
   const { t } = useLanguage();
   const { colors, isDark } = useTheme();
+  const { width: screenWidth } = useWindowDimensions();
+
+  const initialTab = normalizeFilterParam(route?.params?.filter || route?.params?.initialFilter);
+  const initialIndex = FILTER_TABS.indexOf(initialTab);
+
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
-  const [filterType, setFilterType] = useState<'all' | 'online' | 'offline' | 'isolir'>(route.params?.filter || 'all');
-  const [counts, setCounts] = useState({ all: 0, online: 0, offline: 0, isolir: 0 });
+  const [sortBy, setSortBy] = useState<SortKey>('default');
+  const [filterType, setFilterType] = useState<FilterKey>(initialTab);
+  const [visitedTabs, setVisitedTabs] = useState<Record<FilterKey, boolean>>(() => ({
+    all: true,
+    online: initialIndex >= 0,
+    offline: initialIndex >= 1,
+    isolir: initialIndex >= 2,
+    unpaid: initialIndex >= 3,
+  }));
+  const [counts, setCounts] = useState({ all: 0, online: 0, offline: 0, isolir: 0, unpaid: 0 });
+
+  const pagerRef = useRef<ScrollView | null>(null);
+  const pillScrollRef = useRef<ScrollView | null>(null);
+  const pillLayouts = useRef<Record<FilterKey, { x: number; width: number }>>({} as any);
+  const scrollX = useRef(new Animated.Value(initialIndex * screenWidth)).current;
+  const didInitialJump = useRef(false);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -43,19 +97,54 @@ export default function CustomerListScreen({ navigation, route }: any) {
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
+  const scrollPillIntoView = useCallback(
+    (tab: FilterKey) => {
+      const layout = pillLayouts.current[tab];
+      if (!layout || !pillScrollRef.current) return;
+      const targetX = Math.max(0, layout.x - screenWidth / 2 + layout.width / 2);
+      pillScrollRef.current.scrollTo({ x: targetX, animated: true });
+    },
+    [screenWidth]
+  );
+
+  const selectTab = useCallback(
+    (tab: FilterKey, animated = true) => {
+      const idx = FILTER_TABS.indexOf(tab);
+      if (idx < 0) return;
+      setFilterType(tab);
+      setVisitedTabs((prev) => ({
+        ...prev,
+        [tab]: true,
+        ...(FILTER_TABS[idx - 1] ? { [FILTER_TABS[idx - 1]]: true } : {}),
+        ...(FILTER_TABS[idx + 1] ? { [FILTER_TABS[idx + 1]]: true } : {}),
+      }));
+      pagerRef.current?.scrollTo({ x: idx * screenWidth, animated });
+      scrollPillIntoView(tab);
+    },
+    [screenWidth, scrollPillIntoView]
+  );
+
+  // Sync incoming navigation param changes (e.g. from Dashboard Online/Offline pills or deep link)
+  useEffect(() => {
+    const incoming = route?.params?.filter || route?.params?.initialFilter;
+    if (!incoming) return;
+    const target = normalizeFilterParam(incoming);
+    selectTab(target, true);
+  }, [route?.params?.filter, route?.params?.initialFilter, selectTab]);
+
   const fetchCustomers = useCallback(async () => {
     try {
-      // 1. Fetch customer list from DB first (fast <100ms) and render immediately
       const activePromise = pppoeService.getActiveConnections().catch(() => []);
       const customersData = await customerService.getCustomers(true);
       const validList = (customersData || []).filter((c: any) => c && typeof c === 'object');
 
-      let initAll = 0, initIsolir = 0;
+      let initAll = 0,
+        initIsolir = 0;
       const initialData: Customer[] = validList.map((c: any) => {
         const isIsolir = !!(c.is_isolir || c.isIsolir);
         initAll++;
         if (isIsolir) initIsolir++;
-        const pName = typeof c.profile === 'object' ? (c.profile?.name || '-') : (c.profile || '-');
+        const pName = typeof c.profile === 'object' ? c.profile?.name || '-' : c.profile || '-';
         return {
           ...c,
           isOnline: false,
@@ -64,35 +153,41 @@ export default function CustomerListScreen({ navigation, route }: any) {
           profileName: pName,
           customer_id: c.customerId || c.customer_id || null,
           nominal: c.profile?.price || c.nominal || null,
-          _searchStr: `${c.name || ''} ${c.username || ''} ${c.customerId || ''} ${c.customer_id || ''} ${c.phone || ''}`.toLowerCase()
+          _searchStr: `${c.name || ''} ${c.username || ''} ${c.customerId || ''} ${c.customer_id || ''} ${c.phone || ''}`.toLowerCase(),
         };
       });
 
-      setCounts(prev => ({
+      setCounts((prev) => ({
         all: initAll,
         online: prev.online,
         offline: Math.max(0, initAll - initIsolir - prev.online),
-        isolir: initIsolir
+        isolir: initIsolir,
+        unpaid: prev.unpaid,
       }));
       setCustomers(initialData);
       setLoading(false);
 
-      // 2. Overlay live MikroTik active status asynchronously as soon as it resolves
       const activeData = await activePromise;
       const activeMap = new Map(
         (activeData || []).map((conn: any) => [String(conn.name || '').toLowerCase(), conn])
       );
 
-      let all = 0, online = 0, offline = 0, isolir = 0;
+      let all = 0,
+        online = 0,
+        offline = 0,
+        isolir = 0,
+        unpaid = 0;
       const enrichedData: Customer[] = initialData.map((c: any) => {
         const active = c.username ? activeMap.get(String(c.username).toLowerCase()) : null;
         const isOnline = !!active;
         const isIsolir = !!c.isIsolir;
+        const isUnpaid = Number(c.nominal || 0) > 0 || Number(c.unpaidCount || 0) > 0;
 
         all++;
         if (isIsolir) isolir++;
         else if (isOnline) online++;
         else offline++;
+        if (isUnpaid) unpaid++;
 
         const ipAddr = active?.address || active?.['remote-address'] || null;
         return {
@@ -104,10 +199,22 @@ export default function CustomerListScreen({ navigation, route }: any) {
         };
       });
 
-      setCounts({ all, online, offline, isolir });
+      setCounts({ all, online, offline, isolir, unpaid });
       setCustomers(enrichedData);
+      AsyncStorage.setItem(CUSTOMERS_CACHE_KEY, JSON.stringify(enrichedData)).catch(() => {});
     } catch (e) {
       console.error('Failed to fetch customers', e);
+      try {
+        const cached = await AsyncStorage.getItem(CUSTOMERS_CACHE_KEY);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setCustomers(parsed);
+          }
+        }
+      } catch {
+        // ignore cache error
+      }
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -121,133 +228,342 @@ export default function CustomerListScreen({ navigation, route }: any) {
     return () => task.cancel();
   }, [fetchCustomers]);
 
-  const filteredCustomers = useMemo(() => {
-    let result = customers;
-
-    if (filterType === 'online') {
-      result = result.filter(c => c.isOnline && !c.isIsolir);
-    } else if (filterType === 'offline') {
-      result = result.filter(c => !c.isOnline && !c.isIsolir);
-    } else if (filterType === 'isolir') {
-      result = result.filter(c => c.isIsolir);
-    }
-
+  const listsByFilter = useMemo(() => {
     const q = debouncedSearch.trim().toLowerCase();
-    if (q !== '') {
-      result = result.filter((c: any) =>
-        c._searchStr ? c._searchStr.includes(q) : (
-          (c.name && c.name.toLowerCase().includes(q)) ||
-          (c.username && c.username.toLowerCase().includes(q))
-        )
-      );
+    const all: Customer[] = [];
+    const online: Customer[] = [];
+    const offline: Customer[] = [];
+    const isolir: Customer[] = [];
+    const unpaid: Customer[] = [];
+
+    for (let i = 0; i < customers.length; i++) {
+      const c: any = customers[i];
+      if (q !== '') {
+        const matched = c._searchStr
+          ? c._searchStr.includes(q)
+          : (c.name && c.name.toLowerCase().includes(q)) ||
+            (c.username && c.username.toLowerCase().includes(q));
+        if (!matched) continue;
+      }
+      all.push(c);
+      if (c.isIsolir) {
+        isolir.push(c);
+      } else if (c.isOnline) {
+        online.push(c);
+      } else {
+        offline.push(c);
+      }
+      if (Number(c.nominal || 0) > 0 || Number(c.unpaidCount || 0) > 0) {
+        unpaid.push(c);
+      }
     }
 
-    return result;
-  }, [debouncedSearch, filterType, customers]);
+    if (sortBy === 'name') {
+      const byName = (a: any, b: any) =>
+        String(a?.name || a?.username || '').localeCompare(String(b?.name || b?.username || ''));
+      all.sort(byName);
+      online.sort(byName);
+      offline.sort(byName);
+      isolir.sort(byName);
+      unpaid.sort(byName);
+    } else if (sortBy === 'nominal') {
+      const byNominal = (a: any, b: any) => Number(b?.nominal || 0) - Number(a?.nominal || 0);
+      all.sort(byNominal);
+      online.sort(byNominal);
+      offline.sort(byNominal);
+      isolir.sort(byNominal);
+      unpaid.sort(byNominal);
+    }
+
+    return { all, online, offline, isolir, unpaid };
+  }, [debouncedSearch, customers, sortBy]);
+
+  const handlePagerMomentumEnd = useCallback(
+    (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+      const offsetX = e.nativeEvent.contentOffset.x;
+      const pageIndex = Math.max(
+        0,
+        Math.min(FILTER_TABS.length - 1, Math.round(offsetX / Math.max(1, screenWidth)))
+      );
+      const nextTab = FILTER_TABS[pageIndex];
+      setFilterType((prev) => (prev === nextTab ? prev : nextTab));
+      setVisitedTabs((prev) => ({
+        ...prev,
+        [nextTab]: true,
+        ...(FILTER_TABS[pageIndex - 1] ? { [FILTER_TABS[pageIndex - 1]]: true } : {}),
+        ...(FILTER_TABS[pageIndex + 1] ? { [FILTER_TABS[pageIndex + 1]]: true } : {}),
+      }));
+      scrollPillIntoView(nextTab);
+    },
+    [screenWidth, scrollPillIntoView]
+  );
 
   const onRefresh = useCallback(() => {
     setRefreshing(true);
     fetchCustomers();
   }, [fetchCustomers]);
 
-  const handlePressCustomer = useCallback((item: Customer) => {
-    navigation.navigate('CustomerDetail', { customer: item });
-  }, [navigation]);
+  const handlePressCustomer = useCallback(
+    (item: Customer) => {
+      navigation.navigate('CustomerDetail', { customer: item });
+    },
+    [navigation]
+  );
 
-  const renderCustomerItem = useCallback(({ item }: { item: Customer }) => (
-    <CustomerItem customer={item} onPress={handlePressCustomer} />
-  ), [handlePressCustomer]);
+  const renderCustomerItem = useCallback(
+    ({ item, index }: { item: Customer; index: number }) => (
+      <CustomerItem customer={item} index={index} onPress={handlePressCustomer} />
+    ),
+    [handlePressCustomer]
+  );
 
-  const keyExtractor = useCallback((item: Customer, index: number) => item?.username || `cust-${index}`, []);
+  const keyExtractor = useCallback(
+    (item: Customer, index: number) => item?.username || `cust-${index}`,
+    []
+  );
+
+  const trackWidth = Math.max(120, screenWidth - 32);
+  const segmentWidth = trackWidth / FILTER_TABS.length;
+  const indicatorTranslateX = scrollX.interpolate({
+    inputRange: [0, Math.max(1, screenWidth * (FILTER_TABS.length - 1))],
+    outputRange: [0, segmentWidth * (FILTER_TABS.length - 1)],
+    extrapolate: 'clamp',
+  });
 
   return (
     <CyberGlowBackground>
-      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} translucent backgroundColor="transparent" />
+      <StatusBar
+        barStyle={isDark ? 'light-content' : 'dark-content'}
+        translucent
+        backgroundColor="transparent"
+      />
 
-      <GradientHeader 
-        title={t('users.listTitle')} 
-        onBackPress={() => navigation.goBack()}
+      <GradientHeader
+        title={t('users.listTitle')}
+        onBackPress={navigation.canGoBack() ? () => navigation.goBack() : undefined}
+        rightElement={
+          <AnimatedPressable
+            onPress={() =>
+              setSortBy((prev) =>
+                prev === 'default' ? 'name' : prev === 'name' ? 'nominal' : 'default'
+              )
+            }
+            style={[
+              styles.sortBtn,
+              {
+                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.surface,
+                borderColor: sortBy !== 'default' ? palette.brand500 : (isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border),
+              },
+            ]}
+          >
+            <ArrowUpDown size={15} color={sortBy !== 'default' ? palette.brand500 : colors.text} />
+            <Text style={{ fontSize: 12, fontWeight: '700', color: sortBy !== 'default' ? palette.brand500 : colors.text }}>
+              {sortBy === 'name' ? 'A-Z' : sortBy === 'nominal' ? 'Rp' : 'Urut'}
+            </Text>
+          </AnimatedPressable>
+        }
       />
 
       <View style={styles.topSection}>
         <View style={styles.searchContainer}>
-          <View style={[styles.searchBar, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border }]}>
-            <Search size={18} color={isDark ? '#cbd5e1' : colors.textSecondary} />
+          <View
+            style={[
+              styles.searchBar,
+              {
+                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card,
+                borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border,
+              },
+            ]}
+          >
+            <Search size={18} color={isDark ? palette.neutral300 : colors.textSecondary} />
             <TextInput
               style={[styles.searchInput, { color: colors.text }]}
               placeholder={t('users.searchPlaceholder')}
               value={searchQuery}
               onChangeText={setSearchQuery}
-              placeholderTextColor={isDark ? '#64748b' : '#94a3b8'}
+              placeholderTextColor={isDark ? palette.brand600 : palette.brand400}
             />
+            {searchQuery.length > 0 && (
+              <AnimatedPressable
+                onPress={() => setSearchQuery('')}
+                style={styles.clearBtn}
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              >
+                <X size={16} color={isDark ? palette.brand400 : palette.brand600} />
+              </AnimatedPressable>
+            )}
           </View>
         </View>
 
         <View style={styles.filterContainer}>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterScroll}>
-            <NeonPill
-              label={`${t('users.all')} (${counts.all})`}
-              active={filterType === 'all'}
-              onPress={() => setFilterType('all')}
-              gradientColors={['#d946ef', '#7c3aed']}
-            />
-            <NeonPill
-              label={`${t('users.online')} (${counts.online})`}
-              active={filterType === 'online'}
-              onPress={() => setFilterType('online')}
-              gradientColors={['#10b981', '#059669']}
-            />
-            <NeonPill
-              label={`${t('users.offline')} (${counts.offline})`}
-              active={filterType === 'offline'}
-              onPress={() => setFilterType('offline')}
-              gradientColors={['#64748b', '#475569']}
-            />
-            <NeonPill
-              label={`${t('users.isolir')} (${counts.isolir})`}
-              active={filterType === 'isolir'}
-              onPress={() => setFilterType('isolir')}
-              gradientColors={['#ef4444', '#dc2626']}
-            />
+          <ScrollView
+            ref={pillScrollRef}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.filterScroll}
+          >
+            {FILTER_TABS.map((tab) => {
+              const labelMap: Record<FilterKey, string> = {
+                all: `${t('users.all')} (${counts.all})`,
+                online: `${t('users.online')} (${counts.online})`,
+                offline: `${t('users.offline')} (${counts.offline})`,
+                isolir: `${t('users.isolir')} (${counts.isolir})`,
+                unpaid: `${t('dashboard.unpaid')} (${counts.unpaid})`,
+              };
+              return (
+                <View
+                  key={tab}
+                  onLayout={(ev) => {
+                    pillLayouts.current[tab] = {
+                      x: ev.nativeEvent.layout.x,
+                      width: ev.nativeEvent.layout.width,
+                    };
+                  }}
+                >
+                  <NeonPill
+                    label={labelMap[tab]}
+                    active={filterType === tab}
+                    onPress={() => selectTab(tab, true)}
+                    gradientColors={TAB_GRADIENTS[tab]}
+                  />
+                </View>
+              );
+            })}
           </ScrollView>
+
+          {/* Smooth real-time swipe progress bar */}
+          <View
+            style={[
+              styles.progressTrack,
+              {
+                width: trackWidth,
+                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.07)' : alpha(palette.neutral900, 0.06),
+              },
+            ]}
+          >
+            <Animated.View
+              style={[
+                styles.progressThumb,
+                {
+                  width: segmentWidth,
+                  backgroundColor: TAB_ACCENT_COLORS[filterType],
+                  transform: [{ translateX: indicatorTranslateX }],
+                },
+              ]}
+            />
+          </View>
         </View>
       </View>
 
       {loading ? (
-        <View style={styles.center}>
-          <ActivityIndicator size="large" color="#d946ef" />
-        </View>
+        <CustomerListSkeleton count={5} />
       ) : (
-        <FlatList
-          data={filteredCustomers}
-          keyExtractor={keyExtractor}
-          renderItem={renderCustomerItem}
-          initialNumToRender={10}
-          maxToRenderPerBatch={10}
-          windowSize={5}
-          updateCellsBatchingPeriod={50}
-          removeClippedSubviews={Platform.OS === 'android'}
-          contentContainerStyle={styles.listContent}
-          showsVerticalScrollIndicator={false}
-          refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#d946ef" />
-          }
-          ListEmptyComponent={
-            <View style={styles.emptyContainer}>
-              <Users size={56} color={isDark ? '#64748b' : colors.textSecondary} />
-              <Text style={[styles.emptyText, { color: colors.textSecondary }]}>{t('users.notFound')}</Text>
-            </View>
-          }
-        />
+        <Animated.ScrollView
+          ref={pagerRef as any}
+          horizontal
+          pagingEnabled
+          bounces={false}
+           directionalLockEnabled
+          showsHorizontalScrollIndicator={false}
+          decelerationRate="fast"
+          scrollEventThrottle={16}
+          onLayout={() => {
+            if (!didInitialJump.current && initialIndex > 0) {
+              didInitialJump.current = true;
+              pagerRef.current?.scrollTo({ x: initialIndex * screenWidth, animated: false });
+            } else {
+              didInitialJump.current = true;
+            }
+          }}
+          onScroll={Animated.event(
+            [{ nativeEvent: { contentOffset: { x: scrollX } } }],
+            { useNativeDriver: true }
+          )}
+          onMomentumScrollEnd={handlePagerMomentumEnd}
+          style={{ flex: 1 }}
+        >
+          {FILTER_TABS.map((tab) => {
+            const pageData = listsByFilter[tab];
+            const isReady = visitedTabs[tab] || tab === filterType;
+            return (
+              <View key={tab} style={{ width: screenWidth, flex: 1 }}>
+                {isReady ? (
+                  <FlatList
+                    data={pageData}
+                    keyExtractor={keyExtractor}
+                    renderItem={renderCustomerItem}
+                    initialNumToRender={10}
+                    maxToRenderPerBatch={10}
+                    windowSize={5}
+                    updateCellsBatchingPeriod={50}
+                    removeClippedSubviews={Platform.OS === 'android'}
+                    contentContainerStyle={styles.listContent}
+                    showsVerticalScrollIndicator={false}
+                    refreshControl={
+                      <RefreshControl
+                        refreshing={refreshing}
+                        onRefresh={onRefresh}
+                        tintColor={palette.brand500}
+                      />
+                    }
+                    ListEmptyComponent={
+                      <View style={styles.emptyContainer}>
+                        <Users size={56} color={isDark ? palette.brand600 : colors.textSecondary} />
+                        <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
+                          {t('users.notFound')}
+                        </Text>
+                        {(searchQuery.length > 0 || filterType !== 'all') ? (
+                          <AnimatedPressable
+                            onPress={() => {
+                              setSearchQuery('');
+                              selectTab('all', true);
+                            }}
+                            style={[
+                              styles.emptyActionBtn,
+                              { backgroundColor: isDark ? alpha(palette.brand500, 0.18) : palette.neutral100, borderColor: isDark ? alpha(palette.brand500, 0.35) : palette.brand200 },
+                            ]}
+                          >
+                            <RotateCcw size={14} color={isDark ? palette.brand400 : palette.brand600} />
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: isDark ? palette.brand400 : palette.brand600 }}>
+                              Reset Filter
+                            </Text>
+                          </AnimatedPressable>
+                        ) : (
+                          <AnimatedPressable
+                            onPress={onRefresh}
+                            style={[
+                              styles.emptyActionBtn,
+                              { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : palette.neutral300 },
+                            ]}
+                          >
+                            <RotateCcw size={14} color={colors.text} />
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: colors.text }}>
+                              Muat Ulang
+                            </Text>
+                          </AnimatedPressable>
+                        )}
+                      </View>
+                    }
+                  />
+                ) : (
+                  <View style={styles.center}>
+                    <ActivityIndicator size="small" color={palette.brand500} />
+                  </View>
+                )}
+              </View>
+            );
+          })}
+        </Animated.ScrollView>
       )}
 
       {/* Floating Add Button with Neon Gradient */}
-      <AnimatedPressable 
+      <AnimatedPressable
         style={styles.fabWrapper}
+        scaleTo={0.92}
         onPress={() => navigation.navigate('CustomerForm', { mode: 'add' })}
       >
         <LinearGradient
-          colors={['#d946ef', '#7c3aed']}
+          colors={[palette.brand500, palette.brand600]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.fab}
@@ -281,12 +597,36 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
   },
+  clearBtn: {
+    padding: 4,
+    marginLeft: 6,
+  },
+  sortBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 11,
+    height: 38,
+    borderRadius: 19,
+    borderWidth: 1,
+  },
   filterContainer: {
-    marginBottom: 8,
+    marginBottom: 6,
   },
   filterScroll: {
     paddingHorizontal: 16,
     gap: 8,
+  },
+  progressTrack: {
+    height: 3,
+    borderRadius: 2,
+    alignSelf: 'center',
+    marginTop: 10,
+    overflow: 'hidden',
+  },
+  progressThumb: {
+    height: '100%',
+    borderRadius: 2,
   },
   listContent: {
     padding: 16,
@@ -307,6 +647,16 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '700',
   },
+  emptyActionBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 9,
+    borderRadius: 12,
+    borderWidth: 1,
+  },
   fabWrapper: {
     position: 'absolute',
     bottom: 24,
@@ -319,10 +669,10 @@ const styles = StyleSheet.create({
     borderRadius: 28,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#c026d3',
+    shadowColor: palette.brand600,
     shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.45,
+    shadowOpacity: 0.18,
     shadowRadius: 12,
     elevation: 8,
-  }
+  },
 });

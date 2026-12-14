@@ -19,6 +19,7 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import GlassCard from '../components/GlassCard';
 import AnimatedPressable from '../components/AnimatedPressable';
 
+import { palette, alpha } from '../theme/palette';
 export default function UnpaidBillsScreen() {
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
@@ -67,7 +68,7 @@ export default function UnpaidBillsScreen() {
   const renderItem = ({ item }: { item: any }) => (
     <GlassCard
       interactive
-      borderGlowColor={isDark ? 'rgba(239, 68, 68, 0.35)' : undefined}
+      borderGlowColor={isDark ? alpha(palette.danger500, 0.35) : undefined}
       onPress={() => navigation.navigate('PaymentForm', { 
         username: item.username,
         amount: item.amount,
@@ -77,17 +78,17 @@ export default function UnpaidBillsScreen() {
       style={styles.cardSpacing}
     >
       <View style={styles.cardInner}>
-        <View style={[styles.billIcon, { backgroundColor: isDark ? 'rgba(239, 68, 68, 0.18)' : '#fee2e2' }]}>
-          <Banknote size={22} color="#ef4444" />
+        <View style={[styles.billIcon, { backgroundColor: isDark ? alpha(palette.danger500, 0.18) : palette.neutral200 }]}>
+          <Banknote size={22} color={palette.danger500} />
         </View>
         <View style={styles.billInfo}>
           <View style={styles.billHeader}>
             <Text style={[styles.username, { color: colors.text }]}>{item.username}</Text>
-            <Text style={[styles.amount, { color: '#ef4444' }]}>Rp {item.amount.toLocaleString()}</Text>
+            <Text style={[styles.amount, { color: palette.danger500 }]}>Rp {item.amount.toLocaleString('id-ID')}</Text>
           </View>
           <View style={styles.invoiceRow}>
             <Text style={[styles.invoiceLabel, { color: colors.textSecondary }]}>{t('billing.invoice')}: </Text>
-            <Text style={[styles.invoice, { color: isDark ? '#cbd5e1' : colors.text }]}>{item.invoiceNumber}</Text>
+            <Text style={[styles.invoice, { color: isDark ? palette.neutral300 : colors.text }]}>{item.invoiceNumber}</Text>
           </View>
           <View style={styles.periodRow}>
             <View style={[styles.periodBadge, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.slate[100], borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : colors.border }]}>
@@ -96,7 +97,7 @@ export default function UnpaidBillsScreen() {
             </View>
           </View>
         </View>
-        <ChevronRight size={18} color={isDark ? '#cbd5e1' : colors.textSecondary} />
+        <ChevronRight size={18} color={isDark ? palette.neutral300 : colors.textSecondary} />
       </View>
     </GlassCard>
   );
@@ -112,18 +113,18 @@ export default function UnpaidBillsScreen() {
             onPress={() => navigation.navigate('PaymentHistory', { name: t('billing.history') })} 
             style={[styles.historyCircleBtn, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)', borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border }]}
           >
-            <FileText size={18} color={isDark ? '#e2e8f0' : colors.text} />
+            <FileText size={18} color={isDark ? palette.neutral200 : colors.text} />
           </AnimatedPressable>
         }
       />
 
       <View style={styles.searchSection}>
         <View style={[styles.searchBar, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border }]}>
-          <Search size={18} color={isDark ? '#cbd5e1' : colors.textSecondary} />
+          <Search size={18} color={isDark ? palette.neutral300 : colors.textSecondary} />
           <TextInput
             style={[styles.searchInput, { color: colors.text }]}
             placeholder={t('billing.searchInvoicePlaceholder')}
-            placeholderTextColor={isDark ? '#64748b' : '#94a3b8'}
+            placeholderTextColor={isDark ? palette.brand600 : palette.brand400}
             value={searchQuery}
             onChangeText={setSearchQuery}
           />
@@ -132,7 +133,7 @@ export default function UnpaidBillsScreen() {
 
       {loading ? (
         <View style={styles.center}>
-          <ActivityIndicator size="large" color="#d946ef" />
+          <ActivityIndicator size="large" color={palette.brand500} />
         </View>
       ) : (
         <FlatList
@@ -142,11 +143,11 @@ export default function UnpaidBillsScreen() {
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
           refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#d946ef" />
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={palette.brand500} />
           }
           ListEmptyComponent={
             <View style={styles.emptyState}>
-              <CreditCard size={48} color={isDark ? '#64748b' : colors.textSecondary} />
+              <CreditCard size={48} color={isDark ? palette.brand600 : colors.textSecondary} />
               <Text style={[styles.emptyTitle, { color: colors.text }]}>{t('billing.noBills')}</Text>
               <Text style={[styles.emptyDesc, { color: colors.textSecondary }]}>{t('billing.noBillsDesc')}</Text>
             </View>
@@ -223,11 +224,11 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   invoiceLabel: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
   },
   invoice: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
   },
   periodRow: {
@@ -243,7 +244,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   periodText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '700',
   },
   center: {

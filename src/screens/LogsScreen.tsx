@@ -20,6 +20,7 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import { resolveUrl } from '../utils/url';
 import { TextInput, StatusBar, Platform } from 'react-native';
 
+import { palette, alpha } from '../theme/palette';
 export default function LogsScreen() {
   const { isDark, colors } = useTheme();
   const navigation = useNavigation();
@@ -66,21 +67,21 @@ export default function LogsScreen() {
     const isConnected = item.status === 'connected';
     
     return (
-      <View style={styles.logItem}>
-        <View style={[styles.statusIcon, { backgroundColor: isConnected ? '#ecfdf5' : '#fef2f2' }]}>
-          {isConnected ? <Wifi size={18} color="#10b981" /> : <WifiOff size={18} color="#ef4444" />}
+      <View style={[styles.logItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+        <View style={[styles.statusIcon, { backgroundColor: isConnected ? (isDark ? alpha(palette.success500, 0.18) : palette.neutral50) : (isDark ? alpha(palette.danger500, 0.18) : palette.neutral100) }]}>
+          {isConnected ? <Wifi size={18} color={palette.success500} /> : <WifiOff size={18} color={palette.danger500} />}
         </View>
         <View style={styles.logDetails}>
           <View style={styles.logHeader}>
-            <Text style={styles.username}>{item.username || t('common.system')}</Text>
+            <Text style={[styles.username, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{item.username || t('common.system')}</Text>
             <View style={styles.timeWrapper}>
-              <Clock size={10} color="#94a3b8" />
+              <Clock size={10} color={palette.brand400} />
               <Text style={styles.timeText}>
                 {new Date(item.time).toLocaleTimeString(language === 'id' ? 'id-ID' : 'en-US', { hour: '2-digit', minute: '2-digit', hour12: language === 'en' })}
               </Text>
             </View>
           </View>
-          <Text style={styles.message}>{item.message}</Text>
+          <Text style={[styles.message, { color: colors.textSecondary }]}>{item.message}</Text>
           <Text style={styles.dateText}>
             {new Date(item.time).toLocaleDateString(language === 'id' ? 'id-ID' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' })}
           </Text>
@@ -101,24 +102,24 @@ export default function LogsScreen() {
       />
 
       <View style={styles.searchContainer}>
-        <View style={styles.searchBar}>
-          <Search size={20} color="#94a3b8" />
+        <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+          <Search size={20} color={palette.brand400} />
           <TextInput
-            style={styles.searchInput}
+            style={[styles.searchInput, { color: isDark ? palette.neutral50 : palette.neutral900 }]}
             placeholder={t('systemUsers.searchPlaceholder')}
             value={searchTerm}
             onChangeText={setSearchTerm}
-            placeholderTextColor="#94a3b8"
+            placeholderTextColor={palette.brand400}
           />
         </View>
-        <TouchableOpacity onPress={onRefresh} style={styles.refreshBtn}>
-          <ClipboardList size={22} color="#2563eb" />
+        <TouchableOpacity onPress={onRefresh} style={[styles.refreshBtn, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral100, borderColor: isDark ? alpha(palette.brand500, 0.35) : palette.brand100 }]}>
+          <ClipboardList size={22} color={isDark ? palette.brand400 : palette.brand600} />
         </TouchableOpacity>
       </View>
 
       {loading ? (
         <View style={styles.center}>
-          <ActivityIndicator size="large" color="#2563eb" />
+          <ActivityIndicator size="large" color={palette.brand600} />
         </View>
       ) : (
         <FlatList
@@ -127,12 +128,12 @@ export default function LogsScreen() {
           keyExtractor={(item, index) => item.id || index.toString()}
           contentContainerStyle={styles.listContent}
           refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#2563eb']} />
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[palette.brand600]} />
           }
           ListEmptyComponent={
             <View style={styles.emptyState}>
-              <ClipboardList size={48} color="#cbd5e1" />
-              <Text style={styles.emptyTitle}>{t('logs.noLogs')}</Text>
+              <ClipboardList size={48} color={palette.neutral300} />
+              <Text style={[styles.emptyTitle, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{t('logs.noLogs')}</Text>
               <Text style={styles.emptyText}>{t('logs.noLogsDesc')}</Text>
             </View>
           }
@@ -145,7 +146,7 @@ export default function LogsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
   },
   searchContainer: {
     paddingHorizontal: 20,
@@ -158,7 +159,7 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#f1f5f9',
+    backgroundColor: palette.neutral100,
     paddingHorizontal: 16,
     borderRadius: 12,
     height: 52,
@@ -167,18 +168,18 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 12,
     fontSize: 15,
-    color: '#0f172a',
+    color: palette.neutral900,
     fontWeight: '600',
   },
   refreshBtn: {
     width: 52,
     height: 52,
     borderRadius: 18,
-    backgroundColor: '#eff6ff',
+    backgroundColor: palette.neutral100,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1.5,
-    borderColor: '#dbeafe',
+    borderColor: palette.brand100,
   },
   center: {
     flex: 1,
@@ -196,7 +197,7 @@ const styles = StyleSheet.create({
     padding: 20,
     marginBottom: 16,
     borderWidth: 1.2,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -229,7 +230,7 @@ const styles = StyleSheet.create({
   username: {
     fontSize: 14,
     fontWeight: '800',
-    color: '#0f172a',
+    color: palette.neutral900,
   },
   timeWrapper: {
     flexDirection: 'row',
@@ -237,20 +238,20 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   timeText: {
-    fontSize: 11,
-    color: '#94a3b8',
+    fontSize: 12,
+    color: palette.brand400,
     fontWeight: '700',
   },
   message: {
     fontSize: 13,
-    color: '#64748b',
+    color: palette.brand600,
     marginBottom: 10,
     lineHeight: 18,
     fontWeight: '500',
   },
   dateText: {
-    fontSize: 10,
-    color: '#94a3b8',
+    fontSize: 12,
+    color: palette.brand400,
     fontWeight: '600',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
@@ -262,14 +263,14 @@ const styles = StyleSheet.create({
   },
   emptyTitle: {
     fontSize: 18,
-    fontWeight: '900',
-    color: '#1e293b',
+    fontWeight: '800',
+    color: palette.neutral800,
     marginTop: 20,
     letterSpacing: -0.5,
   },
   emptyText: {
     fontSize: 14,
-    color: '#94a3b8',
+    color: palette.brand400,
     textAlign: 'center',
     paddingHorizontal: 40,
     marginTop: 10,

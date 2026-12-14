@@ -19,11 +19,13 @@ import {
 } from 'lucide-react-native';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useNavigation } from '@react-navigation/native';
 import Animated, { SlideInDown, SlideOutDown, Easing } from 'react-native-reanimated';
 import { BlurView } from 'expo-blur';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { palette, alpha } from '../theme/palette';
 const { width } = Dimensions.get('window');
 
 interface Props {
@@ -36,22 +38,25 @@ export default function AppLauncherModal({ visible, onClose }: Props) {
   const navigation = useNavigation<any>();
   const insets = useSafeAreaInsets();
   const { colors, isDark } = useTheme();
-  const role = user?.role || 'customer';
+  const { t } = useLanguage();
+  const role = String(user?.role || 'customer').toLowerCase();
 
   // Similar to Web version launcher items
   const allItems = [
-    { name: 'Dashboard', icon: Home, nav: 'Home', roles: ['superadmin', 'admin', 'manager', 'partner', 'viewer', 'customer', 'staff', 'technician'] },
-    { name: 'Tagihan', icon: CreditCard, nav: 'BillingTab', roles: ['admin', 'manager', 'partner', 'staff', 'technician'] },
-    { name: 'Laporan', icon: Activity, nav: 'FinancialReport', roles: ['superadmin', 'admin'] },
-    { name: 'Pelanggan', icon: Users, nav: 'CustomerList', roles: ['admin', 'manager', 'partner', 'viewer', 'staff', 'technician'] },
-    { name: 'Semua User', icon: Globe, nav: 'AllUsers', roles: ['superadmin', 'admin'] },
-    { name: 'Profile PPPoE', icon: Server, nav: 'PppoeProfiles', roles: ['admin', 'manager', 'superadmin'] },
-    { name: 'Router Management', icon: Server, nav: 'NAT', roles: ['admin', 'manager', 'superadmin'] },
-    { name: 'Sistem Admin', icon: Shield, nav: 'SystemUsers', roles: ['superadmin', 'admin'] },
-    { name: 'Backup DB', icon: Database, nav: null, roles: ['superadmin'] },
-    { name: 'Invoice', icon: FileText, nav: 'BillingTab', roles: ['superadmin'] },
-    { name: 'Pengaturan', icon: Settings, nav: 'SettingsTab', roles: ['superadmin', 'admin', 'manager', 'partner', 'staff', 'technician'] },
-    { name: 'Notifikasi', icon: Bell, nav: 'Notification', roles: ['superadmin', 'admin', 'manager', 'partner', 'staff', 'technician', 'customer'] },
+    { name: t('sidebar.dashboard'), icon: Home, nav: 'Home', roles: ['superadmin', 'admin', 'manager', 'partner', 'viewer', 'customer', 'staff', 'technician', 'agent'] },
+    { name: t('monitor.title'), icon: Activity, nav: 'PppoeNotify', roles: ['superadmin', 'admin', 'manager', 'partner', 'staff', 'technician', 'agent'] },
+    { name: t('menu.chat'), icon: ClipboardList, nav: 'Chat', roles: ['superadmin', 'admin', 'manager', 'partner', 'staff', 'technician', 'agent'] },
+    { name: t('sidebar.billing'), icon: CreditCard, nav: 'BillingTab', roles: ['admin', 'manager', 'partner', 'staff', 'technician'] },
+    { name: t('sidebar.reports'), icon: Activity, nav: 'FinancialReport', roles: ['superadmin', 'admin'] },
+    { name: t('sidebar.users'), icon: Users, nav: 'CustomerList', roles: ['admin', 'manager', 'partner', 'viewer', 'staff', 'technician'] },
+    { name: t('menu.allUsers'), icon: Globe, nav: 'AllUsers', roles: ['superadmin', 'admin'] },
+    { name: t('menu.pppoeProfiles'), icon: Server, nav: 'PppoeProfiles', roles: ['admin', 'manager', 'superadmin'] },
+    { name: t('menu.routerManagement'), icon: Server, nav: 'RouterManagement', roles: ['admin', 'manager', 'superadmin'] },
+    { name: t('menu.systemUsers'), icon: Shield, nav: 'SystemUsers', roles: ['superadmin', 'admin'] },
+    { name: t('menu.backupDb'), icon: Database, nav: null, roles: ['superadmin'] },
+    { name: t('menu.invoice'), icon: FileText, nav: 'BillingTab', roles: ['superadmin'] },
+    { name: t('sidebar.settings'), icon: Settings, nav: 'SettingsTab', roles: ['superadmin', 'admin', 'manager', 'partner', 'staff', 'technician'] },
+    { name: t('sidebar.notification'), icon: Bell, nav: 'Notification', roles: ['superadmin', 'admin', 'manager', 'partner', 'staff', 'technician', 'customer'] },
   ];
 
   const visibleItems = allItems.filter(item => item.roles.includes(role));
@@ -79,9 +84,9 @@ export default function AppLauncherModal({ visible, onClose }: Props) {
             exiting={SlideOutDown.duration(300).easing(Easing.in(Easing.poly(4)))}
             style={styles.modalContentWrapper}
           >
-            <BlurView intensity={90} tint={isDark ? "dark" : "light"} style={[styles.modalContent, { backgroundColor: isDark ? (Platform.OS === 'android' ? colors.card : 'rgba(15, 23, 42, 0.92)') : (Platform.OS === 'android' ? '#ffffff' : 'rgba(255, 255, 255, 0.85)'), borderColor: colors.border }, { paddingBottom: insets.bottom + 120 }]}>
+            <BlurView intensity={90} tint={isDark ? "dark" : "light"} style={[styles.modalContent, { backgroundColor: isDark ? (Platform.OS === 'android' ? colors.card : alpha(palette.neutral900, 0.92)) : (Platform.OS === 'android' ? '#ffffff' : 'rgba(255, 255, 255, 0.85)'), borderColor: colors.border }, { paddingBottom: insets.bottom + 120 }]}>
             <View style={styles.header}>
-              <Text style={[styles.title, { color: colors.text }]}>Aplikasi</Text>
+              <Text style={[styles.title, { color: colors.text }]}>{t('menu.applications')}</Text>
             </View>
 
             <View style={styles.gridContainer}>
@@ -93,8 +98,8 @@ export default function AppLauncherModal({ visible, onClose }: Props) {
                     style={styles.gridItem}
                     onPress={() => handleNavigate(item.nav)}
                   >
-                    <View style={[styles.iconContainer, { backgroundColor: isDark ? colors.surface : '#eff6ff', borderColor: colors.border }]}>
-                      <Icon size={32} color="#2563eb" />
+                    <View style={[styles.iconContainer, { backgroundColor: isDark ? colors.surface : palette.neutral100, borderColor: colors.border }]}>
+                      <Icon size={32} color={palette.brand600} />
                     </View>
                     <Text style={[styles.itemText, { color: colors.text }]} numberOfLines={1}>{item.name}</Text>
                   </TouchableOpacity>
@@ -106,7 +111,7 @@ export default function AppLauncherModal({ visible, onClose }: Props) {
               <TouchableOpacity onPress={onClose} style={styles.bottomCloseButton}>
                 <X size={28} color="#ffffff" />
               </TouchableOpacity>
-              <Text style={styles.closeText}>Tutup</Text>
+              <Text style={styles.closeText}>{t('common.close')}</Text>
             </View>
 
             </BlurView>
@@ -153,7 +158,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: '800',
-    color: '#0f172a',
+    color: palette.neutral900,
     letterSpacing: 2,
     textTransform: 'uppercase',
   },
@@ -168,19 +173,19 @@ const styles = StyleSheet.create({
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: '#1e293b',
+    backgroundColor: palette.neutral800,
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
+    shadowOpacity: 0.18,
     shadowRadius: 8,
     elevation: 8,
     marginBottom: 8,
   },
   closeText: {
     fontSize: 12,
-    color: '#64748b',
+    color: palette.brand600,
     fontWeight: '600',
   },
   gridContainer: {
@@ -203,7 +208,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.5)',
-    shadowColor: '#3b82f6',
+    shadowColor: palette.brand500,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
@@ -211,7 +216,7 @@ const styles = StyleSheet.create({
   },
   itemText: {
     fontSize: 13, // Slightly larger
-    color: '#475569',
+    color: palette.brand700,
     fontWeight: '600',
     textAlign: 'center',
   }

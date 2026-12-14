@@ -31,21 +31,29 @@ import { COLORS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
-const InputField = ({ label, value, onChangeText, placeholder, keyboardType = 'default', secureTextEntry = false, multiline = false }: any) => (
-  <View style={styles.inputGroup}>
-    <Text style={[styles.label, { color: COLORS.text }]}>{label}</Text>
-    <TextInput
-      style={[styles.input, multiline && styles.textArea]}
-      value={value}
-      onChangeText={onChangeText}
-      placeholder={placeholder}
-      keyboardType={keyboardType}
-      secureTextEntry={secureTextEntry}
-      multiline={multiline}
-      placeholderTextColor={COLORS.slate[400]}
-    />
-  </View>
-);
+import { palette, alpha } from '../theme/palette';
+const InputField = ({ label, value, onChangeText, placeholder, keyboardType = 'default', secureTextEntry = false, multiline = false }: any) => {
+  const { isDark, colors } = useTheme();
+  return (
+    <View style={styles.inputGroup}>
+      <Text style={[styles.label, { color: colors.textSecondary }]}>{label}</Text>
+      <TextInput
+        style={[
+          styles.input,
+          { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100], color: colors.text },
+          multiline && styles.textArea
+        ]}
+        value={value}
+        onChangeText={onChangeText}
+        placeholder={placeholder}
+        keyboardType={keyboardType}
+        secureTextEntry={secureTextEntry}
+        multiline={multiline}
+        placeholderTextColor={isDark ? palette.brand600 : COLORS.slate[400]}
+      />
+    </View>
+  );
+};
 
 export default function SystemSettingsScreen() {
   const { isDark, colors } = useTheme();
@@ -101,15 +109,15 @@ export default function SystemSettingsScreen() {
 
   if (loading) {
     return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color={COLORS.primary} />
-      </View>
+      <CyberGlowBackground style={[styles.loadingContainer, { backgroundColor: 'transparent' }]}>
+        <ActivityIndicator size="large" color={colors.primary} />
+      </CyberGlowBackground>
     );
   }
 
   return (
-    <CyberGlowBackground style={styles.container}>
-      <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
+    <CyberGlowBackground style={[styles.container, { backgroundColor: 'transparent' }]}>
+      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
       <GradientHeader 
         title={t('systemSettings.title')}
         subtitle={user?.fullName || user?.username}
@@ -118,14 +126,14 @@ export default function SystemSettingsScreen() {
         onBackPress={() => navigation.goBack()}
         rightElement={
           <TouchableOpacity 
-            style={styles.headerSaveBtn} 
+            style={[styles.headerSaveBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.primaryLight, borderColor: isDark ? 'rgba(255,255,255,0.2)' : palette.brand100 }]} 
             onPress={handleSave} 
             disabled={saving}
           >
             {saving ? (
-              <ActivityIndicator size="small" color={COLORS.primary} />
+              <ActivityIndicator size="small" color={isDark ? '#ffffff' : COLORS.primary} />
             ) : (
-              <Save size={22} color={COLORS.primary} />
+              <Save size={22} color={isDark ? '#ffffff' : COLORS.primary} />
             )}
           </TouchableOpacity>
         }
@@ -143,13 +151,13 @@ export default function SystemSettingsScreen() {
           {user?.role === 'superadmin' && (
             <>
               <View style={styles.sectionHeader}>
-                <View style={styles.sectionIcon}>
-                  <Building size={18} color={COLORS.primary} />
+                <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
+                  <Building size={18} color={colors.primary} />
                 </View>
-                <Text style={styles.sectionTitle}>{t('systemSettings.companyInfo')}</Text>
+                <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{t('systemSettings.companyInfo')}</Text>
               </View>
 
-              <View style={styles.formCard}>
+              <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
                 <InputField 
                   label={t('systemSettings.companyName')}
                   value={settings.companyName}
@@ -178,13 +186,13 @@ export default function SystemSettingsScreen() {
 
           {/* Billing Automation Section */}
           <View style={styles.sectionHeader}>
-            <View style={styles.sectionIcon}>
-              <Calendar size={18} color={COLORS.primary} />
+            <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
+              <Calendar size={18} color={colors.primary} />
             </View>
-            <Text style={styles.sectionTitle}>{t('systemSettings.billingAutomation')}</Text>
+            <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{t('systemSettings.billingAutomation')}</Text>
           </View>
 
-          <View style={styles.formCard}>
+          <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
             <InputField 
               label={t('systemSettings.autoDropDate')}
               value={settings.autoDropDate ? String(settings.autoDropDate) : ''}
@@ -192,9 +200,9 @@ export default function SystemSettingsScreen() {
               placeholder="10"
               keyboardType="numeric"
             />
-            <Text style={styles.helperText}>{t('systemSettings.autoDropDateHelp')}</Text>
+            <Text style={[styles.helperText, { color: colors.textSecondary }]}>{t('systemSettings.autoDropDateHelp')}</Text>
 
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : COLORS.slate[100] }]} />
 
             <InputField 
               label={t('systemSettings.invoiceFooter')}
@@ -207,13 +215,13 @@ export default function SystemSettingsScreen() {
 
           {/* SMTP Configuration Section */}
           <View style={styles.sectionHeader}>
-            <View style={styles.sectionIcon}>
-              <Mail size={18} color={COLORS.primary} />
+            <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
+              <Mail size={18} color={colors.primary} />
             </View>
-            <Text style={styles.sectionTitle}>{t('systemSettings.smtpConfig')}</Text>
+            <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{t('systemSettings.smtpConfig')}</Text>
           </View>
 
-          <View style={styles.formCard}>
+          <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
             <InputField 
               label={t('systemSettings.smtpHost')}
               value={settings.email?.host}
@@ -232,13 +240,13 @@ export default function SystemSettingsScreen() {
                 />
               </View>
               <View style={{ flex: 1, marginLeft: 8 }}>
-                <Text style={[styles.label, { color: COLORS.text }]}>{t('systemSettings.smtpSecure')}</Text>
+                <Text style={[styles.label, { color: colors.textSecondary }]}>{t('systemSettings.smtpSecure')}</Text>
                 <View style={styles.switchWrapper}>
                   <Switch
                     value={settings.email?.secure}
                     onValueChange={(val) => setSettings({ ...settings, email: { ...settings.email, secure: val } })}
-                    trackColor={{ false: COLORS.slate[200], true: COLORS.primary + '80' }}
-                    thumbColor={settings.email?.secure ? COLORS.primary : COLORS.slate[50]}
+                    trackColor={{ false: isDark ? palette.brand900 : COLORS.slate[200], true: colors.primary + '80' }}
+                    thumbColor={settings.email?.secure ? colors.primary : (isDark ? palette.brand400 : COLORS.slate[50])}
                   />
                 </View>
               </View>
@@ -298,7 +306,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1.5,
-    borderColor: '#dbeafe',
+    borderColor: palette.brand100,
   },
   scrollContent: {
     padding: 24,
@@ -322,7 +330,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '800',
     color: COLORS.primaryDark,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
@@ -414,7 +422,7 @@ const styles = StyleSheet.create({
   saveBtnText: {
     color: COLORS.white,
     fontSize: 15,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 0.5,
   },
 });

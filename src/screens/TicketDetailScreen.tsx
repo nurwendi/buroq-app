@@ -9,11 +9,9 @@ import {
   ActivityIndicator,
   Platform,
   StatusBar,
-  Alert,
   Keyboard,
   Animated,
-  Dimensions,
-} from 'react-native';
+  Dimensions} from 'react-native';
 import { Send } from 'lucide-react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import apiClient from '../api/client';
@@ -25,14 +23,18 @@ import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { palette, alpha } from '../theme/palette';
+import { useAlert } from '../context/AlertContext';
+import { alertButtons } from '../utils/alertButtons';
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 
 export default function TicketDetailScreen() {
+  const { showAlert } = useAlert();
   const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
   const ticketId = route.params?.ticketId;
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { user } = useAuth();
   const insets = useSafeAreaInsets();
 
@@ -52,7 +54,7 @@ export default function TicketDetailScreen() {
       if (!dateString) return '';
       const d = new Date(dateString);
       if (isNaN(d.getTime())) return '';
-      return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      return d.toLocaleTimeString(language === 'en' ? 'en-US' : 'id-ID', { hour: '2-digit', minute: '2-digit' });
     } catch (e) {
       return '';
     }
@@ -125,42 +127,38 @@ export default function TicketDetailScreen() {
         flatListRef.current?.scrollToEnd({ animated: true });
       }, 100);
     } catch (e: any) {
-      Alert.alert('Error', e.response?.data?.error || 'Gagal mengirim pesan.');
+      showAlert({ title: t('common.error'), message: e.response?.data?.error || t('tickets.sendError'), type: 'error' });
     } finally {
       setSending(false);
     }
   };
 
   const handleCloseTicket = async () => {
-    Alert.alert(
-      'Konfirmasi',
-      'Apakah Anda yakin ingin menutup tiket komplain ini?',
-      [
-        { text: 'Batal', style: 'cancel' },
+    showAlert({ title: t('tickets.closeTitle'), message: t('tickets.closeConfirm'), type: 'warning', buttons: alertButtons([
+        { text: t('common.cancel'), style: 'cancel' },
         {
-          text: 'Ya, Tutup',
+          text: t('tickets.yesClose'),
           style: 'destructive',
           onPress: async () => {
             try {
               await apiClient.patch(`/api/tickets/${ticketId}`, { status: 'closed' });
-              Alert.alert('Sukses', 'Tiket berhasil ditutup.');
+              showAlert({ title: t('common.success'), message: t('tickets.closeSuccess'), type: 'success' });
               fetchTicketDetails();
               fetchMessages(true);
             } catch (e: any) {
-              Alert.alert('Error', e.response?.data?.error || 'Gagal menutup tiket.');
+              showAlert({ title: t('common.error'), message: e.response?.data?.error || t('tickets.closeError'), type: 'error' });
             }
           },
         },
-      ]
-    );
+      ]) });
   };
 
   const getStatusLabel = (status: string) => {
     switch (status) {
-      case 'open': return 'Baru';
-      case 'in_progress': return 'Diproses';
-      case 'resolved': return 'Selesai';
-      case 'closed': return 'Tutup';
+      case 'open': return t('tickets.open');
+      case 'in_progress': return t('tickets.inProgress');
+      case 'resolved': return t('tickets.resolved');
+      case 'closed': return t('tickets.closed');
       default: return status;
     }
   };
@@ -173,7 +171,7 @@ export default function TicketDetailScreen() {
       <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
 
       <GradientHeader
-        title={ticket ? ticket.ticketId : 'Memuat...'}
+        title={ticket ? ticket.ticketId : t('common.loading')}
         onBackPress={() => navigation.goBack()}
       />
 
@@ -185,23 +183,23 @@ export default function TicketDetailScreen() {
         <View style={{ flex: 1 }}>
           {/* Ticket Info Card */}
           {ticket && (
-            <View style={styles.ticketInfoCard}>
+            <View style={[styles.ticketInfoCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
               <View style={styles.ticketHeaderRow}>
-                <Text style={styles.ticketTitle}>{ticket.title}</Text>
-                <View style={[styles.statusBadge, { backgroundColor: ticket.status === 'closed' ? '#f1f5f9' : '#eff6ff' }]}>
-                  <Text style={[styles.statusText, { color: ticket.status === 'closed' ? '#64748b' : '#2563eb' }]}>
+                <Text style={[styles.ticketTitle, { color: colors.text }]}>{ticket.title}</Text>
+                <View style={[styles.statusBadge, { backgroundColor: ticket.status === 'closed' ? (isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100) : (isDark ? alpha(palette.brand600, 0.2) : palette.neutral100) }]}>
+                  <Text style={[styles.statusText, { color: ticket.status === 'closed' ? colors.textSecondary : (isDark ? palette.brand400 : palette.brand600) }]}>
                     {getStatusLabel(ticket.status)}
                   </Text>
                 </View>
               </View>
-              <Text style={styles.ticketDesc}>
-                <Text style={{ fontWeight: '700' }}>Deskripsi: </Text>
+              <Text style={[styles.ticketDesc, { color: colors.textSecondary }]}>
+                <Text style={{ fontWeight: '700', color: colors.text }}>{t('tickets.descPrefix')}</Text>
                 {ticket.description}
               </Text>
 
               {user?.role === 'customer' && ticket.status !== 'closed' && ticket.status !== 'resolved' && (
-                <TouchableOpacity style={styles.closeTicketBtn} onPress={handleCloseTicket}>
-                  <Text style={styles.closeTicketText}>Selesaikan & Tutup Tiket</Text>
+                <TouchableOpacity style={[styles.closeTicketBtn, { backgroundColor: isDark ? alpha(palette.danger500, 0.15) : palette.neutral100, borderColor: isDark ? alpha(palette.danger500, 0.35) : palette.neutral200 }]} onPress={handleCloseTicket}>
+                  <Text style={[styles.closeTicketText, isDark && { color: palette.danger400 }]}>{t('tickets.resolveAndCloseBtn')}</Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -227,21 +225,21 @@ export default function TicketDetailScreen() {
 
               if (isSystem) {
                 return (
-                  <View style={styles.systemMessageContainer}>
-                    <Text style={styles.systemMessageText}>{item.message}</Text>
+                  <View style={[styles.systemMessageContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral100, borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200, borderWidth: 1 }]}>
+                    <Text style={[styles.systemMessageText, { color: colors.textSecondary }]}>{item.message}</Text>
                   </View>
                 );
               }
 
               return (
                 <View style={[styles.messageWrapper, isMe ? styles.messageMe : styles.messageOther]}>
-                  <Text style={styles.senderName}>{item.senderName}</Text>
-                  <View style={[styles.messageBubble, isMe ? styles.bubbleMe : styles.bubbleOther]}>
-                    <Text style={[styles.messageText, isMe ? styles.textMe : styles.textOther]}>
+                  <Text style={[styles.senderName, { color: colors.textSecondary }]}>{item.senderName}</Text>
+                  <View style={[styles.messageBubble, isMe ? [styles.bubbleMe, { backgroundColor: colors.primary }] : [styles.bubbleOther, { backgroundColor: isDark ? alpha(palette.neutral900, 0.85) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200 }]]}>
+                    <Text style={[styles.messageText, isMe ? styles.textMe : [styles.textOther, { color: colors.text }]]}>
                       {item.message}
                     </Text>
                   </View>
-                  <Text style={styles.messageTime}>{formatTime(item.createdAt)}</Text>
+                  <Text style={[styles.messageTime, { color: colors.textSecondary }]}>{formatTime(item.createdAt)}</Text>
                 </View>
               );
             }}
@@ -254,16 +252,18 @@ export default function TicketDetailScreen() {
                 styles.footerInputRow,
                 {
                   bottom: keyboardHeight + insets.bottom,
+                  backgroundColor: isDark ? palette.neutral900 : '#ffffff',
+                  borderTopColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200,
                 },
               ]}
             >
               <TextInput
                 ref={inputRef}
-                style={styles.textInput}
-                placeholder="Tulis balasan..."
+                style={[styles.textInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral300, color: colors.text }]}
+                placeholder={t('tickets.replyPlaceholder')}
                 value={replyText}
                 onChangeText={setReplyText}
-                placeholderTextColor="#94a3b8"
+                placeholderTextColor={palette.brand400}
                 multiline
                 maxLength={1000}
                 returnKeyType="send"
@@ -283,8 +283,8 @@ export default function TicketDetailScreen() {
               </TouchableOpacity>
             </View>
           ) : (
-            <View style={[styles.closedBanner, { bottom: insets.bottom }]}>
-              <Text style={styles.closedBannerText}>Percakapan ditutup.</Text>
+            <View style={[styles.closedBanner, { bottom: insets.bottom, backgroundColor: isDark ? palette.neutral900 : palette.neutral100, borderTopColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+              <Text style={[styles.closedBannerText, { color: colors.textSecondary }]}>{t('tickets.conversationClosed')}</Text>
             </View>
           )}
         </View>
@@ -296,7 +296,7 @@ export default function TicketDetailScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: 'transparent',
   },
   centerContainer: {
     flex: 1,
@@ -307,7 +307,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#e2e8f0',
+    borderBottomColor: palette.neutral200,
   },
   ticketHeaderRow: {
     flexDirection: 'row',
@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
   ticketTitle: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#1e293b',
+    color: palette.neutral800,
     flex: 1,
     marginRight: 8,
   },
@@ -328,19 +328,19 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   statusText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '800',
   },
   ticketDesc: {
     fontSize: 13,
-    color: '#475569',
+    color: palette.brand700,
     lineHeight: 18,
     marginBottom: 10,
   },
   closeTicketBtn: {
-    backgroundColor: '#fef2f2',
+    backgroundColor: palette.neutral100,
     borderWidth: 1,
-    borderColor: '#fee2e2',
+    borderColor: palette.neutral200,
     borderRadius: 8,
     height: 38,
     justifyContent: 'center',
@@ -350,7 +350,7 @@ const styles = StyleSheet.create({
   closeTicketText: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#ef4444',
+    color: palette.danger500,
   },
   messagesList: {
     padding: 16,
@@ -368,9 +368,9 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   senderName: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '700',
-    color: '#94a3b8',
+    color: palette.brand400,
     marginBottom: 4,
   },
   messageBubble: {
@@ -385,7 +385,7 @@ const styles = StyleSheet.create({
   bubbleOther: {
     backgroundColor: '#ffffff',
     borderWidth: 1,
-    borderColor: '#e2e8f0',
+    borderColor: palette.neutral200,
     borderTopLeftRadius: 0,
   },
   messageText: {
@@ -396,15 +396,15 @@ const styles = StyleSheet.create({
     color: '#ffffff',
   },
   textOther: {
-    color: '#1e293b',
+    color: palette.neutral800,
   },
   messageTime: {
-    fontSize: 9,
-    color: '#cbd5e1',
+    fontSize: 12,
+    color: palette.neutral300,
     marginTop: 4,
   },
   systemMessageContainer: {
-    backgroundColor: '#f1f5f9',
+    backgroundColor: palette.neutral100,
     borderRadius: 10,
     paddingVertical: 8,
     paddingHorizontal: 16,
@@ -413,8 +413,8 @@ const styles = StyleSheet.create({
     maxWidth: '90%',
   },
   systemMessageText: {
-    fontSize: 11,
-    color: '#64748b',
+    fontSize: 12,
+    color: palette.brand600,
     textAlign: 'center',
     lineHeight: 16,
     fontWeight: '600',
@@ -428,7 +428,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     backgroundColor: '#ffffff',
     borderTopWidth: 1,
-    borderTopColor: '#e2e8f0',
+    borderTopColor: palette.neutral200,
     alignItems: 'center',
     gap: 8,
     ...Platform.select({
@@ -443,14 +443,14 @@ const styles = StyleSheet.create({
   },
   textInput: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#cbd5e1',
+    borderColor: palette.neutral300,
     paddingHorizontal: 16,
     paddingVertical: 10,
     fontSize: 13,
-    color: '#1e293b',
+    color: palette.neutral800,
     maxHeight: 100,
   },
   sendBtn: {
@@ -466,15 +466,15 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     height: 52,
-    backgroundColor: '#f1f5f9',
+    backgroundColor: palette.neutral100,
     justifyContent: 'center',
     alignItems: 'center',
     borderTopWidth: 1,
-    borderTopColor: '#e2e8f0',
+    borderTopColor: palette.neutral200,
   },
   closedBannerText: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#64748b',
+    color: palette.brand600,
   },
 });

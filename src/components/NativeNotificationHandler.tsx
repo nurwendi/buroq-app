@@ -21,12 +21,17 @@ import * as Notifications from 'expo-notifications';
 import { Bell, Info, AlertTriangle, CheckCircle, Wifi, Megaphone, X } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import apiClient from '../api/client';
+import { useTheme } from '../context/ThemeContext';
+import { useAuth } from '../context/AuthContext';
+import { navigateFromNotification } from '../navigation/navigationRef';
 
+import { palette } from '../theme/palette';
 const { width } = Dimensions.get('window');
 
 export default function NativeNotificationHandler() {
-  const navigation = useNavigation<any>();
   const insets = useSafeAreaInsets();
+  const { isDark, colors } = useTheme();
+  const { user } = useAuth();
   const [notification, setNotification] = useState<any | null>(null);
   const translateY = useSharedValue(-200);
   const opacity = useSharedValue(0);
@@ -51,7 +56,14 @@ export default function NativeNotificationHandler() {
       content: {
         title: data.notification?.title || 'Pesan Baru',
         body: data.notification?.message || '',
-        data: data,
+        data: {
+          screen: 'Notification',
+          recipientId: data.id,
+          notificationId: data.notification?.id,
+          ticketId: data.notification?.ticketId,
+          type: data.notification?.type,
+          title: data.notification?.title,
+        },
         sound: true,
         priority: Notifications.AndroidNotificationPriority.MAX,
       },
@@ -68,6 +80,7 @@ export default function NativeNotificationHandler() {
   }, [insets.top]);
 
   useEffect(() => {
+    if (!user) return;
     let lastId = '';
     
     const checkNotifications = async (): Promise<void> => {
@@ -89,7 +102,7 @@ export default function NativeNotificationHandler() {
     }, 10000); // Check every 10s
     
     return () => clearInterval(interval);
-  }, [showNotification]);
+  }, [showNotification, user]);
 
   const animatedStyle = useAnimatedStyle(() => {
     return {
@@ -103,10 +116,10 @@ export default function NativeNotificationHandler() {
   const getIcon = () => {
     const type = notification.notification?.type || 'info';
     switch (type) {
-      case 'success': return <CheckCircle size={20} color="#10b981" />;
-      case 'error': return <AlertTriangle size={20} color="#ef4444" />;
-      case 'alert': return <AlertTriangle size={20} color="#f59e0b" />;
-      default: return <Bell size={20} color="#3b82f6" />;
+      case 'success': return <CheckCircle size={20} color={palette.success500} />;
+      case 'error': return <AlertTriangle size={20} color={palette.danger500} />;
+      case 'alert': return <AlertTriangle size={20} color={palette.warning500} />;
+      default: return <Bell size={20} color={palette.brand500} />;
     }
   };
 
@@ -114,10 +127,21 @@ export default function NativeNotificationHandler() {
     <Animated.View style={[styles.container, animatedStyle, { top: 0 }]}>
       <TouchableOpacity 
         activeOpacity={0.9} 
-        style={styles.content}
+        style={[styles.content, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.05)' }]}
         onPress={() => {
+          const current = notification;
           hideNotification();
-          navigation.navigate('Notification');
+          navigateFromNotification(
+            {
+              screen: 'Notification',
+              recipientId: current?.id,
+              notificationId: current?.notification?.id,
+              ticketId: current?.notification?.ticketId,
+              type: current?.notification?.type,
+            },
+            current?.notification?.title,
+            current?.notification?.message
+          );
         }}
       >
         <View style={styles.header}>
@@ -125,24 +149,24 @@ export default function NativeNotificationHandler() {
             <View style={styles.appIconContainer}>
                <Megaphone size={12} color="#ffffff" />
             </View>
-            <Text style={styles.appName}>BUROQ MANAGER</Text>
+            <Text style={[styles.appName, { color: colors.textSecondary }]}>BUROQ MANAGER</Text>
             <Text style={styles.dot}>•</Text>
             <Text style={styles.timeText}>sekarang</Text>
           </View>
           <TouchableOpacity onPress={hideNotification}>
-            <X size={16} color="#94a3b8" />
+            <X size={16} color={palette.brand400} />
           </TouchableOpacity>
         </View>
 
         <View style={styles.body}>
-          <View style={styles.iconContainer}>
+          <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral50 }]}>
             {getIcon()}
           </View>
           <View style={styles.textContainer}>
-            <Text style={styles.title} numberOfLines={1}>
+            <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>
               {notification.notification?.title || 'Pesan Baru'}
             </Text>
-            <Text style={styles.message} numberOfLines={2}>
+            <Text style={[styles.message, { color: colors.textSecondary }]} numberOfLines={2}>
               {notification.notification?.message}
             </Text>
           </View>
@@ -187,23 +211,23 @@ const styles = StyleSheet.create({
     width: 20,
     height: 20,
     borderRadius: 6,
-    backgroundColor: '#2563eb',
+    backgroundColor: palette.brand600,
     justifyContent: 'center',
     alignItems: 'center',
   },
   appName: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
-    color: '#64748b',
+    color: palette.brand600,
     letterSpacing: 0.5,
   },
   dot: {
-    fontSize: 10,
-    color: '#94a3b8',
+    fontSize: 12,
+    color: palette.brand400,
   },
   timeText: {
-    fontSize: 10,
-    color: '#94a3b8',
+    fontSize: 12,
+    color: palette.brand400,
   },
   body: {
     flexDirection: 'row',
@@ -214,7 +238,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 12,
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -223,13 +247,13 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 15,
-    fontWeight: 'bold',
-    color: '#0f172a',
+    fontWeight: '700',
+    color: palette.neutral900,
     marginBottom: 2,
   },
   message: {
     fontSize: 13,
-    color: '#475569',
+    color: palette.brand700,
     lineHeight: 18,
   }
 });

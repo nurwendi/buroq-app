@@ -43,11 +43,12 @@ import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import GradientHeader from '../components/GradientHeader';
 
+import { palette, alpha } from '../theme/palette';
 // ─── Interfaces ───────────────────────────────────────────────────────────────
 
 interface Registration {
   id: string;
-  type: 'register' | 'edit' | 'delete';
+  type: 'register' | 'edit' | 'delete' | 'activation';
   username: string;        // PRIMARY KEY untuk backend (unique row key)
   targetUsername?: string; // username pelanggan yang dituju (untuk edit/delete)
   name?: string;
@@ -97,7 +98,7 @@ interface ReviewFormData {
 
 export default function PendingRegistrationsScreen() {
   const { isDark, colors } = useTheme();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const navigation = useNavigation<any>();
   const { showAlert } = useAlert();
 
@@ -128,7 +129,7 @@ export default function PendingRegistrationsScreen() {
       setRegistrations(response.data);
     } catch (e) {
       console.error('Failed to fetch registrations', e);
-      showAlert({ title: 'Error', message: 'Gagal mengambil daftar pendaftaran', type: 'error' });
+      showAlert({ title: t('common.error'), message: t('registrations.fetchError'), type: 'error' });
     } finally {
       setLoading(false);
     }
@@ -176,25 +177,27 @@ export default function PendingRegistrationsScreen() {
   const handleReview = (reg: Registration) => {
     setSelectedReg(reg);
 
-    if (reg.type === 'edit') {
-      // Parse newValues JSON
-      let values: ReviewFormData = {};
+    if (reg.type === 'edit' || reg.type === 'activation') {
+      // Parse newValues JSON.
+      // Aktivasi juga diperlakukan seperti edit (sama seperti versi web): username = username PPPoE asli
+      // (targetUsername), BUKAN reg.username yang berisi ID internal pengajuan "act_<timestamp>_<username>".
+      let values: any = {};
       try {
         values = typeof reg.newValues === 'string' ? JSON.parse(reg.newValues) : (reg.newValues || {});
       } catch { /* ignore */ }
 
       setReviewForm({
-        username:     values.username     || '',
+        username:     values.username     || reg.targetUsername || '',
         password:     values.password     || '',
         profile:      values.profile      || '',
         service:      values.service      || 'pppoe',
-        name:         values.name         || '',
-        address:      values.address      || '',
-        phone:        values.phone        || '',
-        agentId:      values.agentId      || '',
-        technicianId: values.technicianId || '',
-        coordinates:  values.coordinates  || '',
-        comment:      values.comment      || '',
+        name:         values.name         || reg.name        || '',
+        address:      values.address      || reg.address     || '',
+        phone:        values.phone        || reg.phone       || '',
+        agentId:      values.agentId      || reg.agentId     || '',
+        technicianId: values.technicianId || reg.technicianId || '',
+        coordinates:  values.coordinates  || reg.coordinates || '',
+        comment:      values.comment      || reg.comment     || '',
       });
     } else if (reg.type === 'delete') {
       // No form — just show warning
@@ -234,16 +237,16 @@ export default function PendingRegistrationsScreen() {
   const handleRegistrationAction = async (action: 'approve' | 'reject') => {
     if (!selectedReg) return;
 
-    const actionLabel = action === 'approve' ? 'menyetujui' : 'menolak';
+    const actionLabel = action === 'approve' ? t('registrations.approveVerb') : t('registrations.rejectVerb');
     const targetName = selectedReg.type === 'register'
       ? selectedReg.name
       : selectedReg.targetUsername;
 
     showAlert({
-      title: 'Konfirmasi',
-      message: `Apakah Anda yakin ingin ${actionLabel} permintaan untuk ${targetName}?`,
+      title: t('common.confirm'),
+      message: t('registrations.confirmAction', { action: actionLabel, name: targetName || '' }),
       type: action === 'approve' ? 'info' : 'warning',
-      confirmText: action === 'approve' ? 'Setujui' : 'Tolak',
+      confirmText: action === 'approve' ? t('registrations.approveBtn') : t('registrations.rejectBtn'),
       onConfirm: async () => {
         setSubmitting(true);
         try {
@@ -260,8 +263,8 @@ export default function PendingRegistrationsScreen() {
 
           if (res.data.success) {
             showAlert({ 
-              title: 'Berhasil', 
-              message: res.data.message || 'Tindakan berhasil', 
+              title: t('common.success'), 
+              message: res.data.message || t('registrations.actionSuccess'), 
               type: 'success',
               onConfirm: () => {
                 setShowReviewModal(false);
@@ -270,10 +273,10 @@ export default function PendingRegistrationsScreen() {
               }
             });
           } else {
-            showAlert({ title: 'Gagal', message: res.data.error || 'Gagal melakukan tindakan', type: 'error' });
+            showAlert({ title: t('common.error'), message: res.data.error || t('registrations.actionError'), type: 'error' });
           }
         } catch (err: any) {
-          showAlert({ title: 'Error', message: err.response?.data?.error || 'Terjadi kesalahan sistem', type: 'error' });
+          showAlert({ title: t('common.error'), message: err.response?.data?.error || t('registrations.actionError'), type: 'error' });
         } finally {
           setSubmitting(false);
         }
@@ -290,7 +293,7 @@ export default function PendingRegistrationsScreen() {
   };
 
   const formatDate = (dateStr: string) =>
-    new Date(dateStr).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+    new Date(dateStr).toLocaleDateString(language === 'en' ? 'en-US' : 'id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
 
   // ─── Review Modal Render ─────────────────────────────────────────────────
 
@@ -305,16 +308,16 @@ export default function PendingRegistrationsScreen() {
           style={styles.modalBackdrop}
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
-          <View style={styles.modalContainer}>
+          <View style={[styles.modalContainer, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.35) : palette.neutral200, borderWidth: 1 }]}>
             {/* Header */}
-            <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>
-                {isDelete ? '⚠️ Review Penghapusan' :
-                 isEdit   ? '✏️ Review Perubahan Data' :
-                            '📋 Review Pendaftaran'}
+            <View style={[styles.modalHeader, { borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 }]}>
+              <Text style={[styles.modalTitle, { color: colors.text }]}>
+                {isDelete ? t('registrations.reviewDelete') :
+                 isEdit   ? t('registrations.reviewEdit') :
+                            t('registrations.reviewRegister')}
               </Text>
               <TouchableOpacity onPress={() => setShowReviewModal(false)}>
-                <XCircle size={24} color={COLORS.slate[400]} />
+                <XCircle size={24} color={colors.textSecondary} />
               </TouchableOpacity>
             </View>
 
@@ -322,36 +325,36 @@ export default function PendingRegistrationsScreen() {
 
               {/* ── DELETE: hanya warning ── */}
               {isDelete ? (
-                <View style={styles.deleteWarningBox}>
-                  <AlertTriangle size={32} color="#dc2626" />
-                  <Text style={styles.deleteWarningTitle}>Konfirmasi Penghapusan</Text>
-                  <Text style={styles.deleteWarningBody}>
-                    Pelanggan <Text style={{ fontWeight: '800' }}>{selectedReg.targetUsername}</Text> akan dihapus PERMANEN dari Mikrotik dan database. Tindakan ini tidak dapat dibatalkan.
+                <View style={[styles.deleteWarningBox, isDark && { backgroundColor: alpha(palette.danger500, 0.14), borderColor: alpha(palette.danger500, 0.35) }]}>
+                  <AlertTriangle size={32} color={palette.danger500} />
+                  <Text style={[styles.deleteWarningTitle, isDark && { color: palette.danger400 }]}>{t('registrations.confirmDeleteTitle')}</Text>
+                  <Text style={[styles.deleteWarningBody, isDark && { color: palette.danger200 }]}>
+                    {t('registrations.confirmDeleteBody', { name: selectedReg.targetUsername || '' })}
                   </Text>
                 </View>
               ) : (
                 <>
                   {/* ── PPPoE Account ── */}
-                  <View style={styles.formSection}>
+                  <View style={[styles.formSection, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
                     <View style={styles.formSectionHeader}>
-                      <Shield size={16} color={COLORS.primary} />
-                      <Text style={styles.formSectionTitle}>Akun PPPoE</Text>
+                      <Shield size={16} color={colors.primary} />
+                      <Text style={[styles.formSectionTitle, { color: colors.text }]}>{t('registrations.pppoeAccount')}</Text>
                     </View>
 
                     <View style={styles.fieldRow}>
                       <View style={styles.fieldHalf}>
-                        <Text style={styles.fieldLabel}>Username</Text>
+                        <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>Username</Text>
                         <TextInput
-                          style={styles.input}
+                          style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200, color: colors.text }]}
                           value={reviewForm.username}
                           onChangeText={v => setReviewForm(f => ({ ...f, username: v }))}
                           autoCapitalize="none"
                         />
                       </View>
                       <View style={styles.fieldHalf}>
-                        <Text style={styles.fieldLabel}>Password</Text>
+                        <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>Password</Text>
                         <TextInput
-                          style={styles.input}
+                          style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200, color: colors.text }]}
                           value={reviewForm.password}
                           onChangeText={v => setReviewForm(f => ({ ...f, password: v }))}
                           autoCapitalize="none"
@@ -361,28 +364,32 @@ export default function PendingRegistrationsScreen() {
 
                     <View style={styles.fieldRow}>
                       <View style={styles.fieldHalf}>
-                        <Text style={styles.fieldLabel}>Profile / Paket</Text>
+                        <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('registrations.profilePackage')}</Text>
                         <TouchableOpacity
-                          style={styles.pickerButton}
+                          style={[styles.pickerButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200 }]}
                           onPress={() => setShowProfilePicker(!showProfilePicker)}
                         >
-                          <Text style={[styles.pickerButtonText, !reviewForm.profile && { color: COLORS.slate[400] }]}>
-                            {reviewForm.profile || 'Pilih profile...'}
+                          <Text style={[styles.pickerButtonText, { color: colors.text }, !reviewForm.profile && { color: colors.textSecondary }]}>
+                            {reviewForm.profile || t('registrations.selectProfile')}
                           </Text>
-                          <ChevronDown size={16} color={COLORS.slate[400]} />
+                          <ChevronDown size={16} color={colors.textSecondary} />
                         </TouchableOpacity>
                         {showProfilePicker && (
-                          <View style={styles.pickerDropdown}>
+                          <View style={[styles.pickerDropdown, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.14)' : palette.neutral200 }]}>
                             {profiles.map(p => (
                               <TouchableOpacity
                                 key={p.name}
-                                style={[styles.pickerItem, reviewForm.profile === p.name && styles.pickerItemActive]}
+                                style={[
+                                  styles.pickerItem,
+                                  { borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 },
+                                  reviewForm.profile === p.name && { backgroundColor: isDark ? alpha(palette.brand500, 0.18) : palette.neutral100 }
+                                ]}
                                 onPress={() => {
                                   setReviewForm(f => ({ ...f, profile: p.name }));
                                   setShowProfilePicker(false);
                                 }}
                               >
-                                <Text style={[styles.pickerItemText, reviewForm.profile === p.name && { color: COLORS.primary }]}>
+                                <Text style={[styles.pickerItemText, { color: colors.text }, reviewForm.profile === p.name && { color: colors.primary, fontWeight: '800' }]}>
                                   {p.name}
                                 </Text>
                               </TouchableOpacity>
@@ -391,15 +398,19 @@ export default function PendingRegistrationsScreen() {
                         )}
                       </View>
                       <View style={styles.fieldHalf}>
-                        <Text style={styles.fieldLabel}>Service</Text>
+                        <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>Service</Text>
                         <View style={styles.serviceRow}>
                           {['pppoe', 'any', 'hotspot', 'l2tp'].map(s => (
                             <TouchableOpacity
                               key={s}
-                              style={[styles.serviceChip, reviewForm.service === s && styles.serviceChipActive]}
+                              style={[
+                                styles.serviceChip,
+                                { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200 },
+                                reviewForm.service === s && [styles.serviceChipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
+                              ]}
                               onPress={() => setReviewForm(f => ({ ...f, service: s }))}
                             >
-                              <Text style={[styles.serviceChipText, reviewForm.service === s && styles.serviceChipTextActive]}>
+                              <Text style={[styles.serviceChipText, { color: colors.textSecondary }, reviewForm.service === s && styles.serviceChipTextActive]}>
                                 {s}
                               </Text>
                             </TouchableOpacity>
@@ -410,25 +421,25 @@ export default function PendingRegistrationsScreen() {
                   </View>
 
                   {/* ── Customer Info ── */}
-                  <View style={styles.formSection}>
+                  <View style={[styles.formSection, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
                     <View style={styles.formSectionHeader}>
-                      <User size={16} color={COLORS.primary} />
-                      <Text style={styles.formSectionTitle}>Informasi Pelanggan</Text>
+                      <User size={16} color={colors.primary} />
+                      <Text style={[styles.formSectionTitle, { color: colors.text }]}>{t('registrations.customerInfo')}</Text>
                     </View>
 
                     <View style={styles.fieldRow}>
                       <View style={styles.fieldHalf}>
-                        <Text style={styles.fieldLabel}>Nama Lengkap</Text>
+                        <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('users.fullName')}</Text>
                         <TextInput
-                          style={styles.input}
+                          style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200, color: colors.text }]}
                           value={reviewForm.name}
                           onChangeText={v => setReviewForm(f => ({ ...f, name: v }))}
                         />
                       </View>
                       <View style={styles.fieldHalf}>
-                        <Text style={styles.fieldLabel}>No. HP</Text>
+                        <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('users.phone')}</Text>
                         <TextInput
-                          style={styles.input}
+                          style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200, color: colors.text }]}
                           value={reviewForm.phone}
                           onChangeText={v => setReviewForm(f => ({ ...f, phone: v }))}
                           keyboardType="phone-pad"
@@ -436,27 +447,27 @@ export default function PendingRegistrationsScreen() {
                       </View>
                     </View>
 
-                    <Text style={styles.fieldLabel}>Alamat</Text>
+                    <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('users.address')}</Text>
                     <TextInput
-                      style={[styles.input, styles.inputMultiline]}
+                      style={[styles.input, styles.inputMultiline, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200, color: colors.text }]}
                       value={reviewForm.address}
                       onChangeText={v => setReviewForm(f => ({ ...f, address: v }))}
                       multiline
                       numberOfLines={2}
                     />
 
-                    <Text style={styles.fieldLabel}>Koordinat</Text>
+                    <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('users.coordinates')}</Text>
                     <TextInput
-                      style={styles.input}
+                      style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200, color: colors.text }]}
                       value={reviewForm.coordinates}
                       onChangeText={v => setReviewForm(f => ({ ...f, coordinates: v }))}
                       placeholder="-6.1234, 106.1234"
-                      placeholderTextColor={COLORS.slate[400]}
+                      placeholderTextColor={palette.brand400}
                     />
 
-                    <Text style={styles.fieldLabel}>Komentar</Text>
+                    <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('users.comment')}</Text>
                     <TextInput
-                      style={[styles.input, styles.inputMultiline]}
+                      style={[styles.input, styles.inputMultiline, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200, color: colors.text }]}
                       value={reviewForm.comment}
                       onChangeText={v => setReviewForm(f => ({ ...f, comment: v }))}
                       multiline
@@ -465,43 +476,51 @@ export default function PendingRegistrationsScreen() {
                   </View>
 
                   {/* ── Registration Info ── */}
-                  <View style={styles.formSection}>
+                  <View style={[styles.formSection, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
                     <View style={styles.formSectionHeader}>
-                      <Layers size={16} color={COLORS.primary} />
-                      <Text style={styles.formSectionTitle}>Info Pendaftaran</Text>
+                      <Layers size={16} color={colors.primary} />
+                      <Text style={[styles.formSectionTitle, { color: colors.text }]}>{t('registrations.registrationInfo')}</Text>
                     </View>
 
-                    <Text style={styles.fieldLabel}>Agen</Text>
-                    <View style={styles.dropdownWrapper}>
+                    <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('users.agent')}</Text>
+                    <View style={[styles.dropdownWrapper, { backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
                       {systemUsers.filter(u => u.isAgent).map(u => (
                         <TouchableOpacity
                           key={u.id}
-                          style={[styles.assignRow, reviewForm.agentId === u.id && styles.assignRowActive]}
+                          style={[
+                            styles.assignRow,
+                            { borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 },
+                            reviewForm.agentId === u.id && { backgroundColor: isDark ? alpha(palette.brand500, 0.16) : palette.neutral100 }
+                          ]}
                           onPress={() => setReviewForm(f => ({ ...f, agentId: f.agentId === u.id ? '' : u.id }))}
                         >
-                          <View style={[styles.assignRadio, reviewForm.agentId === u.id && styles.assignRadioActive]} />
-                          <Text style={styles.assignLabel}>{u.fullName || u.username}</Text>
+                          <View style={[styles.assignRadio, { borderColor: isDark ? palette.brand600 : palette.neutral300 }, reviewForm.agentId === u.id && [styles.assignRadioActive, { backgroundColor: colors.primary, borderColor: colors.primary }]]} />
+                          <Text style={[styles.assignLabel, { color: colors.text }]}>{u.fullName || u.username}</Text>
                         </TouchableOpacity>
                       ))}
                       {systemUsers.filter(u => u.isAgent).length === 0 && (
-                        <Text style={styles.emptyAgents}>Tidak ada agen tersedia</Text>
+                        <Text style={[styles.emptyAgents, { color: colors.textSecondary }]}>{t('registrations.noAgents')}</Text>
                       )}
                     </View>
 
-                    <Text style={[styles.fieldLabel, { marginTop: 12 }]}>Teknisi</Text>
-                    <View style={styles.dropdownWrapper}>
+                    <Text style={[styles.fieldLabel, { marginTop: 12, color: colors.textSecondary }]}>{t('users.technician')}</Text>
+                    <View style={[styles.dropdownWrapper, { backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
                       {systemUsers.filter(u => u.isTechnician).map(u => (
                         <TouchableOpacity
                           key={u.id}
-                          style={[styles.assignRow, reviewForm.technicianId === u.id && styles.assignRowActive]}
+                          style={[
+                            styles.assignRow,
+                            { borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 },
+                            reviewForm.technicianId === u.id && { backgroundColor: isDark ? alpha(palette.brand500, 0.16) : palette.neutral100 }
+                          ]}
                           onPress={() => setReviewForm(f => ({ ...f, technicianId: f.technicianId === u.id ? '' : u.id }))}
                         >
-                          <View style={[styles.assignRadio, reviewForm.technicianId === u.id && styles.assignRadioActive]} />
-                          <Text style={styles.assignLabel}>{u.fullName || u.username}</Text>
+                          <View style={[styles.assignRadio, { borderColor: isDark ? palette.brand600 : palette.neutral300 }, reviewForm.technicianId === u.id && [styles.assignRadioActive, { backgroundColor: colors.primary, borderColor: colors.primary }]]} />
+                          <Text style={[styles.assignLabel, { color: colors.text }]}>{u.fullName || u.username}</Text>
                         </TouchableOpacity>
                       ))}
                       {systemUsers.filter(u => u.isTechnician).length === 0 && (
-                        <Text style={styles.emptyAgents}>Tidak ada teknisi tersedia</Text>
+                        <Text style={[styles.emptyAgents, { color: colors.textSecondary }]}>{t('registrations.noTechs')}</Text>
                       )}
                     </View>
                   </View>
@@ -510,22 +529,22 @@ export default function PendingRegistrationsScreen() {
             </ScrollView>
 
             {/* Footer Actions */}
-            <View style={styles.modalFooter}>
+            <View style={[styles.modalFooter, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderTopColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral100 }]}>
               <TouchableOpacity
                 style={styles.btnCancel}
                 onPress={() => setShowReviewModal(false)}
                 disabled={submitting}
               >
-                <Text style={styles.btnCancelText}>Batal</Text>
+                <Text style={[styles.btnCancelText, { color: colors.textSecondary }]}>{t('common.cancel')}</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
-                style={[styles.btnReject, submitting && { opacity: 0.5 }]}
+                style={[styles.btnReject, { backgroundColor: isDark ? alpha(palette.danger500, 0.12) : '#ffffff', borderColor: isDark ? alpha(palette.danger500, 0.35) : palette.neutral200 }, submitting && { opacity: 0.5 }]}
                 onPress={() => handleRegistrationAction('reject')}
                 disabled={submitting}
               >
-                {submitting ? <ActivityIndicator size="small" color="#dc2626" /> : <XCircle size={18} color="#dc2626" />}
-                <Text style={styles.btnRejectText}>Tolak</Text>
+                {submitting ? <ActivityIndicator size="small" color={palette.danger500} /> : <XCircle size={18} color={palette.danger500} />}
+                <Text style={[styles.btnRejectText, isDark && { color: palette.danger400 }]}>{t('registrations.rejectBtn')}</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -535,7 +554,7 @@ export default function PendingRegistrationsScreen() {
               >
                 {submitting ? <ActivityIndicator size="small" color="#fff" /> : <CheckCircle size={18} color="#fff" />}
                 <Text style={styles.btnApproveText}>
-                  {isDelete ? 'Hapus Sekarang' : 'Setujui'}
+                  {isDelete ? t('registrations.deleteNowBtn') : t('registrations.approveBtn')}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -561,34 +580,38 @@ export default function PendingRegistrationsScreen() {
     }
 
     return (
-      <View style={[styles.card, isEdit && styles.cardEdit, isDelete && styles.cardDelete]}>
+      <View style={[styles.card, { backgroundColor: isDark ? alpha(palette.neutral900, 0.75) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral100 }, isEdit && styles.cardEdit, isDelete && styles.cardDelete]}>
         {/* Card Header */}
         <View style={styles.cardHeader}>
           <View style={[
             styles.typeBadge,
-            isEdit ? styles.badgeEdit : isDelete ? styles.badgeDelete : styles.badgeRegister,
+            isEdit
+              ? { backgroundColor: isDark ? alpha(palette.warning500, 0.18) : palette.warning100 }
+              : isDelete
+              ? { backgroundColor: isDark ? alpha(palette.danger500, 0.18) : palette.neutral100 }
+              : { backgroundColor: isDark ? alpha(palette.success500, 0.18) : palette.neutral50 },
           ]}>
-            {item.type === 'register' ? <UserPlus size={13} color="#059669" /> :
-             isEdit ? <Edit size={13} color="#d97706" /> :
-             <Trash2 size={13} color="#dc2626" />}
+            {item.type === 'register' ? <UserPlus size={13} color={isDark ? palette.success400 : palette.success600} /> :
+             isEdit ? <Edit size={13} color={isDark ? palette.warning400 : palette.warning600} /> :
+             <Trash2 size={13} color={isDark ? palette.danger400 : palette.danger600} />}
             <Text style={[
               styles.typeText,
-              isEdit ? { color: '#d97706' } : isDelete ? { color: '#dc2626' } : { color: '#059669' }
+              isEdit ? { color: isDark ? palette.warning400 : palette.warning600 } : isDelete ? { color: isDark ? palette.danger400 : palette.danger600 } : { color: isDark ? palette.success400 : palette.success600 }
             ]}>
-              {item.type === 'register' ? 'PENDAFTARAN' : isEdit ? 'PERUBAHAN DATA' : 'PENGHAPUSAN'}
+              {item.type === 'register' ? t('registrations.badgeRegister') : isEdit ? t('registrations.badgeEdit') : t('registrations.badgeDelete')}
             </Text>
           </View>
-          <Text style={styles.dateText}>{formatDate(item.createdAt)}</Text>
+          <Text style={[styles.dateText, { color: colors.textSecondary }]}>{formatDate(item.createdAt)}</Text>
         </View>
 
         {/* Main Info */}
         <View style={styles.mainInfo}>
-          <Text style={styles.titleText}>{displayName || displayUser}</Text>
+          <Text style={[styles.titleText, { color: colors.text }]}>{displayName || displayUser}</Text>
           {displayName && displayUser && displayName !== displayUser && (
-            <Text style={styles.subtitleText}>@{displayUser}</Text>
+            <Text style={[styles.subtitleText, { color: colors.textSecondary }]}>{displayUser}</Text>
           )}
           {item.agentId && (
-            <Text style={styles.agentText}>Oleh: {getAgentName(item.agentId)}</Text>
+            <Text style={[styles.agentText, { color: colors.textSecondary }]}>{t('registrations.byAgent')}: {getAgentName(item.agentId)}</Text>
           )}
         </View>
 
@@ -597,23 +620,23 @@ export default function PendingRegistrationsScreen() {
           style={styles.expandToggle}
           onPress={() => setExpandedId(isExpanded ? null : item.id)}
         >
-          <Text style={styles.expandText}>{isExpanded ? 'Tutup Detail' : 'Lihat Detail'}</Text>
-          {isExpanded ? <ChevronUp size={16} color={COLORS.slate[400]} /> : <ChevronDown size={16} color={COLORS.slate[400]} />}
+          <Text style={[styles.expandText, { color: colors.textSecondary }]}>{isExpanded ? t('registrations.hideDetail') : t('registrations.showDetail')}</Text>
+          {isExpanded ? <ChevronUp size={16} color={colors.textSecondary} /> : <ChevronDown size={16} color={colors.textSecondary} />}
         </TouchableOpacity>
 
         {/* Expanded Detail */}
         {isExpanded && (
-          <View style={styles.detailsArea}>
+          <View style={[styles.detailsArea, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200, borderWidth: 1 }]}>
             {item.type === 'register' && (
               <>
-                {item.profile && <View style={styles.detailRow}><Layers size={13} color={COLORS.slate[400]} /><Text style={styles.detailLabel}>Profile:</Text><Text style={styles.detailValue}>{item.profile}</Text></View>}
-                {item.address && <View style={styles.detailRow}><MapPin size={13} color={COLORS.slate[400]} /><Text style={styles.detailLabel}>Alamat:</Text><Text style={styles.detailValue}>{item.address}</Text></View>}
-                {item.phone && <View style={styles.detailRow}><Phone size={13} color={COLORS.slate[400]} /><Text style={styles.detailLabel}>No. HP:</Text><Text style={styles.detailValue}>{item.phone}</Text></View>}
+                {item.profile && <View style={styles.detailRow}><Layers size={13} color={colors.textSecondary} /><Text style={[styles.detailLabel, { color: colors.textSecondary }]}>Profile:</Text><Text style={[styles.detailValue, { color: colors.text }]}>{item.profile}</Text></View>}
+                {item.address && <View style={styles.detailRow}><MapPin size={13} color={colors.textSecondary} /><Text style={[styles.detailLabel, { color: colors.textSecondary }]}>Alamat:</Text><Text style={[styles.detailValue, { color: colors.text }]}>{item.address}</Text></View>}
+                {item.phone && <View style={styles.detailRow}><Phone size={13} color={colors.textSecondary} /><Text style={[styles.detailLabel, { color: colors.textSecondary }]}>No. HP:</Text><Text style={[styles.detailValue, { color: colors.text }]}>{item.phone}</Text></View>}
               </>
             )}
             {isEdit && Object.keys(parsedNewValues).length > 0 && (
               <View style={styles.changesContainer}>
-                <Text style={styles.changesHeader}>Perubahan Data:</Text>
+                <Text style={[styles.changesHeader, { color: colors.textSecondary }]}>Perubahan Data:</Text>
                 {Object.entries(parsedNewValues).map(([key, val]) => {
                   if (!val) return null;
                   const labelMap: Record<string, string> = {
@@ -623,17 +646,17 @@ export default function PendingRegistrationsScreen() {
                   return (
                     <View key={key} style={styles.changeItem}>
                       <View style={styles.changeDot} />
-                      <Text style={styles.changeKey}>{labelMap[key] || key}:</Text>
-                      <Text style={styles.changeVal}>{String(val)}</Text>
+                      <Text style={[styles.changeKey, { color: colors.textSecondary }]}>{labelMap[key] || key}:</Text>
+                      <Text style={[styles.changeVal, { color: colors.text }]}>{String(val)}</Text>
                     </View>
                   );
                 })}
               </View>
             )}
             {isDelete && (
-              <View style={styles.deleteWarnInline}>
-                <Info size={14} color="#dc2626" />
-                <Text style={styles.deleteWarnText}>User ini akan dihapus permanen dari Mikrotik dan Database.</Text>
+              <View style={[styles.deleteWarnInline, isDark && { backgroundColor: alpha(palette.danger500, 0.15) }]}>
+                <Info size={14} color={isDark ? palette.danger400 : palette.danger600} />
+                <Text style={[styles.deleteWarnText, isDark && { color: palette.danger200 }]}>{t('registrations.confirmDeleteBody', { name: displayUser || '' })}</Text>
               </View>
             )}
           </View>
@@ -642,14 +665,14 @@ export default function PendingRegistrationsScreen() {
         {/* Footer Actions */}
         <View style={styles.cardFooter}>
           <TouchableOpacity
-            style={[styles.btn, styles.btnCardReject]}
+            style={[styles.btn, styles.btnCardReject, { backgroundColor: isDark ? alpha(palette.danger500, 0.12) : '#ffffff', borderColor: isDark ? alpha(palette.danger500, 0.35) : palette.neutral200 }]}
             onPress={() => {
               // Quick reject langsung tanpa modal (sama dengan web: Tolak dari list)
               showAlert({
-                title: 'Tolak Permintaan',
-                message: `Tolak permintaan untuk ${displayName || displayUser}?`,
+                title: t('registrations.rejectBtn'),
+                message: t('registrations.confirmAction', { action: t('registrations.rejectVerb'), name: displayName || displayUser || '' }),
                 type: 'warning',
-                confirmText: 'Tolak',
+                confirmText: t('registrations.rejectBtn'),
                 onConfirm: async () => {
                   try {
                     const res = await apiClient.post('/api/registrations', {
@@ -657,20 +680,20 @@ export default function PendingRegistrationsScreen() {
                       action: 'reject',
                     });
                     if (res.data.success) {
-                      showAlert({ title: 'Berhasil', message: res.data.message || 'Permintaan ditolak', type: 'success' });
+                      showAlert({ title: t('common.success'), message: res.data.message || t('registrations.actionSuccess'), type: 'success' });
                       fetchRegistrations();
                     } else {
-                      showAlert({ title: 'Gagal', message: res.data.error || 'Gagal menolak', type: 'error' });
+                      showAlert({ title: t('common.error'), message: res.data.error || t('registrations.actionError'), type: 'error' });
                     }
                   } catch (err: any) {
-                    showAlert({ title: 'Error', message: err.response?.data?.error || 'Terjadi kesalahan', type: 'error' });
+                    showAlert({ title: t('common.error'), message: err.response?.data?.error || t('registrations.actionError'), type: 'error' });
                   }
                 }
               });
             }}
           >
-            <XCircle size={16} color="#dc2626" />
-            <Text style={styles.btnTextReject}>Tolak</Text>
+            <XCircle size={16} color={palette.danger600} />
+            <Text style={styles.btnTextReject}>{t('registrations.rejectBtn')}</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -678,7 +701,7 @@ export default function PendingRegistrationsScreen() {
             onPress={() => handleReview(item)}
           >
             <Edit size={16} color="#ffffff" />
-            <Text style={styles.btnTextReview}>Review</Text>
+            <Text style={styles.btnTextReview}>{t('registrations.reviewBtn')}</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -690,15 +713,14 @@ export default function PendingRegistrationsScreen() {
   return (
     <CyberGlowBackground style={styles.container}>
       <GradientHeader
-        title="Persetujuan User"
-        subtitle="Kelola Pendaftaran, Edit & Penghapusan"
+        title={t('registrations.title')}
         onBackPress={() => navigation.goBack()}
       />
 
       {loading ? (
         <View style={styles.center}>
           <ActivityIndicator size="large" color={COLORS.primary} />
-          <Text style={styles.loadingText}>Memuat permintaan...</Text>
+          <Text style={styles.loadingText}>{t('common.loading')}</Text>
         </View>
       ) : (
         <FlatList
@@ -711,9 +733,8 @@ export default function PendingRegistrationsScreen() {
           }
           ListEmptyComponent={
             <View style={styles.emptyContainer}>
-              <Clock size={64} color={COLORS.slate[200]} />
-              <Text style={styles.emptyTitle}>Semua Beres!</Text>
-              <Text style={styles.emptySubtitle}>Tidak ada permintaan yang perlu disetujui saat ini.</Text>
+              <Clock size={64} color={colors.textSecondary} />
+              <Text style={[styles.emptySubtitle, { color: colors.textSecondary }]}>{t('registrations.empty')}</Text>
             </View>
           }
         />
@@ -727,7 +748,7 @@ export default function PendingRegistrationsScreen() {
 // ─── Styles ──────────────────────────────────────────────────────────────────
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f8fafc' },
+  container: { flex: 1, backgroundColor: 'transparent' },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   loadingText: { marginTop: 12, fontSize: 14, color: COLORS.slate[500], fontWeight: '600' },
   listContent: { padding: 16, paddingBottom: 40 },
@@ -739,59 +760,59 @@ const styles = StyleSheet.create({
     padding: 18,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
     ...Platform.select({
       ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 3 }, shadowOpacity: 0.06, shadowRadius: 8 },
       android: { elevation: 3 },
     }),
   },
-  cardEdit:   { borderLeftWidth: 5, borderLeftColor: '#f59e0b' },
-  cardDelete: { borderLeftWidth: 5, borderLeftColor: '#ef4444' },
+  cardEdit:   { borderLeftWidth: 5, borderLeftColor: palette.warning500 },
+  cardDelete: { borderLeftWidth: 5, borderLeftColor: palette.danger500 },
 
   cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 },
   typeBadge:  { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8 },
-  badgeRegister: { backgroundColor: '#ecfdf5' },
-  badgeEdit:     { backgroundColor: '#fef3c7' },
-  badgeDelete:   { backgroundColor: '#fef2f2' },
-  typeText: { fontSize: 10, fontWeight: '800', letterSpacing: 0.5 },
-  dateText: { fontSize: 11, color: COLORS.slate[400], fontWeight: '600' },
+  badgeRegister: { backgroundColor: palette.neutral50 },
+  badgeEdit:     { backgroundColor: palette.warning100 },
+  badgeDelete:   { backgroundColor: palette.neutral100 },
+  typeText: { fontSize: 12, fontWeight: '800', letterSpacing: 0.5 },
+  dateText: { fontSize: 12, color: COLORS.slate[400], fontWeight: '600' },
 
   mainInfo:    { marginBottom: 10 },
   titleText:   { fontSize: 17, fontWeight: '800', color: COLORS.slate[900], letterSpacing: -0.3 },
   subtitleText:{ fontSize: 13, color: COLORS.slate[500], fontWeight: '600', marginTop: 1 },
-  agentText:   { fontSize: 11, color: COLORS.slate[400], marginTop: 3, fontWeight: '500' },
+  agentText:   { fontSize: 12, color: COLORS.slate[400], marginTop: 3, fontWeight: '500' },
 
   expandToggle: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 10 },
   expandText:   { fontSize: 12, color: COLORS.slate[400], fontWeight: '700' },
 
-  detailsArea:  { backgroundColor: '#f8fafc', borderRadius: 14, padding: 14, marginBottom: 14 },
+  detailsArea:  { backgroundColor: palette.neutral50, borderRadius: 14, padding: 14, marginBottom: 14 },
   detailRow:    { flexDirection: 'row', alignItems: 'center', marginBottom: 7, gap: 7 },
-  detailLabel:  { fontSize: 11, color: COLORS.slate[400], fontWeight: '600', width: 62 },
-  detailValue:  { fontSize: 11, color: COLORS.slate[700], fontWeight: '700', flex: 1 },
+  detailLabel:  { fontSize: 12, color: COLORS.slate[400], fontWeight: '600', width: 62 },
+  detailValue:  { fontSize: 12, color: COLORS.slate[700], fontWeight: '700', flex: 1 },
 
   changesContainer: { gap: 7 },
-  changesHeader:    { fontSize: 10, fontWeight: '800', color: COLORS.slate[400], textTransform: 'uppercase', marginBottom: 3 },
+  changesHeader:    { fontSize: 12, fontWeight: '800', color: COLORS.slate[400], textTransform: 'uppercase', marginBottom: 3 },
   changeItem:       { flexDirection: 'row', alignItems: 'center', gap: 7 },
-  changeDot:        { width: 6, height: 6, borderRadius: 3, backgroundColor: '#f59e0b' },
-  changeKey:        { fontSize: 11, color: COLORS.slate[500], fontWeight: '600', width: 110 },
-  changeVal:        { fontSize: 11, color: COLORS.slate[800], fontWeight: '800', flex: 1 },
+  changeDot:        { width: 6, height: 6, borderRadius: 3, backgroundColor: palette.warning500 },
+  changeKey:        { fontSize: 12, color: COLORS.slate[500], fontWeight: '600', width: 110 },
+  changeVal:        { fontSize: 12, color: COLORS.slate[800], fontWeight: '800', flex: 1 },
 
-  deleteWarnInline: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#fff1f2', padding: 10, borderRadius: 10 },
-  deleteWarnText:   { fontSize: 11, color: '#991b1b', fontWeight: '600', flex: 1 },
+  deleteWarnInline: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: palette.neutral100, padding: 10, borderRadius: 10 },
+  deleteWarnText:   { fontSize: 12, color: palette.danger800, fontWeight: '600', flex: 1 },
 
   cardFooter: { flexDirection: 'row', gap: 10, marginTop: 2 },
   btn: {
     flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
     gap: 6, height: 44, borderRadius: 14, borderWidth: 1,
   },
-  btnCardReject: { backgroundColor: '#ffffff', borderColor: '#fee2e2' },
-  btnCardReview: { backgroundColor: '#2563eb', borderColor: '#2563eb' },
-  btnTextReject: { fontSize: 13, fontWeight: '800', color: '#dc2626' },
+  btnCardReject: { backgroundColor: '#ffffff', borderColor: palette.neutral200 },
+  btnCardReview: { backgroundColor: palette.brand600, borderColor: palette.brand600 },
+  btnTextReject: { fontSize: 13, fontWeight: '800', color: palette.danger600 },
   btnTextReview: { fontSize: 13, fontWeight: '800', color: '#ffffff' },
 
   // Empty
   emptyContainer: { alignItems: 'center', justifyContent: 'center', paddingTop: 100 },
-  emptyTitle:     { fontSize: 22, fontWeight: '900', color: COLORS.slate[800], marginTop: 20, letterSpacing: -0.8 },
+  emptyTitle:     { fontSize: 22, fontWeight: '800', color: COLORS.slate[800], marginTop: 20, letterSpacing: -0.8 },
   emptySubtitle:  { fontSize: 13, color: COLORS.slate[400], textAlign: 'center', marginTop: 8, paddingHorizontal: 40, lineHeight: 20, fontWeight: '500' },
 
   // ── Review Modal ──────────────────────────────────────────────────────────
@@ -807,71 +828,71 @@ const styles = StyleSheet.create({
   modalHeader: {
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
     paddingHorizontal: 20, paddingVertical: 16,
-    borderBottomWidth: 1, borderBottomColor: '#f1f5f9',
+    borderBottomWidth: 1, borderBottomColor: palette.neutral100,
   },
   modalTitle: { fontSize: 18, fontWeight: '800', color: COLORS.slate[900] },
 
   formSection: {
     marginHorizontal: 16, marginTop: 16,
-    backgroundColor: '#f8fafc', borderRadius: 16,
-    padding: 16, borderWidth: 1, borderColor: '#e2e8f0',
+    backgroundColor: palette.neutral50, borderRadius: 16,
+    padding: 16, borderWidth: 1, borderColor: palette.neutral200,
   },
   formSectionHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 14 },
   formSectionTitle:  { fontSize: 13, fontWeight: '800', color: COLORS.slate[600], textTransform: 'uppercase', letterSpacing: 0.5 },
 
   fieldRow:  { flexDirection: 'row', gap: 10, marginBottom: 10 },
   fieldHalf: { flex: 1 },
-  fieldLabel:{ fontSize: 11, fontWeight: '600', color: COLORS.slate[500], marginBottom: 4, textTransform: 'uppercase' },
+  fieldLabel:{ fontSize: 12, fontWeight: '600', color: COLORS.slate[500], marginBottom: 4, textTransform: 'uppercase' },
 
   input: {
-    backgroundColor: '#ffffff', borderWidth: 1, borderColor: '#e2e8f0',
+    backgroundColor: '#ffffff', borderWidth: 1, borderColor: palette.neutral200,
     borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8,
     fontSize: 14, color: COLORS.slate[900], fontWeight: '600',
   },
   inputMultiline: { height: 60, textAlignVertical: 'top', paddingTop: 8 },
 
   pickerButton: {
-    backgroundColor: '#ffffff', borderWidth: 1, borderColor: '#e2e8f0',
+    backgroundColor: '#ffffff', borderWidth: 1, borderColor: palette.neutral200,
     borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10,
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
   },
   pickerButtonText: { fontSize: 13, fontWeight: '600', color: COLORS.slate[900], flex: 1 },
   pickerDropdown: {
-    backgroundColor: '#fff', borderWidth: 1, borderColor: '#e2e8f0',
+    backgroundColor: '#fff', borderWidth: 1, borderColor: palette.neutral200,
     borderRadius: 10, marginTop: 2, maxHeight: 180,
     ...Platform.select({
       ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 8 },
       android: { elevation: 4 },
     }),
   },
-  pickerItem:       { paddingHorizontal: 14, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' },
-  pickerItemActive: { backgroundColor: '#eff6ff' },
+  pickerItem:       { paddingHorizontal: 14, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: palette.neutral100 },
+  pickerItemActive: { backgroundColor: palette.neutral100 },
   pickerItemText:   { fontSize: 13, fontWeight: '600', color: COLORS.slate[800] },
 
   serviceRow:        { flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 2 },
-  serviceChip:       { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8, borderWidth: 1, borderColor: '#e2e8f0', backgroundColor: '#fff' },
+  serviceChip:       { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8, borderWidth: 1, borderColor: palette.neutral200, backgroundColor: '#fff' },
   serviceChipActive: { backgroundColor: COLORS.primary, borderColor: COLORS.primary },
-  serviceChipText:       { fontSize: 11, fontWeight: '700', color: COLORS.slate[600] },
+  serviceChipText:       { fontSize: 12, fontWeight: '700', color: COLORS.slate[600] },
   serviceChipTextActive: { color: '#ffffff' },
 
-  dropdownWrapper: { backgroundColor: '#fff', borderRadius: 10, borderWidth: 1, borderColor: '#e2e8f0', overflow: 'hidden' },
-  assignRow:       { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' },
-  assignRowActive: { backgroundColor: '#eff6ff' },
-  assignRadio:       { width: 16, height: 16, borderRadius: 8, borderWidth: 2, borderColor: '#cbd5e1' },
+  dropdownWrapper: { backgroundColor: '#fff', borderRadius: 10, borderWidth: 1, borderColor: palette.neutral200, overflow: 'hidden' },
+  assignRow:       { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: palette.neutral100 },
+  assignRowActive: { backgroundColor: palette.neutral100 },
+  assignRadio:       { width: 16, height: 16, borderRadius: 8, borderWidth: 2, borderColor: palette.neutral300 },
   assignRadioActive: { backgroundColor: COLORS.primary, borderColor: COLORS.primary },
   assignLabel:     { fontSize: 13, fontWeight: '600', color: COLORS.slate[800] },
   emptyAgents:     { fontSize: 12, color: COLORS.slate[400], padding: 12, textAlign: 'center' },
 
   deleteWarningBox: {
-    margin: 16, backgroundColor: '#fff1f2', borderRadius: 18,
-    padding: 24, alignItems: 'center', borderWidth: 2, borderColor: '#fecaca',
+    margin: 16, backgroundColor: palette.neutral100, borderRadius: 18,
+    padding: 24, alignItems: 'center', borderWidth: 2, borderColor: palette.danger200,
   },
-  deleteWarningTitle: { fontSize: 18, fontWeight: '900', color: '#dc2626', marginTop: 12, marginBottom: 10 },
-  deleteWarningBody:  { fontSize: 14, color: '#7f1d1d', textAlign: 'center', lineHeight: 22, fontWeight: '500' },
+  deleteWarningTitle: { fontSize: 18, fontWeight: '800', color: palette.danger600, marginTop: 12, marginBottom: 10 },
+  deleteWarningBody:  { fontSize: 14, color: palette.danger900, textAlign: 'center', lineHeight: 22, fontWeight: '500' },
 
   modalFooter: {
     flexDirection: 'row', gap: 10, paddingHorizontal: 16, paddingVertical: 16,
-    borderTopWidth: 1, borderTopColor: '#f1f5f9',
+    borderTopWidth: 1, borderTopColor: palette.neutral100,
     backgroundColor: '#fff',
     ...Platform.select({
       ios: { shadowColor: '#000', shadowOffset: { width: 0, height: -2 }, shadowOpacity: 0.05, shadowRadius: 6 },
@@ -880,9 +901,9 @@ const styles = StyleSheet.create({
   },
   btnCancel:      { paddingHorizontal: 16, height: 48, justifyContent: 'center', alignItems: 'center', borderRadius: 14 },
   btnCancelText:  { fontSize: 14, fontWeight: '700', color: COLORS.slate[500] },
-  btnReject:      { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 14, borderWidth: 1, borderColor: '#fee2e2', backgroundColor: '#fff' },
-  btnRejectText:  { fontSize: 14, fontWeight: '800', color: '#dc2626' },
-  btnApprove:     { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 14, backgroundColor: '#2563eb' },
-  btnApproveRed:  { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 14, backgroundColor: '#dc2626' },
+  btnReject:      { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 14, borderWidth: 1, borderColor: palette.neutral200, backgroundColor: '#fff' },
+  btnRejectText:  { fontSize: 14, fontWeight: '800', color: palette.danger600 },
+  btnApprove:     { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 14, backgroundColor: palette.brand600 },
+  btnApproveRed:  { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 14, backgroundColor: palette.danger600 },
   btnApproveText: { fontSize: 14, fontWeight: '800', color: '#ffffff' },
 });

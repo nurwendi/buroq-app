@@ -7,7 +7,6 @@ import {
   TouchableOpacity, 
   ActivityIndicator, 
   Linking,
-  Alert,
   Platform,
   Modal,
   TextInput,
@@ -41,8 +40,9 @@ import {
   Users,
   Banknote,
   Globe,
-  Trash2
-} from 'lucide-react-native';
+  Trash2,
+  KeyRound,
+  RotateCcw, Receipt } from 'lucide-react-native';
 
 import apiClient from '../api/client';
 import { useLanguage } from '../context/LanguageContext';
@@ -55,6 +55,8 @@ import { COLORS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import { StatusBar } from 'react-native';
+
+import { palette, alpha } from '../theme/palette';
 
 export default function CustomerDetailScreen({ route, navigation }: any) {
   const { isDark, colors } = useTheme();
@@ -69,6 +71,9 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
   // WiFi Modal State
   const [wifiModalVisible, setWifiModalVisible] = useState(false);
+  const [resetModalVisible, setResetModalVisible] = useState(false);
+  const [newPasswordInput, setNewPasswordInput] = useState('');
+  const [isResettingDefault, setIsResettingDefault] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [wifiForm, setWifiForm] = useState({
     ssid: '',
@@ -117,7 +122,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         });
       }
     } catch (e) {
-      console.error('Failed to fetch GenieACS data', e);
+      console.error('Failed to fetch Buroq ACS data', e);
     } finally {
       setLoadingAcs(false);
     }
@@ -205,7 +210,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
   const handleSaveWifi = async () => {
     if (!wifiForm.ssid) {
-      Alert.alert(t('common.error'), t('users.wifiSsidRequired'));
+      showAlert({ title: t('common.error'), message: t('users.wifiSsidRequired'), type: 'error' });
       return;
     }
 
@@ -221,6 +226,44 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
       fetchAcsDevice();
     } catch (e: any) {
       showAlert({ title: t('common.error'), message: t('users.wifiUpdateErrorDetail'), type: 'error' });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleResetPassword = async (resetToDefault = false) => {
+    if (!resetToDefault && !newPasswordInput) {
+      showAlert({ title: t('common.error'), message: t('auth.passwordTooShort') || 'Password baru minimal 4 karakter', type: 'error' });
+      return;
+    }
+    if (!resetToDefault && newPasswordInput.length < 4) {
+      showAlert({ title: t('common.error'), message: t('auth.passwordTooShort') || 'Password baru minimal 4 karakter', type: 'error' });
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const res = await apiClient.post('/api/customers/reset-password', {
+        customerId: customer.customerId || customer.id,
+        username: customer.username,
+        newPassword: resetToDefault ? undefined : newPasswordInput,
+        resetToDefault: resetToDefault
+      });
+
+      showAlert({
+        title: t('common.success'),
+        message: res.data?.message || t('users.resetPasswordSuccess'),
+        type: 'success'
+      });
+      setResetModalVisible(false);
+      setNewPasswordInput('');
+    } catch (e: any) {
+      console.error('Reset password error:', e);
+      showAlert({
+        title: t('common.error'),
+        message: e.response?.data?.error || 'Gagal mereset password pelanggan',
+        type: 'error'
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -284,21 +327,21 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         rightElement={
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <TouchableOpacity
-              style={styles.iconButton}
+              style={[styles.iconButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral100, borderColor: isDark ? 'rgba(255,255,255,0.2)' : palette.brand100 }]}
               onPress={() => navigation.navigate('CustomerForm', { 
                 customer: stats ? { ...customer, ...stats } : customer, 
                 mode: 'edit' 
               })}
             >
-              <Edit size={22} color="#2563eb" />
+              <Edit size={22} color={isDark ? '#ffffff' : palette.brand600} />
             </TouchableOpacity>
             {(['admin', 'manager', 'staff', 'agent', 'technician', 'superadmin'].includes(currentUser?.role)) && (
 
               <TouchableOpacity
-                style={[styles.iconButton, { borderColor: '#fee2e2', backgroundColor: '#fef2f2' }]}
+                style={[styles.iconButton, { borderColor: isDark ? alpha(palette.danger500, 0.4) : palette.neutral200, backgroundColor: isDark ? alpha(palette.danger500, 0.18) : palette.neutral100 }]}
                 onPress={handleDeleteCustomer}
               >
-                <Trash2 size={22} color="#ef4444" />
+                <Trash2 size={22} color={isDark ? palette.danger400 : palette.danger500} />
               </TouchableOpacity>
             )}
           </View>
@@ -315,29 +358,29 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
               const dev = await fetchCustomerStats();
               if (!dev) await fetchAcsDevice();
             }}
-            colors={['#2563eb']}
+            colors={[palette.brand600]}
           />
         }
       >
-        <View style={[styles.profileCard, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.3)' : '#f1f5f9', borderRadius: 24 }]}>
-          <View style={styles.avatar}>
+        <View style={[styles.profileCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.3) : palette.neutral100, borderRadius: 24 }]}>
+          <View style={[styles.avatar, { backgroundColor: isDark ? alpha(palette.brand600, 0.2) : palette.neutral100, borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral50 }]}>
             {customer.avatar ? (
               <Image 
                 source={{ uri: resolveUrl(customer.avatar) }} 
                 style={styles.avatarImage} 
               />
             ) : (
-              <Text style={styles.avatarText}>{(customer.name || customer.username).charAt(0).toUpperCase()}</Text>
+              <Text style={[styles.avatarText, isDark && { color: palette.brand400 }]}>{(customer.name || customer.username).charAt(0).toUpperCase()}</Text>
             )}
           </View>
           <View style={styles.profileInfo}>
             <Text style={[styles.name, { color: colors.text }]} numberOfLines={1}>{customer.name || customer.username}</Text>
-            <View style={[styles.idBadge, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : '#e2e8f0' }]}>
-              <Text style={[styles.idText, { color: isDark ? '#cbd5e1' : '#64748b' }]}>{t('users.id')}: {customer.customerId || customer.username}</Text>
+            <View style={[styles.idBadge, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : palette.neutral200 }]}>
+              <Text style={[styles.idText, { color: isDark ? palette.neutral300 : palette.brand600 }]}>{t('users.id')}: {customer.customerId || customer.username}</Text>
             </View>
             {customer.address && (
               <View style={styles.addressRow}>
-                <MapPin size={12} color="#94a3b8" />
+                <MapPin size={12} color={palette.brand400} />
                 <Text style={styles.address} numberOfLines={1}>{customer.address}</Text>
               </View>
             )}
@@ -375,11 +418,11 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
         <View style={styles.section}>
           <View style={styles.sectionTitleRow}>
-            <Text style={[styles.sectionTitle, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('users.connectionStatusMk')}</Text>
+            <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('users.connectionStatusMk')}</Text>
           </View>
-          <View style={[styles.statusBox, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
+          <View style={[styles.statusBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 22 }]}>
             {loading ? (
-              <ActivityIndicator color="#2563eb" />
+              <ActivityIndicator color={palette.brand600} />
             ) : (
               <View style={{ flex: 1 }}>
                 <View style={styles.statusRow}>
@@ -395,21 +438,21 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                 </View>
 
                 {stats?.session?.active && (
-                  <View style={styles.connectionActions}>
-                    <Text style={styles.ipText}>{stats.session.ipAddress}</Text>
+                  <View style={[styles.connectionActions, { borderTopColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral50 }]}>
+                    <Text style={[styles.ipText, { color: colors.text }]}>{stats.session.ipAddress}</Text>
                     <TouchableOpacity 
-                      style={styles.dropSessionBtn}
+                      style={[styles.dropSessionBtn, isDark && { backgroundColor: alpha(palette.danger500, 0.15), borderColor: alpha(palette.danger500, 0.35) }]}
                       onPress={handleDropSession}
                     >
-                      <Power size={14} color="#ef4444" />
+                      <Power size={14} color={palette.danger500} />
                       <Text style={styles.dropSessionText}>{t('users.kick')}</Text>
                     </TouchableOpacity>
                     <TouchableOpacity 
-                      style={styles.openRouterBtn}
+                      style={[styles.openRouterBtn, isDark && { backgroundColor: alpha(palette.brand600, 0.18), borderColor: alpha(palette.brand500, 0.35) }]}
                       onPress={() => Linking.openURL(`http://${stats.session.ipAddress}`)}
                     >
-                      <ExternalLink size={14} color="#2563eb" />
-                      <Text style={styles.openRouterText}>{t('users.open')}</Text>
+                      <ExternalLink size={14} color={isDark ? palette.brand400 : palette.brand600} />
+                      <Text style={[styles.openRouterText, isDark && { color: palette.brand400 }]}>{t('users.open')}</Text>
                     </TouchableOpacity>
                   </View>
                 )}
@@ -419,16 +462,21 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         </View>
 
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('billing.billingStatus')}</Text>
-          <View style={[styles.statusBox, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
+          <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('billing.billingStatus')}</Text>
+          <View style={[styles.statusBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 22 }]}>
             {loading ? (
-              <ActivityIndicator color="#2563eb" />
+              <ActivityIndicator color={palette.brand600} />
             ) : (
               <View style={styles.billingCardContent}>
                 <View style={styles.billingMain}>
-                  <View style={[styles.billingBadge, stats?.billing?.status === 'unpaid' ? styles.badgeUnpaid : styles.badgePaid]}>
-                    <CreditCard size={14} color={stats?.billing?.status === 'unpaid' ? '#dc2626' : '#10b981'} />
-                    <Text style={[styles.billingBadgeText, { color: stats?.billing?.status === 'unpaid' ? '#991b1b' : '#065f46' }]}>
+                  <View style={[
+                    styles.billingBadge,
+                    stats?.billing?.status === 'unpaid'
+                      ? (isDark ? { backgroundColor: alpha(palette.danger500, 0.18), borderWidth: 1, borderColor: alpha(palette.danger500, 0.35) } : styles.badgeUnpaid)
+                      : (isDark ? { backgroundColor: alpha(palette.success500, 0.18), borderWidth: 1, borderColor: alpha(palette.success500, 0.35) } : styles.badgePaid)
+                  ]}>
+                    <CreditCard size={14} color={stats?.billing?.status === 'unpaid' ? (isDark ? palette.danger400 : palette.danger600) : palette.success500} />
+                    <Text style={[styles.billingBadgeText, { color: stats?.billing?.status === 'unpaid' ? (isDark ? palette.danger300 : palette.danger800) : (isDark ? palette.success400 : palette.success800) }]}>
                       {stats?.billing?.status === 'unpaid' ? t('billing.unpaidBills') : t('billing.paid')}
                     </Text>
                   </View>
@@ -444,13 +492,13 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                 </View>
 
                 {stats?.billing?.status === 'unpaid' && (
-                  <View style={[styles.billingDetails, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderWidth: 1 }]}>
+                  <View style={[styles.billingDetails, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderWidth: 1 }]}>
                     <View style={styles.billingDetailRow}>
-                      <Text style={[styles.billingDetailLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('billing.unpaidAmount')}</Text>
-                      <Text style={[styles.billingDetailValue, { color: colors.text }]}>Rp {stats.billing.amount?.toLocaleString()}</Text>
+                      <Text style={[styles.billingDetailLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('billing.unpaidAmount')}</Text>
+                      <Text style={[styles.billingDetailValue, { color: colors.text }]}>Rp {stats.billing.amount?.toLocaleString('id-ID')}</Text>
                     </View>
                     <View style={styles.billingDetailRow}>
-                      <Text style={[styles.billingDetailLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('billing.invoice')}</Text>
+                      <Text style={[styles.billingDetailLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('billing.invoice')}</Text>
                       <Text style={[styles.billingDetailValue, { color: colors.text }]}>{stats.billing.invoice}</Text>
                     </View>
                   </View>
@@ -461,48 +509,53 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         </View>
 
          <View style={styles.section}>
-           <Text style={[styles.sectionTitle, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('users.deviceInfoAcs')}</Text>
+           <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('users.deviceInfoAcs')}</Text>
            {loadingAcs ? (
-            <View style={[styles.statusBox, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
-              <ActivityIndicator color="#2563eb" />
+            <View style={[styles.statusBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 22 }]}>
+              <ActivityIndicator color={palette.brand600} />
             </View>
           ) : acsDevice ? (
-            <View style={[styles.acsContainer, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 22 }]}>
+            <View style={[styles.acsContainer, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 22 }]}>
               <View style={styles.acsHeader}>
                 <View style={styles.acsModelRow}>
-                  <Router size={20} color="#f97316" />
+                  <Router size={20} color={palette.warning600} />
                   <Text style={[styles.acsModel, { color: colors.text }]}>{acsDevice.model || 'Unknown Device'}</Text>
                 </View>
-                <View style={[styles.badge, (Date.now() - new Date(acsDevice.lastInform).getTime()) < 300000 ? styles.badgeOnline : styles.badgeOffline]}>
-                  <Text style={[styles.badgeText, { color: (Date.now() - new Date(acsDevice.lastInform).getTime()) < 300000 ? '#065f46' : '#991b1b' }]}>
+                <View style={[
+                  styles.badge,
+                  (Date.now() - new Date(acsDevice.lastInform).getTime()) < 300000
+                    ? (isDark ? { backgroundColor: alpha(palette.success500, 0.18), borderWidth: 1, borderColor: alpha(palette.success500, 0.35) } : styles.badgeOnline)
+                    : (isDark ? { backgroundColor: alpha(palette.danger500, 0.18), borderWidth: 1, borderColor: alpha(palette.danger500, 0.35) } : styles.badgeOffline)
+                ]}>
+                  <Text style={[styles.badgeText, { color: (Date.now() - new Date(acsDevice.lastInform).getTime()) < 300000 ? (isDark ? palette.success400 : palette.success800) : (isDark ? palette.danger300 : palette.danger800) }]}>
                     {(Date.now() - new Date(acsDevice.lastInform).getTime()) < 300000 ? t('genieacs.acsOk') : t('genieacs.acsMissed')}
                   </Text>
                 </View>
               </View>
 
-              <View style={styles.acsMetrics}>
-                <View style={[styles.acsMetricItem, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderWidth: 1 }]}>
+              <View style={[styles.acsMetrics, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+                <View style={[styles.acsMetricItem, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderWidth: 1 }]}>
                   <View style={styles.acsMetricHeader}>
-                    <Wifi size={14} color="#2563eb" />
-                    <Text style={[styles.acsMetricLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('genieacs.ssid')}</Text>
+                    <Wifi size={14} color={palette.brand600} />
+                    <Text style={[styles.acsMetricLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('genieacs.ssid')}</Text>
                   </View>
                   <Text style={[styles.acsMetricValue, { color: colors.text }]} numberOfLines={1}>{acsDevice.ssid || '-'}</Text>
                 </View>
 
-                <View style={[styles.acsMetricItem, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderWidth: 1 }]}>
+                <View style={[styles.acsMetricItem, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderWidth: 1 }]}>
                   <View style={styles.acsMetricHeader}>
-                    <Activity size={14} color={parseFloat(acsDevice.rx_power) < -25 ? '#ef4444' : '#10b981'} />
-                    <Text style={[styles.acsMetricLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('genieacs.signal')}</Text>
+                    <Activity size={14} color={parseFloat(acsDevice.rx_power) < -25 ? palette.danger500 : palette.success500} />
+                    <Text style={[styles.acsMetricLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('genieacs.signal')}</Text>
                   </View>
-                  <Text style={[styles.acsMetricValue, { color: parseFloat(acsDevice.rx_power) < -25 ? '#ef4444' : '#10b981' }]}>
+                  <Text style={[styles.acsMetricValue, { color: parseFloat(acsDevice.rx_power) < -25 ? palette.danger500 : palette.success500 }]}>
                     {acsDevice.rx_power !== '-' ? `${acsDevice.rx_power} dBm` : '-'}
                   </Text>
                 </View>
 
-                <View style={[styles.acsMetricItem, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9', borderWidth: 1 }]}>
+                <View style={[styles.acsMetricItem, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderWidth: 1 }]}>
                   <View style={styles.acsMetricHeader}>
-                    <Cpu size={14} color="#64748b" />
-                    <Text style={[styles.acsMetricLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('genieacs.temp')}</Text>
+                    <Cpu size={14} color={palette.brand600} />
+                    <Text style={[styles.acsMetricLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('genieacs.temp')}</Text>
                   </View>
                   <Text style={[styles.acsMetricValue, { color: colors.text }]}>{acsDevice.temp !== '-' ? `${acsDevice.temp}°C` : '-'}</Text>
                 </View>
@@ -510,69 +563,69 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
               <View style={styles.acsActions}>
                 <TouchableOpacity 
-                   style={styles.acsActionBtn}
+                   style={[styles.acsActionBtn, isDark && { backgroundColor: alpha(palette.brand600, 0.18), borderColor: alpha(palette.brand500, 0.35) }]}
                    onPress={() => setWifiModalVisible(true)}
                 >
-                  <Edit size={16} color="#2563eb" />
-                  <Text style={styles.acsActionText}>{t('users.wifiSettingsShort')}</Text>
+                  <Edit size={16} color={isDark ? palette.brand400 : palette.brand600} />
+                  <Text style={[styles.acsActionText, isDark && { color: palette.brand400 }]}>{t('users.wifiSettingsShort')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity 
-                   style={[styles.acsActionBtn, styles.acsRebootBtn]}
+                   style={[styles.acsActionBtn, styles.acsRebootBtn, isDark && { backgroundColor: alpha(palette.danger500, 0.15), borderColor: alpha(palette.danger500, 0.35) }]}
                    onPress={handleReboot}
                 >
-                  <Power size={16} color="#ef4444" />
-                  <Text style={[styles.acsActionText, styles.acsRebootText]}>{t('users.rebootShort')}</Text>
+                  <Power size={16} color={palette.danger500} />
+                  <Text style={[styles.acsActionText, styles.acsRebootText, isDark && { color: palette.danger400 }]}>{t('users.rebootShort')}</Text>
                 </TouchableOpacity>
               </View>
             </View>
           ) : (
-             <View style={styles.emptyAcs}>
-               <Info size={20} color="#94a3b8" />
+             <View style={[styles.emptyAcs, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+               <Info size={20} color={palette.brand400} />
                <Text style={styles.emptyAcsText}>{t('users.noAcsDevice')}</Text>
                <TouchableOpacity onPress={fetchAcsDevice} style={styles.refreshAcs}>
-                 <RefreshCw size={14} color="#2563eb" />
+                 <RefreshCw size={14} color={palette.brand600} />
                  <Text style={styles.refreshAcsText}>{t('common.refresh')}</Text>
                </TouchableOpacity>
              </View>
           )}
         </View>
-        <View style={[styles.infoSection, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 24, borderWidth: 1 }]}>
+        <View style={[styles.infoSection, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 24, borderWidth: 1 }]}>
           <View style={styles.infoRow}>
-             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
-               <Mail size={18} color="#64748b" />
+             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100 }]}>
+               <Mail size={18} color={palette.brand600} />
              </View>
              <View style={styles.infoContent}>
-               <Text style={[styles.infoLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('users.emailPackage')}</Text>
-               <Text style={[styles.infoValue, { color: colors.text }]}>{customer.email || '-'} ({stats?.profileName || '-'}) • Rp {(stats?.profilePrice || 0).toLocaleString()}</Text>
+               <Text style={[styles.infoLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('users.emailPackage')}</Text>
+               <Text style={[styles.infoValue, { color: colors.text }]}>{customer.email || '-'} ({stats?.profileName || '-'}) • Rp {(stats?.profilePrice || 0).toLocaleString('id-ID')}</Text>
              </View>
           </View>
-          <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f8fafc' }]} />
+          <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral50 }]} />
           <View style={styles.infoRow}>
-             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
-               <CreditCard size={18} color="#64748b" />
+             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100 }]}>
+               <CreditCard size={18} color={palette.brand600} />
              </View>
              <View style={styles.infoContent}>
-               <Text style={[styles.infoLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('users.identityNumber')}</Text>
+               <Text style={[styles.infoLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('users.identityNumber')}</Text>
                <Text style={[styles.infoValue, { color: colors.text }]}>{customer.identityNumber || stats?.customer?.identityNumber || '-'}</Text>
              </View>
           </View>
-          <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f8fafc' }]} />
+          <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral50 }]} />
           <View style={styles.infoRow}>
-             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
-               <Users size={18} color="#64748b" />
+             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100 }]}>
+               <Users size={18} color={palette.brand600} />
              </View>
              <View style={styles.infoContent}>
-               <Text style={[styles.infoLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('users.salesAgent')}</Text>
+               <Text style={[styles.infoLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('users.salesAgent')}</Text>
                <Text style={[styles.infoValue, { color: colors.text }]}>{stats?.agent?.fullName || stats?.agent?.username || '-'}</Text>
              </View>
           </View>
-          <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f8fafc' }]} />
+          <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral50 }]} />
           <View style={styles.infoRow}>
-             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
-               <Terminal size={18} color="#64748b" />
+             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100 }]}>
+               <Terminal size={18} color={palette.brand600} />
              </View>
              <View style={styles.infoContent}>
-               <Text style={[styles.infoLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('users.technician')}</Text>
+               <Text style={[styles.infoLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('users.technician')}</Text>
                <Text style={[styles.infoValue, { color: colors.text }]}>{stats?.technician?.fullName || stats?.technician?.username || '-'}</Text>
              </View>
           </View>
@@ -581,17 +634,17 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
             if (!coordinates) return null;
             return (
               <>
-                <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f8fafc' }]} />
+                <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral50 }]} />
                 <View style={styles.infoRow}>
-                  <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
-                    <MapPin size={18} color="#64748b" />
+                  <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100 }]}>
+                    <MapPin size={18} color={palette.brand600} />
                   </View>
                   <View style={styles.infoContent}>
-                    <Text style={[styles.infoLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>{t('users.gpsCoordinates')}</Text>
+                    <Text style={[styles.infoLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('users.gpsCoordinates')}</Text>
                     <Text style={[styles.infoValue, { color: colors.text }]}>{coordinates}</Text>
                   </View>
                   <TouchableOpacity 
-                    style={styles.mapButton}
+                    style={[styles.mapButton, isDark && { backgroundColor: alpha(palette.brand600, 0.18), borderColor: alpha(palette.brand500, 0.35) }]}
                     onPress={() => {
                       const coords = coordinates.replace(/\s/g, '');
                       const label = customer.name || customer.username;
@@ -602,8 +655,8 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                       if (url) Linking.openURL(url);
                     }}
                   >
-                    <Globe size={18} color="#2563eb" />
-                    <Text style={styles.mapButtonText}>{t('users.open')}</Text>
+                    <Globe size={18} color={isDark ? palette.brand400 : palette.brand600} />
+                    <Text style={[styles.mapButtonText, isDark && { color: palette.brand400 }]}>{t('users.open')}</Text>
                   </TouchableOpacity>
                 </View>
                 <View style={{ marginTop: 12 }}>
@@ -649,23 +702,57 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         </View>
 
         <TouchableOpacity
-           style={[styles.menuItem, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.72)' : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#f1f5f9', borderRadius: 20 }]}
+           style={[styles.menuItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 20 }]}
            onPress={() => navigation.navigate('PaymentHistory', { username: customer.username, name: customer.name })}
         >
           <View style={styles.menuLeft}>
-             <View style={[styles.menuIcon, { backgroundColor: '#f0f9ff' }]}>
-                <CreditCard size={20} color="#0284c7" />
+             <View style={[styles.menuIcon, { backgroundColor: isDark ? alpha(palette.brand500, 0.18) : palette.neutral50 }]}>
+                <CreditCard size={20} color={palette.brand500} />
              </View>
-             <Text style={styles.menuLabel}>{t('users.paymentHistory')}</Text>
+             <Text style={[styles.menuLabel, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{t('users.paymentHistory')}</Text>
            </View>
-          <ChevronRight size={20} color="#cbd5e1" />
+          <ChevronRight size={20} color={palette.neutral300} />
         </TouchableOpacity>
 
+        <TouchableOpacity
+           style={[styles.menuItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 20, marginTop: 10 }]}
+           onPress={() => navigation.navigate('BillingSummary', { username: customer.username, name: customer.name })}
+        >
+          <View style={styles.menuLeft}>
+             <View style={[styles.menuIcon, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral100 }]}>
+                <Receipt size={20} color={palette.brand600} />
+             </View>
+             <Text style={[styles.menuLabel, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>Ringkasan Tagihan</Text>
+           </View>
+          <ChevronRight size={20} color={palette.neutral300} />
+        </TouchableOpacity>
 
-         <View style={styles.usageBox}>
+        {['superadmin', 'admin', 'manager', 'editor', 'staff', 'agent', 'technician'].includes(currentUser?.role || '') && (
+          <TouchableOpacity
+             style={[styles.menuItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 20, marginTop: 10 }]}
+             onPress={() => {
+               setNewPasswordInput('');
+               setResetModalVisible(true);
+             }}
+          >
+            <View style={styles.menuLeft}>
+               <View style={[styles.menuIcon, { backgroundColor: isDark ? alpha(palette.warning500, 0.18) : palette.warning100 }]}>
+                  <KeyRound size={20} color={palette.warning600} />
+               </View>
+               <View>
+                 <Text style={[styles.menuLabel, { color: colors.text }]}>{t('users.resetCustomerPassword') || 'Reset Password Akun'}</Text>
+                 <Text style={{ fontSize: 12, color: isDark ? palette.brand400 : palette.brand600, marginTop: 2 }}>Reset ke buroq atau buat password baru</Text>
+               </View>
+             </View>
+            <ChevronRight size={20} color={palette.neutral300} />
+          </TouchableOpacity>
+        )}
+
+
+         <View style={[styles.usageBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.85) : palette.neutral900, borderWidth: isDark ? 1 : 0, borderColor: 'rgba(255,255,255,0.12)' }]}>
             <Text style={styles.usageTitle}>{t('users.usageThisMonth')}</Text>
             {loading ? (
-             <ActivityIndicator color="#2563eb" />
+             <ActivityIndicator color={palette.brand600} />
            ) : (
              <>
                 <View style={{ marginBottom: 20, alignItems: 'center' }}>
@@ -690,6 +777,86 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         </View>
       </ScrollView>
 
+      {/* Reset Customer Password Modal */}
+      <Modal visible={resetModalVisible} animationType="slide" transparent>
+        <KeyboardAvoidingView
+          style={styles.modalOverlay}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        >
+          <TouchableOpacity style={{ flex: 1 }} activeOpacity={1} onPress={() => { Keyboard.dismiss(); setResetModalVisible(false); }} />
+          <View style={[styles.modalContentFixed, { backgroundColor: isDark ? palette.neutral800 : '#ffffff' }]}>
+            <View style={styles.modalHeader}>
+              <View>
+                <Text style={[styles.modalTitle, { color: colors.text }]}>{t('users.resetPasswordTitle') || 'Reset Password Akun'}</Text>
+                <Text style={styles.modalSubtitle}>{customer.name || customer.username} ({customer.customerId || '-'})</Text>
+              </View>
+              <TouchableOpacity onPress={() => { Keyboard.dismiss(); setResetModalVisible(false); }} style={[styles.modalCloseBtn, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+                <CloseIcon size={24} color={palette.brand600} />
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.modalBody}>
+              <View style={[styles.infoBox, { backgroundColor: isDark ? alpha(palette.warning500, 0.1) : palette.neutral50, borderColor: isDark ? alpha(palette.warning500, 0.2) : palette.warning100, borderWidth: 1 }]}>
+                <Info size={16} color={palette.warning600} />
+                <Text style={[styles.infoText, { color: isDark ? palette.warning100 : palette.warning800 }]}>
+                  {t('users.resetPasswordDesc') || 'Ganti atau reset password login aplikasi pelanggan ini.'}
+                </Text>
+              </View>
+
+              <Text style={[styles.inputLabel, { color: colors.text, marginTop: 12 }]}>{t('users.enterNewPassword') || 'Password Baru'}</Text>
+              <TextInput
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, color: colors.text, borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : palette.neutral200 }]}
+                value={newPasswordInput}
+                onChangeText={setNewPasswordInput}
+                placeholder="Masukkan password baru (min. 4 karakter)"
+                placeholderTextColor={palette.brand400}
+                autoCapitalize="none"
+              />
+
+              <TouchableOpacity
+                style={[styles.saveButtonModal, { backgroundColor: palette.brand600, marginTop: 12 }, isSubmitting && { opacity: 0.7 }]}
+                onPress={() => handleResetPassword(false)}
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? (
+                  <ActivityIndicator color="#fff" />
+                ) : (
+                  <>
+                    <KeyRound size={18} color="#fff" />
+                    <Text style={styles.saveButtonText}>{t('users.setCustomPassword') || 'Simpan Password Baru'}</Text>
+                  </>
+                )}
+              </TouchableOpacity>
+
+              <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: 16 }}>
+                <View style={{ flex: 1, height: 1, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.1)' : palette.neutral200 }} />
+                <Text style={{ marginHorizontal: 10, fontSize: 12, color: palette.brand400, fontWeight: '700' }}>ATAU</Text>
+                <View style={{ flex: 1, height: 1, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.1)' : palette.neutral200 }} />
+              </View>
+
+              <TouchableOpacity
+                style={[styles.saveButtonModal, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderWidth: 1, borderColor: isDark ? 'rgba(255, 255, 255, 0.15)' : palette.neutral300 }, isSubmitting && { opacity: 0.7 }]}
+                onPress={() => {
+                  showAlert({
+                    title: t('users.resetPasswordTitle') || 'Reset Password',
+                    message: t('users.confirmResetToBuroq') || 'Yakin ingin mereset password akun pelanggan ini ke "buroq"?',
+                    type: 'warning',
+                    confirmText: 'Reset ke buroq',
+                    onConfirm: () => handleResetPassword(true)
+                  });
+                }}
+                disabled={isSubmitting}
+              >
+                <RotateCcw size={18} color={isDark ? palette.neutral200 : palette.brand700} />
+                <Text style={[styles.saveButtonText, { color: isDark ? palette.neutral200 : palette.brand700, marginLeft: 8 }]}>
+                  {t('users.resetToDefaultBuroq') || 'Buat Kode Aktivasi Baru'}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </KeyboardAvoidingView>
+      </Modal>
+
       {/* WiFi Edit Modal */}
       <Modal visible={wifiModalVisible} animationType="slide" transparent>
         <KeyboardAvoidingView
@@ -697,43 +864,43 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
           <TouchableOpacity style={{ flex: 1 }} activeOpacity={1} onPress={() => { Keyboard.dismiss(); setWifiModalVisible(false); }} />
-          <View style={styles.modalContentFixed}>
+          <View style={[styles.modalContentFixed, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.35) : palette.neutral200, borderWidth: 1 }]}>
             <View style={styles.modalHeader}>
               <View>
                 <Text style={[styles.modalTitle, { color: colors.text }]}>{t('genieacs.editWifiTitle')}</Text>
                 <Text style={styles.modalSubtitle}>{t('genieacs.router')}: {acsDevice?.model}</Text>
               </View>
-              <TouchableOpacity onPress={() => { Keyboard.dismiss(); setWifiModalVisible(false); }} style={styles.modalCloseBtn}>
-                <CloseIcon size={24} color="#64748b" />
+              <TouchableOpacity onPress={() => { Keyboard.dismiss(); setWifiModalVisible(false); }} style={[styles.modalCloseBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral100 }]}>
+                <CloseIcon size={24} color={colors.textSecondary} />
               </TouchableOpacity>
             </View>
 
             <View style={styles.modalBody}>
-              <View style={styles.infoBox}>
-                <Info size={16} color="#0369a1" />
-                <Text style={styles.infoText}>
+              <View style={[styles.infoBox, isDark && { backgroundColor: alpha(palette.brand500, 0.16), borderColor: alpha(palette.accent500, 0.3) }]}>
+                <Info size={16} color={isDark ? palette.accent500 : palette.brand700} />
+                <Text style={[styles.infoText, isDark && { color: palette.brand200 }]}>
                   {t('genieacs.wifiNote')}
                 </Text>
               </View>
 
               <Text style={[styles.inputLabel, { color: colors.text }]}>{t('genieacs.ssid')} ({t('dashboard.wifiName')})</Text>
               <TextInput
-                style={styles.modalInput}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200, color: colors.text }]}
                 value={wifiForm.ssid}
                 onChangeText={(text) => setWifiForm({...wifiForm, ssid: text})}
                 placeholder={t('genieacs.ssidPlaceholder') || 'Masukkan SSID'}
                 returnKeyType="next"
-                placeholderTextColor="#94a3b8"
+                placeholderTextColor={palette.brand400}
               />
 
               <Text style={[styles.inputLabel, { color: colors.text }]}>{t('genieacs.newPassword')} ({t('dashboard.wifiMin8')})</Text>
               <TextInput
-                style={styles.modalInput}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200, color: colors.text }]}
                 value={wifiForm.password}
                 onChangeText={(text) => setWifiForm({...wifiForm, password: text})}
                 placeholder={t('genieacs.leaveEmpty') || 'Biarkan kosong jika tidak diubah'}
                 secureTextEntry={false}
-                placeholderTextColor="#94a3b8"
+                placeholderTextColor={palette.brand400}
               />
             </View>
 
@@ -763,17 +930,17 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: 'transparent',
   },
   iconButton: {
     width: 44,
     height: 44,
     borderRadius: 6,
-    backgroundColor: '#eff6ff',
+    backgroundColor: palette.neutral100,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1.5,
-    borderColor: '#dbeafe',
+    borderColor: palette.brand100,
   },
   content: {
     padding: 20,
@@ -787,7 +954,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 24,
     borderWidth: 1,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -804,13 +971,13 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 8,
-    backgroundColor: '#eff6ff',
+    backgroundColor: palette.neutral100,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 20,
     overflow: 'hidden',
     borderWidth: 4,
-    borderColor: '#f8fafc',
+    borderColor: palette.neutral50,
   },
   avatarImage: {
     width: '100%',
@@ -818,33 +985,33 @@ const styles = StyleSheet.create({
   },
   avatarText: {
     fontSize: 28,
-    fontWeight: '900',
-    color: '#2563eb',
+    fontWeight: '800',
+    color: palette.brand600,
   },
   profileInfo: {
     flex: 1,
   },
   name: {
     fontSize: 20,
-    fontWeight: '900',
-    color: '#0f172a',
+    fontWeight: '800',
+    color: palette.neutral900,
     letterSpacing: -0.5,
     marginBottom: 6,
   },
   idBadge: {
-    backgroundColor: '#f1f5f9',
+    backgroundColor: palette.neutral100,
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 8,
     alignSelf: 'flex-start',
     marginBottom: 8,
     borderWidth: 1,
-    borderColor: '#e2e8f0',
+    borderColor: palette.neutral200,
   },
   idText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
-    color: '#64748b',
+    color: palette.brand600,
     textTransform: 'uppercase',
     letterSpacing: 0.8,
   },
@@ -855,18 +1022,18 @@ const styles = StyleSheet.create({
   },
   address: {
     fontSize: 12,
-    color: '#94a3b8',
+    color: palette.brand400,
     fontWeight: '600',
     flexShrink: 1,
   },
   payButton: {
-    backgroundColor: '#10b981',
+    backgroundColor: palette.success500,
     width: 52,
     height: 52,
     borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#10b981',
+    shadowColor: palette.success500,
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.25,
     shadowRadius: 10,
@@ -906,17 +1073,17 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   callBtn: {
-    backgroundColor: '#2563eb',
+    backgroundColor: palette.brand600,
   },
   waBtn: {
-    backgroundColor: '#10b981',
+    backgroundColor: palette.success500,
   },
   routerBtnMain: {
-    backgroundColor: '#7c3aed',
+    backgroundColor: palette.brand600,
   },
   actionBtnText: {
     color: '#ffffff',
-    fontWeight: '900',
+    fontWeight: '800',
     fontSize: 12,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
@@ -934,7 +1101,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 14,
     fontWeight: '800',
-    color: '#94a3b8',
+    color: palette.brand400,
     marginBottom: 16,
     marginLeft: 8,
     textTransform: 'uppercase',
@@ -945,7 +1112,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 24,
     borderWidth: 1.2,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
     minHeight: 80,
     justifyContent: 'center',
     ...Platform.select({
@@ -974,24 +1141,24 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   badgeOnline: {
-    backgroundColor: '#f0fdf4',
+    backgroundColor: palette.neutral50,
     borderWidth: 1,
-    borderColor: '#dcfce7',
+    borderColor: palette.success100,
   },
   badgeOffline: {
-    backgroundColor: '#fef2f2',
+    backgroundColor: palette.neutral100,
     borderWidth: 1,
-    borderColor: '#fee2e2',
+    borderColor: palette.neutral200,
   },
   badgeText: {
-    fontSize: 11,
-    fontWeight: '900',
+    fontSize: 12,
+    fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
   uptimeText: {
     fontSize: 12,
-    color: '#64748b',
+    color: palette.brand600,
     fontWeight: '700',
   },
   connectionActions: {
@@ -1000,47 +1167,47 @@ const styles = StyleSheet.create({
     marginTop: 20,
     paddingTop: 20,
     borderTopWidth: 1,
-    borderTopColor: '#f8fafc',
+    borderTopColor: palette.neutral50,
     gap: 12,
   },
   ipText: {
     flex: 1,
     fontSize: 14,
-    color: '#0f172a',
+    color: palette.neutral900,
     fontWeight: '800',
     fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace',
   },
   dropSessionBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff1f2',
+    backgroundColor: palette.neutral100,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 4,
     gap: 6,
     borderWidth: 1,
-    borderColor: '#ffe4e6',
+    borderColor: palette.neutral200,
   },
   dropSessionText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '800',
-    color: '#ef4444',
+    color: palette.danger500,
   },
   openRouterBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#eff6ff',
+    backgroundColor: palette.neutral100,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 4,
     gap: 6,
     borderWidth: 1,
-    borderColor: '#dbeafe',
+    borderColor: palette.brand100,
   },
   openRouterText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '800',
-    color: '#2563eb',
+    color: palette.brand600,
   },
   billingCardContent: {
     flex: 1,
@@ -1060,23 +1227,23 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   billingBadgeText: {
-    fontSize: 11,
-    fontWeight: 'bold',
+    fontSize: 12,
+    fontWeight: '700',
   },
   badgeUnpaid: {
-    backgroundColor: '#fff1f2',
+    backgroundColor: palette.neutral100,
     borderWidth: 1,
-    borderColor: '#ffe4e6',
+    borderColor: palette.neutral200,
   },
   badgePaid: {
-    backgroundColor: '#f0fdf4',
+    backgroundColor: palette.neutral50,
     borderWidth: 1,
-    borderColor: '#dcfce7',
+    borderColor: palette.success100,
   },
   payNowBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#2563eb',
+    backgroundColor: palette.brand600,
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 6,
@@ -1085,10 +1252,10 @@ const styles = StyleSheet.create({
   payNowText: {
     fontSize: 13,
     color: '#ffffff',
-    fontWeight: '900',
+    fontWeight: '800',
   },
   billingDetails: {
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     borderRadius: 6,
     padding: 16,
     gap: 12,
@@ -1100,13 +1267,13 @@ const styles = StyleSheet.create({
   },
   billingDetailLabel: {
     fontSize: 12,
-    color: '#94a3b8',
+    color: palette.brand400,
     fontWeight: '700',
     textTransform: 'uppercase',
   },
   billingDetailValue: {
     fontSize: 14,
-    color: '#0f172a',
+    color: palette.neutral900,
     fontWeight: '800',
   },
   infoSection: {
@@ -1115,7 +1282,7 @@ const styles = StyleSheet.create({
     padding: 24,
     marginBottom: 24,
     borderWidth: 1,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
   },
   infoRow: {
     flexDirection: 'row',
@@ -1126,18 +1293,18 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 6,
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
   },
   infoContent: {
     flex: 1,
   },
   infoLabel: {
-    fontSize: 10,
-    color: '#94a3b8',
+    fontSize: 12,
+    color: palette.brand400,
     fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: 0.8,
@@ -1146,28 +1313,28 @@ const styles = StyleSheet.create({
   infoValue: {
     fontSize: 15,
     fontWeight: '800',
-    color: '#1e293b',
+    color: palette.neutral800,
   },
   divider: {
     height: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     marginVertical: 16,
   },
   mapButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#eff6ff',
+    backgroundColor: palette.neutral100,
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 6,
     gap: 8,
     borderWidth: 1,
-    borderColor: '#dbeafe',
+    borderColor: palette.brand100,
   },
   mapButtonText: {
     fontSize: 12,
     fontWeight: '800',
-    color: '#2563eb',
+    color: palette.brand600,
   },
   menuItem: {
     flexDirection: 'row',
@@ -1178,7 +1345,7 @@ const styles = StyleSheet.create({
     padding: 20,
     marginBottom: 32,
     borderWidth: 1.2,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -1206,14 +1373,14 @@ const styles = StyleSheet.create({
   menuLabel: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#0f172a',
+    color: palette.neutral900,
   },
   acsContainer: {
     backgroundColor: '#ffffff',
     borderRadius: 12,
     padding: 20,
     borderWidth: 1.2,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
   },
   acsHeader: {
     flexDirection: 'row',
@@ -1228,13 +1395,13 @@ const styles = StyleSheet.create({
   },
   acsModel: {
     fontSize: 16,
-    fontWeight: '900',
-    color: '#0f172a',
+    fontWeight: '800',
+    color: palette.neutral900,
     letterSpacing: -0.3,
   },
   acsMetrics: {
     flexDirection: 'row',
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     borderRadius: 8,
     padding: 16,
     marginBottom: 20,
@@ -1250,15 +1417,15 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   acsMetricLabel: {
-    fontSize: 9,
+    fontSize: 12,
     fontWeight: '800',
-    color: '#94a3b8',
+    color: palette.brand400,
     textTransform: 'uppercase',
   },
   acsMetricValue: {
     fontSize: 13,
     fontWeight: '800',
-    color: '#1e293b',
+    color: palette.neutral800,
   },
   acsActions: {
     flexDirection: 'row',
@@ -1270,37 +1437,37 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     height: 48,
-    backgroundColor: '#eff6ff',
+    backgroundColor: palette.neutral100,
     borderRadius: 6,
     gap: 8,
     borderWidth: 1,
-    borderColor: '#dbeafe',
+    borderColor: palette.brand100,
   },
   acsActionText: {
     fontSize: 12,
-    fontWeight: '900',
-    color: '#2563eb',
+    fontWeight: '800',
+    color: palette.brand600,
   },
   acsRebootBtn: {
-    backgroundColor: '#fff1f2',
-    borderColor: '#ffe4e6',
+    backgroundColor: palette.neutral100,
+    borderColor: palette.neutral200,
   },
   acsRebootText: {
-    color: '#ef4444',
+    color: palette.danger500,
   },
   emptyAcs: {
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     borderRadius: 8,
     padding: 24,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
     borderStyle: 'dashed',
   },
   emptyAcsText: {
     marginTop: 12,
     fontSize: 14,
-    color: '#94a3b8',
+    color: palette.brand400,
     fontWeight: '600',
     textAlign: 'center',
   },
@@ -1313,10 +1480,10 @@ const styles = StyleSheet.create({
   refreshAcsText: {
     fontSize: 13,
     fontWeight: '800',
-    color: '#2563eb',
+    color: palette.brand600,
   },
   usageBox: {
-    backgroundColor: '#0f172a',
+    backgroundColor: palette.neutral900,
     borderRadius: 12,
     padding: 24,
     marginTop: 8,
@@ -1324,7 +1491,7 @@ const styles = StyleSheet.create({
   },
   usageTitle: {
     fontSize: 12,
-    fontWeight: '900',
+    fontWeight: '800',
     color: 'rgba(255, 255, 255, 0.5)',
     textTransform: 'uppercase',
     letterSpacing: 2,
@@ -1338,14 +1505,14 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   usageLabel: {
-    fontSize: 11,
+    fontSize: 12,
     color: 'rgba(255, 255, 255, 0.6)',
     fontWeight: '700',
     marginBottom: 6,
   },
   usageValue: {
     fontSize: 20,
-    fontWeight: '900',
+    fontWeight: '800',
     color: '#ffffff',
   },
   verticalDivider: {
@@ -1356,7 +1523,7 @@ const styles = StyleSheet.create({
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(15, 23, 42, 0.5)',
+    backgroundColor: alpha(palette.neutral900, 0.5),
     justifyContent: 'flex-end',
   },
   modalContentFixed: {
@@ -1375,13 +1542,13 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 22,
-    fontWeight: '900',
-    color: '#0f172a',
+    fontWeight: '800',
+    color: palette.neutral900,
     letterSpacing: -0.5,
   },
   modalSubtitle: {
     fontSize: 13,
-    color: '#94a3b8',
+    color: palette.brand400,
     fontWeight: '600',
     marginTop: 4,
   },
@@ -1389,7 +1556,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 14,
-    backgroundColor: '#f1f5f9',
+    backgroundColor: palette.neutral100,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -1397,21 +1564,21 @@ const styles = StyleSheet.create({
     marginBottom: 32,
   },
   modalInput: {
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     borderWidth: 1.5,
-    borderColor: '#e2e8f0',
+    borderColor: palette.neutral200,
     borderRadius: 16,
     paddingHorizontal: 16,
     paddingVertical: 14,
     fontSize: 16,
-    color: '#0f172a',
+    color: palette.neutral900,
     fontWeight: '600',
     marginBottom: 24,
   },
   inputLabel: {
     fontSize: 13,
     fontWeight: '800',
-    color: '#475569',
+    color: palette.brand700,
     marginBottom: 10,
     marginLeft: 4,
     textTransform: 'uppercase',
@@ -1419,18 +1586,18 @@ const styles = StyleSheet.create({
   },
   infoBox: {
     flexDirection: 'row',
-    backgroundColor: '#f0f9ff',
+    backgroundColor: palette.neutral50,
     padding: 16,
     borderRadius: 16,
     gap: 12,
     marginBottom: 24,
     borderWidth: 1,
-    borderColor: '#e0f2fe',
+    borderColor: palette.neutral100,
   },
   infoText: {
     flex: 1,
     fontSize: 13,
-    color: '#0369a1',
+    color: palette.brand700,
     fontWeight: '600',
     lineHeight: 20,
   },
@@ -1438,23 +1605,23 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   saveButtonModal: {
-    backgroundColor: '#2563eb',
+    backgroundColor: palette.brand600,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     height: 60,
     borderRadius: 8,
     gap: 12,
-    shadowColor: '#2563eb',
+    shadowColor: palette.brand600,
     shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.3,
+    shadowOpacity: 0.18,
     shadowRadius: 12,
     elevation: 8,
   },
   saveButtonText: {
     color: '#ffffff',
     fontSize: 17,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 0.5,
   },
   staticMapContainer: {
@@ -1464,7 +1631,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     position: 'relative',
     borderWidth: 1.2,
-    borderColor: '#e2e8f0',
+    borderColor: palette.neutral200,
   },
   staticMapImage: {
     width: '100%',
@@ -1474,7 +1641,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 8,
     right: 8,
-    backgroundColor: 'rgba(15, 23, 42, 0.75)',
+    backgroundColor: alpha(palette.neutral900, 0.75),
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 10,
@@ -1483,7 +1650,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   mapOverlayText: {
-    fontSize: 10,
+    fontSize: 12,
     color: '#ffffff',
     fontWeight: '800',
   },

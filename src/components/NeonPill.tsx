@@ -5,6 +5,7 @@ import { LucideIcon } from 'lucide-react-native';
 import AnimatedPressable from './AnimatedPressable';
 import { useTheme } from '../context/ThemeContext';
 
+import { palette } from '../theme/palette';
 interface NeonPillProps {
   label: string;
   active?: boolean;
@@ -24,7 +25,7 @@ export default function NeonPill({
   badge,
   style,
   labelStyle,
-  gradientColors = ['#d946ef', '#7c3aed'],
+  gradientColors = [palette.brand500, palette.brand600],
 }: NeonPillProps) {
   const { isDark, colors } = useTheme();
 
@@ -63,14 +64,14 @@ export default function NeonPill({
         {Icon && (
           <Icon
             size={15}
-            color={isDark ? '#cbd5e1' : colors.textSecondary}
+            color={isDark ? palette.neutral300 : colors.textSecondary}
             style={styles.icon}
           />
         )}
         <Text
           style={[
             styles.inactiveText,
-            { color: isDark ? '#e2e8f0' : colors.textSecondary },
+            { color: isDark ? palette.neutral200 : colors.textSecondary },
             labelStyle,
           ]}
         >
@@ -100,7 +101,7 @@ export default function NeonPill({
 
 const styles = StyleSheet.create({
   pressableWrapper: {
-    borderRadius: 22,
+    borderRadius: 999,
     marginRight: 8,
   },
   activePill: {
@@ -108,19 +109,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 18,
     paddingVertical: 9,
-    borderRadius: 22,
-    shadowColor: '#c026d3',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.45,
-    shadowRadius: 10,
-    elevation: 6,
+    borderRadius: 999,
+    shadowColor: palette.brand700,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.18,
+    shadowRadius: 6,
+    elevation: 2,
   },
   inactivePill: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 8,
-    borderRadius: 22,
+    borderRadius: 999,
     borderWidth: 1,
   },
   icon: {
@@ -146,7 +147,7 @@ const styles = StyleSheet.create({
   },
   activeBadgeText: {
     color: '#ffffff',
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '800',
   },
   inactiveBadge: {
@@ -156,7 +157,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   inactiveBadgeText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '700',
   },
 });

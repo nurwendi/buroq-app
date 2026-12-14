@@ -4,7 +4,9 @@ import { TrendingUp, Wallet, DollarSign, AlertCircle } from 'lucide-react-native
 import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
 import { COLORS } from '../constants/theme';
+import { useLanguage } from '../context/LanguageContext';
 
+import { palette, alpha } from '../theme/palette';
 interface FinancialWidgetProps {
   grossRevenue: number;
   commission: number;
@@ -32,6 +34,7 @@ export default function FinancialWidget({
   unpaidLabel,
 }: FinancialWidgetProps) {
   const navigation = useNavigation<any>();
+  const { t } = useLanguage();
 
   return (
     <TouchableOpacity
@@ -40,7 +43,7 @@ export default function FinancialWidget({
       style={styles.wrapper}
     >
       <LinearGradient
-        colors={['#4f46e5', '#6366f1', '#818cf8']}
+        colors={[palette.brand700, palette.brand600, palette.brand400]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.gradient}
@@ -56,7 +59,7 @@ export default function FinancialWidget({
             <TrendingUp size={18} color="#fff" />
           </View>
           <Text style={styles.title}>{title}</Text>
-          <Text style={styles.tapHint}>{'Tap → Detail'}</Text>
+          <Text style={styles.tapHint}>{t('dashboard.tapDetail')}</Text>
         </View>
 
         {/* Main value — gross revenue */}
@@ -70,8 +73,8 @@ export default function FinancialWidget({
         <View style={styles.row}>
           {/* Commission */}
           <View style={styles.col}>
-            <View style={[styles.colIcon, { backgroundColor: 'rgba(16,185,129,0.25)' }]}>
-              <Wallet size={14} color="#6ee7b7" />
+            <View style={[styles.colIcon, { backgroundColor: alpha(palette.success500, 0.25) }]}>
+              <Wallet size={14} color={palette.success300} />
             </View>
             <Text style={styles.colValue}>{fmt(commission)}</Text>
             <Text style={styles.colLabel} numberOfLines={1}>{commissionLabel}</Text>
@@ -79,8 +82,8 @@ export default function FinancialWidget({
 
           {/* Net */}
           <View style={[styles.col, styles.colMiddle]}>
-            <View style={[styles.colIcon, { backgroundColor: 'rgba(14,165,233,0.25)' }]}>
-              <DollarSign size={14} color="#7dd3fc" />
+            <View style={[styles.colIcon, { backgroundColor: alpha(palette.accent500, 0.25) }]}>
+              <DollarSign size={14} color={palette.accent400} />
             </View>
             <Text style={styles.colValue}>{fmt(netRevenue)}</Text>
             <Text style={styles.colLabel} numberOfLines={1}>{netLabel}</Text>
@@ -88,10 +91,10 @@ export default function FinancialWidget({
 
           {/* Unpaid */}
           <View style={styles.col}>
-            <View style={[styles.colIcon, { backgroundColor: 'rgba(245,158,11,0.25)' }]}>
-              <AlertCircle size={14} color="#fcd34d" />
+            <View style={[styles.colIcon, { backgroundColor: alpha(palette.warning500, 0.25) }]}>
+              <AlertCircle size={14} color={palette.warning300} />
             </View>
-            <Text style={[styles.colValue, { color: '#fcd34d' }]}>{fmt(totalUnpaid)}</Text>
+            <Text style={[styles.colValue, { color: palette.warning300 }]}>{fmt(totalUnpaid)}</Text>
             <Text style={styles.colLabel} numberOfLines={1}>{unpaidLabel}</Text>
           </View>
         </View>
@@ -106,9 +109,9 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     ...Platform.select({
       ios: {
-        shadowColor: '#4f46e5',
+        shadowColor: palette.brand700,
         shadowOffset: { width: 0, height: 8 },
-        shadowOpacity: 0.35,
+        shadowOpacity: 0.18,
         shadowRadius: 16,
       },
       android: { elevation: 10 },
@@ -149,13 +152,13 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   tapHint: {
-    fontSize: 10,
+    fontSize: 12,
     color: 'rgba(255,255,255,0.5)',
     fontWeight: '600',
   },
   mainValue: {
-    fontSize: 30,
-    fontWeight: '900',
+    fontSize: 28,
+    fontWeight: '800',
     color: '#fff',
     letterSpacing: -1,
     marginBottom: 4,
@@ -194,16 +197,16 @@ const styles = StyleSheet.create({
   },
   colValue: {
     fontSize: 12,
-    fontWeight: '900',
+    fontWeight: '800',
     color: '#fff',
     letterSpacing: -0.5,
     marginBottom: 3,
   },
   colLabel: {
-    fontSize: 9,
+    fontSize: 12,
     color: 'rgba(255,255,255,0.55)',
     fontWeight: '700',
     textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
   },
 });

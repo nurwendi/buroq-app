@@ -45,44 +45,56 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import { useTheme } from '../context/ThemeContext';
 import { COLORS } from '../constants/theme';
 
-const InputField = ({ label, icon: Icon, value, onChangeText, placeholder, secureTextEntry = false, keyboardType = 'default', rightIcon: RightIcon, onRightIconPress, editable = true, multiline = false }: any) => (
-  <View style={styles.inputGroup}>
-    <Text style={styles.label}>{label}</Text>
-    <View style={[styles.inputWrapper, !editable && styles.inputWrapperDisabled, multiline && styles.inputWrapperMultiline]}>
-      <View style={[styles.iconBox, multiline && { height: 56, justifyContent: 'center' }]}>
-        <Icon size={20} color={editable ? COLORS.slate[500] : COLORS.slate[400]} />
+import { palette, alpha } from '../theme/palette';
+const InputField = ({ label, icon: Icon, value, onChangeText, placeholder, secureTextEntry = false, keyboardType = 'default', rightIcon: RightIcon, onRightIconPress, editable = true, multiline = false }: any) => {
+  const { isDark, colors } = useTheme();
+  return (
+    <View style={styles.inputGroup}>
+      <Text style={[styles.label, { color: colors.textSecondary }]}>{label}</Text>
+      <View style={[
+        styles.inputWrapper,
+        { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : COLORS.slate[100] },
+        !editable && { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.03)' : COLORS.slate[100], borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : COLORS.slate[200] },
+        multiline && styles.inputWrapperMultiline
+      ]}>
+        <View style={[styles.iconBox, { borderRightColor: isDark ? 'rgba(255, 255, 255, 0.1)' : COLORS.slate[100] }, multiline && { height: 56, justifyContent: 'center' }]}>
+          <Icon size={20} color={editable ? colors.textSecondary : COLORS.slate[400]} />
+        </View>
+        <TextInput 
+          style={[styles.input, { color: colors.text }, !editable && styles.inputDisabled, multiline && { height: 100, paddingTop: 16, textAlignVertical: 'top' }]}
+          value={value}
+          onChangeText={onChangeText}
+          placeholder={placeholder}
+          secureTextEntry={secureTextEntry}
+          keyboardType={keyboardType}
+          placeholderTextColor={isDark ? palette.brand600 : COLORS.slate[400]}
+          editable={editable}
+          multiline={multiline}
+        />
+        {RightIcon && editable && (
+          <TouchableOpacity 
+            style={[styles.rightIconBox, { borderLeftColor: isDark ? 'rgba(255, 255, 255, 0.1)' : COLORS.slate[100] }]} 
+            onPress={onRightIconPress}
+          >
+            <RightIcon size={20} color={colors.primary} />
+          </TouchableOpacity>
+        )}
       </View>
-      <TextInput 
-        style={[styles.input, !editable && styles.inputDisabled, multiline && { height: 100, paddingTop: 16, textAlignVertical: 'top' }]}
-        value={value}
-        onChangeText={onChangeText}
-        placeholder={placeholder}
-        secureTextEntry={secureTextEntry}
-        keyboardType={keyboardType}
-        placeholderTextColor={COLORS.slate[400]}
-        editable={editable}
-        multiline={multiline}
-      />
-      {RightIcon && editable && (
-        <TouchableOpacity 
-          style={styles.rightIconBox} 
-          onPress={onRightIconPress}
-        >
-          <RightIcon size={20} color={COLORS.primary} />
-        </TouchableOpacity>
-      )}
     </View>
-  </View>
-);
+  );
+};
 
-const SectionHeader = ({ title, icon: Icon }: any) => (
-  <View style={styles.sectionHeader}>
-    <View style={styles.sectionIcon}>
-      <Icon size={18} color={COLORS.primary} />
+const SectionHeader = ({ title, icon: Icon }: any) => {
+  const { isDark, colors } = useTheme();
+  return (
+    <View style={styles.sectionHeader}>
+      <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200 }]}>
+        <Icon size={18} color={colors.primary} />
+      </View>
+      <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{title}</Text>
     </View>
-    <Text style={styles.sectionTitle}>{title}</Text>
-  </View>
-);
+  );
+};
 
 export default function CustomerFormScreen() {
   const { isDark, colors } = useTheme();
@@ -142,8 +154,10 @@ export default function CustomerFormScreen() {
       ]);
       
       setProfiles(profilesRes.data);
-      setAgents(usersRes.data.filter((u: any) => u.isAgent || u.role === 'staff' || u.role === 'agent' || u.role === 'partner'));
-      setTechnicians(usersRes.data.filter((u: any) => u.isTechnician || u.role === 'technician' || u.role === 'staff'));
+      // Sales & teknisi disatukan: satu daftar "Teknisi"
+      const field = usersRes.data.filter((u: any) => u.isAgent || u.isTechnician || ['staff', 'agent', 'technician', 'partner'].includes(u.role));
+      setAgents(field);
+      setTechnicians(field);
       setRouters(settingsRes.data.connections || []);
       
       if (mode === 'add') {
@@ -152,11 +166,8 @@ export default function CustomerFormScreen() {
             updates.routerIds = [settingsRes.data.connections[0].id];
         }
         
-        if (user?.isAgent || ['staff', 'agent', 'partner'].includes(user?.role)) {
+        if (user?.isAgent || user?.isTechnician || ['staff', 'agent', 'partner', 'technician'].includes(user?.role)) {
             updates.agentId = user.id;
-        }
-
-        if (user?.isTechnician || user?.role === 'technician') {
             updates.technicianId = user.id;
         }
 
@@ -185,8 +196,7 @@ export default function CustomerFormScreen() {
     if (!formData.address) missingFields.push(t('users.address'));
     
     if (['staff', 'agent', 'technician'].includes(user?.role)) {
-       if (!formData.agentId && user?.role !== 'technician') missingFields.push(t('users.agent'));
-       if (!formData.technicianId && user?.role === 'technician') missingFields.push(t('users.technician'));
+       if (!formData.technicianId && !formData.agentId) missingFields.push('Teknisi');
     }
 
     if (missingFields.length > 0) {
@@ -215,7 +225,7 @@ export default function CustomerFormScreen() {
         };
         const res = await apiClient.post('/api/pppoe/users', pppoePayload);
         
-        if ((res.data?.message && res.data.message.includes('approval')) || ['staff', 'agent', 'partner'].includes(user?.role)) {
+        if ((res.data?.message && res.data.message.includes('approval')) || ['staff', 'agent', 'partner', 'technician'].includes(user?.role)) {
             showAlert({
               title: t('common.info'),
               message: res.data?.message || t('messages.editRequestSubmitted') || 'Pendaftaran masuk ke antrean persetujuan',
@@ -374,10 +384,10 @@ export default function CustomerFormScreen() {
 
   if (fetchingData) {
     return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color={COLORS.primary} />
-        <Text style={styles.loadingText}>{t('users.loadingForm')}</Text>
-      </View>
+      <CyberGlowBackground style={[styles.loadingContainer, { backgroundColor: 'transparent' }]}>
+        <ActivityIndicator size="large" color={colors.primary} />
+        <Text style={[styles.loadingText, { color: colors.textSecondary }]}>{t('users.loadingForm')}</Text>
+      </CyberGlowBackground>
     );
   }
 
@@ -405,7 +415,7 @@ export default function CustomerFormScreen() {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          <View style={styles.formCard}>
+          <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : COLORS.slate[100] }]}>
             
             <SectionHeader title={t('users.pppoeCredentials')} icon={Key} />
             
@@ -427,25 +437,26 @@ export default function CustomerFormScreen() {
             />
 
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>{t('users.profile')}</Text>
+              <Text style={[styles.label, { color: colors.textSecondary }]}>{t('users.profile')}</Text>
               <TouchableOpacity 
-                style={[styles.inputWrapper, { paddingRight: 12 }]}
+                style={[styles.inputWrapper, { paddingRight: 12, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : COLORS.slate[100] }]}
                 onPress={() => setShowProfilePicker(true)}
               >
-                <View style={styles.iconBox}>
-                  <Package size={20} color={COLORS.slate[500]} />
+                <View style={[styles.iconBox, { borderRightColor: isDark ? 'rgba(255, 255, 255, 0.1)' : COLORS.slate[100] }]}>
+                  <Package size={20} color={colors.textSecondary} />
                 </View>
                 <Text style={[
                   styles.input, 
-                  !formData.profile && { color: COLORS.slate[400] }
+                  { color: colors.text },
+                  !formData.profile && { color: isDark ? palette.brand600 : COLORS.slate[400] }
                 ]}>
                   {formData.profile || t('users.profilePlaceholder')}
                 </Text>
-                <ChevronDown size={20} color={COLORS.slate[400]} />
+                <ChevronDown size={20} color={colors.textSecondary} />
               </TouchableOpacity>
             </View>
 
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : COLORS.slate[100] }]} />
 
             <SectionHeader title={t('users.customerInfo')} icon={Info} />
 
@@ -476,7 +487,7 @@ export default function CustomerFormScreen() {
               keyboardType="numeric"
             />
 
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : COLORS.slate[100] }]} />
 
             <InputField 
               label={t('users.whatsappNumber')} 
@@ -523,67 +534,60 @@ export default function CustomerFormScreen() {
               multiline
             />
 
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : COLORS.slate[100] }]} />
 
             <SectionHeader title={t('users.targetRouter')} icon={Server} />
             <View style={styles.inputGroupSpecial}>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll}>
-                 {routers.map((r) => (
+                 {routers.map((r) => {
+                   const active = formData.routerIds?.includes(r.id);
+                   return (
                    <TouchableOpacity 
                       key={r.id} 
-                      style={[styles.chip, formData.routerIds?.includes(r.id) && styles.chipActive]}
+                      style={[
+                        styles.chip,
+                        { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] },
+                        active && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
+                      ]}
                       onPress={() => {
                         setFormData({ ...formData, routerIds: [r.id] });
                       }}
                    >
-                      <Text style={[styles.chipText, formData.routerIds?.includes(r.id) && styles.chipTextActive]}>{r.name}</Text>
-                      {formData.routerIds?.includes(r.id) && <Check size={14} color={COLORS.white} style={{ marginLeft: 4 }} />}
+                      <Text style={[styles.chipText, { color: colors.textSecondary }, active && styles.chipTextActive]}>{r.name}</Text>
+                      {active && <Check size={14} color="#ffffff" style={{ marginLeft: 4 }} />}
                    </TouchableOpacity>
-                 ))}
+                 )})}
               </ScrollView>
             </View>
 
-            <View style={styles.divider} />
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : COLORS.slate[100] }]} />
 
             <SectionHeader title={t('users.assignment')} icon={Users} />
 
             <View style={styles.inputGroupSpecial}>
-              <Text style={styles.label}>{t('users.selectSales')}</Text>
+              <Text style={[styles.label, { color: colors.textSecondary }]}>Teknisi penanggung jawab</Text>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll}>
                   <TouchableOpacity 
-                      style={[styles.chip, !formData.agentId && styles.chipActive]}
-                      onPress={() => setFormData({ ...formData, agentId: '' })}
+                      style={[
+                        styles.chip,
+                        { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] },
+                        !(formData.technicianId || formData.agentId) && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
+                      ]}
+                      onPress={() => setFormData({ ...formData, technicianId: '', agentId: '' })}
                    >
-                      <Text style={[styles.chipText, !formData.agentId && styles.chipTextActive]}>{t('users.noAgent')}</Text>
-                  </TouchableOpacity>
-                  {agents.map((a) => (
-                   <TouchableOpacity 
-                      key={a.id} 
-                      style={[styles.chip, formData.agentId === a.id && styles.chipActive]}
-                      onPress={() => setFormData({ ...formData, agentId: a.id })}
-                   >
-                      <Text style={[styles.chipText, formData.agentId === a.id && styles.chipTextActive]}>{a.fullName || a.username}</Text>
-                   </TouchableOpacity>
-                 ))}
-              </ScrollView>
-            </View>
-
-            <View style={styles.inputGroupSpecial}>
-              <Text style={styles.label}>{t('users.selectTechnician')}</Text>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll}>
-                  <TouchableOpacity 
-                      style={[styles.chip, !formData.technicianId && styles.chipActive]}
-                      onPress={() => setFormData({ ...formData, technicianId: '' })}
-                   >
-                      <Text style={[styles.chipText, !formData.technicianId && styles.chipTextActive]}>{t('users.noTechnician')}</Text>
+                      <Text style={[styles.chipText, { color: colors.textSecondary }, !(formData.technicianId || formData.agentId) && styles.chipTextActive]}>{t('users.noTechnician')}</Text>
                   </TouchableOpacity>
                   {technicians.map((t) => (
                    <TouchableOpacity 
                       key={t.id} 
-                      style={[styles.chip, formData.technicianId === t.id && styles.chipActive]}
-                      onPress={() => setFormData({ ...formData, technicianId: t.id })}
+                      style={[
+                        styles.chip,
+                        { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] },
+                        (formData.technicianId || formData.agentId) === t.id && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
+                      ]}
+                      onPress={() => setFormData({ ...formData, technicianId: t.id, agentId: t.id })}
                    >
-                      <Text style={[styles.chipText, formData.technicianId === t.id && styles.chipTextActive]}>{t.fullName || t.username}</Text>
+                      <Text style={[styles.chipText, { color: colors.textSecondary }, (formData.technicianId || formData.agentId) === t.id && styles.chipTextActive]}>{t.fullName || t.username}</Text>
                    </TouchableOpacity>
                  ))}
               </ScrollView>
@@ -613,7 +617,7 @@ export default function CustomerFormScreen() {
         onRequestClose={() => setShowProfilePicker(false)}
       >
         <View style={styles.modalOverlay}>
-          <View style={[styles.modalContainer, { backgroundColor: isDark ? '#101426' : '#ffffff', borderColor: isDark ? 'rgba(217, 70, 239, 0.4)' : '#e2e8f0', borderWidth: 1 }]}>
+          <View style={[styles.modalContainer, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : palette.neutral200, borderWidth: 1 }]}>
             <View style={styles.modalHeader}>
               <Text style={[styles.modalTitle, { color: colors.text }]}>{t('users.selectProfile')}</Text>
               <TouchableOpacity onPress={() => setShowProfilePicker(false)} style={styles.closeButton}>
@@ -621,7 +625,7 @@ export default function CustomerFormScreen() {
               </TouchableOpacity>
             </View>
 
-            <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f8fafc', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : '#e2e8f0' }]}>
+            <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200 }]}>
               <Search size={18} color={COLORS.slate[400]} style={{ marginRight: 8 }} />
               <TextInput
                 style={[styles.searchInput, { color: colors.text }]}
@@ -640,8 +644,8 @@ export default function CustomerFormScreen() {
                 <TouchableOpacity 
                   style={[
       styles.pickerItem,
-      { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' },
-      formData.profile === item.name && (isDark ? { backgroundColor: 'rgba(217, 70, 239, 0.18)' } : styles.pickerItemActive)
+      { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100 },
+      formData.profile === item.name && (isDark ? { backgroundColor: alpha(palette.brand500, 0.18) } : styles.pickerItemActive)
     ]}
                   onPress={() => {
                     setFormData({ ...formData, profile: item.name });
@@ -657,12 +661,12 @@ export default function CustomerFormScreen() {
                       <Text style={[
       styles.pickerItemText,
       { color: colors.text },
-      formData.profile === item.name && (isDark ? { color: '#f0abfc', fontWeight: '800' } : styles.pickerItemTextActive)
+      formData.profile === item.name && (isDark ? { color: palette.brand300, fontWeight: '800' } : styles.pickerItemTextActive)
     ]}>
                         {item.name}
                       </Text>
                       {item.price > 0 && (
-                        <Text style={styles.pickerItemSubtext}>Rp {item.price.toLocaleString()}</Text>
+                        <Text style={styles.pickerItemSubtext}>Rp {item.price.toLocaleString('id-ID')}</Text>
                       )}
                     </View>
                   </View>
@@ -673,7 +677,7 @@ export default function CustomerFormScreen() {
               )}
               ListEmptyComponent={
                 <View style={styles.emptyContainer}>
-                  <Package size={48} color={COLORS.slate[200]} />
+                  <Package size={48} color={colors.textSecondary} />
                   <Text style={styles.emptyText}>{t('common.noData')}</Text>
                 </View>
               }
@@ -688,7 +692,7 @@ export default function CustomerFormScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.white,
+    backgroundColor: 'transparent',
   },
   loadingContainer: {
     flex: 1,
@@ -741,7 +745,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 14,
-    fontWeight: '900',
+    fontWeight: '800',
     color: COLORS.primaryDark,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
@@ -863,12 +867,12 @@ const styles = StyleSheet.create({
   saveButtonText: {
     color: COLORS.white,
     fontSize: 17,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 0.5,
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(15, 23, 42, 0.6)',
+    backgroundColor: alpha(palette.neutral900, 0.6),
     justifyContent: 'flex-end',
   },
   modalContainer: {
@@ -886,7 +890,7 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 18,
-    fontWeight: '900',
+    fontWeight: '800',
     color: COLORS.slate[900],
     letterSpacing: -0.5,
   },
@@ -945,7 +949,7 @@ const styles = StyleSheet.create({
   },
   pickerItemTextActive: {
     color: COLORS.primary,
-    fontWeight: '900',
+    fontWeight: '800',
   },
   pickerItemSubtext: {
     fontSize: 12,

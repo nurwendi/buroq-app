@@ -3,7 +3,9 @@ import { View, Text, StyleSheet, Dimensions, TouchableOpacity, ActivityIndicator
 import { PieChart } from 'react-native-gifted-charts';
 import { Users } from 'lucide-react-native';
 import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 
+import { palette, alpha } from '../theme/palette';
 interface PppoePieChartProps {
   active: number;
   offline: number;
@@ -14,6 +16,7 @@ interface PppoePieChartProps {
 
 export default function PppoePieChart({ active, offline, total, loading = false, onPress }: PppoePieChartProps) {
   const { colors, isDark } = useTheme();
+  const { t } = useLanguage();
   // Ensure we have numbers
   const activeNum = Math.max(0, Number(active) || 0);
   const offlineNum = Math.max(0, Number(offline) || 0);
@@ -22,17 +25,17 @@ export default function PppoePieChart({ active, offline, total, loading = false,
   const isEmpty = activeNum === 0 && offlineNum === 0;
 
   const data = isEmpty
-    ? [{ value: 1, color: '#f1f5f9', text: 'N/A' }]
+    ? [{ value: 1, color: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral100, text: 'N/A' }]
     : [
         {
           value: activeNum,
-          color: '#10b981',
+          color: palette.success500,
           text: 'Online',
           focused: true,
         },
         {
           value: offlineNum,
-          color: '#ef4444',
+          color: palette.danger500,
           text: 'Offline',
         },
       ];
@@ -45,17 +48,17 @@ export default function PppoePieChart({ active, offline, total, loading = false,
     >
       <View style={styles.header}>
         <View style={styles.headerLeft}>
-          <Text style={[styles.title, { color: colors.text }]}>PELANGGAN PPPOE</Text>
-          <Text style={[styles.subtitle, { color: colors.textSecondary }]}>Status Koneksi Real-time</Text>
+          <Text style={[styles.title, { color: colors.text }]}>{t('users.title').toUpperCase()}</Text>
+          <Text style={[styles.subtitle, { color: colors.textSecondary }]}>{t('dashboard.realtimeConnStatus')}</Text>
         </View>
-        <View style={styles.iconContainer}>
-          <Users size={18} color="#2563eb" />
+        <View style={[styles.iconContainer, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral100 }]}>
+          <Users size={18} color={isDark ? palette.brand400 : palette.brand600} />
         </View>
       </View>
 
       <View style={styles.chartContainer}>
         {loading ? (
-          <ActivityIndicator size="large" color="#2563eb" />
+          <ActivityIndicator size="large" color={palette.brand600} />
         ) : (
           <View style={styles.chartWrapper}>
             <PieChart
@@ -67,7 +70,7 @@ export default function PppoePieChart({ active, offline, total, loading = false,
               centerLabelComponent={() => (
                 <View style={styles.centerLabel}>
                   <Text style={[styles.centerValue, { color: colors.text }]}>{totalNum}</Text>
-                  <Text style={[styles.centerText, { color: colors.textSecondary }]}>TOTAL</Text>
+                  <Text style={[styles.centerText, { color: colors.textSecondary }]}>{t('dashboard.total').toUpperCase()}</Text>
                 </View>
               )}
               backgroundColor="transparent"
@@ -77,24 +80,24 @@ export default function PppoePieChart({ active, offline, total, loading = false,
       </View>
 
       <View style={[styles.legendContainer, { borderTopColor: colors.border }]}>
-        <View style={styles.legendItem}>
-          <View style={[styles.statusDot, { backgroundColor: '#10b981' }]} />
+        <View style={[styles.legendItem, { backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : palette.neutral50, borderColor: colors.border }]}>
+          <View style={[styles.statusDot, { backgroundColor: palette.success500 }]} />
           <View style={styles.legendInfo}>
-            <Text style={styles.legendLabel}>ONLINE</Text>
+            <Text style={styles.legendLabel}>{t('users.online').toUpperCase()}</Text>
             <View style={styles.legendValueRow}>
               <Text style={[styles.legendValue, { color: colors.text }]}>{activeNum}</Text>
-              <Text style={[styles.legendUnit, { color: colors.textSecondary }]}>User</Text>
+              <Text style={[styles.legendUnit, { color: colors.textSecondary }]}>{t('sidebar.users')}</Text>
             </View>
           </View>
         </View>
 
-        <View style={styles.legendItem}>
-          <View style={[styles.statusDot, { backgroundColor: '#ef4444' }]} />
+        <View style={[styles.legendItem, { backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : palette.neutral50, borderColor: colors.border }]}>
+          <View style={[styles.statusDot, { backgroundColor: palette.danger500 }]} />
           <View style={styles.legendInfo}>
-            <Text style={styles.legendLabel}>OFFLINE</Text>
+            <Text style={styles.legendLabel}>{t('users.offline').toUpperCase()}</Text>
             <View style={styles.legendValueRow}>
               <Text style={[styles.legendValue, { color: colors.text }]}>{offlineNum}</Text>
-              <Text style={[styles.legendUnit, { color: colors.textSecondary }]}>User</Text>
+              <Text style={[styles.legendUnit, { color: colors.textSecondary }]}>{t('sidebar.users')}</Text>
             </View>
           </View>
         </View>
@@ -110,8 +113,8 @@ const styles = StyleSheet.create({
     padding: 24,
     marginVertical: 8,
     borderWidth: 1,
-    borderColor: '#e2e8f0',
-    shadowColor: '#64748b',
+    borderColor: palette.neutral200,
+    shadowColor: palette.brand600,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.1,
     shadowRadius: 12,
@@ -128,18 +131,18 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 14,
-    fontWeight: '900',
-    color: '#1e293b',
+    fontWeight: '800',
+    color: palette.neutral800,
     letterSpacing: 0.5,
   },
   subtitle: {
     fontSize: 12,
-    color: '#64748b',
+    color: palette.brand600,
     marginTop: 2,
   },
   iconContainer: {
     padding: 10,
-    backgroundColor: '#eff6ff',
+    backgroundColor: palette.neutral100,
     borderRadius: 12,
   },
   chartContainer: {
@@ -159,13 +162,13 @@ const styles = StyleSheet.create({
   },
   centerValue: {
     fontSize: 32,
-    fontWeight: '900',
-    color: '#1e293b',
+    fontWeight: '800',
+    color: palette.neutral800,
   },
   centerText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
-    color: '#94a3b8',
+    color: palette.brand400,
     letterSpacing: 1.5,
     marginTop: -2,
   },
@@ -180,10 +183,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     padding: 16,
-    backgroundColor: '#f8fafc',
+    backgroundColor: palette.neutral50,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#f1f5f9',
+    borderColor: palette.neutral100,
   },
   statusDot: {
     width: 6,
@@ -195,9 +198,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   legendLabel: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
-    color: '#94a3b8',
+    color: palette.brand400,
     letterSpacing: 0.5,
   },
   legendValueRow: {
@@ -209,11 +212,11 @@ const styles = StyleSheet.create({
   legendValue: {
     fontSize: 20,
     fontWeight: '800',
-    color: '#1e293b',
+    color: palette.neutral800,
   },
   legendUnit: {
-    fontSize: 10,
-    color: '#64748b',
+    fontSize: 12,
+    color: palette.brand600,
     fontWeight: '600',
   },
 });

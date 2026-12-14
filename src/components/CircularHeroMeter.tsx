@@ -13,7 +13,9 @@ import Animated, {
 } from 'react-native-reanimated';
 import AnimatedPressable from './AnimatedPressable';
 import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 
+import { palette, alpha } from '../theme/palette';
 interface CircularHeroMeterProps {
   status: 'online' | 'offline' | 'unpaid' | 'active';
   planName?: string;
@@ -37,6 +39,7 @@ export default function CircularHeroMeter({
   onPress,
 }: CircularHeroMeterProps) {
   const { isDark, colors } = useTheme();
+  const { t } = useLanguage();
 
   // Reanimated pulse for outer aura
   const pulseScale = useSharedValue(1);
@@ -110,8 +113,8 @@ export default function CircularHeroMeter({
         <LinearGradient
           colors={
             isOnline
-              ? ['#d946ef', '#8b5cf6', '#06b6d4']
-              : ['#ef4444', '#f97316', '#7c3aed']
+              ? [palette.brand500, palette.brand500, palette.accent500]
+              : [palette.danger500, palette.warning600, palette.brand600]
           }
           style={styles.haloGradient}
           start={{ x: 0, y: 0 }}
@@ -125,7 +128,7 @@ export default function CircularHeroMeter({
           styles.outerRing,
           {
             borderColor: isDark ? 'rgba(255, 255, 255, 0.18)' : 'rgba(0, 0, 0, 0.10)',
-            backgroundColor: isDark ? 'rgba(12, 16, 33, 0.85)' : '#ffffff',
+            backgroundColor: isDark ? alpha(palette.neutral950, 0.85) : '#ffffff',
           },
         ]}
       >
@@ -133,8 +136,8 @@ export default function CircularHeroMeter({
         <LinearGradient
           colors={
             isDark
-              ? ['rgba(26, 32, 64, 0.95)', 'rgba(11, 14, 28, 0.98)']
-              : ['#ffffff', '#f1f5f9']
+              ? [alpha(palette.brand950, 0.95), alpha(palette.neutral950, 0.98)]
+              : ['#ffffff', palette.neutral100]
           }
           style={styles.innerDisc}
         >
@@ -145,28 +148,28 @@ export default function CircularHeroMeter({
               {
                 backgroundColor: isOnline
                   ? isDark
-                    ? 'rgba(16, 185, 129, 0.22)'
-                    : '#d1fae5'
+                    ? alpha(palette.success500, 0.22)
+                    : palette.success100
                   : isDark
-                  ? 'rgba(239, 68, 68, 0.22)'
-                  : '#fee2e2',
-                borderColor: isOnline ? '#10b981' : '#ef4444',
+                  ? alpha(palette.danger500, 0.22)
+                  : palette.neutral200,
+                borderColor: isOnline ? palette.success500 : palette.danger500,
               },
             ]}
           >
             <View
               style={[
                 styles.statusDot,
-                { backgroundColor: isOnline ? '#10b981' : '#ef4444' },
+                { backgroundColor: isOnline ? palette.success500 : palette.danger500 },
               ]}
             />
             <Text
               style={[
                 styles.statusText,
-                { color: isOnline ? (isDark ? '#34d399' : '#059669') : '#ef4444' },
+                { color: isOnline ? (isDark ? palette.success400 : palette.success600) : palette.danger500 },
               ]}
             >
-              {isOnline ? 'CONNECTED' : 'OFFLINE'}
+              {isOnline ? t('dashboard.connected') : t('users.offline').toUpperCase()}
             </Text>
           </View>
 
@@ -178,13 +181,13 @@ export default function CircularHeroMeter({
                 {
                   backgroundColor: isOnline
                     ? isDark
-                      ? 'rgba(192, 38, 211, 0.18)'
-                      : '#fdf2f8'
-                    : 'rgba(239, 68, 68, 0.12)',
+                      ? alpha(palette.brand600, 0.18)
+                      : palette.neutral100
+                    : alpha(palette.danger500, 0.12),
                 },
               ]}
             >
-              <Wifi size={28} color={isOnline ? '#d946ef' : '#ef4444'} />
+              <Wifi size={28} color={isOnline ? palette.brand500 : palette.danger500} />
             </View>
             <Text
               style={[styles.planTitle, { color: isDark ? '#ffffff' : colors.text }]}
@@ -193,11 +196,11 @@ export default function CircularHeroMeter({
               {planName}
             </Text>
             {ipAddress ? (
-              <Text style={[styles.ipSubtitle, { color: isDark ? '#94a3b8' : colors.textSecondary }]}>
+              <Text style={[styles.ipSubtitle, { color: isDark ? palette.brand400 : colors.textSecondary }]}>
                 {ipAddress}
               </Text>
             ) : uptime ? (
-              <Text style={[styles.ipSubtitle, { color: isDark ? '#94a3b8' : colors.textSecondary }]}>
+              <Text style={[styles.ipSubtitle, { color: isDark ? palette.brand400 : colors.textSecondary }]}>
                 Up: {uptime}
               </Text>
             ) : null}
@@ -205,12 +208,12 @@ export default function CircularHeroMeter({
 
           {/* Mini Real-time Waveform Bars (like music player in screenshot) */}
           <View style={styles.waveformContainer}>
-            <Animated.View style={[styles.waveBar, wave1Style, { backgroundColor: '#d946ef' }]} />
-            <Animated.View style={[styles.waveBar, wave2Style, { backgroundColor: '#c026d3' }]} />
-            <Animated.View style={[styles.waveBar, wave3Style, { backgroundColor: '#8b5cf6' }]} />
-            <Animated.View style={[styles.waveBar, wave4Style, { backgroundColor: '#6366f1' }]} />
-            <Animated.View style={[styles.waveBar, wave5Style, { backgroundColor: '#38bdf8' }]} />
-            <Animated.View style={[styles.waveBar, wave6Style, { backgroundColor: '#06b6d4' }]} />
+            <Animated.View style={[styles.waveBar, wave1Style, { backgroundColor: palette.brand500 }]} />
+            <Animated.View style={[styles.waveBar, wave2Style, { backgroundColor: palette.brand600 }]} />
+            <Animated.View style={[styles.waveBar, wave3Style, { backgroundColor: palette.brand500 }]} />
+            <Animated.View style={[styles.waveBar, wave4Style, { backgroundColor: palette.brand600 }]} />
+            <Animated.View style={[styles.waveBar, wave5Style, { backgroundColor: palette.accent500 }]} />
+            <Animated.View style={[styles.waveBar, wave6Style, { backgroundColor: palette.accent500 }]} />
           </View>
         </LinearGradient>
       </View>
@@ -243,9 +246,9 @@ const styles = StyleSheet.create({
     padding: 6,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#c026d3',
+    shadowColor: palette.brand600,
     shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.35,
+    shadowOpacity: 0.18,
     shadowRadius: 18,
     elevation: 8,
   },
@@ -273,7 +276,7 @@ const styles = StyleSheet.create({
     marginRight: 6,
   },
   statusText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
     letterSpacing: 0.8,
   },
@@ -296,7 +299,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.2,
   },
   ipSubtitle: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '500',
     marginTop: 2,
   },
