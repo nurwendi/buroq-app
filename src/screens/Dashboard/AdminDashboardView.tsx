@@ -35,6 +35,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import DonutChart from '../../components/DonutChart';
 import FinancialWidget from '../../components/FinancialWidget';
 import { useNavigation } from '@react-navigation/native';
+import GettingStartedCard from '../../components/GettingStartedCard';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import apiClient from '../../api/client';
@@ -230,6 +231,8 @@ export default function AdminDashboardView() {
         </View>
 
         <View style={styles.bodyContent}>
+          {!loadingStats && <GettingStartedCard totalCustomers={stats.totalCustomers} systemUserCount={(stats as any).systemUserCount} />}
+
           {/* CENTERPIECE: Donut Chart Hero in Cyber-Aurora Glow Frame */}
           <GlassCard
             interactive
