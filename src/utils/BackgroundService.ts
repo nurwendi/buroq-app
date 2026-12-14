@@ -6,8 +6,8 @@ import apiClient, { updateApiBaseUrl } from '../api/client';
 import { CONFIG } from '../api/config';
 
 import { getToken } from './tokenStorage';
+import { takeNewNotifications, currentUserId } from './notificationSeen';
 const BACKGROUND_NOTIFICATION_TASK = 'BACKGROUND_NOTIFICATION_TASK';
-const LAST_NOTIFICATION_ID_KEY = 'last_notification_id';
 
 // Define the task
 TaskManager.defineTask(BACKGROUND_NOTIFICATION_TASK, async () => {
@@ -19,15 +19,13 @@ TaskManager.defineTask(BACKGROUND_NOTIFICATION_TASK, async () => {
     if (savedUrl) updateApiBaseUrl(savedUrl);
 
     // Check latest notifications
-    const response = await apiClient.get('/api/notifications?limit=1');
-    const notifications = response.data;
-    
-    if (notifications && Array.isArray(notifications) && notifications.length > 0) {
-      const topNotification = notifications[0].notification;
-      const lastId = await AsyncStorage.getItem(LAST_NOTIFICATION_ID_KEY);
+    const response = await apiClient.get('/api/notifications?limit=10');
+    const fresh = await takeNewNotifications(Array.isArray(response.data) ? response.data : [], await currentUserId());
+    const notifications = fresh;
 
-      if (topNotification.id !== lastId) {
-        // We have a new notification!
+    if (notifications.length > 0) {
+      const topNotification = notifications[0].notification as any;
+      {
         await Notifications.scheduleNotificationAsync({
           content: {
             title: topNotification.title || 'Notifikasi Baru',
@@ -45,8 +43,6 @@ TaskManager.defineTask(BACKGROUND_NOTIFICATION_TASK, async () => {
           trigger: null, // show immediately
         });
 
-        // Save last seen ID
-        await AsyncStorage.setItem(LAST_NOTIFICATION_ID_KEY, topNotification.id);
         return BackgroundFetch.BackgroundFetchResult.NewData;
       }
     }
