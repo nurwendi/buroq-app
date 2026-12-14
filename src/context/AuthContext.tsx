@@ -5,7 +5,9 @@ import { clearWidgetStats } from '../utils/widgetSync';
 import * as Notifications from 'expo-notifications';
 import apiClient, { updateApiBaseUrl } from '../api/client';
 
-import { getToken, setToken, removeToken } from '../utils/tokenStorage';
+// saveToken: simpan token ke penyimpanan aman HP. (Nama setToken dipakai state di bawah; dulu bentrok
+// sehingga token tidak pernah tersimpan dan pengguna ter-logout setiap aplikasi ditutup.)
+import { getToken, setToken as saveToken, removeToken } from '../utils/tokenStorage';
 interface AuthContextType {
   user: any;
   token: string | null;
@@ -81,7 +83,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         throw new Error('Data login tidak lengkap dari server.');
       }
       
-      await setToken(userToken);
+      await saveToken(userToken);
       await AsyncStorage.setItem(CONFIG.USER_KEY, JSON.stringify(userData));
       
       setToken(userToken);
