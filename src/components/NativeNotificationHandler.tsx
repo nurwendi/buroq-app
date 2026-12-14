@@ -6,6 +6,7 @@ import {
   Dimensions, 
   TouchableOpacity, 
   Platform,
+  AppState,
   Image
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -86,6 +87,7 @@ export default function NativeNotificationHandler() {
     // Catatan "sudah ditampilkan" disimpan permanen per user (lihat utils/notificationSeen),
     // sehingga notifikasi lama tidak muncul lagi setelah login ulang.
     const checkNotifications = async (): Promise<void> => {
+      if (AppState.currentState !== 'active') return; // di latar belakang notifikasi datang lewat push
       try {
         const response = await apiClient.get('/api/notifications?limit=10');
         const fresh = await takeNewNotifications(Array.isArray(response.data) ? response.data : [], String((user as any).id || ''));
@@ -96,7 +98,7 @@ export default function NativeNotificationHandler() {
     };
 
     checkNotifications();
-    const interval = setInterval(checkNotifications, 10000);
+    const interval = setInterval(checkNotifications, 20000);
     
     return () => clearInterval(interval);
   }, [showNotification, user]);

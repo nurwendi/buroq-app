@@ -351,7 +351,7 @@ export default function ChatScreen() {
       if (selectedRoom?.id) {
         fetchMessages(selectedRoom.id, false);
       }
-    }, 4000);
+    }, selectedRoom?.id ? 4000 : 12000); // ruang terbuka: cepat; hanya daftar: lebih hemat baterai
     return () => clearInterval(interval);
   }, [selectedRoom?.id, fetchRooms, fetchMessages]);
 
