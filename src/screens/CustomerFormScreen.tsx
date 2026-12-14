@@ -154,8 +154,10 @@ export default function CustomerFormScreen() {
       ]);
       
       setProfiles(profilesRes.data);
-      setAgents(usersRes.data.filter((u: any) => u.isAgent || u.role === 'staff' || u.role === 'agent' || u.role === 'partner'));
-      setTechnicians(usersRes.data.filter((u: any) => u.isTechnician || u.role === 'technician' || u.role === 'staff'));
+      // Sales & teknisi disatukan: satu daftar "Teknisi"
+      const field = usersRes.data.filter((u: any) => u.isAgent || u.isTechnician || ['staff', 'agent', 'technician', 'partner'].includes(u.role));
+      setAgents(field);
+      setTechnicians(field);
       setRouters(settingsRes.data.connections || []);
       
       if (mode === 'add') {
@@ -164,11 +166,8 @@ export default function CustomerFormScreen() {
             updates.routerIds = [settingsRes.data.connections[0].id];
         }
         
-        if (user?.isAgent || ['staff', 'agent', 'partner', 'technician'].includes(user?.role)) {
+        if (user?.isAgent || user?.isTechnician || ['staff', 'agent', 'partner', 'technician'].includes(user?.role)) {
             updates.agentId = user.id;
-        }
-
-        if (user?.isTechnician || user?.role === 'technician') {
             updates.technicianId = user.id;
         }
 
@@ -197,8 +196,7 @@ export default function CustomerFormScreen() {
     if (!formData.address) missingFields.push(t('users.address'));
     
     if (['staff', 'agent', 'technician'].includes(user?.role)) {
-       if (!formData.agentId && user?.role !== 'technician') missingFields.push(t('users.agent'));
-       if (!formData.technicianId && user?.role === 'technician') missingFields.push(t('users.technician'));
+       if (!formData.technicianId && !formData.agentId) missingFields.push('Teknisi');
     }
 
     if (missingFields.length > 0) {
@@ -567,46 +565,17 @@ export default function CustomerFormScreen() {
             <SectionHeader title={t('users.assignment')} icon={Users} />
 
             <View style={styles.inputGroupSpecial}>
-              <Text style={[styles.label, { color: colors.textSecondary }]}>{t('users.selectSales')}</Text>
+              <Text style={[styles.label, { color: colors.textSecondary }]}>Teknisi penanggung jawab</Text>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll}>
                   <TouchableOpacity 
                       style={[
                         styles.chip,
                         { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] },
-                        !formData.agentId && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
+                        !(formData.technicianId || formData.agentId) && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
                       ]}
-                      onPress={() => setFormData({ ...formData, agentId: '' })}
+                      onPress={() => setFormData({ ...formData, technicianId: '', agentId: '' })}
                    >
-                      <Text style={[styles.chipText, { color: colors.textSecondary }, !formData.agentId && styles.chipTextActive]}>{t('users.noAgent')}</Text>
-                  </TouchableOpacity>
-                  {agents.map((a) => (
-                   <TouchableOpacity 
-                      key={a.id} 
-                      style={[
-                        styles.chip,
-                        { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] },
-                        formData.agentId === a.id && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
-                      ]}
-                      onPress={() => setFormData({ ...formData, agentId: a.id })}
-                   >
-                      <Text style={[styles.chipText, { color: colors.textSecondary }, formData.agentId === a.id && styles.chipTextActive]}>{a.fullName || a.username}</Text>
-                   </TouchableOpacity>
-                 ))}
-              </ScrollView>
-            </View>
-
-            <View style={styles.inputGroupSpecial}>
-              <Text style={[styles.label, { color: colors.textSecondary }]}>{t('users.selectTechnician')}</Text>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll}>
-                  <TouchableOpacity 
-                      style={[
-                        styles.chip,
-                        { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] },
-                        !formData.technicianId && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
-                      ]}
-                      onPress={() => setFormData({ ...formData, technicianId: '' })}
-                   >
-                      <Text style={[styles.chipText, { color: colors.textSecondary }, !formData.technicianId && styles.chipTextActive]}>{t('users.noTechnician')}</Text>
+                      <Text style={[styles.chipText, { color: colors.textSecondary }, !(formData.technicianId || formData.agentId) && styles.chipTextActive]}>{t('users.noTechnician')}</Text>
                   </TouchableOpacity>
                   {technicians.map((t) => (
                    <TouchableOpacity 
@@ -614,11 +583,11 @@ export default function CustomerFormScreen() {
                       style={[
                         styles.chip,
                         { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] },
-                        formData.technicianId === t.id && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
+                        (formData.technicianId || formData.agentId) === t.id && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
                       ]}
-                      onPress={() => setFormData({ ...formData, technicianId: t.id })}
+                      onPress={() => setFormData({ ...formData, technicianId: t.id, agentId: t.id })}
                    >
-                      <Text style={[styles.chipText, { color: colors.textSecondary }, formData.technicianId === t.id && styles.chipTextActive]}>{t.fullName || t.username}</Text>
+                      <Text style={[styles.chipText, { color: colors.textSecondary }, (formData.technicianId || formData.agentId) === t.id && styles.chipTextActive]}>{t.fullName || t.username}</Text>
                    </TouchableOpacity>
                  ))}
               </ScrollView>
