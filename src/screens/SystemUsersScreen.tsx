@@ -523,7 +523,7 @@ export default function SystemUsersScreen() {
           <View style={styles.roleModalOverlay}>
             <View style={[styles.roleSelectionBox, { backgroundColor: isDark ? palette.neutral900 : COLORS.white, borderWidth: 1, borderColor: isDark ? alpha(palette.brand500, 0.4) : COLORS.slate[100] }]}>
               <Text style={[styles.roleModalTitle, { color: colors.text }]}>{t('systemUsers.selectRole') || 'Select System Role'}</Text>
-              {['admin', 'manager', 'staff', 'partner', 'viewer'].filter(r => {
+              {['admin', 'manager', 'staff', 'partner', 'viewer', 'technician'].filter(r => {
                 if (currentUser?.role === 'superadmin') return true;
                 if (currentUser?.role === 'admin') return r !== 'admin' && r !== 'superadmin';
                 return false;

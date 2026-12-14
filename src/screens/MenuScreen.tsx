@@ -59,7 +59,7 @@ export default function MenuScreen({ navigation }: any) {
     { label: t('menu.tickets'), icon: MessageSquare, color: palette.warning500, screen: 'Ticket' },
     { label: t('menu.broadcast'), icon: Megaphone, color: palette.brand500, screen: 'Broadcast', roles: ['admin', 'manager', 'superadmin'] },
     { label: t('menu.pppoeProfiles'), icon: Network, color: palette.brand600, screen: 'PppoeProfiles', roles: ['admin', 'manager'] },
-    { label: t('menu.financialReport'), icon: FileText, color: palette.brand500, screen: 'FinancialReport', roles: ['admin', 'manager', 'staff', 'agent'] },
+    { label: t('menu.financialReport'), icon: FileText, color: palette.brand500, screen: 'FinancialReport', roles: ['admin', 'manager', 'staff', 'agent', 'technician'] },
     { label: t('menu.routerManagement'), icon: Server, color: palette.accent500, screen: 'RouterManagement', roles: ['admin', 'manager'] },
     { label: t('menu.systemUsers'), icon: Users, color: palette.brand500, screen: 'SystemUsers', roles: ['admin'] },
     { label: t('menu.allCustomersSa'), icon: Shield, color: palette.warning600, screen: 'SuperadminCustomerList', roles: ['superadmin'] },

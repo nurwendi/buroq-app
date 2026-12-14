@@ -164,7 +164,7 @@ export default function CustomerFormScreen() {
             updates.routerIds = [settingsRes.data.connections[0].id];
         }
         
-        if (user?.isAgent || ['staff', 'agent', 'partner'].includes(user?.role)) {
+        if (user?.isAgent || ['staff', 'agent', 'partner', 'technician'].includes(user?.role)) {
             updates.agentId = user.id;
         }
 
@@ -227,7 +227,7 @@ export default function CustomerFormScreen() {
         };
         const res = await apiClient.post('/api/pppoe/users', pppoePayload);
         
-        if ((res.data?.message && res.data.message.includes('approval')) || ['staff', 'agent', 'partner'].includes(user?.role)) {
+        if ((res.data?.message && res.data.message.includes('approval')) || ['staff', 'agent', 'partner', 'technician'].includes(user?.role)) {
             showAlert({
               title: t('common.info'),
               message: res.data?.message || t('messages.editRequestSubmitted') || 'Pendaftaran masuk ke antrean persetujuan',
