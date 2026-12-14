@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { LIGHT_COLORS, DARK_COLORS, setActiveThemeColors } from '../constants/theme';
+import { LIGHT_COLORS, DARK_COLORS, setActiveThemeColors, getThemePalette, ThemePalette } from '../constants/theme';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
 
@@ -9,6 +9,8 @@ interface ThemeContextType {
   themeMode: ThemeMode;
   isDark: boolean;
   colors: typeof LIGHT_COLORS;
+  /** Palet sadar-tema: kunci sama dengan `palette`, nilainya mengikuti mode terang/gelap */
+  tp: ThemePalette;
   setThemeMode: (mode: ThemeMode) => Promise<void>;
   toggleTheme: () => Promise<void>;
 }
@@ -66,9 +68,10 @@ export const ThemeProvider: React.FC<{ children: ReactNode; lockedMode?: 'light'
   };
 
   const colors = isDark ? DARK_COLORS : LIGHT_COLORS;
+  const tp = getThemePalette(isDark);
 
   return (
-    <ThemeContext.Provider value={{ themeMode, isDark, colors, setThemeMode, toggleTheme }}>
+    <ThemeContext.Provider value={{ themeMode, isDark, colors, tp, setThemeMode, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

@@ -119,6 +119,33 @@ export const DARK_COLORS: typeof LIGHT_COLORS = {
   },
 };
 
+/**
+ * Palet sadar-tema (tp): kunci SAMA dengan `palette`, sehingga layar cukup mengganti `palette.x` -> `tp.x`.
+ * Mode terang = identik dengan palette. Mode gelap = skala netral dibalik ke navy, dan warna latar muda
+ * (*50/*100) menjadi versi transparan agar tetap lembut di latar gelap. Warna utama/status tidak berubah.
+ */
+export type ThemePalette = typeof palette & { surface: string; bg: string };
+
+const LIGHT_TP: ThemePalette = { ...palette, surface: '#ffffff', bg: LIGHT_COLORS.background };
+
+const DARK_TP: ThemePalette = (() => {
+  const t: any = { ...palette, surface: DARK_COLORS.card, bg: DARK_COLORS.background };
+  const inv: Record<number, string> = {
+    50: '#0b1220', 100: '#111a2b', 200: '#233049', 300: '#334155', 400: palette.neutral500,
+    500: palette.neutral400, 600: palette.neutral300, 700: palette.neutral200, 800: palette.neutral100,
+    900: '#f1f5f9', 950: '#ffffff',
+  };
+  Object.entries(inv).forEach(([k, v]) => { t[`neutral${k}`] = v; });
+  (['brand', 'accent', 'success', 'warning', 'danger'] as const).forEach((fam) => {
+    t[`${fam}50`] = alpha((palette as any)[`${fam}500`], 0.14);
+    t[`${fam}100`] = alpha((palette as any)[`${fam}500`], 0.22);
+    t[`${fam}200`] = alpha((palette as any)[`${fam}400`], 0.35);
+  });
+  return t as ThemePalette;
+})();
+
+export const getThemePalette = (isDark: boolean): ThemePalette => (isDark ? DARK_TP : LIGHT_TP);
+
 let activeColors = LIGHT_COLORS;
 
 export const setActiveThemeColors = (isDark: boolean) => {
