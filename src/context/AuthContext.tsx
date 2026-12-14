@@ -95,7 +95,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const logout = async () => {
     try {
-        // Optional: call API logout
+      // Lepaskan token push dari akun ini di server, agar notifikasinya tidak masuk lagi ke HP ini
+      await Promise.race([
+        apiClient.post('/api/user/push-token', { expoPushToken: null }),
+        new Promise((resolve) => setTimeout(resolve, 3000)),
+      ]).catch(() => {});
+      await Notifications.dismissAllNotificationsAsync().catch(() => {});
       await removeToken();
       await AsyncStorage.removeItem(CONFIG.USER_KEY);
       clearWidgetStats();
