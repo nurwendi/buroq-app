@@ -21,6 +21,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LinearGradient } from 'expo-linear-gradient';
 import { customerService } from '../services/customerService';
 import { pppoeService } from '../services/pppoeService';
+import apiClient from '../api/client';
 import { Customer } from '../api/models';
 import CustomerItem from '../components/CustomerItem';
 import { useLanguage } from '../context/LanguageContext';
@@ -201,6 +202,15 @@ export default function CustomerListScreen({ navigation, route }: any) {
       });
 
       setCounts({ all, online, offline, isolir, unpaid });
+      // Total/Online/Offline mengikuti hitungan tunggal server (sama dengan dashboard, widget & web)
+      apiClient
+        .get('/api/dashboard/stats', { params: { only: 'status' } })
+        .then(({ data }: any) => {
+          if (data && typeof data.pppoeActive === 'number') {
+            setCounts((prev) => ({ ...prev, all: data.totalCustomers ?? prev.all, online: data.pppoeActive, offline: data.pppoeOffline }));
+          }
+        })
+        .catch(() => {});
       setCustomers(enrichedData);
       AsyncStorage.setItem(CUSTOMERS_CACHE_KEY, JSON.stringify(enrichedData)).catch(() => {});
     } catch (e) {
