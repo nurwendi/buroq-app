@@ -304,7 +304,7 @@ export default function PaymentFormScreen() {
                  </View>
                  <View style={{ flex: 1 }}>
                     <Text style={[styles.customerName, { color: colors.text }]}>{selectedCustomer.name}</Text>
-                    <Text style={[styles.customerUser, { color: isDark ? palette.brand400 : COLORS.slate[500] }]}>@{selectedCustomer.username}</Text>
+                    <Text style={[styles.customerUser, { color: isDark ? palette.brand400 : COLORS.slate[500] }]}>{selectedCustomer.username}</Text>
                  </View>
                  <TouchableOpacity onPress={() => setSelectedCustomer(null)} style={styles.changeBtn}>
                     <Text style={styles.changeText}>{t('billing.changeCustomer')}</Text>

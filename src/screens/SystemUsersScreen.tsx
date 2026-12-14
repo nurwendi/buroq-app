@@ -241,7 +241,7 @@ export default function SystemUsersScreen() {
         </View>
         <View style={styles.userInfo}>
           <Text style={[styles.userName, { color: colors.text }]}>{item.fullName || item.username}</Text>
-          <Text style={styles.userUsername}>@{item.username}</Text>
+          <Text style={styles.userUsername}>{item.username}</Text>
           {item.ownerName && (
             <Text style={styles.ownerText}>{t('systemUsers.roles.admin')}: {item.ownerName}</Text>
           )}

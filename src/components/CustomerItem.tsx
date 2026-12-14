@@ -78,7 +78,7 @@ function CustomerItemComponent({ customer, onPress, index = 0 }: CustomerItemPro
                )}
             </View>
             {hasDifferentUsername && (
-              <Text style={[styles.username, { color: colors.textSecondary }]} numberOfLines={1}>@{customer.username}</Text>
+              <Text style={[styles.username, { color: colors.textSecondary }]} numberOfLines={1}>{customer.username}</Text>
             )}
             
             <View style={styles.detailsRow}>

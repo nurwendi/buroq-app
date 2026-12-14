@@ -238,7 +238,7 @@ export default function AllUsersScreen() {
               </Text>
             </View>
           </View>
-          <Text style={styles.userUsername}>@{item.username}</Text>
+          <Text style={styles.userUsername}>{item.username}</Text>
           {item.ownerName && (
             <Text style={styles.ownerText}>Admin: {item.ownerName}</Text>
           )}

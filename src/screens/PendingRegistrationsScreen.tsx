@@ -608,7 +608,7 @@ export default function PendingRegistrationsScreen() {
         <View style={styles.mainInfo}>
           <Text style={[styles.titleText, { color: colors.text }]}>{displayName || displayUser}</Text>
           {displayName && displayUser && displayName !== displayUser && (
-            <Text style={[styles.subtitleText, { color: colors.textSecondary }]}>@{displayUser}</Text>
+            <Text style={[styles.subtitleText, { color: colors.textSecondary }]}>{displayUser}</Text>
           )}
           {item.agentId && (
             <Text style={[styles.agentText, { color: colors.textSecondary }]}>{t('registrations.byAgent')}: {getAgentName(item.agentId)}</Text>
