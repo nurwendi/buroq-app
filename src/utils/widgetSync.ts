@@ -39,3 +39,26 @@ export function clearWidgetStats() {
     // Non-fatal
   }
 }
+
+export type WidgetThemeMode = 'system' | 'light' | 'dark' | 'transparent';
+
+/** Tema widget layar utama Android (transparan / terang / gelap / ikut sistem). */
+export async function getWidgetTheme(): Promise<WidgetThemeMode> {
+  if (Platform.OS !== 'android' || !WidgetBridge?.getWidgetTheme) return 'system';
+  try {
+    return (await WidgetBridge.getWidgetTheme()) as WidgetThemeMode;
+  } catch {
+    return 'system';
+  }
+}
+
+export function setWidgetTheme(theme: WidgetThemeMode) {
+  if (Platform.OS !== 'android' || !WidgetBridge?.setWidgetTheme) return;
+  try {
+    WidgetBridge.setWidgetTheme(theme);
+  } catch {
+    // Non-fatal
+  }
+}
+
+export const isWidgetSupported = () => Platform.OS === 'android' && !!WidgetBridge?.setWidgetTheme;

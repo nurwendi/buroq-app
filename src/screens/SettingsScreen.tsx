@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { getWidgetTheme, setWidgetTheme, isWidgetSupported, WidgetThemeMode } from '../utils/widgetSync';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Platform, Modal } from 'react-native';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -25,6 +26,8 @@ import {
   Sun,
   Smartphone,
   Check,
+  LayoutGrid,
+  Droplets,
   X as CloseIcon
 } from 'lucide-react-native';
 import { resolveUrl } from '../utils/url';
@@ -45,6 +48,16 @@ export default function SettingsScreen() {
   const [printerModalVisible, setPrinterModalVisible] = useState(false);
   const [themeModalVisible, setThemeModalVisible] = useState(false);
   const [langModalVisible, setLangModalVisible] = useState(false);
+  const [widgetModalVisible, setWidgetModalVisible] = useState(false);
+  const [widgetTheme, setWidgetThemeState] = useState<WidgetThemeMode>('system');
+  const widgetSupported = isWidgetSupported();
+  useEffect(() => { if (widgetSupported) getWidgetTheme().then(setWidgetThemeState); }, [widgetSupported]);
+  const WIDGET_THEMES: { mode: WidgetThemeMode; label: string; desc: string; icon: any; color: string }[] = [
+    { mode: 'system', label: 'Ikuti sistem', desc: 'Terang atau gelap mengikuti pengaturan HP', icon: Smartphone, color: palette.accent500 },
+    { mode: 'light', label: 'Terang', desc: 'Latar putih, teks gelap', icon: Sun, color: palette.warning500 },
+    { mode: 'dark', label: 'Gelap', desc: 'Latar gelap, teks terang', icon: Moon, color: palette.brand500 },
+    { mode: 'transparent', label: 'Transparan', desc: 'Menyatu dengan wallpaper', icon: Droplets, color: palette.brand400 },
+  ];
 
   const handleBackup = async () => {
     showAlert({
@@ -205,6 +218,29 @@ export default function SettingsScreen() {
           </TouchableOpacity>
 
           <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]} />
+
+          {widgetSupported && (
+            <>
+              {/* Widget Theme Selector */}
+              <TouchableOpacity
+                style={styles.settingItem}
+                onPress={() => setWidgetModalVisible(true)}
+                activeOpacity={0.7}
+              >
+                <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.brand500, 0.16) : palette.neutral100 }]}>
+                  <LayoutGrid size={20} color={isDark ? palette.brand400 : palette.brand600} />
+                </View>
+                <Text style={[styles.settingLabel, { color: colors.text }]}>Tampilan widget</Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  <Text style={[styles.languageValue, { color: isDark ? palette.brand400 : COLORS.slate[400] }]}>
+                    {WIDGET_THEMES.find(w => w.mode === widgetTheme)?.label}
+                  </Text>
+                  <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />
+                </View>
+              </TouchableOpacity>
+              <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]} />
+            </>
+          )}
 
           {/* Language Selector */}
           <TouchableOpacity 
@@ -432,6 +468,57 @@ export default function SettingsScreen() {
                   onPress={async () => {
                     await setThemeMode(item.mode);
                     setThemeModalVisible(false);
+                  }}
+                  activeOpacity={0.8}
+                >
+                  <View style={[styles.optionIconBox, { backgroundColor: item.color + '22' }]}>
+                    <IconComp size={22} color={item.color} />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={[styles.optionLabel, { color: colors.text }]}>{item.label}</Text>
+                    <Text style={[styles.optionDesc, { color: isDark ? palette.brand400 : palette.brand600 }]}>{item.desc}</Text>
+                  </View>
+                  {active && (
+                    <View style={[styles.checkCircle, { backgroundColor: item.color }]}>
+                      <Check size={14} color="#ffffff" />
+                    </View>
+                  )}
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        </TouchableOpacity>
+      </Modal>
+
+      {/* Widget Theme Modal */}
+      <Modal
+        visible={widgetModalVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setWidgetModalVisible(false)}
+      >
+        <TouchableOpacity style={styles.modalOverlay} activeOpacity={1} onPress={() => setWidgetModalVisible(false)}>
+          <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.3) : palette.neutral200 }]}>
+            <View style={styles.modalHeader}>
+              <Text style={[styles.modalTitle, { color: colors.text }]}>Tampilan widget layar utama</Text>
+              <TouchableOpacity onPress={() => setWidgetModalVisible(false)}>
+                <CloseIcon size={20} color={isDark ? palette.brand400 : COLORS.slate[400]} />
+              </TouchableOpacity>
+            </View>
+            <Text style={[styles.optionDesc, { color: colors.textSecondary, marginBottom: 12 }]}>
+              Belum ada widget? Tekan lama layar utama HP → Widget → pilih "Buroq Manager".
+            </Text>
+            {WIDGET_THEMES.map((item) => {
+              const active = widgetTheme === item.mode;
+              const IconComp = item.icon;
+              return (
+                <TouchableOpacity
+                  key={item.mode}
+                  style={[styles.optionRow, active && { backgroundColor: isDark ? alpha(palette.brand500, 0.12) : alpha(palette.brand600, 0.08), borderColor: isDark ? palette.brand500 : COLORS.primary }]}
+                  onPress={() => {
+                    setWidgetTheme(item.mode);
+                    setWidgetThemeState(item.mode);
+                    setWidgetModalVisible(false);
                   }}
                   activeOpacity={0.8}
                 >
