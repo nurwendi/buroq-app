@@ -7,7 +7,6 @@ import {
   TouchableOpacity, 
   ActivityIndicator, 
   Linking,
-  Alert,
   Platform,
   Modal,
   TextInput,
@@ -58,6 +57,7 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import { StatusBar } from 'react-native';
 
 import { palette, alpha } from '../theme/palette';
+
 export default function CustomerDetailScreen({ route, navigation }: any) {
   const { isDark, colors } = useTheme();
   const { customer } = route.params;
@@ -210,7 +210,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
   const handleSaveWifi = async () => {
     if (!wifiForm.ssid) {
-      Alert.alert(t('common.error'), t('users.wifiSsidRequired'));
+      showAlert({ title: t('common.error'), message: t('users.wifiSsidRequired'), type: 'error' });
       return;
     }
 

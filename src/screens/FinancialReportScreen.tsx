@@ -14,7 +14,6 @@ import {
   ScrollView,
   ImageBackground,
   Share,
-  Alert,
   Modal,
   TouchableWithoutFeedback
 } from 'react-native';
@@ -51,9 +50,11 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import GradientHeader from '../components/GradientHeader';
 
 import { palette, alpha } from '../theme/palette';
+import { useAlert } from '../context/AlertContext';
 const { width } = Dimensions.get('window');
 
 export default function FinancialReportScreen() {
+  const { showAlert } = useAlert();
   const navigation = useNavigation<any>();
   const { t, language } = useLanguage();
   const { user } = useAuth();
@@ -240,7 +241,7 @@ export default function FinancialReportScreen() {
       const { uri } = await Print.printToFileAsync({ html });
       await Sharing.shareAsync(uri, { UTI: '.pdf', mimeType: 'application/pdf' });
     } catch (error: any) {
-      Alert.alert('Gagal', error.message || 'Gagal generate PDF');
+      showAlert({ title: 'Gagal', message: error.message || 'Gagal generate PDF', type: 'error' });
     } finally {
       setLoading(false);
     }
@@ -251,9 +252,9 @@ export default function FinancialReportScreen() {
     setPrinting(true);
     try {
       await printReport(months[selectedMonth], selectedYear, data);
-      Alert.alert(t('common.success') || 'Berhasil', t('financial.printSuccess') || 'Laporan berhasil dicetak');
+      showAlert({ title: t('common.success') || 'Berhasil', message: t('financial.printSuccess') || 'Laporan berhasil dicetak', type: 'success' });
     } catch (error: any) {
-      Alert.alert(t('financial.printError') || 'Gagal Cetak', error.message || 'Pastikan printer sudah terhubung');
+      showAlert({ title: t('financial.printError') || 'Gagal Cetak', message: error.message || 'Pastikan printer sudah terhubung', type: 'error' });
     } finally {
       setPrinting(false);
     }

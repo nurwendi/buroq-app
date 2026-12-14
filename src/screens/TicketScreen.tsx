@@ -12,7 +12,6 @@ import {
   Platform,
   Modal,
   ScrollView,
-  Alert,
   StatusBar,
   Keyboard,
   KeyboardAvoidingView
@@ -39,7 +38,9 @@ import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
 import { palette, alpha } from '../theme/palette';
+import { useAlert } from '../context/AlertContext';
 export default function TicketScreen() {
+  const { showAlert } = useAlert();
   const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
   const { t, language } = useLanguage();
@@ -119,20 +120,20 @@ export default function TicketScreen() {
 
   const handleCreateTicket = async () => {
     if (!newTicket.title.trim() || !newTicket.description.trim()) {
-      Alert.alert(t('common.error'), t('tickets.requiredError'));
+      showAlert({ title: t('common.error'), message: t('tickets.requiredError'), type: 'error' });
       return;
     }
 
     setIsSubmitting(true);
     try {
       await apiClient.post('/api/tickets', newTicket);
-      Alert.alert(t('common.success'), t('tickets.createSuccess'));
+      showAlert({ title: t('common.success'), message: t('tickets.createSuccess'), type: 'success' });
       setCreateModalVisible(false);
       setNewTicket({ title: '', category: 'teknis', description: '', priority: 'medium' });
       fetchTickets();
     } catch (error: any) {
       console.error('Failed to create ticket:', error);
-      Alert.alert(t('common.error'), error.response?.data?.error || t('tickets.createError'));
+      showAlert({ title: t('common.error'), message: error.response?.data?.error || t('tickets.createError'), type: 'error' });
     } finally {
       setIsSubmitting(false);
     }

@@ -9,9 +9,7 @@ import {
   ActivityIndicator, 
   Switch,
   SafeAreaView,
-  Platform,
-  Alert
-} from 'react-native';
+  Platform} from 'react-native';
 import { 
   ArrowLeft, 
   CreditCard, 
@@ -27,7 +25,9 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import apiClient from '../api/client';
 
 import { palette, alpha } from '../theme/palette';
+import { useAlert } from '../context/AlertContext';
 export default function PaymentGatewaySettingsScreen() {
+  const { showAlert } = useAlert();
   const { isDark, colors } = useTheme();
   const { t } = useLanguage();
   const navigation = useNavigation<any>();
@@ -52,7 +52,7 @@ export default function PaymentGatewaySettingsScreen() {
       }
     } catch (e) {
       console.error('Failed to fetch gateway config', e);
-      Alert.alert(t('common.error'), t('paymentGateway.fetchError'));
+      showAlert({ title: t('common.error'), message: t('paymentGateway.fetchError'), type: 'error' });
     } finally {
       setLoading(false);
     }
@@ -66,11 +66,11 @@ export default function PaymentGatewaySettingsScreen() {
     setSaving(true);
     try {
       await apiClient.post('/api/settings/payment-gateway', config);
-      Alert.alert(t('common.success'), t('paymentGateway.saveSuccess'));
+      showAlert({ title: t('common.success'), message: t('paymentGateway.saveSuccess'), type: 'success' });
       fetchConfig();
     } catch (e) {
       console.error('Failed to save settings', e);
-      Alert.alert(t('common.error'), t('paymentGateway.saveError'));
+      showAlert({ title: t('common.error'), message: t('paymentGateway.saveError'), type: 'error' });
     } finally {
       setSaving(false);
     }

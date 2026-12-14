@@ -9,11 +9,9 @@ import {
   ActivityIndicator,
   Platform,
   StatusBar,
-  Alert,
   Keyboard,
   Animated,
-  Dimensions,
-} from 'react-native';
+  Dimensions} from 'react-native';
 import { Send } from 'lucide-react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import apiClient from '../api/client';
@@ -26,9 +24,12 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { palette, alpha } from '../theme/palette';
+import { useAlert } from '../context/AlertContext';
+import { alertButtons } from '../utils/alertButtons';
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 
 export default function TicketDetailScreen() {
+  const { showAlert } = useAlert();
   const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
@@ -126,17 +127,14 @@ export default function TicketDetailScreen() {
         flatListRef.current?.scrollToEnd({ animated: true });
       }, 100);
     } catch (e: any) {
-      Alert.alert(t('common.error'), e.response?.data?.error || t('tickets.sendError'));
+      showAlert({ title: t('common.error'), message: e.response?.data?.error || t('tickets.sendError'), type: 'error' });
     } finally {
       setSending(false);
     }
   };
 
   const handleCloseTicket = async () => {
-    Alert.alert(
-      t('tickets.closeTitle'),
-      t('tickets.closeConfirm'),
-      [
+    showAlert({ title: t('tickets.closeTitle'), message: t('tickets.closeConfirm'), type: 'warning', buttons: alertButtons([
         { text: t('common.cancel'), style: 'cancel' },
         {
           text: t('tickets.yesClose'),
@@ -144,16 +142,15 @@ export default function TicketDetailScreen() {
           onPress: async () => {
             try {
               await apiClient.patch(`/api/tickets/${ticketId}`, { status: 'closed' });
-              Alert.alert(t('common.success'), t('tickets.closeSuccess'));
+              showAlert({ title: t('common.success'), message: t('tickets.closeSuccess'), type: 'success' });
               fetchTicketDetails();
               fetchMessages(true);
             } catch (e: any) {
-              Alert.alert(t('common.error'), e.response?.data?.error || t('tickets.closeError'));
+              showAlert({ title: t('common.error'), message: e.response?.data?.error || t('tickets.closeError'), type: 'error' });
             }
           },
         },
-      ]
-    );
+      ]) });
   };
 
   const getStatusLabel = (status: string) => {

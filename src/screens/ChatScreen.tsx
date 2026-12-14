@@ -11,7 +11,6 @@ import {
   Platform,
   ActivityIndicator,
   Image,
-  Alert,
   Keyboard,
   BackHandler,
   Modal,
@@ -19,8 +18,7 @@ import {
   RefreshControl,
   AppState,
   LayoutAnimation,
-  UIManager,
-} from 'react-native';
+  UIManager} from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import * as ImageManipulator from 'expo-image-manipulator';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -51,6 +49,8 @@ import { useLanguage } from '../context/LanguageContext';
 import { resolveUrl } from '../utils/url';
 
 import { palette, alpha } from '../theme/palette';
+import { useAlert } from '../context/AlertContext';
+import { alertButtons } from '../utils/alertButtons';
 interface ChatUser {
   id: string;
   username: string;
@@ -134,6 +134,7 @@ function hashColor(seed: string, palette: string[]) {
 }
 
 export default function ChatScreen() {
+  const { showAlert } = useAlert();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
@@ -431,7 +432,7 @@ export default function ChatScreen() {
       }
     } catch (err) {
       console.error('Error uploading image:', err);
-      Alert.alert(t('common.error') || 'Gagal', t('chat.uploadFailed'));
+      showAlert({ title: t('common.error') || 'Gagal', message: t('chat.uploadFailed'), type: 'error' });
     } finally {
       setUploadingImage(false);
     }
@@ -441,7 +442,7 @@ export default function ChatScreen() {
     if (!selectedRoom || uploadingImage) return;
     const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) {
-      Alert.alert(t('chat.galleryPermTitle'), t('chat.galleryPermMsg'));
+      showAlert({ title: t('chat.galleryPermTitle'), message: t('chat.galleryPermMsg'), type: 'error' });
       return;
     }
     const result = await ImagePicker.launchImageLibraryAsync({
@@ -457,7 +458,7 @@ export default function ChatScreen() {
     if (!selectedRoom || uploadingImage) return;
     const perm = await ImagePicker.requestCameraPermissionsAsync();
     if (!perm.granted) {
-      Alert.alert(t('chat.galleryPermTitle'), t('chat.galleryPermMsg'));
+      showAlert({ title: t('chat.galleryPermTitle'), message: t('chat.galleryPermMsg'), type: 'error' });
       return;
     }
     const result = await ImagePicker.launchCameraAsync({
@@ -472,7 +473,7 @@ export default function ChatScreen() {
   const handleDeleteMessage = (msg: ChatMessage) => {
     if (!selectedRoom) return;
     setActionMessage(null);
-    Alert.alert(t('chat.deleteConfirmTitle'), t('chat.deleteConfirmMsg'), [
+    showAlert({ title: t('chat.deleteConfirmTitle'), message: t('chat.deleteConfirmMsg'), type: 'warning', buttons: alertButtons([
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.delete'),
@@ -489,7 +490,7 @@ export default function ChatScreen() {
           }
         },
       },
-    ]);
+    ]) });
   };
 
   const handleStartDM = async (member: ChatUser) => {

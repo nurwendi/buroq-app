@@ -8,7 +8,6 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   RefreshControl,
-  Alert,
   Modal,
   SafeAreaView,
   Platform
@@ -35,7 +34,10 @@ import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
 import { palette, alpha } from '../theme/palette';
+import { useAlert } from '../context/AlertContext';
+import { alertButtons } from '../utils/alertButtons';
 export default function GenieAcsScreen({ navigation }: any) {
+  const { showAlert } = useAlert();
   const { isDark, colors } = useTheme();
   const { t } = useLanguage();
   const [devices, setDevices] = useState<any[]>([]);
@@ -70,10 +72,7 @@ export default function GenieAcsScreen({ navigation }: any) {
   };
 
   const handleReboot = async (deviceId: string, serial: string) => {
-    Alert.alert(
-      t('common.confirm'),
-      t('genieacs.rebootConfirm', { sn: serial }),
-      [
+    showAlert({ title: t('common.confirm'), message: t('genieacs.rebootConfirm', { sn: serial }), type: 'warning', buttons: alertButtons([
         { text: t('common.cancel'), style: 'cancel' },
         {
           text: t('common.yes'),
@@ -82,17 +81,16 @@ export default function GenieAcsScreen({ navigation }: any) {
             try {
               const res = await apiClient.post('/api/genieacs/reboot', { deviceId });
               if (res.status === 200) {
-                Alert.alert(t('common.success'), t('genieacs.rebootSuccess'));
+                showAlert({ title: t('common.success'), message: t('genieacs.rebootSuccess'), type: 'success' });
               } else {
-                Alert.alert(t('common.error'), t('genieacs.rebootError'));
+                showAlert({ title: t('common.error'), message: t('genieacs.rebootError'), type: 'error' });
               }
             } catch (e: any) {
-              Alert.alert(t('common.error'), e.message);
+              showAlert({ title: t('common.error'), message: e.message, type: 'error' });
             }
           }
         }
-      ]
-    );
+      ]) });
   };
 
   const openEditWifi = (device: any) => {
@@ -102,14 +100,11 @@ export default function GenieAcsScreen({ navigation }: any) {
 
   const handleSaveWifi = async () => {
     if (!wifiForm.ssid) {
-      Alert.alert(t('common.error'), t('genieacs.ssidRequired'));
+      showAlert({ title: t('common.error'), message: t('genieacs.ssidRequired'), type: 'error' });
       return;
     }
 
-    Alert.alert(
-      t('common.confirm'),
-      t('genieacs.wifiConfirm'),
-      [
+    showAlert({ title: t('common.confirm'), message: t('genieacs.wifiConfirm'), type: 'warning', buttons: alertButtons([
         { text: t('common.cancel'), style: 'cancel' },
         {
           text: t('common.save'),
@@ -122,19 +117,18 @@ export default function GenieAcsScreen({ navigation }: any) {
               });
 
               if (res.status === 200) {
-                Alert.alert(t('common.success'), t('genieacs.wifiSuccess'));
+                showAlert({ title: t('common.success'), message: t('genieacs.wifiSuccess'), type: 'success' });
                 setEditingDevice(null);
                 fetchDevices(search);
               } else {
-                Alert.alert(t('common.error'), t('genieacs.wifiError'));
+                showAlert({ title: t('common.error'), message: t('genieacs.wifiError'), type: 'error' });
               }
             } catch (e: any) {
-              Alert.alert(t('common.error'), e.message);
+              showAlert({ title: t('common.error'), message: e.message, type: 'error' });
             }
           }
         }
-      ]
-    );
+      ]) });
   };
 
   const renderDeviceItem = ({ item }: { item: any }) => {

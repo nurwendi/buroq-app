@@ -6,7 +6,6 @@ import {
   TextInput,
   TouchableOpacity,
   ActivityIndicator,
-  Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -21,7 +20,10 @@ import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
 import { palette, alpha } from '../theme/palette';
+import { useAlert } from '../context/AlertContext';
+import { alertButtons } from '../utils/alertButtons';
 export default function ChangePasswordScreen() {
+  const { showAlert } = useAlert();
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
   const { isDark, colors } = useTheme();
@@ -34,17 +36,17 @@ export default function ChangePasswordScreen() {
 
   const handleChangePassword = async () => {
     if (!form.currentPassword || !form.newPassword || !form.confirmPassword) {
-      Alert.alert(t('common.error'), t('common.allFieldsRequired') || 'Semua field wajib diisi');
+      showAlert({ title: t('common.error'), message: t('common.allFieldsRequired') || 'Semua field wajib diisi', type: 'error' });
       return;
     }
 
     if (form.newPassword !== form.confirmPassword) {
-      Alert.alert(t('common.error'), t('auth.passwordMismatch') || 'Konfirmasi password baru tidak cocok');
+      showAlert({ title: t('common.error'), message: t('auth.passwordMismatch') || 'Konfirmasi password baru tidak cocok', type: 'error' });
       return;
     }
 
     if (form.newPassword.length < 6) {
-      Alert.alert(t('common.error'), t('auth.passwordTooShort') || 'Password baru minimal 6 karakter');
+      showAlert({ title: t('common.error'), message: t('auth.passwordTooShort') || 'Password baru minimal 6 karakter', type: 'error' });
       return;
     }
 
@@ -54,12 +56,12 @@ export default function ChangePasswordScreen() {
         currentPassword: form.currentPassword,
         newPassword: form.newPassword
       });
-      Alert.alert(t('common.success') || 'Sukses', t('auth.passwordChanged') || 'Password berhasil diubah', [
+      showAlert({ title: t('common.success') || 'Sukses', message: t('auth.passwordChanged') || 'Password berhasil diubah', type: 'warning', buttons: alertButtons([
         { text: 'OK', onPress: () => navigation.goBack() }
-      ]);
+      ]) });
     } catch (e: any) {
       console.error('Change password failed:', e);
-      Alert.alert(t('common.error'), e.response?.data?.error || t('auth.changePasswordFailed') || 'Gagal mengubah password.');
+      showAlert({ title: t('common.error'), message: e.response?.data?.error || t('auth.changePasswordFailed') || 'Gagal mengubah password.', type: 'error' });
     } finally {
       setLoading(false);
     }

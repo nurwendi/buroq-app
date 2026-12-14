@@ -5,8 +5,7 @@ import {
   StyleSheet, 
   ScrollView, 
   TouchableOpacity, 
-  ActivityIndicator, 
-  Alert,
+  ActivityIndicator,
   FlatList,
   Modal,
   TextInput,
@@ -33,7 +32,9 @@ import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
 import { palette, alpha } from '../theme/palette';
+import { useAlert } from '../context/AlertContext';
 export default function NasManagementScreen() {
+  const { showAlert } = useAlert();
   const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
@@ -60,7 +61,7 @@ export default function NasManagementScreen() {
       setNasList(response.data);
     } catch (error) {
       console.error('Failed to fetch NAS:', error);
-      Alert.alert(t('common.error'), t('nas.fetchError'));
+      showAlert({ title: t('common.error'), message: t('nas.fetchError'), type: 'error' });
     } finally {
       setLoading(false);
     }
@@ -68,7 +69,7 @@ export default function NasManagementScreen() {
 
   const handleSave = async () => {
     if (!form.nasname || !form.secret) {
-      Alert.alert(t('common.error'), t('nas.validationError'));
+      showAlert({ title: t('common.error'), message: t('nas.validationError'), type: 'error' });
       return;
     }
     setSaving(true);
@@ -79,7 +80,7 @@ export default function NasManagementScreen() {
       resetForm();
     } catch (error) {
       console.error('Failed to save NAS:', error);
-      Alert.alert(t('common.error'), t('nas.saveError'));
+      showAlert({ title: t('common.error'), message: t('nas.saveError'), type: 'error' });
     } finally {
       setSaving(false);
     }
