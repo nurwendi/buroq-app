@@ -38,6 +38,7 @@ import { StatusBar } from 'react-native';
 import { COLORS } from '../constants/theme';
 
 import { palette, alpha } from '../theme/palette';
+import { getAppVersion } from '../utils/appInfo';
 export default function SettingsScreen() {
   const { user, logout } = useAuth();
   const { t, language, setLanguage } = useLanguage();
@@ -415,7 +416,7 @@ export default function SettingsScreen() {
         </TouchableOpacity>
 
         <Text style={[styles.versionText, { color: isDark ? palette.brand600 : COLORS.slate[400] }]}>
-          {t('appSettings.version') || 'Versi'} v1.2.3 (Build 26)
+          {t('appSettings.version') || 'Versi'} {getAppVersion().label}
         </Text>
 
       </ScrollView>

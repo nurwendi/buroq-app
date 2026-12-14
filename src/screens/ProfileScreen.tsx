@@ -24,6 +24,7 @@ import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
 import { palette, alpha } from '../theme/palette';
+import { getAppVersion } from '../utils/appInfo';
 export default function ProfileScreen() {
   const { user, logout } = useAuth();
   const { isDark, colors } = useTheme();
@@ -132,7 +133,7 @@ export default function ProfileScreen() {
           <Text style={styles.logoutText}>{t('common.logout')}</Text>
         </TouchableOpacity>
 
-        <Text style={[styles.version, { color: colors.textSecondary }]}>{t('appSettings.version')} v1.2.1 (Build 24)</Text>
+        <Text style={[styles.version, { color: colors.textSecondary }]}>{t('appSettings.version')} {getAppVersion().label}</Text>
       </ScrollView>
     </CyberGlowBackground>
   );
