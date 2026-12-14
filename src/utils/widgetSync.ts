@@ -3,12 +3,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import apiClient from '../api/client';
 import { CONFIG } from '../api/config';
 
+import { getToken } from './tokenStorage';
 const { WidgetBridge } = NativeModules;
 
 export async function syncWidgetStats(total: number, online: number, offline: number) {
   if (Platform.OS !== 'android' || !WidgetBridge?.syncWidgetData) return;
   try {
-    const token = await AsyncStorage.getItem(CONFIG.TOKEN_KEY);
+    const token = await getToken();
     const userJson = await AsyncStorage.getItem(CONFIG.USER_KEY);
     if (userJson && WidgetBridge?.syncOwnerName) {
       try {
