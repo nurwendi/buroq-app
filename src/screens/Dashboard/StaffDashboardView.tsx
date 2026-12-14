@@ -26,9 +26,10 @@ import {
 } from 'lucide-react-native';
 import DonutChart from '../../components/DonutChart';
 import FinancialWidget from '../../components/FinancialWidget';
-import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useNavigation } from '@react-navigation/native';
+import GettingStartedCard, { TECHNICIAN_STEPS } from '../../components/GettingStartedCard';
+import { useAuth } from '../../context/AuthContext';
 import apiClient from '../../api/client';
 import { syncWidgetStats } from '../../utils/widgetSync';
 import StatCard from '../../components/StatCard';
@@ -197,6 +198,13 @@ export default function StaffDashboardView() {
             />
           </ScrollView>
         </View>
+
+        {/* Panduan singkat untuk teknisi (manager/editor tidak perlu) */}
+        {['technician', 'staff', 'agent'].includes(String(user?.role)) && (
+          <View style={{ paddingHorizontal: 20 }}>
+            <GettingStartedCard steps={TECHNICIAN_STEPS} storageKey="buroq.gettingStarted.technician" title="Panduan teknisi" />
+          </View>
+        )}
 
         <View style={styles.bodyContent}>
           {/* Customer Status Donut Chart */}

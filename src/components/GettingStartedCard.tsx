@@ -12,7 +12,9 @@ import { palette, alpha } from '../theme/palette';
  */
 const STORAGE_KEY = 'buroq.gettingStarted';
 
-const STEPS = [
+export type GuideStep = { id: string; title: string; desc: string; screen: string; params?: any };
+
+const ADMIN_STEPS: GuideStep[] = [
   { id: 'router', title: 'Hubungkan router MikroTik', desc: 'Agar status online & isolir otomatis.', screen: 'RouterManagement' },
   { id: 'profile', title: 'Buat paket internet', desc: 'Nama paket, kecepatan, harga.', screen: 'PppoeProfiles' },
   { id: 'staff', title: 'Tambahkan teknisi', desc: 'Untuk pemasangan, tiket & penagihan.', screen: 'SystemUsers' },
@@ -22,27 +24,45 @@ const STEPS = [
 
 type Saved = { hidden?: boolean; visited?: Record<string, boolean> };
 
-export default function GettingStartedCard({ totalCustomers = 0, systemUserCount = 0 }: { totalCustomers?: number; systemUserCount?: number }) {
+export const TECHNICIAN_STEPS: GuideStep[] = [
+  { id: 'customers', title: 'Lihat pelanggan Anda', desc: 'Status online/offline & data pelanggan.', screen: 'CustomerList', params: { filter: 'all' } },
+  { id: 'unpaid', title: 'Tagih yang belum bayar', desc: 'Catat pembayaran langsung dari HP.', screen: 'UnpaidBills' },
+  { id: 'register', title: 'Daftarkan pelanggan baru', desc: 'Isi data, pilih paket, lalu simpan.', screen: 'CustomerForm', params: { mode: 'add' } },
+  { id: 'tickets', title: 'Tangani tiket gangguan', desc: 'Ambil tiket, ubah status hingga selesai.', screen: 'Ticket' },
+  { id: 'chat', title: 'Hubungi tim lewat Chat', desc: 'Balas pesan langsung dari notifikasi.', screen: 'ChatTab' },
+];
+
+type Props = {
+  totalCustomers?: number;
+  systemUserCount?: number;
+  steps?: GuideStep[];
+  storageKey?: string;
+  title?: string;
+};
+
+export default function GettingStartedCard({ totalCustomers = 0, systemUserCount = 0, steps, storageKey, title = 'Mulai di sini' }: Props) {
+  const STEPS = steps || ADMIN_STEPS;
+  const KEY = storageKey || STORAGE_KEY;
   const navigation = useNavigation<any>();
   const { colors, isDark } = useTheme();
   const [state, setState] = useState<Saved | null>(null);
 
   useEffect(() => {
-    AsyncStorage.getItem(STORAGE_KEY)
+    AsyncStorage.getItem(KEY)
       .then((v) => setState(v ? JSON.parse(v) : {}))
       .catch(() => setState({}));
   }, []);
 
   if (!state || state.hidden) return null;
 
-  const auto: Record<string, boolean> = { staff: systemUserCount > 1, customer: totalCustomers > 0 };
+  const auto: Record<string, boolean> = steps ? {} : { staff: systemUserCount > 1, customer: totalCustomers > 0 };
   const isDone = (id: string) => Boolean(auto[id] || state.visited?.[id]);
   const doneCount = STEPS.filter((s) => isDone(s.id)).length;
   if (doneCount === STEPS.length) return null;
 
   const persist = (next: Saved) => {
     setState(next);
-    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next)).catch(() => {});
+    AsyncStorage.setItem(KEY, JSON.stringify(next)).catch(() => {});
   };
 
   const cardBg = isDark ? alpha(palette.neutral900, 0.72) : colors.card;
@@ -55,7 +75,7 @@ export default function GettingStartedCard({ totalCustomers = 0, systemUserCount
           <Rocket size={20} color={isDark ? palette.brand300 : palette.brand600} />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={[styles.title, { color: colors.text }]}>Mulai di sini</Text>
+          <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
           <Text style={[styles.sub, { color: colors.textSecondary }]}>{doneCount} dari {STEPS.length} langkah selesai</Text>
         </View>
         <TouchableOpacity
@@ -80,7 +100,7 @@ export default function GettingStartedCard({ totalCustomers = 0, systemUserCount
             activeOpacity={0.7}
             onPress={() => {
               persist({ ...state, visited: { ...(state.visited || {}), [s.id]: true } });
-              navigation.navigate(s.screen, (s as any).params);
+              navigation.navigate(s.screen, s.params);
             }}
           >
             {done

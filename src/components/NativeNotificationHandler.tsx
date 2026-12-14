@@ -24,6 +24,7 @@ import apiClient from '../api/client';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { navigateFromNotification } from '../navigation/navigationRef';
+import { takeNewNotifications } from '../utils/notificationSeen';
 
 import { palette } from '../theme/palette';
 const { width } = Dimensions.get('window');
@@ -81,25 +82,21 @@ export default function NativeNotificationHandler() {
 
   useEffect(() => {
     if (!user) return;
-    let lastId = '';
-    
+
+    // Catatan "sudah ditampilkan" disimpan permanen per user (lihat utils/notificationSeen),
+    // sehingga notifikasi lama tidak muncul lagi setelah login ulang.
     const checkNotifications = async (): Promise<void> => {
       try {
-        const response = await apiClient.get('/api/notifications?limit=1');
-        const latest = response.data[0];
-        
-        if (latest && latest.id !== lastId && !latest.isRead) {
-          lastId = latest.id;
-          showNotification(latest);
-        }
+        const response = await apiClient.get('/api/notifications?limit=10');
+        const fresh = await takeNewNotifications(Array.isArray(response.data) ? response.data : [], String((user as any).id || ''));
+        if (fresh.length > 0) showNotification(fresh[0]); // yang terbaru; sisanya tetap ada di daftar Notifikasi
       } catch (error: any) {
         // Silent fail
       }
     };
 
-    const interval = setInterval(() => {
-      checkNotifications();
-    }, 10000); // Check every 10s
+    checkNotifications();
+    const interval = setInterval(checkNotifications, 10000);
     
     return () => clearInterval(interval);
   }, [showNotification, user]);

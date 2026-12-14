@@ -4,7 +4,7 @@ import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import { navigateFromNotification } from '../navigation/navigationRef';
 import apiClient from '../api/client';
-import { CHAT_REPLY_ACTION, setupChatNotifications } from '../utils/ChatNotifications';
+import { handleChatAction, setupChatNotifications } from '../utils/ChatNotifications';
 
 import { palette, alpha } from '../theme/palette';
 Notifications.setNotificationHandler({
@@ -25,26 +25,22 @@ let lastHandledNotificationId: string | null = null;
 
 function handleNotificationResponse(response: Notifications.NotificationResponse | null | undefined) {
   if (!response?.notification) return;
+  // Balas cepat / tandai dibaca dari notifikasi chat (tanpa membuka aplikasi).
+  // Dicek sebelum dedupe id: notifikasi chat memakai id tetap per ruang, jadi bisa dibalas berkali-kali.
+  if (response.actionIdentifier && response.actionIdentifier !== Notifications.DEFAULT_ACTION_IDENTIFIER) {
+    handleChatAction(response).catch(() => {});
+    return;
+  }
   const identifier = response.notification.request?.identifier;
-  if (identifier && lastHandledNotificationId === identifier) {
+  const key = `${identifier}|${response.notification.date}`;
+  if (identifier && lastHandledNotificationId === key) {
     return;
   }
   if (identifier) {
-    lastHandledNotificationId = identifier;
+    lastHandledNotificationId = key;
   }
 
   const content = response.notification.request?.content;
-  if (response.actionIdentifier === CHAT_REPLY_ACTION) {
-    const text = String((response as any).userText || '').trim();
-    const roomId = content?.data?.roomId;
-    if (text && roomId) {
-      apiClient
-        .post(`/api/chat/rooms/${roomId}/messages`, { content: text })
-        .then(() => Notifications.dismissNotificationAsync(response.notification.request.identifier))
-        .catch((e) => console.warn('[chat-notif] quick reply failed', e?.message));
-    }
-    return;
-  }
   navigateFromNotification(content?.data, content?.title, content?.body);
 }
 

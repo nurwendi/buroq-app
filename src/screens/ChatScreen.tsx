@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import * as Notifications from 'expo-notifications';
 import {
   View,
   Text,
@@ -175,6 +176,10 @@ export default function ChatScreen() {
   const [rooms, setRooms] = useState<ChatRoom[]>([]);
   const [teamMembers, setTeamMembers] = useState<ChatUser[]>([]);
   const [selectedRoom, setSelectedRoom] = useState<ChatRoom | null>(null);
+  // Ruang chat dibuka -> hapus notifikasinya dari bilah notifikasi
+  useEffect(() => {
+    if (selectedRoom?.id) Notifications.dismissNotificationAsync(`chat-${selectedRoom.id}`).catch(() => {});
+  }, [selectedRoom?.id]);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [otherLastReadAt, setOtherLastReadAt] = useState<string | null>(null);
   const [inputText, setInputText] = useState('');
