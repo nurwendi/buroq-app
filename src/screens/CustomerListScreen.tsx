@@ -160,7 +160,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
       setCounts((prev) => ({
         all: initAll,
         online: prev.online,
-        offline: Math.max(0, initAll - initIsolir - prev.online),
+        offline: Math.max(0, initAll - prev.online),
         isolir: initIsolir,
         unpaid: prev.unpaid,
       }));
@@ -184,8 +184,9 @@ export default function CustomerListScreen({ navigation, route }: any) {
         const isUnpaid = Number(c.nominal || 0) > 0 || Number(c.unpaidCount || 0) > 0;
 
         all++;
+        // Online/Offline = status koneksi (sama dengan dashboard & widget); Isolir = filter tambahan
         if (isIsolir) isolir++;
-        else if (isOnline) online++;
+        if (isOnline) online++;
         else offline++;
         if (isUnpaid) unpaid++;
 
@@ -246,13 +247,9 @@ export default function CustomerListScreen({ navigation, route }: any) {
         if (!matched) continue;
       }
       all.push(c);
-      if (c.isIsolir) {
-        isolir.push(c);
-      } else if (c.isOnline) {
-        online.push(c);
-      } else {
-        offline.push(c);
-      }
+      if (c.isIsolir) isolir.push(c);
+      if (c.isOnline) online.push(c);
+      else offline.push(c);
       if (Number(c.nominal || 0) > 0 || Number(c.unpaidCount || 0) > 0) {
         unpaid.push(c);
       }

@@ -94,9 +94,10 @@ export default function AdminDashboardView() {
       const billingData = billRes.status  === 'fulfilled' ? billRes.value.data  : {};
       const reportData: any = {};
 
-      const totalCustomers = adminData.totalCustomers ?? dashData.totalCustomers ?? 0;
-      const pppoeActive  = adminData.pppoeActive  ?? dashData.pppoeActive  ?? 0;
-      const pppoeOffline = adminData.pppoeOffline ?? dashData.pppoeOffline ?? Math.max(0, totalCustomers - pppoeActive);
+      // Angka status dari /api/dashboard/stats (rumus tunggal, sama dengan web, widget & halaman PPPoE)
+      const totalCustomers = dashData.totalCustomers ?? adminData.totalCustomers ?? 0;
+      const pppoeActive  = dashData.pppoeActive  ?? adminData.pppoeActive  ?? 0;
+      const pppoeOffline = dashData.pppoeOffline ?? Math.max(0, totalCustomers - pppoeActive);
 
       setStats({
         ...dashData,
