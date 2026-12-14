@@ -1094,7 +1094,7 @@ export default function ChatScreen() {
                           {isSelf ? `(${t('chat.you')})` : ''}
                         </Text>
                         <Text style={[styles.contactSub, { color: wa.textSecondary }]}>
-                          @{member.username}
+                          {member.username}
                         </Text>
                       </View>
                       <View style={[styles.rolePill, { backgroundColor: `${wa.accent}18` }]}>
@@ -1258,7 +1258,7 @@ export default function ChatScreen() {
                   {member.fullName || member.username}
                 </Text>
                 <Text style={[styles.contactSub, { color: wa.textSecondary }]}>
-                  @{member.username}
+                  {member.username}
                 </Text>
               </View>
               <View style={[styles.rolePill, { backgroundColor: `${wa.accent}18` }]}>
@@ -1333,7 +1333,7 @@ export default function ChatScreen() {
                     </View>
                   </View>
                   <Text style={[styles.waPreviewText, { color: wa.textSecondary }]} numberOfLines={1}>
-                    @{item.username}
+                    {item.username}
                   </Text>
                 </View>
               </TouchableOpacity>
@@ -1624,7 +1624,7 @@ export default function ChatScreen() {
                     {member.fullName || member.username}
                   </Text>
                   <Text style={[styles.contactSub, { color: wa.textSecondary }]}>
-                    @{member.username}
+                    {member.username}
                   </Text>
                 </View>
                 <View style={[styles.rolePill, { backgroundColor: `${wa.accent}18` }]}>
