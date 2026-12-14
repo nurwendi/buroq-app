@@ -84,7 +84,7 @@ export default function UnpaidBillsScreen() {
         <View style={styles.billInfo}>
           <View style={styles.billHeader}>
             <Text style={[styles.username, { color: colors.text }]}>{item.username}</Text>
-            <Text style={[styles.amount, { color: palette.danger500 }]}>Rp {item.amount.toLocaleString()}</Text>
+            <Text style={[styles.amount, { color: palette.danger500 }]}>Rp {item.amount.toLocaleString('id-ID')}</Text>
           </View>
           <View style={styles.invoiceRow}>
             <Text style={[styles.invoiceLabel, { color: colors.textSecondary }]}>{t('billing.invoice')}: </Text>

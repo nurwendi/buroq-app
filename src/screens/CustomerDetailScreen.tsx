@@ -495,7 +495,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                   <View style={[styles.billingDetails, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderWidth: 1 }]}>
                     <View style={styles.billingDetailRow}>
                       <Text style={[styles.billingDetailLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('billing.unpaidAmount')}</Text>
-                      <Text style={[styles.billingDetailValue, { color: colors.text }]}>Rp {stats.billing.amount?.toLocaleString()}</Text>
+                      <Text style={[styles.billingDetailValue, { color: colors.text }]}>Rp {stats.billing.amount?.toLocaleString('id-ID')}</Text>
                     </View>
                     <View style={styles.billingDetailRow}>
                       <Text style={[styles.billingDetailLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('billing.invoice')}</Text>
@@ -596,7 +596,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
              </View>
              <View style={styles.infoContent}>
                <Text style={[styles.infoLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('users.emailPackage')}</Text>
-               <Text style={[styles.infoValue, { color: colors.text }]}>{customer.email || '-'} ({stats?.profileName || '-'}) • Rp {(stats?.profilePrice || 0).toLocaleString()}</Text>
+               <Text style={[styles.infoValue, { color: colors.text }]}>{customer.email || '-'} ({stats?.profileName || '-'}) • Rp {(stats?.profilePrice || 0).toLocaleString('id-ID')}</Text>
              </View>
           </View>
           <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral50 }]} />

@@ -272,7 +272,7 @@ export default function NotificationScreen() {
                     </View>
                     <View style={styles.timeRow}>
                       <Clock size={12} color={palette.brand400} />
-                      <Text style={styles.timeText}>{new Date(n.notification?.createdAt).toLocaleString()}</Text>
+                      <Text style={styles.timeText}>{new Date(n.notification?.createdAt).toLocaleString('id-ID')}</Text>
                     </View>
                   </View>
                 </View>

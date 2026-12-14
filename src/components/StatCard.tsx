@@ -33,7 +33,7 @@ export default function StatCard({
   const { colors, isDark } = useTheme();
 
   const displayValue = isCurrency && typeof value === 'number'
-    ? `Rp ${value.toLocaleString()}`
+    ? `Rp ${value.toLocaleString('id-ID')}`
     : value;
 
   const content = (

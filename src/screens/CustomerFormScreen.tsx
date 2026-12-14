@@ -697,7 +697,7 @@ export default function CustomerFormScreen() {
                         {item.name}
                       </Text>
                       {item.price > 0 && (
-                        <Text style={styles.pickerItemSubtext}>Rp {item.price.toLocaleString()}</Text>
+                        <Text style={styles.pickerItemSubtext}>Rp {item.price.toLocaleString('id-ID')}</Text>
                       )}
                     </View>
                   </View>

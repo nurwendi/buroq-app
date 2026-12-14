@@ -392,7 +392,7 @@ export default function CustomerDashboardView() {
                 </View>
                 {isUnpaid && (
                   <Text style={styles.billingAmount}>
-                    Rp {(stats?.billing?.amount || 0).toLocaleString()}
+                    Rp {(stats?.billing?.amount || 0).toLocaleString('id-ID')}
                   </Text>
                 )}
               </View>
@@ -445,7 +445,7 @@ export default function CustomerDashboardView() {
                   <Text style={[styles.infoValue, { color: colors.text }]}>
                     {stats?.profileName || '-'} 
                     <Text style={{ color: isDark ? palette.neutral300 : palette.brand600, fontSize: 13, fontWeight: '600' }}>
-                      {' '}(Rp {(stats?.profilePrice || 0).toLocaleString()})
+                      {' '}(Rp {(stats?.profilePrice || 0).toLocaleString('id-ID')})
                     </Text>
                   </Text>
                 </View>

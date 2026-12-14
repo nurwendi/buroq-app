@@ -481,7 +481,7 @@ export default function PaymentFormScreen() {
                    <Text style={[styles.previewValue, { color: colors.text }]}>{lastPayment?.invoiceNumber}</Text>
                    <View style={[styles.previewDivider, { backgroundColor: colors.border }]} />
                    <Text style={[styles.previewLabel, { color: colors.textSecondary }]}>{t('billing.totalPay')}</Text>
-                   <Text style={styles.previewAmount}>Rp {lastPayment?.amount?.toLocaleString()}</Text>
+                   <Text style={styles.previewAmount}>Rp {lastPayment?.amount?.toLocaleString('id-ID')}</Text>
                 </View>
 
                 <View style={styles.successActions}>
