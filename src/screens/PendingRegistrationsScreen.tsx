@@ -72,6 +72,7 @@ interface SystemUser {
   fullName?: string;
   isAgent: boolean;
   isTechnician: boolean;
+  role?: string;
 }
 
 interface PppoeProfile {
@@ -220,7 +221,7 @@ export default function PendingRegistrationsScreen() {
         address:      reg.address      || '',
         phone:        reg.phone        || '',
         agentId:      reg.agentId      || '',
-        technicianId: reg.technicianId || '',
+        technicianId: reg.technicianId || reg.agentId || '', // data lama mungkin hanya punya sales
         coordinates:  reg.coordinates  || '',
         comment:      reg.comment      || '',
         routerIds,
@@ -482,30 +483,9 @@ export default function PendingRegistrationsScreen() {
                       <Text style={[styles.formSectionTitle, { color: colors.text }]}>{t('registrations.registrationInfo')}</Text>
                     </View>
 
-                    <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('users.agent')}</Text>
+                    <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>Teknisi penanggung jawab</Text>
                     <View style={[styles.dropdownWrapper, { backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
-                      {systemUsers.filter(u => u.isAgent).map(u => (
-                        <TouchableOpacity
-                          key={u.id}
-                          style={[
-                            styles.assignRow,
-                            { borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 },
-                            reviewForm.agentId === u.id && { backgroundColor: isDark ? alpha(palette.brand500, 0.16) : palette.neutral100 }
-                          ]}
-                          onPress={() => setReviewForm(f => ({ ...f, agentId: f.agentId === u.id ? '' : u.id }))}
-                        >
-                          <View style={[styles.assignRadio, { borderColor: isDark ? palette.brand600 : palette.neutral300 }, reviewForm.agentId === u.id && [styles.assignRadioActive, { backgroundColor: colors.primary, borderColor: colors.primary }]]} />
-                          <Text style={[styles.assignLabel, { color: colors.text }]}>{u.fullName || u.username}</Text>
-                        </TouchableOpacity>
-                      ))}
-                      {systemUsers.filter(u => u.isAgent).length === 0 && (
-                        <Text style={[styles.emptyAgents, { color: colors.textSecondary }]}>{t('registrations.noAgents')}</Text>
-                      )}
-                    </View>
-
-                    <Text style={[styles.fieldLabel, { marginTop: 12, color: colors.textSecondary }]}>{t('users.technician')}</Text>
-                    <View style={[styles.dropdownWrapper, { backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
-                      {systemUsers.filter(u => u.isTechnician).map(u => (
+                      {systemUsers.filter(u => u.isTechnician || u.isAgent || ['technician', 'staff', 'agent'].includes(u.role || '')).map(u => (
                         <TouchableOpacity
                           key={u.id}
                           style={[
@@ -513,13 +493,13 @@ export default function PendingRegistrationsScreen() {
                             { borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 },
                             reviewForm.technicianId === u.id && { backgroundColor: isDark ? alpha(palette.brand500, 0.16) : palette.neutral100 }
                           ]}
-                          onPress={() => setReviewForm(f => ({ ...f, technicianId: f.technicianId === u.id ? '' : u.id }))}
+                          onPress={() => setReviewForm(f => { const id = f.technicianId === u.id ? '' : u.id; return { ...f, technicianId: id, agentId: id }; })}
                         >
                           <View style={[styles.assignRadio, { borderColor: isDark ? palette.brand600 : palette.neutral300 }, reviewForm.technicianId === u.id && [styles.assignRadioActive, { backgroundColor: colors.primary, borderColor: colors.primary }]]} />
                           <Text style={[styles.assignLabel, { color: colors.text }]}>{u.fullName || u.username}</Text>
                         </TouchableOpacity>
                       ))}
-                      {systemUsers.filter(u => u.isTechnician).length === 0 && (
+                      {systemUsers.filter(u => u.isTechnician || u.isAgent || ['technician', 'staff', 'agent'].includes(u.role || '')).length === 0 && (
                         <Text style={[styles.emptyAgents, { color: colors.textSecondary }]}>{t('registrations.noTechs')}</Text>
                       )}
                     </View>
@@ -610,8 +590,8 @@ export default function PendingRegistrationsScreen() {
           {displayName && displayUser && displayName !== displayUser && (
             <Text style={[styles.subtitleText, { color: colors.textSecondary }]}>{displayUser}</Text>
           )}
-          {item.agentId && (
-            <Text style={[styles.agentText, { color: colors.textSecondary }]}>{t('registrations.byAgent')}: {getAgentName(item.agentId)}</Text>
+          {(item.technicianId || item.agentId) && (
+            <Text style={[styles.agentText, { color: colors.textSecondary }]}>Teknisi: {getAgentName(item.technicianId || item.agentId)}</Text>
           )}
         </View>
 
