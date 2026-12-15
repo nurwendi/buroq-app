@@ -1,18 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  View, 
-  Text, 
-  StyleSheet, 
-  ScrollView, 
-  TouchableOpacity, 
-  TextInput, 
-  ActivityIndicator, 
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TextInput,
+  ActivityIndicator,
   Alert,
   Switch,
   KeyboardAvoidingView,
   Platform,
-  StatusBar
+  StatusBar,
 } from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import { 
   Save, 
   Building, 

@@ -1,8 +1,15 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
-  View, Text, StyleSheet, FlatList, TouchableOpacity,
-  TextInput, RefreshControl, Animated, Easing
+  View,
+  Text,
+  StyleSheet,
+  FlatList,
+  TextInput,
+  RefreshControl,
+  Animated,
+  Easing,
 } from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Wifi, WifiOff, Search, RefreshCw, AlertTriangle, ChevronRight, X } from 'lucide-react-native';
 import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';

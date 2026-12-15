@@ -1,14 +1,14 @@
 import React from 'react';
-import { 
-  StyleSheet, 
-  View, 
-  Text, 
-  TouchableOpacity, 
-  Dimensions, 
+import {
+  StyleSheet,
+  View,
+  Text,
+  Dimensions,
   Modal,
   Platform,
-  useColorScheme
+  useColorScheme,
 } from 'react-native';
+import TouchableOpacity from './TouchableScale';
 import { BlurView } from 'expo-blur';
 import Animated, { 
   FadeIn, 

@@ -4,13 +4,13 @@ import {
   Text,
   StyleSheet,
   SafeAreaView,
-  TouchableOpacity,
   Image,
   ScrollView,
   Alert,
   Platform,
-  StatusBar
+  StatusBar,
 } from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import { User, Shield, LogOut, ChevronRight, Phone, Mail, MapPin } from 'lucide-react-native';
 import { useAuth } from '../context/AuthContext';
 import { useNavigation } from '@react-navigation/native';

@@ -4,7 +4,6 @@ import {
   View,
   Text,
   FlatList,
-  TouchableOpacity,
   ActivityIndicator,
   RefreshControl,
   Platform,
@@ -15,6 +14,7 @@ import {
   TextInput,
   KeyboardAvoidingView,
 } from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import {
   UserPlus,
   Edit,
@@ -34,7 +34,7 @@ import {
   AlertTriangle,
   ChevronRight,
 } from 'lucide-react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import apiClient from '../api/client';
 import { useLanguage } from '../context/LanguageContext';
 import { useAlert } from '../context/AlertContext';
@@ -162,6 +162,17 @@ export default function PendingRegistrationsScreen() {
     fetchSystemUsers();
     fetchProfiles();
   }, []);
+
+  // Dibuka dari notifikasi: langsung buka formulir pendaftaran yang dimaksud
+  const route = useRoute<any>();
+  const openRegistration = route.params?.openRegistration;
+  const openTs = route.params?.ts;
+  useEffect(() => {
+    if (!openRegistration || registrations.length === 0) return;
+    const reg = registrations.find((r: any) => r.username === openRegistration || r.targetUsername === openRegistration);
+    if (reg) handleReview(reg);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openRegistration, openTs, registrations]);
 
   const onRefresh = async () => {
     setRefreshing(true);

@@ -1,19 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  StyleSheet, 
-  View, 
-  Text, 
-  ScrollView, 
-  TextInput, 
-  TouchableOpacity, 
-  ActivityIndicator, 
+import {
+  StyleSheet,
+  View,
+  Text,
+  ScrollView,
+  TextInput,
+  ActivityIndicator,
   StatusBar,
   KeyboardAvoidingView,
   Modal,
   TouchableWithoutFeedback,
   Platform,
-  FlatList
+  FlatList,
 } from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import { 
   ArrowLeft, 
   User, 

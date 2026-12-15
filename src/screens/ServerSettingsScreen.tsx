@@ -5,12 +5,12 @@ import {
   StyleSheet,
   SafeAreaView,
   TextInput,
-  TouchableOpacity,
   ActivityIndicator,
   Alert,
   ScrollView,
-  Platform
+  Platform,
 } from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import { ArrowLeft, Globe, Save, RefreshCw } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../context/ThemeContext';

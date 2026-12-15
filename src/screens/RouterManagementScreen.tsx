@@ -1,8 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import {
-  View, Text, StyleSheet, FlatList, TouchableOpacity,
-  RefreshControl, ActivityIndicator
+  View,
+  Text,
+  StyleSheet,
+  FlatList,
+  RefreshControl,
+  ActivityIndicator,
 } from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Server, ArrowLeft, RefreshCw, Cpu, Clock, Wifi, WifiOff } from 'lucide-react-native';
 import apiClient from '../api/client';

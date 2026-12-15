@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, StyleSheet, View, Text, Image, Platform, Linking, TouchableOpacity } from 'react-native';
+import { Animated, StyleSheet, View, Text, Image, Platform, Linking } from 'react-native';
+import TouchableOpacity from './TouchableScale';
 import { User, ChevronRight, Clock, Shield, Globe, MessageCircle } from 'lucide-react-native';
 import { resolveUrl } from '../utils/url';
 import { useLanguage } from '../context/LanguageContext';

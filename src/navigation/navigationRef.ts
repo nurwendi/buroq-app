@@ -46,6 +46,31 @@ export function navigateToMainScreen(screen: string, params?: Record<string, any
   pendingRoute = { screen, params };
 }
 
+/**
+ * Tujuan layar untuk sebuah notifikasi: dipakai saat notifikasi push diketuk DAN saat diketuk
+ * di daftar Notifikasi, agar keduanya membuka halaman yang sama.
+ * Server mengirim `screen` (+ `registration`, `ticketId`) di data; untuk notifikasi lama
+ * tanpa `screen`, tujuannya dikenali dari judul.
+ */
+const DIRECT_SCREENS = new Set(['PendingRegistrations', 'TicketDetail', 'UnpaidBills', 'CustomerList', 'PppoeNotify', 'Chat']);
+
+export function resolveNotificationTarget(data: any, title = '', body = ''): { screen: string; params: Record<string, any> } | null {
+  const ticketId = data?.ticketId || data?.notification?.ticketId || '';
+  const screen = String(data?.screen || '');
+  if (ticketId) return { screen: 'TicketDetail', params: { ticketId: String(ticketId) } };
+  if (DIRECT_SCREENS.has(screen)) {
+    return { screen, params: { openRegistration: data?.registration ? String(data.registration) : undefined, ts: Date.now() } };
+  }
+  const t = `${title} ${body}`;
+  if (/pendaftaran baru|konfirmasi aktivasi|aktivasi pelanggan|permintaan (edit|hapus)|menunggu persetujuan/i.test(t)) {
+    return { screen: 'PendingRegistrations', params: { ts: Date.now() } };
+  }
+  if (/tagihan|belum (bayar|lunas)|jatuh tempo/i.test(t)) {
+    return { screen: 'UnpaidBills', params: { ts: Date.now() } };
+  }
+  return null;
+}
+
 export function navigateFromNotification(
   rawData: any,
   fallbackTitle?: string | null,
@@ -90,6 +115,13 @@ export function navigateFromNotification(
       highlightTitle: title,
       ts: Date.now(),
     });
+    return;
+  }
+
+  // Langsung ke halaman terkait (pendaftaran, aktivasi, tiket, tagihan, ...)
+  const target = resolveNotificationTarget(data, title, body);
+  if (target) {
+    navigateToMainScreen(target.screen, target.params);
     return;
   }
 

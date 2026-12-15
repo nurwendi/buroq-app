@@ -5,13 +5,13 @@ import {
   StyleSheet,
   SafeAreaView,
   TextInput,
-  TouchableOpacity,
   ScrollView,
   Alert,
   ActivityIndicator,
   KeyboardAvoidingView,
-  Platform
+  Platform,
 } from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import { Send, Megaphone, Users, User, Info, AlertTriangle, CheckCircle, AlertCircle, UserCog } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
 import apiClient from '../api/client';

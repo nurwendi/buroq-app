@@ -1,17 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  StyleSheet, 
-  View, 
-  Text, 
-  ScrollView, 
-  TouchableOpacity, 
-  ActivityIndicator, 
+import {
+  StyleSheet,
+  View,
+  Text,
+  ScrollView,
+  ActivityIndicator,
   RefreshControl,
   TextInput,
   SafeAreaView,
   Platform,
-  StatusBar
+  StatusBar,
 } from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import { 
   ArrowLeft, 
   Bell, 
@@ -36,6 +36,7 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import { resolveUrl } from '../utils/url';
 
 import { palette, alpha } from '../theme/palette';
+import { resolveNotificationTarget } from '../navigation/navigationRef';
 export default function NotificationScreen() {
   const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
@@ -298,11 +299,8 @@ export default function NotificationScreen() {
                     }}
                     onPress={() => {
                       if (!n.isRead) markRead(n.id);
-                      if (n.notification?.ticketId) {
-                        navigation.navigate('TicketDetail', { ticketId: n.notification.ticketId });
-                      } else {
-                        navigation.navigate('PendingRegistrations');
-                      }
+                      const target = resolveNotificationTarget(n.notification || {}, n.notification?.title, n.notification?.message);
+                      navigation.navigate(target?.screen || 'PendingRegistrations', target?.params);
                     }}
                   >
                     <Text style={{ fontSize: 12, fontWeight: '800', color: colors.primary }}>

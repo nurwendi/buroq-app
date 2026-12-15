@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  StyleSheet, 
-  View, 
-  Text, 
-  FlatList, 
-  TouchableOpacity, 
-  ActivityIndicator, 
+import {
+  StyleSheet,
+  View,
+  Text,
+  FlatList,
+  ActivityIndicator,
   RefreshControl,
   TextInput,
   SafeAreaView,
@@ -14,8 +13,9 @@ import {
   Modal,
   ScrollView,
   KeyboardAvoidingView,
-  Keyboard
+  Keyboard,
 } from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import { 
   Users, 
   Search, 

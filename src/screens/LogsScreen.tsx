@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  View, 
-  Text, 
-  StyleSheet, 
-  SafeAreaView, 
-  FlatList, 
+import {
+  View,
+  Text,
+  StyleSheet,
+  SafeAreaView,
+  FlatList,
   RefreshControl,
   ActivityIndicator,
-  TouchableOpacity
 } from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import { ClipboardList, Wifi, WifiOff, Clock, Search, Filter } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useLanguage } from '../context/LanguageContext';

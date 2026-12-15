@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image, Platform, Linking, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Image, Platform, Linking, ActivityIndicator } from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import { ArrowLeft, Heart, Sparkles, Download, CheckCircle2, Users, Receipt, MessageCircle } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../context/ThemeContext';

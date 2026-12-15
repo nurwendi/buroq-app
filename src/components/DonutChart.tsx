@@ -4,8 +4,8 @@ import {
   Text,
   StyleSheet,
   Animated,
-  TouchableOpacity,
 } from 'react-native';
+import TouchableOpacity from './TouchableScale';
 import Svg, { Circle, G } from 'react-native-svg';
 import { COLORS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';

@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { 
-  View, 
-  Text, 
-  StyleSheet, 
-  Dimensions, 
-  TouchableOpacity, 
+import {
+  View,
+  Text,
+  StyleSheet,
+  Dimensions,
   Platform,
   AppState,
-  Image
+  Image,
 } from 'react-native';
+import TouchableOpacity from './TouchableScale';
 import { useNavigation } from '@react-navigation/native';
 import Animated, { 
   useSharedValue, 

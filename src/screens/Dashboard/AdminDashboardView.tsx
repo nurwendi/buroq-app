@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  StyleSheet, 
-  View, 
-  Text, 
-  RefreshControl, 
-  TouchableOpacity, 
-  ScrollView, 
-  StatusBar, 
+import {
+  StyleSheet,
+  View,
+  Text,
+  RefreshControl,
+  ScrollView,
+  StatusBar,
   ActivityIndicator,
   Image,
-  Platform
+  Platform,
 } from 'react-native';
+import TouchableOpacity from '../../components/TouchableScale';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { 
   Users, 

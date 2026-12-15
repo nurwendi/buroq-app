@@ -5,13 +5,14 @@ import {
   Text,
   FlatList,
   TextInput,
-  TouchableOpacity,
   ActivityIndicator,
   Platform,
   StatusBar,
   Keyboard,
   Animated,
-  Dimensions} from 'react-native';
+  Dimensions,
+} from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import { Send } from 'lucide-react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import apiClient from '../api/client';

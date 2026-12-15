@@ -5,13 +5,13 @@ import {
   Text,
   FlatList,
   TextInput,
-  TouchableOpacity,
   ActivityIndicator,
   RefreshControl,
   Modal,
   SafeAreaView,
-  Platform
+  Platform,
 } from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import { 
   Router, 
   Search, 

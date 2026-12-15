@@ -1,15 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  StyleSheet, 
-  View, 
-  Text, 
-  TextInput, 
-  TouchableOpacity, 
-  ScrollView, 
-  ActivityIndicator, 
+import {
+  StyleSheet,
+  View,
+  Text,
+  TextInput,
+  ScrollView,
+  ActivityIndicator,
   Switch,
   SafeAreaView,
-  Platform} from 'react-native';
+  Platform,
+} from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import { 
   ArrowLeft, 
   CreditCard, 

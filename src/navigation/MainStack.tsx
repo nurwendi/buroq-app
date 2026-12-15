@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Linking, Animated, AppState } from 'react-native';
 import apiClient from '../api/client';
+import TouchableScale from '../components/TouchableScale';
 import { useNavigation } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -120,6 +121,9 @@ function MainTabs() {
       screenOptions={{
         headerShown: false,
         animation: 'shift',
+        tabBarHideOnKeyboard: true, // keyboard chat tidak tertutup dock
+        // Tanpa efek ripple kotak Android; diganti animasi tekan halus
+        tabBarButton: (props: any) => <DockButton {...props} />,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: isDark ? palette.brand400 : palette.brand600,
         tabBarStyle: {
@@ -171,12 +175,6 @@ function MainTabs() {
         <Tab.Screen
           name="ChatTab"
           component={ChatScreen}
-          listeners={({ navigation }) => ({
-            tabPress: (e) => {
-              e.preventDefault();
-              navigation.navigate('Chat');
-            },
-          })}
           options={{
             tabBarLabel: t('sidebar.chat') || 'Chat',
             tabBarBadge: unreadChatCount > 0 ? (unreadChatCount > 99 ? '99+' : unreadChatCount) : undefined,
@@ -203,6 +201,25 @@ function MainTabs() {
         }}
       />
     </Tab.Navigator>
+  );
+}
+
+/** Tombol dock bawah: animasi tekan halus, tanpa kotak ripple Android */
+function DockButton({ children, style, onPress, onLongPress, accessibilityState, accessibilityLabel, testID }: any) {
+  return (
+    <TouchableScale
+      style={style}
+      onPress={onPress}
+      onLongPress={onLongPress}
+      accessibilityRole="tab"
+      accessibilityState={accessibilityState}
+      accessibilityLabel={accessibilityLabel}
+      testID={testID}
+      scaleTo={0.9}
+      activeOpacity={0.9}
+    >
+      {children}
+    </TouchableScale>
   );
 }
 

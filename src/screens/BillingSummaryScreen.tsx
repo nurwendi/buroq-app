@@ -4,12 +4,12 @@ import {
   View,
   Text,
   ScrollView,
-  TouchableOpacity,
   ActivityIndicator,
   RefreshControl,
   StatusBar,
   Linking,
 } from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import { Receipt, Clock, PauseCircle, CheckCircle2, AlertTriangle } from 'lucide-react-native';
 import apiClient from '../api/client';
 import { billingService } from '../services/billingService';

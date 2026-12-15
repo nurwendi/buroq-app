@@ -1,18 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  StyleSheet, 
-  View, 
-  Text, 
-  Modal, 
-  TouchableOpacity, 
-  FlatList, 
-  ActivityIndicator, 
-  Alert, 
-  Platform, 
+import {
+  StyleSheet,
+  View,
+  Text,
+  Modal,
+  FlatList,
+  ActivityIndicator,
+  Alert,
+  Platform,
   PermissionsAndroid,
   ScrollView,
-  Switch
+  Switch,
 } from 'react-native';
+import TouchableOpacity from './TouchableScale';
 import { 
   Bluetooth, 
   X, 

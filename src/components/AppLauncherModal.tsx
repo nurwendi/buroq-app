@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Dimensions, Platform } from 'react-native';
+import { View, Text, StyleSheet, Dimensions, Platform } from 'react-native';
+import TouchableOpacity from './TouchableScale';
 import { Modal } from 'react-native';
 import { 
   X, 

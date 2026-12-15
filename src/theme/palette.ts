@@ -1,16 +1,27 @@
 /**
  * PALET WARNA BUROQ (aplikasi admin & aplikasi pelanggan memakai file yang sama)
  * ---------------------------------------------------------------------------
- * Ganti palet cukup ubah angka HUE di bawah (0-360):
- *   BRAND_HUE   warna utama   (221 = biru, 190 = cyan, 160 = hijau, 265 = ungu)
+ * Warna utama = OREN LOGO BUROQ (BRAND_SCALE di bawah, dirancang khusus):
+ *   400 = warna logo (#ff9921), 600 = tombol utama (teks putih kontras 4,7:1, lolos WCAG AA),
+ *   700 = tombol ditekan. Skala yang sama persis dipakai di web (app/globals.css).
+ * Ingin kembali ke warna hasil hitungan (mis. biru)? Set BRAND_SCALE = null lalu ubah BRAND_HUE
+ *   (221 = biru, 190 = cyan, 160 = hijau, 265 = ungu).
  *   ACCENT_HUE  warna aksen   (badge/elemen sekunder)
+ *   NEUTRAL_HUE warna abu-abu (dipisah dari brand agar teks abu-abu tetap netral)
  * Seluruh skala 50-950 dihitung otomatis dengan kurva yang sama seperti versi web,
  * sehingga web dan aplikasi selalu serasi.
  */
-export const BRAND_HUE = 221;
-export const ACCENT_HUE = 189;
+export const BRAND_HUE = 38;
+export const ACCENT_HUE = 205;
+export const NEUTRAL_HUE = 221;
+
+// Oren logo: hasil konversi OKLCH yang sama dengan web, lalu dicek kontrasnya terhadap teks putih
+export const BRAND_SCALE: Record<50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950, string> | null = {
+  50: '#fff7ed', 100: '#ffedd5', 200: '#ffd7a7', 300: '#ffb969', 400: '#ff9921',
+  500: '#e56d00', 600: '#c15200', 700: '#aa4600', 800: '#8e3903', 900: '#74310e', 950: '#411907',
+};
 const SUCCESS_HUE = 142;
-const WARNING_HUE = 38;
+const WARNING_HUE = 46; // kuning-amber, agar beda jelas dengan oren brand
 const DANGER_HUE = 0;
 
 export const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
@@ -78,12 +89,12 @@ function makeScale(kind: keyof typeof CURVES, hue: number): Scale {
 type Scale = Record<Step, string>;
 
 export const scales = {
-  brand: makeScale('brand', BRAND_HUE),
+  brand: BRAND_SCALE ? { ...BRAND_SCALE } : makeScale('brand', BRAND_HUE),
   accent: makeScale('accent', ACCENT_HUE),
   success: makeScale('success', SUCCESS_HUE),
   warning: makeScale('warning', WARNING_HUE),
   danger: makeScale('danger', DANGER_HUE),
-  neutral: makeScale('neutral', BRAND_HUE),
+  neutral: makeScale('neutral', NEUTRAL_HUE),
 };
 
 type Flat = { [K in `${keyof typeof scales}${Step}`]: string };

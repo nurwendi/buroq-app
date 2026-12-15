@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { View, StyleSheet, TouchableOpacity, Text, Platform, ActivityIndicator, ScrollView, Linking } from 'react-native';
+import { View, StyleSheet, Text, Platform, ActivityIndicator, ScrollView, Linking } from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import { ArrowLeft, RefreshCw, AlertCircle } from 'lucide-react-native';
 import { WebView } from 'react-native-webview';
 import { SafeAreaView } from 'react-native-safe-area-context';

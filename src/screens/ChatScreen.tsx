@@ -5,7 +5,6 @@ import {
   Text,
   StyleSheet,
   FlatList,
-  TouchableOpacity,
   Pressable,
   TextInput,
   KeyboardAvoidingView,
@@ -19,7 +18,9 @@ import {
   RefreshControl,
   AppState,
   LayoutAnimation,
-  UIManager} from 'react-native';
+  UIManager,
+} from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import * as ImagePicker from 'expo-image-picker';
 import * as ImageManipulator from 'expo-image-manipulator';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -188,7 +189,6 @@ export default function ChatScreen() {
   const [previewImage, setPreviewImage] = useState<string | null>(null);
   const [showInfoModal, setShowInfoModal] = useState(false);
   const [showNewChatModal, setShowNewChatModal] = useState(false);
-  const [dockTab, setDockTab] = useState<'chat' | 'contacts'>('chat');
   const [showSearch, setShowSearch] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [contactSearch, setContactSearch] = useState('');
@@ -1238,7 +1238,7 @@ export default function ChatScreen() {
         <FlatList
           data={filteredContacts}
           keyExtractor={(m) => m.id}
-          contentContainerStyle={{ paddingBottom: insets.bottom + 90 }}
+          contentContainerStyle={{ paddingBottom: 90 }}
           renderItem={({ item: member }) => (
             <TouchableOpacity
               style={[styles.contactRow, { borderBottomColor: wa.divider }]}
@@ -1257,70 +1257,12 @@ export default function ChatScreen() {
             </TouchableOpacity>
           )}
         />
-      ) : dockTab === 'contacts' ? (
-        <FlatList
-          data={teamMembers.filter((m) => {
-            if (m.id === user?.id) return false;
-            if (!searchQuery.trim()) return true;
-            const q = searchQuery.toLowerCase();
-            return (
-              (m.fullName || '').toLowerCase().includes(q) ||
-              (m.username || '').toLowerCase().includes(q) ||
-              (m.role || '').toLowerCase().includes(q)
-            );
-          })}
-          keyExtractor={(item) => item.id}
-          contentContainerStyle={{ paddingBottom: 100 }}
-          renderItem={({ item }) => {
-            const name = item.fullName || item.username;
-            const avatarUri = getFullImageUrl(item.avatar);
-            return (
-              <TouchableOpacity
-                style={[styles.waChatRow, { borderBottomColor: wa.divider }]}
-                onPress={() => handleStartDM(item)}
-                activeOpacity={0.75}
-              >
-                {avatarUri ? (
-                  <Image
-                    source={{ uri: avatarUri }}
-                    style={{ width: 46, height: 46, borderRadius: 23, marginRight: 12 }}
-                  />
-                ) : (
-                  <View
-                    style={{
-                      width: 46,
-                      height: 46,
-                      borderRadius: 23,
-                      marginRight: 12,
-                      backgroundColor: wa.accent,
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    <Text style={{ color: '#fff', fontSize: 18, fontWeight: '700' }}>
-                      {name.charAt(0).toUpperCase()}
-                    </Text>
-                  </View>
-                )}
-                <View style={styles.waChatRowBody}>
-                  <View style={styles.waChatRowTop}>
-                    <Text style={[styles.waChatName, { color: wa.textPrimary }]} numberOfLines={1}>
-                      {name}
-                    </Text>
-                  </View>
-                  <Text style={[styles.waPreviewText, { color: wa.textSecondary }]} numberOfLines={1}>
-                    {item.username}
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            );
-          }}
-        />
+
       ) : (
         <FlatList
           data={filteredRooms}
           keyExtractor={(item) => item.id}
-          contentContainerStyle={{ paddingBottom: insets.bottom + 90 }}
+          contentContainerStyle={{ paddingBottom: 90 }}
           refreshControl={
             <RefreshControl
               refreshing={refreshingRooms}
@@ -1444,95 +1386,11 @@ export default function ChatScreen() {
         />
       )}
 
-      {/* Bottom Dock: Chat & Kontak */}
-      <View
-        style={{
-          flexDirection: 'row',
-          backgroundColor: wa.inputRowBg,
-          borderTopWidth: 1,
-          borderTopColor: wa.divider,
-          paddingBottom: Math.max(insets.bottom, 8),
-          paddingTop: 8,
-        }}
-      >
-        <TouchableOpacity
-          style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 4 }}
-          onPress={() => {
-            LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-            setDockTab('chat');
-          }}
-          activeOpacity={0.75}
-        >
-          <View style={{ position: 'relative' }}>
-            <MessageCircle
-              size={22}
-              color={dockTab === 'chat' ? wa.accent : wa.textSecondary}
-            />
-            {rooms.reduce((sum, r) => sum + (r.unreadCount || 0), 0) > 0 && (
-              <View
-                style={{
-                  position: 'absolute',
-                  top: -5,
-                  right: -10,
-                  minWidth: 18,
-                  height: 18,
-                  borderRadius: 9,
-                  backgroundColor: wa.unreadBadge,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  paddingHorizontal: 4,
-                }}
-              >
-                <Text style={{ color: '#fff', fontSize: 12, fontWeight: '800' }}>
-                  {rooms.reduce((sum, r) => sum + (r.unreadCount || 0), 0) > 99
-                    ? '99+'
-                    : rooms.reduce((sum, r) => sum + (r.unreadCount || 0), 0)}
-                </Text>
-              </View>
-            )}
-          </View>
-          <Text
-            style={{
-              fontSize: 12,
-              fontWeight: dockTab === 'chat' ? '700' : '500',
-              color: dockTab === 'chat' ? wa.accent : wa.textSecondary,
-              marginTop: 3,
-            }}
-          >
-            Chat
-          </Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 4 }}
-          onPress={() => {
-            LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-            setDockTab('contacts');
-          }}
-          activeOpacity={0.75}
-        >
-          <Users
-            size={22}
-            color={dockTab === 'contacts' ? wa.accent : wa.textSecondary}
-          />
-          <Text
-            style={{
-              fontSize: 12,
-              fontWeight: dockTab === 'contacts' ? '700' : '500',
-              color: dockTab === 'contacts' ? wa.accent : wa.textSecondary,
-              marginTop: 3,
-            }}
-          >
-            Kontak ({teamMembers.filter((m) => m.id !== user?.id).length})
-          </Text>
-        </TouchableOpacity>
-      </View>
-
       {/* Floating Action Button (New Chat) */}
       <TouchableOpacity
         style={[
           styles.waFab,
-          { backgroundColor: wa.accent, bottom: Math.max(insets.bottom, 16) + 64 },
+          { backgroundColor: wa.accent, bottom: 16 },
         ]}
         onPress={() => {
           setContactSearch('');

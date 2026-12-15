@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  StyleSheet, 
-  View, 
-  Text, 
-  FlatList, 
-  TouchableOpacity, 
-  ActivityIndicator, 
+import {
+  StyleSheet,
+  View,
+  Text,
+  FlatList,
+  ActivityIndicator,
   RefreshControl,
   SafeAreaView,
   Platform,
@@ -15,8 +14,9 @@ import {
   ImageBackground,
   Share,
   Modal,
-  TouchableWithoutFeedback
+  TouchableWithoutFeedback,
 } from 'react-native';
+import TouchableOpacity from '../components/TouchableScale';
 import { 
   ArrowLeft, 
   DollarSign, 

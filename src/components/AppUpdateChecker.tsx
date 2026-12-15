@@ -4,11 +4,11 @@ import {
   View,
   Text,
   StyleSheet,
-  TouchableOpacity,
   Linking,
   ActivityIndicator,
   Platform,
 } from 'react-native';
+import TouchableOpacity from './TouchableScale';
 import * as Application from 'expo-application';
 import { Download, Sparkles, X } from 'lucide-react-native';
 import apiClient from '../api/client';

@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet, Dimensions, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, Dimensions, ActivityIndicator } from 'react-native';
+import TouchableOpacity from './TouchableScale';
 import { PieChart } from 'react-native-gifted-charts';
 import { Users } from 'lucide-react-native';
 import { useTheme } from '../context/ThemeContext';
