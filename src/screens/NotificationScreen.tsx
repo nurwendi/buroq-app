@@ -188,13 +188,13 @@ export default function NotificationScreen() {
 
       <View style={[styles.filtersWrapper, { backgroundColor: isDark ? alpha(palette.neutral900, 0.6) : '#ffffff', borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100 }]}>
         <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral100 }]}>
-          <Search size={18} color={palette.brand400} />
+          <Search size={18} color={palette.brand500} />
           <TextInput
             style={[styles.searchInput, { color: colors.text }]}
             placeholder={t('notifications.searchPlaceholder')}
             value={searchTerm}
             onChangeText={setSearchTerm}
-            placeholderTextColor={palette.brand400}
+            placeholderTextColor={palette.neutral500}
           />
         </View>
 
@@ -272,7 +272,7 @@ export default function NotificationScreen() {
                       </View>
                     </View>
                     <View style={styles.timeRow}>
-                      <Clock size={12} color={palette.brand400} />
+                      <Clock size={12} color={palette.brand500} />
                       <Text style={styles.timeText}>{new Date(n.notification?.createdAt).toLocaleString('id-ID')}</Text>
                     </View>
                   </View>
@@ -415,7 +415,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '600',
   },
   emptyContainer: {
@@ -434,7 +434,7 @@ const styles = StyleSheet.create({
   },
   emptySubtitle: {
     fontSize: 14,
-    color: palette.brand400,
+    color: palette.brand600,
     marginTop: 8,
     textAlign: 'center',
     paddingHorizontal: 40,
@@ -529,7 +529,7 @@ const styles = StyleSheet.create({
   },
   timeText: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     marginLeft: 4,
     fontWeight: '600',
   },
@@ -575,7 +575,7 @@ const styles = StyleSheet.create({
   },
   senderName: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '700',
   },
   markReadBtn: {
@@ -591,7 +591,7 @@ const styles = StyleSheet.create({
   },
   readIndicator: {
     fontSize: 12,
-    color: palette.brand500,
+    color: palette.brand600,
     fontWeight: '700',
   }
 });

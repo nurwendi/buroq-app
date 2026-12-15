@@ -661,7 +661,7 @@ export default function CustomerFormScreen() {
                       <Text style={[
       styles.pickerItemText,
       { color: colors.text },
-      formData.profile === item.name && (isDark ? { color: palette.brand300, fontWeight: '800' } : styles.pickerItemTextActive)
+      formData.profile === item.name && (isDark ? { color: palette.brand600, fontWeight: '800' } : styles.pickerItemTextActive)
     ]}>
                         {item.name}
                       </Text>

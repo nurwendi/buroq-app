@@ -126,7 +126,7 @@ export default function ServerSettingsScreen() {
             value={baseUrl}
             onChangeText={setBaseUrl}
             placeholder="https://api.example.com"
-            placeholderTextColor={palette.brand400}
+            placeholderTextColor={palette.neutral500}
             autoCapitalize="none"
             autoCorrect={false}
           />
@@ -240,7 +240,7 @@ const styles = StyleSheet.create({
   },
   hint: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     marginTop: 8,
     marginLeft: 4,
     lineHeight: 16,

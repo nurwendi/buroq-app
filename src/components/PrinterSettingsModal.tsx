@@ -280,7 +280,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
                     disabled={loading}
                   >
                     <RefreshCw size={14} color={loading ? palette.neutral300 : (isDark ? palette.brand400 : palette.brand600)} />
-                    <Text style={[styles.refreshBtnText, isDark && { color: palette.brand400 }]}>{loading ? 'Memindai...' : 'Pindai Ulang'}</Text>
+                    <Text style={[styles.refreshBtnText, isDark && { color: palette.brand600 }]}>{loading ? 'Memindai...' : 'Pindai Ulang'}</Text>
                   </TouchableOpacity>
                 </View>
 

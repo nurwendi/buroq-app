@@ -556,7 +556,7 @@ export default function CustomerDashboardView() {
               </>
             ) : (
               <View style={{ paddingVertical: 16, alignItems: 'center' }}>
-                <Wifi size={28} color={isDark ? palette.brand600 : palette.brand400} style={{ marginBottom: 6, opacity: 0.6 }} />
+                <Wifi size={28} color={isDark ? palette.brand600 : palette.brand600} style={{ marginBottom: 6, opacity: 0.6 }} />
                 <Text style={{ fontSize: 13, color: colors.textSecondary, fontWeight: '600' }}>
                   {t('dashboard.routerNotFound') || 'Router tidak terdeteksi'}
                 </Text>
@@ -602,7 +602,7 @@ export default function CustomerDashboardView() {
               ))
             ) : (
               <View style={styles.emptyNotifBox}>
-                <Clock size={18} color={isDark ? palette.brand600 : palette.brand400} />
+                <Clock size={18} color={isDark ? palette.brand600 : palette.brand600} />
                 <Text style={[styles.emptyNotifText, { color: colors.textSecondary }]}>
                   {t('notifications.noNotifications') || 'Belum ada notifikasi terbaru.'}
                 </Text>
@@ -702,7 +702,7 @@ export default function CustomerDashboardView() {
                   value={ssid}
                   onChangeText={setSsid}
                   placeholder={t('dashboard.wifiPlaceholder')}
-                  placeholderTextColor={isDark ? palette.brand600 : palette.brand400}
+                  placeholderTextColor={isDark ? palette.brand600 : palette.brand600}
                 />
               </View>
 
@@ -713,7 +713,7 @@ export default function CustomerDashboardView() {
                   value={password}
                   onChangeText={setPassword}
                   placeholder={t('dashboard.wifiPassPlaceholder')}
-                  placeholderTextColor={isDark ? palette.brand600 : palette.brand400}
+                  placeholderTextColor={isDark ? palette.brand600 : palette.brand600}
                   secureTextEntry
                 />
                 <Text style={{ fontSize: 12, color: isDark ? palette.brand400 : palette.brand600, marginTop: 4 }}>{t('dashboard.wifiMin8')}</Text>

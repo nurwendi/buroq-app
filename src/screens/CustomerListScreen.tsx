@@ -388,7 +388,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
               placeholder={t('users.searchPlaceholder')}
               value={searchQuery}
               onChangeText={setSearchQuery}
-              placeholderTextColor={isDark ? palette.brand600 : palette.brand400}
+              placeholderTextColor={isDark ? palette.brand600 : palette.brand600}
             />
             {searchQuery.length > 0 && (
               <AnimatedPressable

@@ -250,24 +250,24 @@ export default function PppoeNotifyScreen() {
               },
             ]}
           >
-            <Search size={16} color={palette.brand400} />
+            <Search size={16} color={palette.brand500} />
             <TextInput
               value={search}
               onChangeText={setSearch}
               placeholder={t('monitor.searchPlaceholder')}
-              placeholderTextColor={palette.brand400}
+              placeholderTextColor={palette.neutral500}
               style={[styles.searchInput, { color: colors.text }]}
             />
             {search.length > 0 && (
               <AnimatedPressable onPress={() => setSearch('')} style={{ padding: 4 }}>
-                <X size={15} color={palette.brand400} />
+                <X size={15} color={palette.brand500} />
               </AnimatedPressable>
             )}
           </View>
 
           <View style={styles.filterRow}>
             {[
-              { key: 'all', label: t('monitor.all'), color: palette.brand500 },
+              { key: 'all', label: t('monitor.all'), color: palette.brand600 },
               { key: 'up', label: t('monitor.connected'), color: palette.success500 },
               { key: 'down', label: t('monitor.disconnected'), color: palette.danger500 },
             ].map((f) => {

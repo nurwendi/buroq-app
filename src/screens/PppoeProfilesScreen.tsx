@@ -220,7 +220,7 @@ export default function PppoeProfilesScreen() {
         </View>
         <View style={styles.nameContainer}>
           <Text style={[styles.profileName, { color: colors.text }]}>{item.name}</Text>
-          <Text style={[styles.priceText, isDark && { color: palette.brand400 }]}>
+          <Text style={[styles.priceText, isDark && { color: palette.brand600 }]}>
             Rp {parseInt(item.price || 0).toLocaleString('id-ID')}
           </Text>
         </View>
@@ -259,12 +259,12 @@ export default function PppoeProfilesScreen() {
         
         <View style={styles.poolSection}>
           <View style={styles.poolEntry}>
-            <MapPin size={12} color={palette.brand400} />
+            <MapPin size={12} color={palette.brand500} />
             <Text style={styles.poolLabel}>Local:</Text>
             <Text style={[styles.poolValue, { color: colors.textSecondary }]}>{item.localAddress || '-'}</Text>
           </View>
           <View style={styles.poolEntry}>
-            <MapPin size={12} color={palette.brand400} />
+            <MapPin size={12} color={palette.brand500} />
             <Text style={styles.poolLabel}>Remote:</Text>
             <Text style={[styles.poolValue, { color: colors.textSecondary }]}>{item.remoteAddress || '-'}</Text>
           </View>
@@ -313,13 +313,13 @@ export default function PppoeProfilesScreen() {
 
       <View style={[styles.searchContainer, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
         <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
-          <Search size={18} color={palette.brand400} />
+          <Search size={18} color={palette.brand500} />
           <TextInput
             style={[styles.searchInput, { color: isDark ? palette.neutral50 : palette.neutral900 }]}
             placeholder={t('pppoe.searchPlaceholder')}
             value={searchTerm}
             onChangeText={setSearchTerm}
-            placeholderTextColor={palette.brand400}
+            placeholderTextColor={palette.neutral500}
           />
         </View>
       </View>
@@ -640,7 +640,7 @@ const styles = StyleSheet.create({
   },
   poolLabel: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '600',
     width: 50,
   },
@@ -656,7 +656,7 @@ const styles = StyleSheet.create({
   emptyText: {
     marginTop: 16,
     fontSize: 16,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '600',
   },
   modalOverlay: {

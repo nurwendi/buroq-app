@@ -474,7 +474,7 @@ export default function PendingRegistrationsScreen() {
                       value={reviewForm.coordinates}
                       onChangeText={v => setReviewForm(f => ({ ...f, coordinates: v }))}
                       placeholder="-6.1234, 106.1234"
-                      placeholderTextColor={palette.brand400}
+                      placeholderTextColor={palette.neutral500}
                     />
 
                     <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('users.comment')}</Text>

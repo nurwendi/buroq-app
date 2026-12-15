@@ -77,7 +77,7 @@ const TYPE_CONFIG = {
   },
   info: {
     icon: Info,
-    color: palette.brand500,
+    color: palette.brand600,
     bgColorLight: alpha(palette.brand500, 0.12),
     bgColorDark: alpha(palette.brand500, 0.22),
     borderColorLight: alpha(palette.brand500, 0.25),

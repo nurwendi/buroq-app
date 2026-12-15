@@ -153,7 +153,7 @@ export default function PaymentGatewaySettingsScreen() {
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.text }]}>Client Key</Text>
               <View style={[styles.inputWithIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
-                <Lock size={18} color={palette.brand400} style={styles.inputIcon} />
+                <Lock size={18} color={palette.brand500} style={styles.inputIcon} />
                 <TextInput 
                   style={[styles.flexInput, { color: isDark ? palette.neutral50 : palette.neutral900 }]}
                   value={config.clientKey}
@@ -170,7 +170,7 @@ export default function PaymentGatewaySettingsScreen() {
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.text }]}>Server Key</Text>
               <View style={[styles.inputWithIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
-                <ShieldCheck size={18} color={palette.brand400} style={styles.inputIcon} />
+                <ShieldCheck size={18} color={palette.brand500} style={styles.inputIcon} />
                 <TextInput 
                   style={[styles.flexInput, { color: isDark ? palette.neutral50 : palette.neutral900 }]}
                   value={config.serverKey}
@@ -310,7 +310,7 @@ const styles = StyleSheet.create({
   },
   subLabel: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     marginTop: -4,
   },
   selectBox: {
@@ -371,7 +371,7 @@ const styles = StyleSheet.create({
   },
   noteText: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     textAlign: 'center',
     lineHeight: 18,
     marginBottom: 32,

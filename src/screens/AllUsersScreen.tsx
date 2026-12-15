@@ -247,18 +247,18 @@ export default function AllUsersScreen() {
 
       <View style={[styles.cardInfoGrid, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200, borderWidth: 1 }]}>
         <View style={styles.infoRow}>
-          <Shield size={14} color={palette.brand400} />
+          <Shield size={14} color={palette.brand500} />
           <Text style={styles.infoLabel}>{t('users.prefix')}:</Text>
           <Text style={[styles.infoValue, { color: colors.text }]}>{item.prefix || '-'}</Text>
         </View>
         <View style={styles.infoRow}>
-          <Phone size={14} color={palette.brand400} />
+          <Phone size={14} color={palette.brand500} />
           <Text style={styles.infoLabel}>{t('users.phone')}:</Text>
           <Text style={[styles.infoValue, { color: colors.text }]}>{item.phone || '-'}</Text>
         </View>
         {item.agentNumber && (
           <View style={styles.infoRow}>
-            <Hash size={14} color={palette.brand400} />
+            <Hash size={14} color={palette.brand500} />
             <Text style={styles.infoLabel}>Agent ID:</Text>
             <Text style={[styles.infoValue, { color: colors.text }]}>{item.agentNumber}</Text>
           </View>
@@ -297,13 +297,13 @@ export default function AllUsersScreen() {
 
       <View style={[styles.searchContainer, { backgroundColor: isDark ? alpha(palette.neutral900, 0.5) : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 }]}>
         <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
-          <Search size={20} color={palette.brand400} />
+          <Search size={20} color={palette.brand500} />
           <TextInput
             style={[styles.searchInput, { color: colors.text }]}
             placeholder={t('users.searchUsersPlaceholder')}
             value={searchQuery}
             onChangeText={setSearchQuery}
-            placeholderTextColor={palette.brand400}
+            placeholderTextColor={palette.neutral500}
           />
         </View>
       </View>
@@ -642,7 +642,7 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '600',
     width: 50,
   },
@@ -689,7 +689,7 @@ const styles = StyleSheet.create({
   emptyText: {
     marginTop: 16,
     fontSize: 16,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '600',
   },
   modalOverlay: {

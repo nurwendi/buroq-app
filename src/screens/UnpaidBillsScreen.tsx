@@ -124,7 +124,7 @@ export default function UnpaidBillsScreen() {
           <TextInput
             style={[styles.searchInput, { color: colors.text }]}
             placeholder={t('billing.searchInvoicePlaceholder')}
-            placeholderTextColor={isDark ? palette.brand600 : palette.brand400}
+            placeholderTextColor={isDark ? palette.brand600 : palette.brand600}
             value={searchQuery}
             onChangeText={setSearchQuery}
           />

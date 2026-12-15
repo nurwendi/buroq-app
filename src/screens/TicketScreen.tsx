@@ -176,13 +176,13 @@ export default function TicketScreen() {
         {/* Search & Filter Bar */}
         <View style={styles.searchBarContainer}>
           <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
-            <Search size={18} color={palette.brand400} />
+            <Search size={18} color={palette.brand500} />
             <TextInput
               style={[styles.searchInput, { color: colors.text }]}
               placeholder={t('tickets.searchPlaceholder')}
               value={searchTerm}
               onChangeText={setSearchTerm}
-              placeholderTextColor={palette.brand400}
+              placeholderTextColor={palette.neutral500}
             />
           </View>
         </View>
@@ -330,7 +330,7 @@ export default function TicketScreen() {
                     <Text style={[
       styles.catChipText,
       { color: isDark ? palette.neutral300 : palette.brand600 },
-      newTicket.category === cat.id && (isDark ? { color: palette.brand300, fontWeight: '800' } : styles.catChipTextActive)
+      newTicket.category === cat.id && (isDark ? { color: palette.brand600, fontWeight: '800' } : styles.catChipTextActive)
     ]}>
                       {cat.label}
                     </Text>
@@ -344,7 +344,7 @@ export default function TicketScreen() {
                 placeholder={t('tickets.subjectPlaceholder')}
                 value={newTicket.title}
                 onChangeText={text => setNewTicket({ ...newTicket, title: text })}
-                placeholderTextColor={palette.brand400}
+                placeholderTextColor={palette.neutral500}
                 returnKeyType="next"
               />
 
@@ -356,7 +356,7 @@ export default function TicketScreen() {
                 onChangeText={text => setNewTicket({ ...newTicket, description: text })}
                 multiline
                 numberOfLines={4}
-                placeholderTextColor={palette.brand400}
+                placeholderTextColor={palette.neutral500}
                 textAlignVertical="top"
               />
 
@@ -477,7 +477,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
     fontFamily: Platform.OS === 'ios' ? 'Courier' : 'mono',
-    color: palette.brand400
+    color: palette.brand600
   },
   statusBadge: {
     paddingHorizontal: 8,
@@ -510,12 +510,12 @@ const styles = StyleSheet.create({
   },
   ticketInfo: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '600'
   },
   ticketDate: {
     fontSize: 12,
-    color: palette.brand400
+    color: palette.brand600
   },
   customerName: {
     fontSize: 12,

@@ -370,7 +370,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                 style={styles.avatarImage} 
               />
             ) : (
-              <Text style={[styles.avatarText, isDark && { color: palette.brand400 }]}>{(customer.name || customer.username).charAt(0).toUpperCase()}</Text>
+              <Text style={[styles.avatarText, isDark && { color: palette.brand600 }]}>{(customer.name || customer.username).charAt(0).toUpperCase()}</Text>
             )}
           </View>
           <View style={styles.profileInfo}>
@@ -380,7 +380,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
             </View>
             {customer.address && (
               <View style={styles.addressRow}>
-                <MapPin size={12} color={palette.brand400} />
+                <MapPin size={12} color={palette.brand500} />
                 <Text style={styles.address} numberOfLines={1}>{customer.address}</Text>
               </View>
             )}
@@ -452,7 +452,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                       onPress={() => Linking.openURL(`http://${stats.session.ipAddress}`)}
                     >
                       <ExternalLink size={14} color={isDark ? palette.brand400 : palette.brand600} />
-                      <Text style={[styles.openRouterText, isDark && { color: palette.brand400 }]}>{t('users.open')}</Text>
+                      <Text style={[styles.openRouterText, isDark && { color: palette.brand600 }]}>{t('users.open')}</Text>
                     </TouchableOpacity>
                   </View>
                 )}
@@ -567,7 +567,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                    onPress={() => setWifiModalVisible(true)}
                 >
                   <Edit size={16} color={isDark ? palette.brand400 : palette.brand600} />
-                  <Text style={[styles.acsActionText, isDark && { color: palette.brand400 }]}>{t('users.wifiSettingsShort')}</Text>
+                  <Text style={[styles.acsActionText, isDark && { color: palette.brand600 }]}>{t('users.wifiSettingsShort')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity 
                    style={[styles.acsActionBtn, styles.acsRebootBtn, isDark && { backgroundColor: alpha(palette.danger500, 0.15), borderColor: alpha(palette.danger500, 0.35) }]}
@@ -580,7 +580,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
             </View>
           ) : (
              <View style={[styles.emptyAcs, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
-               <Info size={20} color={palette.brand400} />
+               <Info size={20} color={palette.brand500} />
                <Text style={styles.emptyAcsText}>{t('users.noAcsDevice')}</Text>
                <TouchableOpacity onPress={fetchAcsDevice} style={styles.refreshAcs}>
                  <RefreshCw size={14} color={palette.brand600} />
@@ -656,7 +656,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                     }}
                   >
                     <Globe size={18} color={isDark ? palette.brand400 : palette.brand600} />
-                    <Text style={[styles.mapButtonText, isDark && { color: palette.brand400 }]}>{t('users.open')}</Text>
+                    <Text style={[styles.mapButtonText, isDark && { color: palette.brand600 }]}>{t('users.open')}</Text>
                   </TouchableOpacity>
                 </View>
                 <View style={{ marginTop: 12 }}>
@@ -809,7 +809,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                 value={newPasswordInput}
                 onChangeText={setNewPasswordInput}
                 placeholder="Masukkan password baru (min. 4 karakter)"
-                placeholderTextColor={palette.brand400}
+                placeholderTextColor={palette.neutral500}
                 autoCapitalize="none"
               />
 
@@ -830,7 +830,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
               <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: 16 }}>
                 <View style={{ flex: 1, height: 1, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.1)' : palette.neutral200 }} />
-                <Text style={{ marginHorizontal: 10, fontSize: 12, color: palette.brand400, fontWeight: '700' }}>ATAU</Text>
+                <Text style={{ marginHorizontal: 10, fontSize: 12, color: palette.brand600, fontWeight: '700' }}>ATAU</Text>
                 <View style={{ flex: 1, height: 1, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.1)' : palette.neutral200 }} />
               </View>
 
@@ -890,7 +890,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                 onChangeText={(text) => setWifiForm({...wifiForm, ssid: text})}
                 placeholder={t('genieacs.ssidPlaceholder') || 'Masukkan SSID'}
                 returnKeyType="next"
-                placeholderTextColor={palette.brand400}
+                placeholderTextColor={palette.neutral500}
               />
 
               <Text style={[styles.inputLabel, { color: colors.text }]}>{t('genieacs.newPassword')} ({t('dashboard.wifiMin8')})</Text>
@@ -900,7 +900,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                 onChangeText={(text) => setWifiForm({...wifiForm, password: text})}
                 placeholder={t('genieacs.leaveEmpty') || 'Biarkan kosong jika tidak diubah'}
                 secureTextEntry={false}
-                placeholderTextColor={palette.brand400}
+                placeholderTextColor={palette.neutral500}
               />
             </View>
 
@@ -1022,7 +1022,7 @@ const styles = StyleSheet.create({
   },
   address: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '600',
     flexShrink: 1,
   },
@@ -1101,7 +1101,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 14,
     fontWeight: '800',
-    color: palette.brand400,
+    color: palette.brand600,
     marginBottom: 16,
     marginLeft: 8,
     textTransform: 'uppercase',
@@ -1267,7 +1267,7 @@ const styles = StyleSheet.create({
   },
   billingDetailLabel: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '700',
     textTransform: 'uppercase',
   },
@@ -1304,7 +1304,7 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: 0.8,
@@ -1419,7 +1419,7 @@ const styles = StyleSheet.create({
   acsMetricLabel: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand400,
+    color: palette.brand600,
     textTransform: 'uppercase',
   },
   acsMetricValue: {
@@ -1467,7 +1467,7 @@ const styles = StyleSheet.create({
   emptyAcsText: {
     marginTop: 12,
     fontSize: 14,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '600',
     textAlign: 'center',
   },
@@ -1548,7 +1548,7 @@ const styles = StyleSheet.create({
   },
   modalSubtitle: {
     fontSize: 13,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '600',
     marginTop: 4,
   },

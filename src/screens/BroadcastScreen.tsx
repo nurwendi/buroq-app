@@ -127,7 +127,7 @@ export default function BroadcastScreen() {
                   onPress={() => setTargetType(opt.id as TargetType)}
                 >
                   <opt.icon size={20} color={targetType === opt.id ? COLORS.primary : COLORS.slate[400]} />
-                  <Text style={[styles.targetLabel, { color: isDark ? palette.neutral300 : COLORS.slate[500] }, targetType === opt.id && (isDark ? { color: palette.brand300, fontWeight: '800' } : styles.targetLabelActive)]}>{opt.label}</Text>
+                  <Text style={[styles.targetLabel, { color: isDark ? palette.neutral300 : COLORS.slate[500] }, targetType === opt.id && (isDark ? { color: palette.brand600, fontWeight: '800' } : styles.targetLabelActive)]}>{opt.label}</Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -140,7 +140,7 @@ export default function BroadcastScreen() {
               <TextInput
                 style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
                 placeholder={t('broadcast.usernamePlaceholder')}
-                placeholderTextColor={palette.brand400}
+                placeholderTextColor={palette.neutral500}
                 value={targetUsername}
                 onChangeText={setTargetUsername}
                 autoCapitalize="none"
@@ -180,7 +180,7 @@ export default function BroadcastScreen() {
             <TextInput
               style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
               placeholder={t('broadcast.notifTitlePlaceholder')}
-              placeholderTextColor={palette.brand400}
+              placeholderTextColor={palette.neutral500}
               value={title}
               onChangeText={setTitle}
             />
@@ -191,7 +191,7 @@ export default function BroadcastScreen() {
             <TextInput
               style={[styles.input, styles.textArea, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
               placeholder={t('broadcast.messagePlaceholder')}
-              placeholderTextColor={palette.brand400}
+              placeholderTextColor={palette.neutral500}
               value={message}
               onChangeText={setMessage}
               multiline
@@ -288,7 +288,7 @@ const styles = StyleSheet.create({
   },
   hintText: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     marginTop: 8,
     marginLeft: 8,
     fontWeight: '500',
@@ -375,7 +375,7 @@ const styles = StyleSheet.create({
   },
   infoText: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     flex: 1,
     lineHeight: 18,
     fontWeight: '500',

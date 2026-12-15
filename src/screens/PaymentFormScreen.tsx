@@ -387,7 +387,7 @@ export default function PaymentFormScreen() {
                 <TouchableOpacity 
                   style={[
       styles.methodBtn,
-      method === 'cash' && (isDark ? { backgroundColor: palette.brand500, shadowColor: palette.brand500 } : styles.methodBtnActive)
+      method === 'cash' && (isDark ? { backgroundColor: palette.brand600, shadowColor: palette.brand500 } : styles.methodBtnActive)
     ]}
                   onPress={() => setMethod('cash')}
                 >
@@ -539,7 +539,7 @@ export default function PaymentFormScreen() {
                       <Text style={[
                         styles.selectionText,
                         { color: isDark ? '#ffffff' : COLORS.slate[700] },
-                        selectedMonth === idx && (isDark ? { color: palette.brand300, fontWeight: '800' } : styles.selectionTextActive)
+                        selectedMonth === idx && (isDark ? { color: palette.brand600, fontWeight: '800' } : styles.selectionTextActive)
                       ]}>{m}</Text>
                       {selectedMonth === idx && <CheckCircle2 size={18} color={colors.primary} />}
                     </TouchableOpacity>
@@ -580,7 +580,7 @@ export default function PaymentFormScreen() {
                       <Text style={[
       styles.selectionText,
       { color: isDark ? '#ffffff' : COLORS.slate[700] },
-      selectedYear === y && (isDark ? { color: palette.brand300, fontWeight: '800' } : styles.selectionTextActive)
+      selectedYear === y && (isDark ? { color: palette.brand600, fontWeight: '800' } : styles.selectionTextActive)
     ]}>{y}</Text>
                       {selectedYear === y && <CheckCircle2 size={18} color={COLORS.primary} />}
                     </TouchableOpacity>

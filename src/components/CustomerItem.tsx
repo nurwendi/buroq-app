@@ -67,7 +67,7 @@ function CustomerItemComponent({ customer, onPress, index = 0 }: CustomerItemPro
                 <User size={22} color={isDark ? palette.neutral200 : colors.textSecondary} />
               )}
             </View>
-            <View style={[styles.statusIndicator, { backgroundColor: isOnline ? palette.success500 : (isDark ? palette.brand600 : palette.brand400), borderColor: isDark ? palette.neutral900 : colors.card }]} />
+            <View style={[styles.statusIndicator, { backgroundColor: isOnline ? palette.success500 : (isDark ? palette.brand600 : palette.brand600), borderColor: isDark ? palette.neutral900 : colors.card }]} />
           </View>
           <View style={styles.info}>
             <View style={styles.nameRow}>

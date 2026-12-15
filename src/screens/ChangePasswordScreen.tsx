@@ -101,14 +101,14 @@ export default function ChangePasswordScreen() {
             <View style={styles.formGroup}>
               <Text style={[styles.label, { color: colors.text }]}>{t('auth.currentPassword') || 'Password Saat Ini'}</Text>
               <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200 }]}>
-                <Key size={20} color={palette.brand400} style={styles.inputIcon} />
+                <Key size={20} color={palette.brand500} style={styles.inputIcon} />
                 <TextInput
                   style={[styles.input, { color: colors.text }]}
                   value={form.currentPassword}
                   onChangeText={(text) => setForm({ ...form, currentPassword: text })}
                   secureTextEntry
                   placeholder={t('auth.enterCurrentPassword') || 'Masukkan password lama'}
-                  placeholderTextColor={palette.brand400}
+                  placeholderTextColor={palette.neutral500}
                 />
               </View>
             </View>
@@ -118,14 +118,14 @@ export default function ChangePasswordScreen() {
             <View style={styles.formGroup}>
               <Text style={[styles.label, { color: colors.text }]}>{t('auth.newPassword') || 'Password Baru'}</Text>
               <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200 }]}>
-                <Lock size={20} color={palette.brand400} style={styles.inputIcon} />
+                <Lock size={20} color={palette.brand500} style={styles.inputIcon} />
                 <TextInput
                   style={[styles.input, { color: colors.text }]}
                   value={form.newPassword}
                   onChangeText={(text) => setForm({ ...form, newPassword: text })}
                   secureTextEntry
                   placeholder={t('auth.minCharacter') || 'Minimal 6 karakter'}
-                  placeholderTextColor={palette.brand400}
+                  placeholderTextColor={palette.neutral500}
                 />
               </View>
             </View>
@@ -135,14 +135,14 @@ export default function ChangePasswordScreen() {
             <View style={styles.formGroup}>
               <Text style={[styles.label, { color: colors.text }]}>{t('auth.confirmNewPassword') || 'Konfirmasi Password Baru'}</Text>
               <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200 }]}>
-                <Lock size={20} color={palette.brand400} style={styles.inputIcon} />
+                <Lock size={20} color={palette.brand500} style={styles.inputIcon} />
                 <TextInput
                   style={[styles.input, { color: colors.text }]}
                   value={form.confirmPassword}
                   onChangeText={(text) => setForm({ ...form, confirmPassword: text })}
                   secureTextEntry
                   placeholder={t('auth.repeatNewPassword') || 'Ulangi password baru'}
-                  placeholderTextColor={palette.brand400}
+                  placeholderTextColor={palette.neutral500}
                 />
               </View>
             </View>
@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
   },
   infoText: {
     fontSize: 13,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '600',
     lineHeight: 18,
   },
@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand400,
+    color: palette.brand600,
     marginBottom: 12,
     marginLeft: 4,
     textTransform: 'uppercase',

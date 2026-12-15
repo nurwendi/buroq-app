@@ -319,13 +319,13 @@ export default function SystemUsersScreen() {
 
       <View style={[styles.searchContainer, { backgroundColor: 'transparent' }]}>
         <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
-          <Search size={20} color={palette.brand400} />
+          <Search size={20} color={palette.brand500} />
           <TextInput
             style={[styles.searchInput, { color: colors.text }]}
             placeholder={t('systemUsers.searchPlaceholder')}
             value={searchQuery}
             onChangeText={setSearchQuery}
-            placeholderTextColor={palette.brand400}
+            placeholderTextColor={palette.neutral500}
           />
         </View>
         {(currentUser?.role === 'superadmin' || currentUser?.role === 'admin') && (
@@ -464,7 +464,7 @@ export default function SystemUsersScreen() {
                     onChangeText={(text) => setFormData({ ...formData, technicianRate: text, agentRate: text })}
                     keyboardType="numeric"
                     placeholder="0"
-                    placeholderTextColor={palette.brand400}
+                    placeholderTextColor={palette.neutral500}
                   />
                   <Text style={[styles.roleHint, { color: colors.textSecondary }]}>Dihitung dari setiap tagihan pelanggan yang ditangani teknisi ini. Isi 0 jika tanpa komisi.</Text>
                 </View>
@@ -627,7 +627,7 @@ const styles = StyleSheet.create({
   },
   userUsername: {
     fontSize: 13,
-    color: palette.brand400,
+    color: palette.brand600,
     marginTop: 2,
     fontWeight: '600',
   },
@@ -685,7 +685,7 @@ const styles = StyleSheet.create({
   emptyText: {
     marginTop: 20,
     fontSize: 16,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '700',
   },
   actions: {
@@ -801,7 +801,7 @@ const styles = StyleSheet.create({
   },
   roleHint: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     marginTop: 8,
     fontStyle: 'italic',
     marginLeft: 4,

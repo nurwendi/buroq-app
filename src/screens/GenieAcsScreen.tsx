@@ -213,7 +213,7 @@ export default function GenieAcsScreen({ navigation }: any) {
             onPress={() => openEditWifi(item)}
           >
             <Wifi size={16} color={isDark ? palette.brand400 : palette.brand600} />
-            <Text style={[styles.wifiButtonText, isDark && { color: palette.brand400 }]}>{t('users.wifiSettingsShort')}</Text>
+            <Text style={[styles.wifiButtonText, isDark && { color: palette.brand600 }]}>{t('users.wifiSettingsShort')}</Text>
           </TouchableOpacity>
           <TouchableOpacity 
             style={[styles.actionButton, styles.rebootButton, isDark && { backgroundColor: alpha(palette.danger500, 0.15), borderColor: alpha(palette.danger500, 0.35) }]}
@@ -240,18 +240,18 @@ export default function GenieAcsScreen({ navigation }: any) {
 
       <View style={[styles.searchSection, { backgroundColor: isDark ? alpha(palette.neutral900, 0.5) : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral200 }]}>
         <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
-          <Search size={18} color={palette.brand400} />
+          <Search size={18} color={palette.brand500} />
           <TextInput
             style={[styles.searchInput, { color: colors.text }]}
             placeholder={t('genieacs.placeholder')}
             value={search}
             onChangeText={setSearch}
             onSubmitEditing={() => fetchDevices(search)}
-            placeholderTextColor={palette.brand400}
+            placeholderTextColor={palette.neutral500}
           />
           {search.length > 0 && (
             <TouchableOpacity onPress={() => { setSearch(''); fetchDevices(''); }} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-              <CloseIcon size={18} color={palette.brand400} />
+              <CloseIcon size={18} color={palette.brand500} />
             </TouchableOpacity>
           )}
         </View>
@@ -313,7 +313,7 @@ export default function GenieAcsScreen({ navigation }: any) {
                 style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200, color: colors.text }]}
                 value={wifiForm.ssid}
                 onChangeText={(text) => setWifiForm({ ...wifiForm, ssid: text })}
-                placeholderTextColor={palette.brand400}
+                placeholderTextColor={palette.neutral500}
               />
             </View>
 
@@ -324,7 +324,7 @@ export default function GenieAcsScreen({ navigation }: any) {
                 value={wifiForm.password}
                 onChangeText={(text) => setWifiForm({ ...wifiForm, password: text })}
                 placeholder={t('genieacs.leaveEmpty')}
-                placeholderTextColor={palette.brand400}
+                placeholderTextColor={palette.neutral500}
                 secureTextEntry
               />
             </View>
@@ -465,7 +465,7 @@ const styles = StyleSheet.create({
   },
   manufacturer: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '600',
     textTransform: 'uppercase',
     marginTop: 2,
@@ -520,7 +520,7 @@ const styles = StyleSheet.create({
   },
   metadataLabel: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '700',
     textTransform: 'uppercase',
   },
@@ -544,7 +544,7 @@ const styles = StyleSheet.create({
   },
   snLabel: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '600',
   },
   snValue: {
@@ -581,7 +581,7 @@ const styles = StyleSheet.create({
   },
   metricSubText: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '600',
     marginTop: 2,
   },
@@ -625,7 +625,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 16,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '600',
   },
   modalOverlay: {

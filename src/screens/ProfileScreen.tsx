@@ -219,7 +219,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand400,
+    color: palette.brand600,
     marginBottom: 16,
     marginLeft: 4,
     textTransform: 'uppercase',
@@ -263,7 +263,7 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '700',
     textTransform: 'uppercase',
     letterSpacing: 0.8,

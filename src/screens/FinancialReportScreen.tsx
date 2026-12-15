@@ -499,7 +499,7 @@ export default function FinancialReportScreen() {
                     <Text style={[
       styles.modalOptionText,
       { color: isDark ? '#ffffff' : COLORS.slate[700] },
-      selectedMonth === i && (isDark ? { color: palette.brand300, fontWeight: '800' } : styles.modalOptionActiveText)
+      selectedMonth === i && (isDark ? { color: palette.brand600, fontWeight: '800' } : styles.modalOptionActiveText)
     ]}>{m}</Text>
                     {selectedMonth === i && <CheckCircle2 size={18} color={COLORS.primary} />}
                   </TouchableOpacity>
@@ -532,7 +532,7 @@ export default function FinancialReportScreen() {
                     <Text style={[
       styles.modalOptionText,
       { color: isDark ? '#ffffff' : COLORS.slate[700] },
-      selectedYear === y && (isDark ? { color: palette.brand300, fontWeight: '800' } : styles.modalOptionActiveText)
+      selectedYear === y && (isDark ? { color: palette.brand600, fontWeight: '800' } : styles.modalOptionActiveText)
     ]}>{y}</Text>
                     {selectedYear === y && <CheckCircle2 size={18} color={COLORS.primary} />}
                   </TouchableOpacity>

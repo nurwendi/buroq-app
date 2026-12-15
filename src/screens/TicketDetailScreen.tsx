@@ -264,7 +264,7 @@ export default function TicketDetailScreen() {
                 placeholder={t('tickets.replyPlaceholder')}
                 value={replyText}
                 onChangeText={setReplyText}
-                placeholderTextColor={palette.brand400}
+                placeholderTextColor={palette.neutral500}
                 multiline
                 maxLength={1000}
                 returnKeyType="send"
@@ -371,7 +371,7 @@ const styles = StyleSheet.create({
   senderName: {
     fontSize: 12,
     fontWeight: '700',
-    color: palette.brand400,
+    color: palette.brand600,
     marginBottom: 4,
   },
   messageBubble: {

@@ -75,7 +75,7 @@ export default function LogsScreen() {
           <View style={styles.logHeader}>
             <Text style={[styles.username, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{item.username || t('common.system')}</Text>
             <View style={styles.timeWrapper}>
-              <Clock size={10} color={palette.brand400} />
+              <Clock size={10} color={palette.brand500} />
               <Text style={styles.timeText}>
                 {new Date(item.time).toLocaleTimeString(language === 'id' ? 'id-ID' : 'en-US', { hour: '2-digit', minute: '2-digit', hour12: language === 'en' })}
               </Text>
@@ -103,13 +103,13 @@ export default function LogsScreen() {
 
       <View style={styles.searchContainer}>
         <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
-          <Search size={20} color={palette.brand400} />
+          <Search size={20} color={palette.brand500} />
           <TextInput
             style={[styles.searchInput, { color: isDark ? palette.neutral50 : palette.neutral900 }]}
             placeholder={t('systemUsers.searchPlaceholder')}
             value={searchTerm}
             onChangeText={setSearchTerm}
-            placeholderTextColor={palette.brand400}
+            placeholderTextColor={palette.neutral500}
           />
         </View>
         <TouchableOpacity onPress={onRefresh} style={[styles.refreshBtn, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral100, borderColor: isDark ? alpha(palette.brand500, 0.35) : palette.brand100 }]}>
@@ -239,7 +239,7 @@ const styles = StyleSheet.create({
   },
   timeText: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '700',
   },
   message: {
@@ -251,7 +251,7 @@ const styles = StyleSheet.create({
   },
   dateText: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
     fontWeight: '600',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
@@ -270,7 +270,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 14,
-    color: palette.brand400,
+    color: palette.brand600,
     textAlign: 'center',
     paddingHorizontal: 40,
     marginTop: 10,

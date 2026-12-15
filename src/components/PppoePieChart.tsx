@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
   centerText: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand400,
+    color: palette.brand600,
     letterSpacing: 1.5,
     marginTop: -2,
   },
@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
   legendLabel: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand400,
+    color: palette.brand600,
     letterSpacing: 0.5,
   },
   legendValueRow: {

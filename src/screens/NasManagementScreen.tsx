@@ -192,7 +192,7 @@ export default function NasManagementScreen() {
                   value={form.nasname}
                   onChangeText={(text) => setForm({ ...form, nasname: text })}
                   placeholder="192.168.88.1"
-                  placeholderTextColor={palette.brand400}
+                  placeholderTextColor={palette.neutral500}
                 />
               </View>
 
@@ -203,7 +203,7 @@ export default function NasManagementScreen() {
                   value={form.secret}
                   onChangeText={(text) => setForm({ ...form, secret: text })}
                   placeholder="radius-secret"
-                  placeholderTextColor={palette.brand400}
+                  placeholderTextColor={palette.neutral500}
                 />
               </View>
 
@@ -214,7 +214,7 @@ export default function NasManagementScreen() {
                   value={form.shortname}
                   onChangeText={(text) => setForm({ ...form, shortname: text })}
                   placeholder="mikrotik-pusat"
-                  placeholderTextColor={palette.brand400}
+                  placeholderTextColor={palette.neutral500}
                 />
               </View>
 
@@ -225,7 +225,7 @@ export default function NasManagementScreen() {
                   value={form.description}
                   onChangeText={(text) => setForm({ ...form, description: text })}
                   placeholder="Keterangan router..."
-                  placeholderTextColor={palette.brand400}
+                  placeholderTextColor={palette.neutral500}
                   multiline
                 />
               </View>

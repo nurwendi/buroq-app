@@ -153,7 +153,7 @@ export default function NativeNotificationHandler() {
             <Text style={styles.timeText}>sekarang</Text>
           </View>
           <TouchableOpacity onPress={hideNotification}>
-            <X size={16} color={palette.brand400} />
+            <X size={16} color={palette.brand500} />
           </TouchableOpacity>
         </View>
 
@@ -222,11 +222,11 @@ const styles = StyleSheet.create({
   },
   dot: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
   },
   timeText: {
     fontSize: 12,
-    color: palette.brand400,
+    color: palette.brand600,
   },
   body: {
     flexDirection: 'row',

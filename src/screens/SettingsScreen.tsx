@@ -57,8 +57,8 @@ export default function SettingsScreen() {
   const WIDGET_THEMES: { mode: WidgetThemeMode; label: string; desc: string; icon: any; color: string }[] = [
     { mode: 'system', label: 'Ikuti sistem', desc: 'Terang atau gelap mengikuti pengaturan HP', icon: Smartphone, color: palette.accent500 },
     { mode: 'light', label: 'Terang', desc: 'Latar putih, teks gelap', icon: Sun, color: palette.warning500 },
-    { mode: 'dark', label: 'Gelap', desc: 'Latar gelap, teks terang', icon: Moon, color: palette.brand500 },
-    { mode: 'transparent', label: 'Transparan', desc: 'Menyatu dengan wallpaper', icon: Droplets, color: palette.brand400 },
+    { mode: 'dark', label: 'Gelap', desc: 'Latar gelap, teks terang', icon: Moon, color: palette.brand600 },
+    { mode: 'transparent', label: 'Transparan', desc: 'Menyatu dengan wallpaper', icon: Droplets, color: palette.brand600 },
   ];
 
   const handleBackup = async () => {
@@ -451,7 +451,7 @@ export default function SettingsScreen() {
             </View>
 
             {([
-              { mode: 'dark' as ThemeMode, label: t('appSettings.themeDark'), desc: t('appSettings.themeDarkDesc'), icon: Moon, color: palette.brand500 },
+              { mode: 'dark' as ThemeMode, label: t('appSettings.themeDark'), desc: t('appSettings.themeDarkDesc'), icon: Moon, color: palette.brand600 },
               { mode: 'light' as ThemeMode, label: t('appSettings.themeLight'), desc: t('appSettings.themeLightDesc'), icon: Sun, color: palette.warning500 },
               { mode: 'system' as ThemeMode, label: t('appSettings.themeSystem'), desc: t('appSettings.themeSystemDesc'), icon: Smartphone, color: palette.accent500 }
             ]).map((item) => {
