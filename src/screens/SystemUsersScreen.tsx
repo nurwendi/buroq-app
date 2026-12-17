@@ -145,10 +145,10 @@ export default function SystemUsersScreen() {
         radiusPool: user.radiusPool || '',
         prefix: user.prefix || '',
         agentNumber: user.agentNumber || '',
-        isAgent: user.isAgent || false,
-        agentRate: (user.agentRate || 0).toString(),
-        isTechnician: user.isTechnician || false,
-        technicianRate: (user.technicianRate || 0).toString()
+        isAgent: Boolean(user.isAgent || user.isTechnician),
+        agentRate: (user.technicianRate || user.agentRate || 0).toString(),
+        isTechnician: Boolean(user.isTechnician || user.isAgent),
+        technicianRate: (user.technicianRate || user.agentRate || 0).toString()
       });
     } else {
       setEditingUser(null);
@@ -225,10 +225,9 @@ export default function SystemUsersScreen() {
     technician: { label: 'Teknisi', hint: 'Pasang, tagih & tangani pelanggan miliknya. Mendapat komisi.' },
     manager: { label: 'Manager', hint: 'Melihat semua data & laporan, tidak bisa menambah user.' },
     editor: { label: 'Editor', hint: 'Bisa mengubah data pelanggan & tagihan.' },
-    partner: { label: 'Mitra', hint: 'Mitra/reseller: hanya pelanggan miliknya.' },
   };
   const roleLabel = (role?: string) => {
-    const r = ['staff', 'agent'].includes(role || '') ? 'technician' : (role || '');
+    const r = ['staff', 'agent', 'partner'].includes(role || '') ? 'technician' : (role || '');
     return ROLE_INFO[r]?.label || r;
   };
 
@@ -280,14 +279,11 @@ export default function SystemUsersScreen() {
             </View>
           )}
           <View style={styles.roleCapabilities}>
-            {item.isAgent && (
-              <View style={[styles.capabilityBadge, { backgroundColor: isDark ? alpha(palette.warning500, 0.2) : palette.warning100 }]}>
-                <Text style={{ fontSize: 12, color: isDark ? palette.warning300 : palette.warning800, fontWeight: '700' }}>{t('systemUsers.asAgent').toUpperCase()} ({item.agentRate || 0}%)</Text>
-              </View>
-            )}
-            {item.isTechnician && (
+            {(item.isTechnician || item.isAgent || ['technician', 'staff', 'agent'].includes(item.role)) && (
               <View style={[styles.capabilityBadge, { backgroundColor: isDark ? alpha(palette.brand600, 0.22) : palette.brand100 }]}>
-                <Text style={{ fontSize: 12, color: isDark ? palette.brand300 : palette.brand900, fontWeight: '700' }}>{t('systemUsers.asTechnician').toUpperCase()} ({item.technicianRate || 0}%)</Text>
+                <Text style={{ fontSize: 12, color: isDark ? palette.brand300 : palette.brand900, fontWeight: '700' }}>
+                  KOMISI TEKNISI ({item.technicianRate ?? item.agentRate ?? 0}%)
+                </Text>
               </View>
             )}
           </View>
@@ -431,6 +427,8 @@ export default function SystemUsersScreen() {
                     style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
                     value={formData.agentNumber}
                     onChangeText={(text) => setFormData({...formData, agentNumber: text})}
+                    placeholder="Otomatis (01001)"
+                    placeholderTextColor={palette.neutral500}
                   />
                 </View>
               </View>
@@ -499,7 +497,7 @@ export default function SystemUsersScreen() {
           <View style={styles.roleModalOverlay}>
             <View style={[styles.roleSelectionBox, { backgroundColor: isDark ? palette.neutral900 : COLORS.white, borderWidth: 1, borderColor: isDark ? alpha(palette.brand500, 0.4) : COLORS.slate[100] }]}>
               <Text style={[styles.roleModalTitle, { color: colors.text }]}>{t('systemUsers.selectRole') || 'Select System Role'}</Text>
-              {['admin', 'technician', 'manager', 'editor', 'partner'].filter(r => {
+              {['admin', 'technician', 'manager', 'editor'].filter(r => {
                 if (currentUser?.role === 'superadmin') return true;
                 if (currentUser?.role === 'admin') return r !== 'admin' && r !== 'superadmin';
                 return false;

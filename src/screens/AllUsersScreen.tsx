@@ -67,7 +67,7 @@ export default function AllUsersScreen() {
     password: '',
     fullName: '',
     phone: '',
-    role: 'staff',
+    role: 'technician',
     radiusPool: '',
     prefix: '',
     agentNumber: '',
@@ -76,7 +76,16 @@ export default function AllUsersScreen() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const roles = ['admin', 'manager', 'staff', 'agent', 'technician'];
+  const roles = ['admin', 'technician', 'manager', 'editor'];
+  const normalizeRole = (r?: string) => (['staff', 'agent', 'partner'].includes(r || '') ? 'technician' : (r || 'technician'));
+  const roleDisplayLabel = (r?: string) => {
+    const norm = normalizeRole(r);
+    if (norm === 'technician') return 'TEKNISI';
+    if (norm === 'admin') return 'ADMIN';
+    if (norm === 'manager') return 'MANAGER';
+    if (norm === 'editor') return 'EDITOR';
+    return norm.toUpperCase();
+  };
 
   const fetchUsers = async () => {
     try {
@@ -118,18 +127,19 @@ export default function AllUsersScreen() {
 
   const handleOpenModal = (user: any = null) => {
     if (user) {
+      const rateStr = String(user.technicianRate ?? user.agentRate ?? 0);
       setEditingUser(user);
       setFormData({
         username: user.username,
         password: '',
         fullName: user.fullName || '',
         phone: user.phone || '',
-        role: user.role || 'staff',
+        role: normalizeRole(user.role),
         radiusPool: user.radiusPool || '',
         prefix: user.prefix || '',
         agentNumber: user.agentNumber || '',
-        agentRate: String(user.agentRate || 0),
-        technicianRate: String(user.technicianRate || 0)
+        agentRate: rateStr,
+        technicianRate: rateStr
       });
     } else {
       setEditingUser(null);
@@ -138,7 +148,7 @@ export default function AllUsersScreen() {
         password: '',
         fullName: '',
         phone: '',
-        role: 'staff',
+        role: 'technician',
         radiusPool: '',
         prefix: '',
         agentNumber: '',
@@ -157,23 +167,21 @@ export default function AllUsersScreen() {
 
     setIsSubmitting(true);
     try {
+      const parsedRate = parseFloat(formData.technicianRate) || 0;
+      const isTech = formData.role === 'technician';
+      const payloadBase: any = {
+        ...formData,
+        agentRate: isTech ? parsedRate : 0,
+        technicianRate: isTech ? parsedRate : 0,
+        isAgent: isTech,
+        isTechnician: isTech,
+      };
       if (editingUser) {
-        const updateData: any = { 
-          ...formData,
-          agentRate: parseFloat(formData.agentRate),
-          technicianRate: parseFloat(formData.technicianRate)
-        };
-        if (!updateData.password) delete updateData.password;
-        
-        await apiClient.put(`/api/admin/users/${editingUser.id}`, updateData);
+        if (!payloadBase.password) delete payloadBase.password;
+        await apiClient.put(`/api/admin/users/${editingUser.id}`, payloadBase);
         showAlert({ title: t('common.success'), message: t('users.userUpdateSuccess'), type: 'success' });
       } else {
-        const createData = {
-          ...formData,
-          agentRate: parseFloat(formData.agentRate),
-          technicianRate: parseFloat(formData.technicianRate)
-        };
-        await apiClient.post('/api/admin/users', createData);
+        await apiClient.post('/api/admin/users', payloadBase);
         showAlert({ title: t('common.success'), message: t('users.userAddSuccess'), type: 'success' });
       }
       setModalVisible(false);
@@ -234,7 +242,7 @@ export default function AllUsersScreen() {
             <Text style={[styles.userName, { color: colors.text }]} numberOfLines={1}>{item.fullName || item.username}</Text>
             <View style={[styles.roleBadge, { backgroundColor: getRoleColor(item.role) + '15' }]}>
               <Text style={[styles.roleText, { color: getRoleColor(item.role) }]}>
-                {item.role?.toUpperCase()}
+                {roleDisplayLabel(item.role)}
               </Text>
             </View>
           </View>
@@ -259,7 +267,7 @@ export default function AllUsersScreen() {
         {item.agentNumber && (
           <View style={styles.infoRow}>
             <Hash size={14} color={palette.brand500} />
-            <Text style={styles.infoLabel}>Agent ID:</Text>
+            <Text style={styles.infoLabel}>{t('users.agentId')}:</Text>
             <Text style={[styles.infoValue, { color: colors.text }]}>{item.agentNumber}</Text>
           </View>
         )}
@@ -400,31 +408,23 @@ export default function AllUsersScreen() {
                     style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
                     value={formData.agentNumber}
                     onChangeText={(text) => setFormData({...formData, agentNumber: text})}
-                    placeholder="e.g. 1001"
+                    placeholder="Otomatis (01001)"
+                    placeholderTextColor={palette.neutral500}
                   />
                 </View>
-                <View style={{ flex: 1, marginLeft: 8 }}>
-                  <Text style={[styles.label, { color: colors.text }]}>{t('users.agentRate')}</Text>
-                  <TextInput
-                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
-                    value={formData.agentRate}
-                    onChangeText={(text) => setFormData({...formData, agentRate: text})}
-                    keyboardType="numeric"
-                  />
-                </View>
-              </View>
-
-              <View style={styles.row}>
-                 <View style={{ flex: 1, marginRight: 8 }}>
+                {formData.role === 'technician' ? (
+                  <View style={{ flex: 1, marginLeft: 8 }}>
                     <Text style={[styles.label, { color: colors.text }]}>{t('users.technicianRate')}</Text>
                     <TextInput
                       style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
                       value={formData.technicianRate}
-                      onChangeText={(text) => setFormData({...formData, technicianRate: text})}
+                      onChangeText={(text) => setFormData({...formData, technicianRate: text, agentRate: text})}
                       keyboardType="numeric"
                     />
-                 </View>
-                 <View style={{ flex: 1, marginLeft: 8 }} />
+                  </View>
+                ) : (
+                  <View style={{ flex: 1, marginLeft: 8 }} />
+                )}
               </View>
 
               <Text style={[styles.label, { color: colors.text }]}>{t('users.poolRadius')}</Text>
@@ -448,7 +448,7 @@ export default function AllUsersScreen() {
                     onPress={() => setFormData({...formData, role: r})}
                   >
                     <Text style={[styles.roleChipText, { color: colors.textSecondary }, formData.role === r && styles.roleChipTextActive]}>
-                      {r.toUpperCase()}
+                      {roleDisplayLabel(r)}
                     </Text>
                   </TouchableOpacity>
                 ))}

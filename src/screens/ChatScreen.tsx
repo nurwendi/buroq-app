@@ -608,7 +608,23 @@ export default function ChatScreen() {
     size = 50
   ) => {
     const resolved = avatarUrl ? resolveUrl(avatarUrl) : '';
-    const bg = isGroup ? palette.success600 : hashColor(name || 'U', AVATAR_BG_COLORS);
+    const bg = hashColor(name || 'U', AVATAR_BG_COLORS);
+
+    if (isGroup) {
+      return (
+        <Image
+          source={resolved ? { uri: resolved } : require('../../assets/buroq-group-icon.png')}
+          style={{
+            width: size,
+            height: size,
+            borderRadius: size / 2,
+            backgroundColor: '#ffffff',
+            borderWidth: 1,
+            borderColor: isDark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.1)',
+          }}
+        />
+      );
+    }
 
     if (resolved) {
       return (
@@ -630,13 +646,9 @@ export default function ChatScreen() {
           alignItems: 'center',
         }}
       >
-        {isGroup ? (
-          <Users size={Math.round(size * 0.46)} color="#ffffff" />
-        ) : (
-          <Text style={{ color: '#ffffff', fontWeight: '800', fontSize: Math.round(size * 0.4) }}>
-            {(name || '?').charAt(0).toUpperCase()}
-          </Text>
-        )}
+        <Text style={{ color: '#ffffff', fontWeight: '800', fontSize: Math.round(size * 0.4) }}>
+          {(name || '?').charAt(0).toUpperCase()}
+        </Text>
       </View>
     );
   };

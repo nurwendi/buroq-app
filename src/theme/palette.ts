@@ -89,8 +89,9 @@ function makeScale(kind: keyof typeof CURVES, hue: number): Scale {
 
 type Scale = Record<Step, string>;
 
+const brandScaleOpt = BRAND_SCALE as Scale | null;
 export const scales = {
-  brand: BRAND_SCALE ? { ...BRAND_SCALE } : makeScale('brand', BRAND_HUE),
+  brand: brandScaleOpt ? { ...brandScaleOpt } : makeScale('brand', BRAND_HUE),
   accent: makeScale('accent', ACCENT_HUE),
   success: makeScale('success', SUCCESS_HUE),
   warning: makeScale('warning', WARNING_HUE),

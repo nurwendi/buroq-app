@@ -10,7 +10,7 @@ import {
   Linking,
 } from 'react-native';
 import TouchableOpacity from '../components/TouchableScale';
-import { Receipt, Clock, PauseCircle, CheckCircle2, AlertTriangle } from 'lucide-react-native';
+import { Receipt, Clock, PauseCircle, CheckCircle2, AlertTriangle, Banknote, RotateCcw } from 'lucide-react-native';
 import apiClient from '../api/client';
 import { billingService } from '../services/billingService';
 import GradientHeader from '../components/GradientHeader';
@@ -113,6 +113,38 @@ export default function BillingSummaryScreen({ route, navigation }: any) {
     }
   };
 
+  const handleTogglePostpone = (inv: InvoiceItem) => {
+    const isPostponed = inv.status === 'postponed';
+    const nextStatus = isPostponed ? 'pending' : 'postponed';
+    showAlert({
+      title: isPostponed ? 'Batalkan Tunda Bayar' : 'Tunda Bayar',
+      message: isPostponed
+        ? `Kembalikan tagihan ${MONTHS[inv.month] || inv.period} ${inv.year} ke status Belum Bayar?`
+        : `Tunda pembayaran tagihan ${MONTHS[inv.month] || inv.period} ${inv.year} agar tidak terisolir otomatis?`,
+      type: 'warning',
+      confirmText: isPostponed ? 'Ya, Batalkan' : 'Ya, Tunda Bayar',
+      onConfirm: async () => {
+        try {
+          setPayingId(inv.id);
+          await apiClient.put(`/api/billing/payments/${inv.id}`, { status: nextStatus });
+          await fetchSummary();
+          showAlert({
+            title: 'Berhasil',
+            message: isPostponed ? 'Status tunda bayar dibatalkan.' : 'Tagihan berhasil ditunda.',
+            type: 'success',
+          });
+        } catch (e: any) {
+          showAlert({
+            title: 'Gagal',
+            message: e?.response?.data?.error || 'Gagal memperbarui status tagihan.',
+            type: 'error',
+          });
+        } finally {
+          setPayingId(null);
+        }
+      },
+    });
+  };
   const subtitle = summary?.customer?.name || name || username || '';
   const hasDebt = (summary?.totalOutstanding || 0) > 0;
 
@@ -193,7 +225,53 @@ export default function BillingSummaryScreen({ route, navigation }: any) {
                               <Text style={[styles.payBtnText, idx > 0 && { color: colors.primary }]}>Bayar</Text>
                             )}
                           </TouchableOpacity>
-                        ) : null}
+                        ) : (
+                          <View style={{ flexDirection: 'row', gap: 8 }}>
+                            <TouchableOpacity
+                              style={[
+                                styles.payBtn,
+                                {
+                                  backgroundColor: isDark ? alpha(palette.warning500, 0.2) : palette.warning100,
+                                  borderWidth: 1,
+                                  borderColor: palette.warning500,
+                                  flexDirection: 'row',
+                                  gap: 5,
+                                  paddingHorizontal: 12,
+                                },
+                              ]}
+                              onPress={() => handleTogglePostpone(inv)}
+                              disabled={payingId !== null}
+                            >
+                              {payingId === inv.id ? (
+                                <ActivityIndicator size="small" color={palette.warning600} />
+                              ) : inv.status === 'postponed' ? (
+                                <>
+                                  <RotateCcw size={13} color={isDark ? palette.warning400 : palette.warning700} />
+                                  <Text style={[styles.payBtnText, { color: isDark ? palette.warning400 : palette.warning700 }]}>Batal Tunda</Text>
+                                </>
+                              ) : (
+                                <>
+                                  <PauseCircle size={13} color={isDark ? palette.warning400 : palette.warning700} />
+                                  <Text style={[styles.payBtnText, { color: isDark ? palette.warning400 : palette.warning700 }]}>Tunda Bayar</Text>
+                                </>
+                              )}
+                            </TouchableOpacity>
+                            <TouchableOpacity
+                              style={[styles.payBtn, { flexDirection: 'row', gap: 5, paddingHorizontal: 14 }]}
+                              onPress={() =>
+                                navigation.navigate('PaymentForm', {
+                                  username: summary?.customer?.username || username,
+                                  amount: inv.amount,
+                                  month: inv.month,
+                                  year: inv.year,
+                                })
+                              }
+                            >
+                              <Banknote size={14} color="#ffffff" />
+                              <Text style={styles.payBtnText}>Bayar</Text>
+                            </TouchableOpacity>
+                          </View>
+                        )}
                       </View>
                     </View>
                   );

@@ -1,14 +1,17 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  StyleSheet, 
-  View, 
-  Text, 
-  FlatList, 
-  ActivityIndicator, 
-  RefreshControl, 
-  StatusBar 
+import React, { useState, useCallback } from 'react';
+import {
+  StyleSheet,
+  View,
+  Text,
+  FlatList,
+  ActivityIndicator,
+  RefreshControl,
+  StatusBar,
+  ScrollView,
+  TextInput,
 } from 'react-native';
-import { CreditCard, Printer } from 'lucide-react-native';
+import { CreditCard, Printer, Clock, PauseCircle, Banknote, RotateCcw, Search } from 'lucide-react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import apiClient from '../api/client';
 import { useLanguage } from '../context/LanguageContext';
 import { useAlert } from '../context/AlertContext';
@@ -19,39 +22,52 @@ import GradientHeader from '../components/GradientHeader';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import GlassCard from '../components/GlassCard';
 import AnimatedPressable from '../components/AnimatedPressable';
-
+import NeonPill from '../components/NeonPill';
 import { palette, alpha } from '../theme/palette';
+
+type HistoryFilter = 'completed' | 'all' | 'pending' | 'postponed';
+
 export default function PaymentHistoryScreen({ route, navigation }: any) {
   const { showAlert } = useAlert();
-  const { username, name } = route.params || {};
+  const { username, name, initialFilter } = route.params || {};
   const { t } = useLanguage();
   const { colors, isDark } = useTheme();
+
+  // Jika dibuka dari menu "Tagihan Lunas" (tanpa username spesifik), tampilkan yang benar-benar LUNAS secara default!
+  const defaultTab: HistoryFilter = initialFilter || (username ? 'all' : 'completed');
+
+  const [filterTab, setFilterTab] = useState<HistoryFilter>(defaultTab);
   const [payments, setPayments] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [processingId, setProcessingId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
   const [printerModalVisible, setPrinterModalVisible] = useState(false);
 
-  const fetchPayments = async () => {
+  const fetchPayments = useCallback(async () => {
     try {
-      setLoading(true);
-      const url = username ? `/api/billing/payments?username=${username}` : '/api/billing/payments';
+      const url = username
+        ? `/api/billing/payments?username=${encodeURIComponent(username)}`
+        : '/api/billing/payments';
       const response = await apiClient.get(url);
-      setPayments(response.data);
+      setPayments(Array.isArray(response.data) ? response.data : []);
     } catch (e) {
       console.error('Failed to fetch payments', e);
     } finally {
       setLoading(false);
+      setRefreshing(false);
     }
-  };
-
-  useEffect(() => {
-    fetchPayments();
   }, [username]);
+
+  useFocusEffect(
+    useCallback(() => {
+      fetchPayments();
+    }, [fetchPayments])
+  );
 
   const onRefresh = async () => {
     setRefreshing(true);
     await fetchPayments();
-    setRefreshing(false);
   };
 
   const handlePrint = async (item: any) => {
@@ -61,92 +77,347 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
         customerName: item.customerName || item.username,
         username: item.username,
         amount: item.amount,
-        period: `${item.month}/${item.year}`,
+        period: `${(item.month ?? 0) + 1}/${item.year}`,
         date: item.date || item.createdAt,
         paymentMethod: item.method || 'CASH',
-        agentFullName: item.adminName || 'Admin'
+        agentFullName: item.technicianFullName || item.agentFullName || item.adminName || 'Petugas',
       });
       showAlert({
         title: t('common.success'),
         message: t('billing.printSuccess') || 'Struk berhasil dicetak',
-        type: 'success'
+        type: 'success',
       });
     } catch (error: any) {
-      if (error.message && error.message.includes('belum dipilih')) {
+      if (error.message && (error.message.includes('belum dipilih') || error.message.includes('belum disetting'))) {
         setPrinterModalVisible(true);
       } else {
         showAlert({
           title: 'Error Printer',
           message: error.message || t('billing.printError') || 'Gagal mencetak struk',
-          type: 'error'
+          type: 'error',
         });
       }
     }
   };
 
-  const renderPaymentItem = ({ item }: { item: any }) => (
-    <GlassCard
-      borderGlowColor={isDark ? alpha(palette.success500, 0.35) : undefined}
-      style={styles.cardSpacing}
-    >
-      <View style={styles.cardHeader}>
-        <View style={[styles.iconContainer, { backgroundColor: isDark ? alpha(palette.success500, 0.18) : palette.success100 }]}>
-          <CreditCard size={18} color={palette.success500} />
-        </View>
-        <View style={styles.headerText}>
-          <Text style={[styles.invoiceNumber, { color: colors.text }]}>{item.invoiceNumber}</Text>
-          <Text style={[styles.dateText, { color: colors.textSecondary }]}>
-            {new Date(item.date || item.createdAt).toLocaleDateString('id-ID', {
-              day: 'numeric',
-              month: 'short',
-              year: 'numeric'
-            })}
-          </Text>
-        </View>
-        <View style={[styles.statusBadge, { backgroundColor: isDark ? alpha(palette.success500, 0.15) : palette.success100 }]}>
-          <Text style={[styles.statusText, { color: palette.success500 }]}>{t('dashboard.paid') || 'LUNAS'}</Text>
-        </View>
-      </View>
+  const handleTogglePostpone = (item: any) => {
+    const isPostponed = item.status === 'postponed';
+    const nextStatus = isPostponed ? 'pending' : 'postponed';
+    showAlert({
+      title: isPostponed
+        ? (t('billing.unpostponePay') || 'Batalkan Tunda Bayar')
+        : (t('billing.postponePay') || 'Tunda Bayar'),
+      message: isPostponed
+        ? `Kembalikan tagihan ${item.customerName || item.username} ke status Belum Bayar?`
+        : `Tunda pembayaran tagihan ${item.customerName || item.username} agar tidak terisolir otomatis?`,
+      type: 'warning',
+      confirmText: isPostponed ? 'Ya, Batalkan' : 'Ya, Tunda Bayar',
+      onConfirm: async () => {
+        try {
+          setProcessingId(item.id);
+          await apiClient.put(`/api/billing/payments/${item.id}`, { status: nextStatus });
+          setPayments((prev) =>
+            prev.map((p) => (p.id === item.id ? { ...p, status: nextStatus } : p))
+          );
+          showAlert({
+            title: t('common.success'),
+            message: isPostponed ? 'Tunda bayar dibatalkan.' : (t('billing.postponeSuccess') || 'Tagihan berhasil ditunda.'),
+            type: 'success',
+          });
+        } catch (err: any) {
+          showAlert({
+            title: t('common.error'),
+            message: err?.response?.data?.error || 'Gagal mengubah status tagihan.',
+            type: 'error',
+          });
+        } finally {
+          setProcessingId(null);
+        }
+      },
+    });
+  };
 
-      <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]} />
+  const isPaidStatus = (s?: string) => s === 'completed' || s === 'paid';
+  const isPostponedStatus = (s?: string) => s === 'postponed';
+  const isClosedStatus = (s?: string) => s === 'merged' || s === 'cancelled';
 
-      <View style={styles.detailsRow}>
-        <View>
-          <Text style={[styles.label, { color: colors.textSecondary }]}>{t('users.period') || 'Periode'}</Text>
-          <Text style={[styles.value, { color: colors.text }]}>{item.month}/{item.year}</Text>
-        </View>
-        <View style={{ alignItems: 'flex-end' }}>
-          <Text style={[styles.label, { color: colors.textSecondary }]}>{t('billing.amount') || 'Total Bayar'}</Text>
-          <Text style={[styles.amountText, { color: isDark ? palette.success400 : palette.success600 }]}>
-            Rp {Number(item.amount).toLocaleString('id-ID')}
-          </Text>
-        </View>
-      </View>
-      
-      {item.notes ? (
-        <View style={[styles.notesBox, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]}>
-          <Text style={[styles.notesText, { color: colors.textSecondary }]} numberOfLines={1}>{item.notes}</Text>
-        </View>
-      ) : null}
+  const q = searchQuery.trim().toLowerCase();
+  const searched = payments.filter((p) => {
+    if (!q) return true;
+    return (
+      (p.username || '').toLowerCase().includes(q) ||
+      (p.customerName || '').toLowerCase().includes(q) ||
+      (p.invoiceNumber || '').toLowerCase().includes(q)
+    );
+  });
 
-      <AnimatedPressable 
-        style={[styles.printButton, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)', borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border }]}
-        onPress={() => handlePrint(item)}
+  const paidCount = searched.filter((p) => isPaidStatus(p.status)).length;
+  const pendingCount = searched.filter((p) => !isPaidStatus(p.status) && !isPostponedStatus(p.status) && !isClosedStatus(p.status)).length;
+  const postponedCount = searched.filter((p) => isPostponedStatus(p.status)).length;
+
+  const filteredPayments = searched.filter((p) => {
+    if (filterTab === 'completed') return isPaidStatus(p.status);
+    if (filterTab === 'postponed') return isPostponedStatus(p.status);
+    if (filterTab === 'pending') return !isPaidStatus(p.status) && !isPostponedStatus(p.status) && !isClosedStatus(p.status);
+    return !isClosedStatus(p.status);
+  });
+
+  const getStatusMeta = (status?: string) => {
+    if (isPaidStatus(status)) {
+      return {
+        label: (t('dashboard.paid') || 'LUNAS').replace('!', '').toUpperCase(),
+        color: palette.success500,
+        bg: isDark ? alpha(palette.success500, 0.16) : palette.success100,
+        Icon: CreditCard,
+      };
+    }
+    if (isPostponedStatus(status)) {
+      return {
+        label: (t('billing.postponed') || 'TUNDA BAYAR').toUpperCase(),
+        color: palette.warning500,
+        bg: isDark ? alpha(palette.warning500, 0.18) : palette.warning100,
+        Icon: PauseCircle,
+      };
+    }
+    if (isClosedStatus(status)) {
+      return {
+        label: status === 'merged' ? 'DIGABUNG' : 'DIBATALKAN',
+        color: palette.neutral500,
+        bg: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral200,
+        Icon: Clock,
+      };
+    }
+    return {
+      label: (t('dashboard.unpaid') || 'BELUM BAYAR').toUpperCase(),
+      color: palette.danger500,
+      bg: isDark ? alpha(palette.danger500, 0.16) : palette.danger100,
+      Icon: Clock,
+    };
+  };
+
+  const renderPaymentItem = ({ item }: { item: any }) => {
+    const meta = getStatusMeta(item.status);
+    const paid = isPaidStatus(item.status);
+    const postponed = isPostponedStatus(item.status);
+    const closed = isClosedStatus(item.status);
+    const StatusIcon = meta.Icon;
+    const isBusy = processingId === item.id;
+
+    return (
+      <GlassCard
+        borderGlowColor={isDark ? alpha(meta.color, 0.35) : undefined}
+        style={styles.cardSpacing}
       >
-        <Printer size={15} color={isDark ? palette.neutral200 : colors.text} />
-        <Text style={[styles.printButtonText, { color: isDark ? '#ffffff' : colors.text }]}>{t('billing.printReceipt') || 'Cetak Struk'}</Text>
-      </AnimatedPressable>
-    </GlassCard>
-  );
+        <View style={styles.cardHeader}>
+          <View style={[styles.iconContainer, { backgroundColor: meta.bg }]}>
+            <StatusIcon size={18} color={meta.color} />
+          </View>
+          <View style={styles.headerText}>
+            <Text style={[styles.invoiceNumber, { color: colors.text }]} numberOfLines={1}>
+              {item.customerName || item.username}
+            </Text>
+            <Text style={[styles.dateText, { color: colors.textSecondary }]} numberOfLines={1}>
+              {item.invoiceNumber} •{' '}
+              {new Date(item.date || item.createdAt).toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric',
+              })}
+            </Text>
+          </View>
+          <View style={[styles.statusBadge, { backgroundColor: meta.bg }]}>
+            <Text style={[styles.statusText, { color: meta.color }]}>{meta.label}</Text>
+          </View>
+        </View>
+
+        <View
+          style={[
+            styles.divider,
+            { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border },
+          ]}
+        />
+
+        <View style={styles.detailsRow}>
+          <View>
+            <Text style={[styles.label, { color: colors.textSecondary }]}>
+              {t('users.period') || 'Periode'}
+            </Text>
+            <Text style={[styles.value, { color: colors.text }]}>
+              {(item.month ?? 0) + 1}/{item.year}
+            </Text>
+          </View>
+          <View style={{ alignItems: 'flex-end' }}>
+            <Text style={[styles.label, { color: colors.textSecondary }]}>
+              {t('billing.amount') || 'Nominal'}
+            </Text>
+            <Text style={[styles.amountText, { color: meta.color }]}>
+              Rp {Number(item.amount || 0).toLocaleString('id-ID')}
+            </Text>
+          </View>
+        </View>
+
+        {item.notes ? (
+          <View
+            style={[
+              styles.notesBox,
+              {
+                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50,
+                borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border,
+              },
+            ]}
+          >
+            <Text style={[styles.notesText, { color: colors.textSecondary }]} numberOfLines={1}>
+              {item.notes}
+            </Text>
+          </View>
+        ) : null}
+
+        {paid ? (
+          <AnimatedPressable
+            style={[
+              styles.printButton,
+              {
+                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
+                borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border,
+              },
+            ]}
+            onPress={() => handlePrint(item)}
+          >
+            <Printer size={15} color={isDark ? palette.neutral200 : colors.text} />
+            <Text style={[styles.printButtonText, { color: isDark ? '#ffffff' : colors.text }]}>
+              {t('billing.printReceipt') || 'Cetak Struk'}
+            </Text>
+          </AnimatedPressable>
+        ) : !closed ? (
+          <View style={styles.unpaidActionsRow}>
+            <AnimatedPressable
+              style={[
+                styles.printButton,
+                {
+                  flex: 1,
+                  backgroundColor: isDark ? alpha(palette.warning500, 0.16) : palette.warning100,
+                  borderColor: alpha(palette.warning500, 0.4),
+                },
+              ]}
+              disabled={isBusy}
+              onPress={() => handleTogglePostpone(item)}
+            >
+              {isBusy ? (
+                <ActivityIndicator size="small" color={palette.warning500} />
+              ) : postponed ? (
+                <>
+                  <RotateCcw size={14} color={isDark ? palette.warning400 : palette.warning700} />
+                  <Text style={[styles.printButtonText, { color: isDark ? palette.warning400 : palette.warning700 }]}>
+                    {t('billing.unpostponePay') || 'Batal Tunda'}
+                  </Text>
+                </>
+              ) : (
+                <>
+                  <PauseCircle size={14} color={isDark ? palette.warning400 : palette.warning700} />
+                  <Text style={[styles.printButtonText, { color: isDark ? palette.warning400 : palette.warning700 }]}>
+                    {t('billing.postponePay') || 'Tunda Bayar'}
+                  </Text>
+                </>
+              )}
+            </AnimatedPressable>
+
+            <AnimatedPressable
+              style={[
+                styles.printButton,
+                {
+                  flex: 1,
+                  backgroundColor: palette.brand600,
+                  borderColor: palette.brand500,
+                },
+              ]}
+              onPress={() =>
+                navigation.navigate('PaymentForm', {
+                  username: item.username,
+                  amount: item.amount,
+                  month: item.month,
+                  year: item.year,
+                  invoiceId: item.id,
+                  invoiceStatus: item.status,
+                })
+              }
+            >
+              <Banknote size={15} color="#ffffff" />
+              <Text style={[styles.printButtonText, { color: '#ffffff' }]}>
+                {t('billing.payBill') || 'Bayar'}
+              </Text>
+            </AnimatedPressable>
+          </View>
+        ) : null}
+      </GlassCard>
+    );
+  };
 
   return (
     <CyberGlowBackground>
-      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} translucent backgroundColor="transparent" />
-      <GradientHeader 
-        title={t('billing.paymentHistory')} 
+      <StatusBar
+        barStyle={isDark ? 'light-content' : 'dark-content'}
+        translucent
+        backgroundColor="transparent"
+      />
+      <GradientHeader
+        title={filterTab === 'completed' && !username ? (t('billing.paidBills') || 'Tagihan Lunas') : t('billing.paymentHistory')}
         subtitle={name || username || t('billing.allTransactions')}
         onBackPress={() => navigation.goBack()}
       />
+
+      <View style={styles.filterHeader}>
+        {!username && (
+          <View
+            style={[
+              styles.searchBar,
+              {
+                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card,
+                borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border,
+              },
+            ]}
+          >
+            <Search size={18} color={isDark ? palette.neutral300 : colors.textSecondary} />
+            <TextInput
+              style={[styles.searchInput, { color: colors.text }]}
+              placeholder={t('billing.searchInvoicePlaceholder')}
+              placeholderTextColor={palette.brand600}
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+            />
+          </View>
+        )}
+
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.tabsRow}
+        >
+          <NeonPill
+            label={`Lunas (${paidCount})`}
+            active={filterTab === 'completed'}
+            onPress={() => setFilterTab('completed')}
+            gradientColors={[palette.success500, palette.success600]}
+          />
+          <NeonPill
+            label={`Belum Bayar (${pendingCount})`}
+            active={filterTab === 'pending'}
+            onPress={() => setFilterTab('pending')}
+            gradientColors={[palette.danger500, palette.danger600]}
+          />
+          <NeonPill
+            label={`Tunda Bayar (${postponedCount})`}
+            active={filterTab === 'postponed'}
+            onPress={() => setFilterTab('postponed')}
+            gradientColors={[palette.warning500, palette.warning600]}
+          />
+          <NeonPill
+            label={`Semua (${paidCount + pendingCount + postponedCount})`}
+            active={filterTab === 'all'}
+            onPress={() => setFilterTab('all')}
+            gradientColors={[palette.brand500, palette.brand600]}
+          />
+        </ScrollView>
+      </View>
 
       {loading ? (
         <View style={styles.center}>
@@ -154,32 +425,62 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
         </View>
       ) : (
         <FlatList
-          data={payments}
+          data={filteredPayments}
           keyExtractor={(item) => item.id.toString()}
           renderItem={renderPaymentItem}
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
           refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={palette.brand500} />
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              tintColor={palette.brand500}
+            />
           }
           ListEmptyComponent={
             <View style={styles.empty}>
               <CreditCard size={48} color={isDark ? palette.brand600 : colors.textSecondary} />
-              <Text style={[styles.emptyText, { color: colors.textSecondary }]}>{t('billing.noPaymentHistory')}</Text>
+              <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
+                {t('billing.noPaymentHistory')}
+              </Text>
             </View>
           }
         />
       )}
 
-      <PrinterSettingsModal 
-        visible={printerModalVisible} 
-        onClose={() => setPrinterModalVisible(false)} 
+      <PrinterSettingsModal
+        visible={printerModalVisible}
+        onClose={() => setPrinterModalVisible(false)}
       />
     </CyberGlowBackground>
   );
 }
 
 const styles = StyleSheet.create({
+  filterHeader: {
+    paddingHorizontal: 16,
+    paddingTop: 10,
+    paddingBottom: 4,
+  },
+  searchBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 18,
+    paddingHorizontal: 14,
+    height: 46,
+    borderWidth: 1,
+    marginBottom: 8,
+  },
+  searchInput: {
+    flex: 1,
+    marginLeft: 10,
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  tabsRow: {
+    paddingVertical: 4,
+    gap: 8,
+  },
   cardSpacing: {
     marginBottom: 12,
   },
@@ -198,6 +499,7 @@ const styles = StyleSheet.create({
   },
   headerText: {
     flex: 1,
+    paddingRight: 8,
   },
   invoiceNumber: {
     fontSize: 14,
@@ -206,7 +508,7 @@ const styles = StyleSheet.create({
   dateText: {
     fontSize: 12,
     fontWeight: '500',
-    marginTop: 1,
+    marginTop: 2,
   },
   statusBadge: {
     paddingHorizontal: 8,
@@ -214,7 +516,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   statusText: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '800',
   },
   divider: {
@@ -258,7 +560,11 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 14,
     borderWidth: 1,
-    gap: 8,
+    gap: 6,
+  },
+  unpaidActionsRow: {
+    flexDirection: 'row',
+    gap: 10,
   },
   printButtonText: {
     fontSize: 12,
@@ -282,5 +588,5 @@ const styles = StyleSheet.create({
     marginTop: 12,
     fontSize: 14,
     fontWeight: '600',
-  }
+  },
 });

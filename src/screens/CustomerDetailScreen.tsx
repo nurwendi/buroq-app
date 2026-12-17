@@ -42,7 +42,10 @@ import {
   Globe,
   Trash2,
   KeyRound,
-  RotateCcw, Receipt } from 'lucide-react-native';
+  RotateCcw,
+  Receipt,
+  PauseCircle
+} from 'lucide-react-native';
 
 import apiClient from '../api/client';
 import { useLanguage } from '../context/LanguageContext';
@@ -166,10 +169,11 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
       onConfirm: async () => {
         try {
           setIsSubmitting(true);
-          await apiClient.post('/api/genieacs/reboot', { deviceId: acsDevice.id });
-          showAlert({ title: t('common.success'), message: t('users.rebootSuccessMsg'), type: 'success' });
-        } catch (e) {
-          showAlert({ title: t('common.error'), message: t('users.rebootErrorMsg'), type: 'error' });
+          const res = await apiClient.post('/api/genieacs/reboot', { deviceId: acsDevice.id });
+          const d: any = res.data || {};
+          showAlert({ title: d.contacted === false ? 'Diantrekan' : t('common.success'), message: d.message || t('users.rebootSuccessMsg'), type: d.contacted === false ? 'warning' : 'success' });
+        } catch (e: any) {
+          showAlert({ title: t('common.error'), message: e?.response?.data?.error || t('users.rebootErrorMsg'), type: 'error' });
         } finally {
           setIsSubmitting(false);
         }
@@ -466,45 +470,192 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
           <View style={[styles.statusBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 22 }]}>
             {loading ? (
               <ActivityIndicator color={palette.brand600} />
-            ) : (
-              <View style={styles.billingCardContent}>
-                <View style={styles.billingMain}>
-                  <View style={[
-                    styles.billingBadge,
-                    stats?.billing?.status === 'unpaid'
-                      ? (isDark ? { backgroundColor: alpha(palette.danger500, 0.18), borderWidth: 1, borderColor: alpha(palette.danger500, 0.35) } : styles.badgeUnpaid)
-                      : (isDark ? { backgroundColor: alpha(palette.success500, 0.18), borderWidth: 1, borderColor: alpha(palette.success500, 0.35) } : styles.badgePaid)
-                  ]}>
-                    <CreditCard size={14} color={stats?.billing?.status === 'unpaid' ? (isDark ? palette.danger400 : palette.danger600) : palette.success500} />
-                    <Text style={[styles.billingBadgeText, { color: stats?.billing?.status === 'unpaid' ? (isDark ? palette.danger300 : palette.danger800) : (isDark ? palette.success400 : palette.success800) }]}>
-                      {stats?.billing?.status === 'unpaid' ? t('billing.unpaidBills') : t('billing.paid')}
-                    </Text>
-                  </View>
-                  {stats?.billing?.status === 'unpaid' && (
-                    <TouchableOpacity
-                      style={styles.payNowBtn}
-                      onPress={() => navigation.navigate('PaymentForm', { customer: { ...customer, ...stats } })}
+            ) : (() => {
+              const openInvs = stats?.billing?.summary?.outstandingInvoices || [];
+              const allPostponed = openInvs.length > 0 && openInvs.every((i: any) => i.status === 'postponed');
+              const primaryInv = openInvs[0];
+              const isUnpaid = stats?.billing?.status === 'unpaid';
+
+              const handleQuickPostpone = () => {
+                if (!primaryInv) return;
+                const invIsPostponed = primaryInv.status === 'postponed';
+                const nextStatus = invIsPostponed ? 'pending' : 'postponed';
+                showAlert({
+                  title: invIsPostponed
+                    ? (t('billing.unpostponePay') || 'Batalkan Tunda Bayar')
+                    : (t('billing.postponePay') || 'Tunda Bayar'),
+                  message: invIsPostponed
+                    ? `Kembalikan tagihan ${primaryInv.invoiceNumber} ke status Belum Bayar?`
+                    : (t('billing.postponeConfirm') || `Tunda pembayaran tagihan ${primaryInv.invoiceNumber} agar tidak terisolir otomatis?`),
+                  type: 'warning',
+                  confirmText: invIsPostponed ? 'Ya, Batalkan' : 'Ya, Tunda Bayar',
+                  onConfirm: async () => {
+                    try {
+                      setIsSubmitting(true);
+                      await apiClient.put(`/api/billing/payments/${primaryInv.id}`, { status: nextStatus });
+                      await fetchCustomerStats();
+                      showAlert({
+                        title: t('common.success'),
+                        message: invIsPostponed
+                          ? (t('billing.unpostponeSuccess') || 'Status tunda bayar dibatalkan.')
+                          : (t('billing.postponeSuccess') || 'Tagihan berhasil ditunda.'),
+                        type: 'success',
+                      });
+                    } catch (e: any) {
+                      showAlert({
+                        title: t('common.error'),
+                        message: e?.response?.data?.error || t('billing.postponeError') || 'Gagal mengubah status tagihan.',
+                        type: 'error',
+                      });
+                    } finally {
+                      setIsSubmitting(false);
+                    }
+                  },
+                });
+              };
+
+              return (
+                <View style={styles.billingCardContent}>
+                  <View style={[styles.billingMain, { flexWrap: 'wrap', gap: 8 }]}>
+                    <View
+                      style={[
+                        styles.billingBadge,
+                        isUnpaid
+                          ? allPostponed
+                            ? {
+                                backgroundColor: isDark ? alpha(palette.warning500, 0.18) : palette.warning100,
+                                borderWidth: 1,
+                                borderColor: alpha(palette.warning500, 0.4),
+                              }
+                            : isDark
+                            ? {
+                                backgroundColor: alpha(palette.danger500, 0.18),
+                                borderWidth: 1,
+                                borderColor: alpha(palette.danger500, 0.35),
+                              }
+                            : styles.badgeUnpaid
+                          : isDark
+                          ? {
+                              backgroundColor: alpha(palette.success500, 0.18),
+                              borderWidth: 1,
+                              borderColor: alpha(palette.success500, 0.35),
+                            }
+                          : styles.badgePaid,
+                      ]}
                     >
-                      <Banknote size={16} color="#fff" />
-                      <Text style={styles.payNowText}>{t('billing.recordPayment')}</Text>
-                    </TouchableOpacity>
+                      {isUnpaid && allPostponed ? (
+                        <PauseCircle size={14} color={isDark ? palette.warning400 : palette.warning700} />
+                      ) : (
+                        <CreditCard
+                          size={14}
+                          color={
+                            isUnpaid
+                              ? isDark
+                                ? palette.danger400
+                                : palette.danger600
+                              : palette.success500
+                          }
+                        />
+                      )}
+                      <Text
+                        style={[
+                          styles.billingBadgeText,
+                          {
+                            color: isUnpaid
+                              ? allPostponed
+                                ? isDark
+                                  ? palette.warning400
+                                  : palette.warning800
+                                : isDark
+                                ? palette.danger300
+                                : palette.danger800
+                              : isDark
+                              ? palette.success400
+                              : palette.success800,
+                          },
+                        ]}
+                      >
+                        {isUnpaid
+                          ? allPostponed
+                            ? (t('billing.postponed') || 'TUNDA BAYAR')
+                            : t('billing.unpaidBills')
+                          : t('billing.paid')}
+                      </Text>
+                    </View>
+
+                    {isUnpaid && (
+                      <View style={{ flexDirection: 'row', gap: 8 }}>
+                        {primaryInv && (
+                          <TouchableOpacity
+                            style={[
+                              styles.payNowBtn,
+                              {
+                                backgroundColor: isDark ? alpha(palette.warning500, 0.2) : palette.warning100,
+                                borderWidth: 1,
+                                borderColor: palette.warning500,
+                              },
+                            ]}
+                            disabled={isSubmitting}
+                            onPress={handleQuickPostpone}
+                          >
+                            {primaryInv.status === 'postponed' ? (
+                              <>
+                                <RotateCcw size={15} color={isDark ? palette.warning400 : palette.warning700} />
+                                <Text style={[styles.payNowText, { color: isDark ? palette.warning400 : palette.warning700 }]}>
+                                  {t('billing.unpostponePay') || 'Batal Tunda'}
+                                </Text>
+                              </>
+                            ) : (
+                              <>
+                                <PauseCircle size={15} color={isDark ? palette.warning400 : palette.warning700} />
+                                <Text style={[styles.payNowText, { color: isDark ? palette.warning400 : palette.warning700 }]}>
+                                  {t('billing.postponePay') || 'Tunda Bayar'}
+                                </Text>
+                              </>
+                            )}
+                          </TouchableOpacity>
+                        )}
+                        <TouchableOpacity
+                          style={styles.payNowBtn}
+                          onPress={() => navigation.navigate('PaymentForm', { customer: { ...customer, ...stats } })}
+                        >
+                          <Banknote size={16} color="#fff" />
+                          <Text style={styles.payNowText}>{t('billing.recordPayment')}</Text>
+                        </TouchableOpacity>
+                      </View>
+                    )}
+                  </View>
+
+                  {isUnpaid && (
+                    <View
+                      style={[
+                        styles.billingDetails,
+                        {
+                          backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50,
+                          borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100,
+                          borderWidth: 1,
+                        },
+                      ]}
+                    >
+                      <View style={styles.billingDetailRow}>
+                        <Text style={[styles.billingDetailLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>
+                          {t('billing.unpaidAmount')}
+                        </Text>
+                        <Text style={[styles.billingDetailValue, { color: colors.text }]}>
+                          Rp {stats.billing.amount?.toLocaleString('id-ID')}
+                        </Text>
+                      </View>
+                      <View style={styles.billingDetailRow}>
+                        <Text style={[styles.billingDetailLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>
+                          {t('billing.invoice')}
+                        </Text>
+                        <Text style={[styles.billingDetailValue, { color: colors.text }]}>{stats.billing.invoice}</Text>
+                      </View>
+                    </View>
                   )}
                 </View>
-
-                {stats?.billing?.status === 'unpaid' && (
-                  <View style={[styles.billingDetails, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderWidth: 1 }]}>
-                    <View style={styles.billingDetailRow}>
-                      <Text style={[styles.billingDetailLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('billing.unpaidAmount')}</Text>
-                      <Text style={[styles.billingDetailValue, { color: colors.text }]}>Rp {stats.billing.amount?.toLocaleString('id-ID')}</Text>
-                    </View>
-                    <View style={styles.billingDetailRow}>
-                      <Text style={[styles.billingDetailLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('billing.invoice')}</Text>
-                      <Text style={[styles.billingDetailValue, { color: colors.text }]}>{stats.billing.invoice}</Text>
-                    </View>
-                  </View>
-                )}
-              </View>
-            )}
+              );
+            })()}
           </View>
         </View>
 
@@ -612,21 +763,13 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
           <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral50 }]} />
           <View style={styles.infoRow}>
              <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100 }]}>
-               <Users size={18} color={palette.brand600} />
-             </View>
-             <View style={styles.infoContent}>
-               <Text style={[styles.infoLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('users.salesAgent')}</Text>
-               <Text style={[styles.infoValue, { color: colors.text }]}>{stats?.agent?.fullName || stats?.agent?.username || '-'}</Text>
-             </View>
-          </View>
-          <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral50 }]} />
-          <View style={styles.infoRow}>
-             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100 }]}>
                <Terminal size={18} color={palette.brand600} />
              </View>
              <View style={styles.infoContent}>
                <Text style={[styles.infoLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('users.technician')}</Text>
-               <Text style={[styles.infoValue, { color: colors.text }]}>{stats?.technician?.fullName || stats?.technician?.username || '-'}</Text>
+               <Text style={[styles.infoValue, { color: colors.text }]}>
+                 {stats?.technician?.fullName || stats?.technician?.username || stats?.agent?.fullName || stats?.agent?.username || '-'}
+               </Text>
              </View>
           </View>
           {(() => {

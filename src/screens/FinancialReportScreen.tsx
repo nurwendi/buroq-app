@@ -180,8 +180,9 @@ export default function FinancialReportScreen() {
                 </div>
               ` : `
                 <div class="card">
-                  <div class="card-label">KOMISI AGEN</div>
+                  <div class="card-label">KOMISI TEKNISI</div>
                   <div class="card-value">${formatCurrency(data?.summary?.totalCommissions)}</div>
+                </div>
               `}
             </div>
 
@@ -399,12 +400,14 @@ export default function FinancialReportScreen() {
     <View style={[styles.paymentCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : 'rgba(255, 255, 255, 0.95)', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.6)' }]}>
       <View style={styles.paymentMain}>
         <View style={styles.paymentLeft}>
-          <View style={[styles.statusIcon, { backgroundColor: item.status === 'completed' ? (isDark ? alpha(palette.success500, 0.2) : palette.success100) : (isDark ? alpha(palette.danger500, 0.2) : palette.neutral200) }]}>
-            {item.status === 'completed' ? <CheckCircle2 size={16} color={COLORS.success} /> : <Clock size={16} color={COLORS.error} />}
+          <View style={[styles.statusIcon, { backgroundColor: item.status === 'completed' ? (isDark ? alpha(palette.success500, 0.2) : palette.success100) : item.status === 'postponed' ? (isDark ? alpha(palette.warning500, 0.2) : palette.warning100) : (isDark ? alpha(palette.danger500, 0.2) : palette.neutral200) }]}>
+            {item.status === 'completed' ? <CheckCircle2 size={16} color={COLORS.success} /> : <Clock size={16} color={item.status === 'postponed' ? palette.warning500 : COLORS.error} />}
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[styles.customerName, { color: colors.text }]} numberOfLines={1}>{item.customerName}</Text>
-            <Text style={[styles.customerUser, { color: isDark ? palette.brand400 : COLORS.slate[500] }]}>{item.invoiceNumber ? `${item.invoiceNumber} • ` : ''}@{item.username}</Text>
+            <Text style={[styles.customerUser, { color: isDark ? palette.brand400 : COLORS.slate[500] }]}>
+              {item.invoiceNumber ? `${item.invoiceNumber} • ` : ''}{item.username}{item.status === 'postponed' ? ' • DITUNDA' : ''}
+            </Text>
           </View>
         </View>
         <View style={styles.paymentRight}>

@@ -153,7 +153,8 @@ export default function CustomerListScreen({ navigation, route }: any) {
           profile: pName,
           profileName: pName,
           customer_id: c.customerId || c.customer_id || null,
-          nominal: c.profile?.price || c.nominal || null,
+          nominal: Number(c.unpaidAmount || 0) > 0 ? Number(c.unpaidAmount) : (Number(c.nominal || 0) > 0 ? Number(c.nominal) : null),
+          unpaidCount: Number(c.unpaidCount || 0),
           _searchStr: `${c.name || ''} ${c.username || ''} ${c.customerId || ''} ${c.customer_id || ''} ${c.phone || ''}`.toLowerCase(),
         };
       });

@@ -27,7 +27,9 @@ import {
   Printer,
   Settings,
   CheckCircle2,
-  ChevronDown
+  ChevronDown,
+  PauseCircle,
+  RotateCcw
 } from 'lucide-react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import apiClient from '../api/client';
@@ -125,7 +127,7 @@ export default function PaymentFormScreen() {
   };
 
   useEffect(() => {
-    if (selectedCustomer && !initialAmount) {
+    if (selectedCustomer) {
       fetchCustomerBilling(selectedCustomer.username);
     }
   }, [selectedCustomer]);
@@ -156,18 +158,65 @@ export default function PaymentFormScreen() {
     }
   };
 
+  // Tagihan periode terpilih (jika ada) untuk fitur Tunda Bayar / Batal Tunda
+  const selectedPeriodInvoice = openInvoices.find(
+    (i: any) => i.month === selectedMonth && i.year === selectedYear
+  );
+
   // Nominal otomatis mengikuti tagihan resmi periode terpilih (tidak bisa diubah petugas)
   useEffect(() => {
-    if (!selectedCustomer || initialAmount) return;
-    const inv = openInvoices.find((i: any) => i.month === selectedMonth && i.year === selectedYear);
-    if (inv) {
-      setAmount(String(inv.amount));
+    if (!selectedCustomer) return;
+    if (selectedPeriodInvoice) {
+      setAmount(String(selectedPeriodInvoice.amount));
+    } else if (initialAmount && initialMonth === selectedMonth && initialYear === selectedYear) {
+      setAmount(String(initialAmount));
     } else if (profilePrice > 0) {
       setAmount(String(profilePrice));
     } else {
       setAmount('0');
     }
-  }, [openInvoices, profilePrice, selectedMonth, selectedYear, selectedCustomer]);
+  }, [selectedPeriodInvoice, profilePrice, selectedMonth, selectedYear, selectedCustomer]);
+
+  const handleTogglePostpone = () => {
+    if (!selectedCustomer || !selectedPeriodInvoice) return;
+    const isPostponed = selectedPeriodInvoice.status === 'postponed';
+    const nextStatus = isPostponed ? 'pending' : 'postponed';
+    showAlert({
+      title: isPostponed
+        ? (t('billing.unpostponePay') || 'Batalkan Tunda Bayar')
+        : (t('billing.postponePay') || 'Tunda Bayar'),
+      message: isPostponed
+        ? `Kembalikan tagihan ${selectedCustomer.name || selectedCustomer.username} periode ${months[selectedMonth]} ${selectedYear} ke status Belum Bayar?`
+        : (t('billing.postponeConfirm') || `Tunda pembayaran tagihan ${selectedCustomer.name || selectedCustomer.username} periode ${months[selectedMonth]} ${selectedYear} agar tidak terisolir otomatis?`),
+      type: 'warning',
+      confirmText: isPostponed ? 'Ya, Batalkan Tunda' : 'Ya, Tunda Bayar',
+      onConfirm: async () => {
+        try {
+          setLoading(true);
+          await apiClient.put(`/api/billing/payments/${selectedPeriodInvoice.id}`, {
+            status: nextStatus,
+            ...(notes ? { notes } : {}),
+          });
+          await fetchCustomerBilling(selectedCustomer.username);
+          showAlert({
+            title: t('common.success'),
+            message: isPostponed
+              ? (t('billing.unpostponeSuccess') || 'Status tunda bayar dibatalkan.')
+              : (t('billing.postponeSuccess') || 'Tagihan berhasil ditunda.'),
+            type: 'success',
+          });
+        } catch (e: any) {
+          showAlert({
+            title: t('common.error'),
+            message: e?.response?.data?.error || t('billing.postponeError') || 'Gagal mengubah status tunda bayar.',
+            type: 'error',
+          });
+        } finally {
+          setLoading(false);
+        }
+      },
+    });
+  };
 
   useEffect(() => {
     if (searchText.length > 2) {
@@ -449,17 +498,55 @@ export default function PaymentFormScreen() {
           )}
 
           {selectedCustomer && (
-            <TouchableOpacity 
-              style={styles.saveButton} 
-              onPress={handleSave}
-              disabled={loading}
-            >
-              {loading ? (
-                <ActivityIndicator color={COLORS.white} />
-              ) : (
-                <Text style={styles.saveButtonText}>{t('billing.confirmPayment')}</Text>
+            <View style={{ gap: 12 }}>
+              <TouchableOpacity 
+                style={styles.saveButton} 
+                onPress={handleSave}
+                disabled={loading}
+              >
+                {loading ? (
+                  <ActivityIndicator color={COLORS.white} />
+                ) : (
+                  <Text style={styles.saveButtonText}>{t('billing.confirmPayment')}</Text>
+                )}
+              </TouchableOpacity>
+
+              {selectedPeriodInvoice && (
+                <TouchableOpacity
+                  style={[
+                    styles.saveButton,
+                    {
+                      marginTop: 0,
+                      backgroundColor: isDark ? alpha(palette.warning500, 0.2) : palette.warning100,
+                      borderWidth: 1.5,
+                      borderColor: palette.warning500,
+                      flexDirection: 'row',
+                      gap: 8,
+                      shadowOpacity: 0,
+                      elevation: 0,
+                    },
+                  ]}
+                  onPress={handleTogglePostpone}
+                  disabled={loading}
+                >
+                  {selectedPeriodInvoice.status === 'postponed' ? (
+                    <>
+                      <RotateCcw size={18} color={isDark ? palette.warning400 : palette.warning700} />
+                      <Text style={[styles.saveButtonText, { color: isDark ? palette.warning400 : palette.warning700 }]}>
+                        {t('billing.unpostponePay') || 'Batalkan Tunda Bayar'}
+                      </Text>
+                    </>
+                  ) : (
+                    <>
+                      <PauseCircle size={18} color={isDark ? palette.warning400 : palette.warning700} />
+                      <Text style={[styles.saveButtonText, { color: isDark ? palette.warning400 : palette.warning700 }]}>
+                        {t('billing.postponePay') || 'Tunda Bayar'}
+                      </Text>
+                    </>
+                  )}
+                </TouchableOpacity>
               )}
-            </TouchableOpacity>
+            </View>
           )}
           
           {/* Close conditional from Payment Details section */}

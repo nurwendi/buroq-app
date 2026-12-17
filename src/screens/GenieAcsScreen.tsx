@@ -80,13 +80,10 @@ export default function GenieAcsScreen({ navigation }: any) {
           onPress: async () => {
             try {
               const res = await apiClient.post('/api/genieacs/reboot', { deviceId });
-              if (res.status === 200) {
-                showAlert({ title: t('common.success'), message: t('genieacs.rebootSuccess'), type: 'success' });
-              } else {
-                showAlert({ title: t('common.error'), message: t('genieacs.rebootError'), type: 'error' });
-              }
+              const d: any = res.data || {};
+              showAlert({ title: d.contacted === false ? 'Diantrekan' : t('common.success'), message: d.message || t('genieacs.rebootSuccess'), type: d.contacted === false ? 'warning' : 'success' });
             } catch (e: any) {
-              showAlert({ title: t('common.error'), message: e.message, type: 'error' });
+              showAlert({ title: t('common.error'), message: e?.response?.data?.error || e.message, type: 'error' });
             }
           }
         }
