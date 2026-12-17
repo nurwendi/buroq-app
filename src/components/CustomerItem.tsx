@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, View, Text, Image, Platform, Linking } from 'react-native';
 import TouchableOpacity from './TouchableScale';
-import { User, ChevronRight, Clock, Shield, Globe, MessageCircle, Signal, Receipt } from 'lucide-react-native';
+import { User, ChevronRight, Clock, Shield, Globe, MessageCircle, Signal, Receipt, Banknote } from 'lucide-react-native';
+import { useNavigation } from '@react-navigation/native';
 import { resolveUrl } from '../utils/url';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
@@ -16,6 +17,7 @@ interface CustomerItemProps {
 }
 
 function CustomerItemComponent({ customer, onPress, index = 0 }: CustomerItemProps) {
+  const navigation = useNavigation<any>();
   const { t } = useLanguage();
   const { colors, isDark } = useTheme();
   const isOnline = !!customer.isOnline; 
@@ -112,6 +114,17 @@ function CustomerItemComponent({ customer, onPress, index = 0 }: CustomerItemPro
               <MessageCircle size={15} color={palette.success500} />
             </TouchableOpacity>
           )}
+          {Number((customer as any).unpaidCount || 0) > 0 && (
+            <TouchableOpacity
+              onPress={() => navigation.navigate('PaymentForm', { customer })}
+              accessibilityLabel={`Bayar tagihan ${customer.name || customer.username}`}
+              style={[styles.payBtn, { backgroundColor: colors.primary }]}
+              hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
+            >
+              <Banknote size={14} color={colors.textOnPrimary} />
+              <Text style={[styles.payBtnText, { color: colors.textOnPrimary }]}>Bayar</Text>
+            </TouchableOpacity>
+          )}
           <View style={[styles.arrowIcon, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.slate[100] }]}>
             <ChevronRight size={16} color={colors.textSecondary} />
           </View>
@@ -193,7 +206,9 @@ const CustomerItem = React.memo(CustomerItemComponent, (prev, next) => {
     a?.avatar === b?.avatar &&
     a?.download_bytes === b?.download_bytes &&
     a?.upload_bytes === b?.upload_bytes &&
-    a?.nominal === b?.nominal
+    a?.nominal === b?.nominal &&
+    (a as any)?.unpaidCount === (b as any)?.unpaidCount &&
+    (a as any)?.rxPower === (b as any)?.rxPower
   );
 });
 
@@ -336,6 +351,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  payBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, minHeight: 32, borderRadius: 6, marginRight: 6 },
+  payBtnText: { fontSize: 12, fontWeight: '800' },
   statusFooter: {
     flexDirection: 'row',
     alignItems: 'center',

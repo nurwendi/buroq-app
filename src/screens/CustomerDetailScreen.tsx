@@ -85,7 +85,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
   const fetchCustomerStats = async () => {
     try {
-      const response = await apiClient.get(`/api/customer/stats?customerId=${encodeURIComponent(customer.customerId || customer.username)}`);
+      const response = await apiClient.get(`/api/customer/stats?customerId=${encodeURIComponent(customer.username || customer.customerId)}`);
       setStats(response.data);
       if (response.data?.device) {
         setAcsDevice(response.data.device);
@@ -581,9 +581,9 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                       </Text>
                     </View>
 
-                    {isUnpaid && (
+                    {(
                       <View style={{ flexDirection: 'row', gap: 8 }}>
-                        {primaryInv && (
+                        {isUnpaid && primaryInv && (
                           <TouchableOpacity
                             style={[
                               styles.payNowBtn,
@@ -618,7 +618,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                           onPress={() => navigation.navigate('PaymentForm', { customer: { ...customer, ...stats } })}
                         >
                           <Banknote size={16} color="#fff" />
-                          <Text style={styles.payNowText}>{t('billing.recordPayment')}</Text>
+                          <Text style={styles.payNowText}>{isUnpaid ? (t('billing.recordPayment') || 'Bayar Tagihan') : 'Bayar di Muka'}</Text>
                         </TouchableOpacity>
                       </View>
                     )}
