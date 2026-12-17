@@ -94,6 +94,9 @@ export default function PaymentFormScreen() {
   const [showSuccess, setShowSuccess] = useState(false);
   const [lastPayment, setLastPayment] = useState<any>(null);
   const [monthModalVisible, setMonthModalVisible] = useState(false);
+  // Tagihan yang dipilih untuk dibayar sekaligus (kunci "tahun-bulan"); bisa bulan apa saja (cicil)
+  const [picked, setPicked] = useState<string[]>([]);
+  const periodKey = (i: any) => `${i.year}-${i.month}`;
   const [yearModalVisible, setYearModalVisible] = useState(false);
 
   const years = [
@@ -142,6 +145,12 @@ export default function PaymentFormScreen() {
 
       const invoices = response.data?.billing?.summary?.outstandingInvoices || [];
       setOpenInvoices(invoices);
+      {
+        const pre = (initialMonth !== undefined && initialMonth !== null && initialYear)
+          ? invoices.find((i: any) => i.month === initialMonth && i.year === initialYear)
+          : invoices[0];
+        setPicked(pre ? [`${pre.year}-${pre.month}`] : []);
+      }
       setProfilePrice(Number(response.data?.profilePrice) || 0);
 
       // Default periode = tagihan PALING LAMA yang belum lunas (kecuali periode dikirim dari layar sebelumnya)
@@ -164,9 +173,14 @@ export default function PaymentFormScreen() {
   );
 
   // Nominal otomatis mengikuti tagihan resmi periode terpilih (tidak bisa diubah petugas)
+  const pickedInvoices = openInvoices.filter((i: any) => picked.includes(periodKey(i)));
+  const pickedTotal = pickedInvoices.reduce((t: number, i: any) => t + (Number(i.amount) || 0), 0);
+
   useEffect(() => {
     if (!selectedCustomer) return;
-    if (selectedPeriodInvoice) {
+    if (pickedInvoices.length > 0) {
+      setAmount(String(pickedTotal));
+    } else if (selectedPeriodInvoice) {
       setAmount(String(selectedPeriodInvoice.amount));
     } else if (initialAmount && initialMonth === selectedMonth && initialYear === selectedYear) {
       setAmount(String(initialAmount));
@@ -175,7 +189,7 @@ export default function PaymentFormScreen() {
     } else {
       setAmount('0');
     }
-  }, [selectedPeriodInvoice, profilePrice, selectedMonth, selectedYear, selectedCustomer]);
+  }, [selectedPeriodInvoice, profilePrice, selectedMonth, selectedYear, selectedCustomer, pickedTotal, pickedInvoices.length]);
 
   const handleTogglePostpone = () => {
     if (!selectedCustomer || !selectedPeriodInvoice) return;
@@ -262,8 +276,12 @@ export default function PaymentFormScreen() {
         method,
         notes,
         month: selectedMonth,
-        year: selectedYear
+        year: selectedYear,
+        ...(pickedInvoices.length > 0 ? { periods: pickedInvoices.map((i: any) => ({ month: i.month, year: i.year })) } : {}),
       });
+      if (response.data?.partialError) {
+        showAlert({ title: 'Sebagian berhasil', message: `${(response.data.payments || []).length} bulan tercatat. ${response.data.partialError}`, type: 'warning' });
+      }
       
       setLastPayment(response.data.payment);
       setShowSuccess(true);
@@ -297,7 +315,9 @@ export default function PaymentFormScreen() {
         paymentMethod: lastPayment.method === 'cash' ? t('billing.cash') : t('billing.transfer'),
         agentFullName: enrichedPayment?.agentFullName || user?.fullName || user?.name || user?.username,
         agentPhone: enrichedPayment?.agentFullName ? '' : user?.phone,
-        period: `${months[selectedMonth]} ${selectedYear}`
+        period: pickedInvoices.length > 0
+          ? pickedInvoices.map((i: any) => `${months[i.month]} ${i.year}`).join(', ')
+          : `${months[selectedMonth]} ${selectedYear}`
       });
       showAlert({ title: t('common.success'), message: t('billing.printingReceipt'), type: 'success' });
     } catch (e: any) {
@@ -454,6 +474,47 @@ export default function PaymentFormScreen() {
               </View>
             </View>
 
+            {openInvoices.length > 0 && (
+              <View style={styles.inputGroup}>
+                <Text style={[styles.label, { color: colors.text }]}>Tagihan belum lunas — pilih bulan yang dibayar</Text>
+                <View style={{ gap: 8 }}>
+                  {openInvoices.map((inv: any) => {
+                    const key = periodKey(inv);
+                    const on = picked.includes(key);
+                    return (
+                      <TouchableOpacity
+                        key={key}
+                        onPress={() => setPicked((p) => (on ? p.filter((k) => k !== key) : [...p, key]))}
+                        accessibilityRole="checkbox"
+                        accessibilityState={{ checked: on }}
+                        style={{
+                          flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 6, borderWidth: 1,
+                          borderColor: on ? palette.brand500 : (isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200),
+                          backgroundColor: on ? alpha(palette.brand500, isDark ? 0.16 : 0.1) : 'transparent',
+                        }}
+                      >
+                        <View style={{ width: 22, height: 22, borderRadius: 4, borderWidth: 2, borderColor: on ? palette.brand500 : (isDark ? palette.neutral400 : palette.neutral400), backgroundColor: on ? palette.brand500 : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+                          {on && <Text style={{ color: '#000', fontWeight: '900', fontSize: 13 }}>✓</Text>}
+                        </View>
+                        <View style={{ flex: 1 }}>
+                          <Text style={{ color: colors.text, fontWeight: '700', fontSize: 15 }}>{months[inv.month]} {inv.year}</Text>
+                          <Text style={{ color: colors.textSecondary, fontSize: 12 }}>
+                            {inv.invoiceNumber}{inv.status === 'postponed' ? ' · ditunda' : ''}
+                          </Text>
+                        </View>
+                        <Text style={{ color: colors.text, fontWeight: '700' }}>Rp {Number(inv.amount || 0).toLocaleString('id-ID')}</Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                  <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 4, paddingTop: 4 }}>
+                    <Text style={{ color: colors.textSecondary }}>{pickedInvoices.length} dari {openInvoices.length} bulan dipilih</Text>
+                    <Text style={{ color: colors.text, fontWeight: '800' }}>Rp {pickedTotal.toLocaleString('id-ID')}</Text>
+                  </View>
+                </View>
+              </View>
+            )}
+
+            {pickedInvoices.length === 0 && (
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.text }]}>{t('billing.billingPeriod')}</Text>
               <View style={styles.periodRow}>
@@ -476,6 +537,7 @@ export default function PaymentFormScreen() {
                  </TouchableOpacity>
               </View>
             </View>
+            )}
 
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.text }]}>{t('billing.notesOptional')}</Text>

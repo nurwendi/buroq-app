@@ -651,6 +651,29 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                         </Text>
                         <Text style={[styles.billingDetailValue, { color: colors.text }]}>{stats.billing.invoice}</Text>
                       </View>
+                      {openInvs.length > 0 && (
+                        <View style={{ marginTop: 10, borderTopWidth: 1, borderTopColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100, paddingTop: 8, gap: 2 }}>
+                          <Text style={{ color: colors.textSecondary, fontSize: 12, fontWeight: '700', marginBottom: 4 }}>RINCIAN TAGIHAN ({openInvs.length} bulan)</Text>
+                          {openInvs.map((inv: any) => (
+                            <TouchableOpacity
+                              key={inv.id}
+                              onPress={() => navigation.navigate('PaymentForm', { customer: { ...customer, ...stats }, month: inv.month, year: inv.year, amount: inv.amount })}
+                              style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, gap: 10 }}
+                            >
+                              <View style={{ flex: 1 }}>
+                                <Text style={{ color: colors.text, fontWeight: '700' }}>
+                                  {['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][inv.month] || inv.period} {inv.year}
+                                </Text>
+                                <Text style={{ color: colors.textSecondary, fontSize: 12 }}>
+                                  {inv.invoiceNumber}{inv.status === 'postponed' ? ' · ditunda' : ''}
+                                </Text>
+                              </View>
+                              <Text style={{ color: colors.text, fontWeight: '700' }}>Rp {Number(inv.amount || 0).toLocaleString('id-ID')}</Text>
+                              <ChevronRight size={16} color={colors.textSecondary} />
+                            </TouchableOpacity>
+                          ))}
+                        </View>
+                      )}
                     </View>
                   )}
                 </View>

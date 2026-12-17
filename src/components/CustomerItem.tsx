@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, View, Text, Image, Platform, Linking } from 'react-native';
 import TouchableOpacity from './TouchableScale';
-import { User, ChevronRight, Clock, Shield, Globe, MessageCircle } from 'lucide-react-native';
+import { User, ChevronRight, Clock, Shield, Globe, MessageCircle, Signal, Receipt } from 'lucide-react-native';
 import { resolveUrl } from '../utils/url';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
@@ -131,6 +131,27 @@ function CustomerItemComponent({ customer, onPress, index = 0 }: CustomerItemPro
                <Text style={[styles.statusFooterText, { color: colors.textSecondary }]}>{customer.ip}</Text>
             </View>
          )}
+         {typeof (customer as any).rxPower === 'number' && (() => {
+            const rx = (customer as any).rxPower as number;
+            // Redaman ONT: > -25 dBm bagus, -25 s/d -27 cukup, < -27 buruk
+            const c = rx > -25 ? (isDark ? palette.success400 : palette.success700) : rx >= -27 ? (isDark ? palette.warning400 : palette.warning700) : (isDark ? palette.danger400 : palette.danger700);
+            return (
+              <View style={styles.statusItem}>
+                <Signal size={12} color={c} style={{ marginRight: 4 }} />
+                <Text style={[styles.statusFooterText, { color: c, fontWeight: '700' }]}>{rx.toFixed(1)} dBm</Text>
+              </View>
+            );
+         })()}
+         {(() => {
+            const n = Number((customer as any).unpaidCount || 0);
+            const c = n > 0 ? (isDark ? palette.danger400 : palette.danger700) : (isDark ? palette.success400 : palette.success700);
+            return (
+              <View style={styles.statusItem}>
+                <Receipt size={12} color={c} style={{ marginRight: 4 }} />
+                <Text style={[styles.statusFooterText, { color: c, fontWeight: '700' }]}>{n > 0 ? `${n} bln belum bayar` : 'Lunas'}</Text>
+              </View>
+            );
+         })()}
       </View>
 
       {(customer.upload_bytes !== undefined || customer.download_bytes !== undefined || customer.nominal) && (
@@ -321,7 +342,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderTopWidth: 1,
-    gap: 16,
+    flexWrap: 'wrap',
+    columnGap: 14,
+    rowGap: 4,
   },
   statusItem: {
     flexDirection: 'row',

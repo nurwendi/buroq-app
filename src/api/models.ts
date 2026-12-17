@@ -1,5 +1,8 @@
 export interface Customer {
   id: string;
+  rxPower?: number | null;
+  unpaidCount?: number;
+  unpaidAmount?: number;
   username: string;
   name?: string;
   customerId?: string;

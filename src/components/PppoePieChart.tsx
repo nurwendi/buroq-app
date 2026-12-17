@@ -30,13 +30,13 @@ export default function PppoePieChart({ active, offline, total, loading = false,
     : [
         {
           value: activeNum,
-          color: palette.success500,
+          color: isDark ? palette.brand300 : palette.brand500, // online = emas
           text: 'Online',
           focused: true,
         },
         {
           value: offlineNum,
-          color: palette.danger500,
+          color: isDark ? palette.neutral700 : palette.neutral300, // offline = abu hangat
           text: 'Offline',
         },
       ];
@@ -82,7 +82,7 @@ export default function PppoePieChart({ active, offline, total, loading = false,
 
       <View style={[styles.legendContainer, { borderTopColor: colors.border }]}>
         <View style={[styles.legendItem, { backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : palette.neutral50, borderColor: colors.border }]}>
-          <View style={[styles.statusDot, { backgroundColor: palette.success500 }]} />
+          <View style={[styles.statusDot, { backgroundColor: isDark ? palette.brand300 : palette.brand500 }]} />
           <View style={styles.legendInfo}>
             <Text style={styles.legendLabel}>{t('users.online').toUpperCase()}</Text>
             <View style={styles.legendValueRow}>
@@ -93,7 +93,7 @@ export default function PppoePieChart({ active, offline, total, loading = false,
         </View>
 
         <View style={[styles.legendItem, { backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : palette.neutral50, borderColor: colors.border }]}>
-          <View style={[styles.statusDot, { backgroundColor: palette.danger500 }]} />
+          <View style={[styles.statusDot, { backgroundColor: isDark ? palette.neutral700 : palette.neutral300 }]} />
           <View style={styles.legendInfo}>
             <Text style={styles.legendLabel}>{t('users.offline').toUpperCase()}</Text>
             <View style={styles.legendValueRow}>
