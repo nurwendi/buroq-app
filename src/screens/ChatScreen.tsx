@@ -47,6 +47,8 @@ import {
 import apiClient from '../api/client';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
+import TicketScreen from './TicketScreen';
+import BroadcastScreen from './BroadcastScreen';
 import { useLanguage } from '../context/LanguageContext';
 import { resolveUrl } from '../utils/url';
 
@@ -142,6 +144,14 @@ export default function ChatScreen() {
   const route = useRoute<any>();
   const { isDark, colors } = useTheme();
   const { user } = useAuth();
+  // Tab di halaman chat: Chat / Tiket / Broadcast (broadcast hanya admin, manager, superadmin)
+  const [section, setSection] = useState<'chat' | 'ticket' | 'broadcast'>('chat');
+  const canBroadcast = ['admin', 'manager', 'superadmin'].includes(String(user?.role || '').toLowerCase());
+  const hubTabs = [
+    { key: 'chat' as const, label: 'Chat' },
+    { key: 'ticket' as const, label: 'Tiket' },
+    ...(canBroadcast ? [{ key: 'broadcast' as const, label: 'Broadcast' }] : []),
+  ];
   const { t, language } = useLanguage();
   const isEn = language === 'en';
 
@@ -1187,20 +1197,46 @@ export default function ChatScreen() {
               <TouchableOpacity onPress={handleExitScreen} style={styles.waBackTouch}>
                 <ArrowLeft size={23} color="#ffffff" />
               </TouchableOpacity>
-              <Text style={styles.waBrandTitle}>{t('chat.title')}</Text>
+              <Text style={styles.waBrandTitle}>{section === 'chat' ? t('chat.title') : 'Komunikasi'}</Text>
             </View>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-              <TouchableOpacity
-                onPress={() => setShowSearch(true)}
-                style={styles.waHeaderAction}
-              >
-                <Search size={21} color="#ffffff" />
-              </TouchableOpacity>
+              {section === 'chat' && (
+                <TouchableOpacity
+                  onPress={() => setShowSearch(true)}
+                  style={styles.waHeaderAction}
+                >
+                  <Search size={21} color="#ffffff" />
+                </TouchableOpacity>
+              )}
             </View>
           </View>
         )}
       </View>
 
+      {/* Tab: Chat / Tiket / Broadcast */}
+      <View style={[styles.hubTabs, { backgroundColor: wa.headerBg }]}>
+        {hubTabs.map((tab) => {
+          const active = section === tab.key;
+          return (
+            <TouchableOpacity
+              key={tab.key}
+              onPress={() => setSection(tab.key)}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: active }}
+              style={[styles.hubTab, active && { borderBottomColor: isDark ? palette.brand300 : '#ffffff' }]}
+            >
+              <Text style={[styles.hubTabText, { color: active ? (isDark ? palette.brand300 : '#ffffff') : 'rgba(255,255,255,0.7)' }]}>{tab.label}</Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+
+      {section === 'ticket' ? (
+        <View style={{ flex: 1 }}><TicketScreen embedded /></View>
+      ) : section === 'broadcast' ? (
+        <View style={{ flex: 1 }}><BroadcastScreen embedded /></View>
+      ) : (
+      <>
       {/* WhatsApp Filter Chips */}
       <View style={[styles.filterChipsBar, { borderBottomColor: wa.divider }]}>
         {(
@@ -1478,11 +1514,16 @@ export default function ChatScreen() {
           />
         </View>
       </Modal>
+      </>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  hubTabs: { flexDirection: 'row', paddingHorizontal: 8 },
+  hubTab: { flex: 1, alignItems: 'center', paddingVertical: 12, borderBottomWidth: 3, borderBottomColor: 'transparent' },
+  hubTabText: { fontSize: 14, fontWeight: '800', letterSpacing: 0.3 },
   container: { flex: 1 },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
 

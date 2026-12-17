@@ -28,7 +28,7 @@ import { palette, alpha } from '../theme/palette';
 type TargetType = 'all' | 'customers' | 'staff' | 'specific';
 type NotificationType = 'info' | 'success' | 'alert' | 'error';
 
-export default function BroadcastScreen() {
+export default function BroadcastScreen({ embedded = false }: { embedded?: boolean } = {}) {
   const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
   const { user } = useAuth();
@@ -102,12 +102,14 @@ export default function BroadcastScreen() {
 
   return (
     <CyberGlowBackground style={[styles.safeArea, { backgroundColor: 'transparent' }]}>
-      <GradientHeader 
-        title={t('broadcast.title')}
-        role={role.toUpperCase()}
-        userAvatar={resolveUrl(user?.avatar)}
-        onBackPress={() => navigation.goBack()}
-      />
+      {!embedded && (
+        <GradientHeader 
+          title={t('broadcast.title')}
+          role={role.toUpperCase()}
+          userAvatar={resolveUrl(user?.avatar)}
+          onBackPress={() => navigation.goBack()}
+        />
+      )}
       <KeyboardAvoidingView 
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={{ flex: 1 }}

@@ -39,7 +39,7 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 
 import { palette, alpha } from '../theme/palette';
 import { useAlert } from '../context/AlertContext';
-export default function TicketScreen() {
+export default function TicketScreen({ embedded = false }: { embedded?: boolean } = {}) {
   const { showAlert } = useAlert();
   const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
@@ -167,10 +167,12 @@ export default function TicketScreen() {
       <View />
       <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
       
-      <GradientHeader 
-        title={t('tickets.title')} 
-        onBackPress={() => navigation.goBack()}
-      />
+      {!embedded && (
+        <GradientHeader 
+          title={t('tickets.title')} 
+          onBackPress={() => navigation.goBack()}
+        />
+      )}
 
       <View style={styles.content}>
         {/* Search & Filter Bar */}
