@@ -551,7 +551,7 @@ const styles = StyleSheet.create({
   },
   chartGlowAura: {
     ...StyleSheet.absoluteFillObject,
-    borderRadius: 24,
+    borderRadius: 8,
     opacity: 0.6,
   },
   chartHeaderRow: {
@@ -602,7 +602,7 @@ const styles = StyleSheet.create({
   onlinePillBadge: {
     paddingHorizontal: 8,
     paddingVertical: 3,
-    borderRadius: 10,
+    borderRadius: 6,
   },
   barLabelRow: {
     flexDirection: 'row',

@@ -57,7 +57,7 @@ export default function ProfileScreen() {
         onBackPress={() => navigation.goBack()}
       />
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        <View style={[styles.header, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 24, marginHorizontal: 16, marginTop: 12, borderWidth: 1 }]}>
+        <View style={[styles.header, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 8, marginHorizontal: 16, marginTop: 12, borderWidth: 1 }]}>
           <View style={[styles.avatarWrapper, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
             {user?.photo || user?.avatar || user?.profilePicture ? (
               <Image 
@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
     backgroundColor: palette.neutral100,
     paddingHorizontal: 16,
     paddingVertical: 8,
-    borderRadius: 14,
+    borderRadius: 6,
     gap: 8,
     borderWidth: 1,
     borderColor: palette.brand100,
@@ -227,7 +227,7 @@ const styles = StyleSheet.create({
   },
   infoCard: {
     backgroundColor: '#ffffff',
-    borderRadius: 12,
+    borderRadius: 6,
     padding: 24,
     borderWidth: 1,
     borderColor: palette.neutral100,
@@ -251,7 +251,7 @@ const styles = StyleSheet.create({
   infoIcon: {
     width: 44,
     height: 44,
-    borderRadius: 14,
+    borderRadius: 6,
     backgroundColor: palette.neutral50,
     justifyContent: 'center',
     alignItems: 'center',
@@ -283,7 +283,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#ffffff',
-    borderRadius: 12,
+    borderRadius: 6,
     padding: 20,
     borderWidth: 1,
     borderColor: palette.neutral100,
@@ -302,7 +302,7 @@ const styles = StyleSheet.create({
   menuIcon: {
     width: 48,
     height: 48,
-    borderRadius: 14,
+    borderRadius: 6,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 16,
@@ -321,7 +321,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: '#ffffff',
     paddingVertical: 18,
-    borderRadius: 12,
+    borderRadius: 6,
     gap: 12,
     borderWidth: 1,
     borderColor: palette.neutral200,

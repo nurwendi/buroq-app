@@ -464,7 +464,7 @@ const styles = StyleSheet.create({
   backButton: {
     width: 44,
     height: 44,
-    borderRadius: 12,
+    borderRadius: 6,
     backgroundColor: 'transparent',
     borderWidth: 1,
     borderColor: palette.neutral200,
@@ -479,7 +479,7 @@ const styles = StyleSheet.create({
   addButton: {
     width: 44,
     height: 44,
-    borderRadius: 12,
+    borderRadius: 6,
     backgroundColor: palette.brand600,
     justifyContent: 'center',
     alignItems: 'center',
@@ -501,7 +501,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: alpha(palette.brand400, 0.15),
     paddingHorizontal: 16,
-    borderRadius: 16,
+    borderRadius: 8,
     height: 48,
   },
   searchInput: {
@@ -522,7 +522,7 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: '#ffffff',
-    borderRadius: 12,
+    borderRadius: 6,
     padding: 20,
     marginBottom: 16,
     borderWidth: 1,
@@ -547,7 +547,7 @@ const styles = StyleSheet.create({
   iconContainer: {
     width: 48,
     height: 48,
-    borderRadius: 16,
+    borderRadius: 8,
     backgroundColor: palette.neutral100,
     justifyContent: 'center',
     alignItems: 'center',
@@ -575,7 +575,7 @@ const styles = StyleSheet.create({
   actionBtn: {
     width: 36,
     height: 36,
-    borderRadius: 12,
+    borderRadius: 6,
     backgroundColor: 'transparent',
     justifyContent: 'center',
     alignItems: 'center',
@@ -596,7 +596,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     backgroundColor: 'transparent',
-    borderRadius: 16,
+    borderRadius: 8,
     padding: 12,
     marginBottom: 12,
   },
@@ -706,7 +706,7 @@ const styles = StyleSheet.create({
   },
   modalInput: {
     backgroundColor: 'transparent',
-    borderRadius: 16,
+    borderRadius: 8,
     paddingHorizontal: 16,
     height: 56,
     fontSize: 15,
@@ -729,7 +729,7 @@ const styles = StyleSheet.create({
   saveButton: {
     backgroundColor: palette.brand600,
     height: 60,
-    borderRadius: 12,
+    borderRadius: 6,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',

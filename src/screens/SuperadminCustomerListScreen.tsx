@@ -426,7 +426,7 @@ const styles = StyleSheet.create({
   searchBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderRadius: 18,
+    borderRadius: 8,
     paddingHorizontal: 14,
     height: 48,
     borderWidth: 1,

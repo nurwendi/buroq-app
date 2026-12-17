@@ -614,7 +614,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
     paddingHorizontal: 12,
     paddingVertical: 10,
-    borderRadius: 16,
+    borderRadius: 8,
     borderWidth: 1.5,
     borderColor: 'rgba(0,0,0,0.05)',
     gap: 10,
@@ -622,7 +622,7 @@ const styles = StyleSheet.create({
   dropdownIconBox: {
     width: 32,
     height: 32,
-    borderRadius: 10,
+    borderRadius: 6,
     backgroundColor: COLORS.primary + '10',
     justifyContent: 'center',
     alignItems: 'center',
@@ -643,7 +643,7 @@ const styles = StyleSheet.create({
   modalContent: {
     width: '100%',
     backgroundColor: '#ffffff',
-    borderRadius: 12,
+    borderRadius: 6,
     padding: 20,
     maxHeight: '80%',
     shadowColor: '#000',
@@ -665,7 +665,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 16,
     paddingHorizontal: 12,
-    borderRadius: 12,
+    borderRadius: 6,
     marginBottom: 4,
   },
   modalOptionActive: {
@@ -689,7 +689,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#ffffff',
     padding: 14,
-    borderRadius: 12,
+    borderRadius: 6,
     borderWidth: 1.5,
     borderColor: 'rgba(0,0,0,0.03)',
     ...Platform.select({
@@ -707,7 +707,7 @@ const styles = StyleSheet.create({
   bodyActionIcon: {
     width: 48,
     height: 48,
-    borderRadius: 16,
+    borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 16,
@@ -744,7 +744,7 @@ const styles = StyleSheet.create({
   summaryCard: {
     backgroundColor: 'rgba(255, 255, 255, 0.9)',
     padding: 16,
-    borderRadius: 12,
+    borderRadius: 6,
     borderWidth: 1.5,
     borderColor: 'rgba(255, 255, 255, 0.6)',
     ...Platform.select({
@@ -769,7 +769,7 @@ const styles = StyleSheet.create({
   iconBox: {
     width: 38,
     height: 38,
-    borderRadius: 12,
+    borderRadius: 6,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 12,
@@ -806,7 +806,7 @@ const styles = StyleSheet.create({
   },
   glassCard: {
     backgroundColor: 'rgba(255, 255, 255, 0.9)',
-    borderRadius: 12,
+    borderRadius: 6,
     padding: 16,
     borderWidth: 1.5,
     borderColor: 'rgba(255, 255, 255, 0.6)',
@@ -874,7 +874,7 @@ const styles = StyleSheet.create({
   },
   paymentCard: {
     backgroundColor: 'rgba(255, 255, 255, 0.95)',
-    borderRadius: 12,
+    borderRadius: 6,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
@@ -895,7 +895,7 @@ const styles = StyleSheet.create({
   statusIcon: {
     width: 32,
     height: 32,
-    borderRadius: 10,
+    borderRadius: 6,
     justifyContent: 'center',
     alignItems: 'center',
   },

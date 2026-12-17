@@ -180,7 +180,7 @@ export default CustomerItem;
 
 const styles = StyleSheet.create({
   container: {
-    borderRadius: 22,
+    borderRadius: 8,
     borderWidth: 1,
     marginBottom: 12,
     overflow: 'hidden',

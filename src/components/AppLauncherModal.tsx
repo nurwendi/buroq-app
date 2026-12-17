@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
   iconContainer: {
     width: 60,
     height: 60,
-    borderRadius: 10,
+    borderRadius: 6,
     backgroundColor: 'rgba(255, 255, 255, 0.8)', // Glassy icon container
     justifyContent: 'center',
     alignItems: 'center',

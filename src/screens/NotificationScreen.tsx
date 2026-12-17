@@ -291,7 +291,7 @@ export default function NotificationScreen() {
                       gap: 6,
                       paddingVertical: 7,
                       paddingHorizontal: 12,
-                      borderRadius: 10,
+                      borderRadius: 6,
                       marginBottom: 14,
                       backgroundColor: isDark ? alpha(palette.brand500, 0.18) : palette.neutral100,
                       borderWidth: 1,
@@ -351,7 +351,7 @@ const styles = StyleSheet.create({
   iconButton: {
     width: 44,
     height: 44,
-    borderRadius: 14,
+    borderRadius: 6,
     backgroundColor: palette.neutral100,
     justifyContent: 'center',
     alignItems: 'center',
@@ -367,7 +367,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: alpha(palette.brand400, 0.15),
-    borderRadius: 12,
+    borderRadius: 6,
     paddingHorizontal: 16,
     height: 52,
     marginBottom: 16,
@@ -383,13 +383,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     backgroundColor: alpha(palette.brand400, 0.15),
     padding: 4,
-    borderRadius: 16,
+    borderRadius: 8,
   },
   tab: {
     flex: 1,
     paddingVertical: 10,
     alignItems: 'center',
-    borderRadius: 12,
+    borderRadius: 6,
   },
   activeTab: {
     backgroundColor: 'transparent',
@@ -449,7 +449,7 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: 'transparent',
-    borderRadius: 12,
+    borderRadius: 6,
     padding: 20,
     marginBottom: 16,
     borderWidth: 1.2,
@@ -478,7 +478,7 @@ const styles = StyleSheet.create({
   cardIcon: {
     width: 48,
     height: 48,
-    borderRadius: 16,
+    borderRadius: 8,
     backgroundColor: 'transparent',
     justifyContent: 'center',
     alignItems: 'center',
@@ -514,7 +514,7 @@ const styles = StyleSheet.create({
   typeBadge: {
     paddingHorizontal: 10,
     paddingVertical: 5,
-    borderRadius: 10,
+    borderRadius: 6,
   },
   typeBadgeText: {
     fontSize: 12,
@@ -582,7 +582,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     paddingHorizontal: 14,
     backgroundColor: palette.brand600,
-    borderRadius: 12,
+    borderRadius: 6,
   },
   markReadText: {
     fontSize: 12,

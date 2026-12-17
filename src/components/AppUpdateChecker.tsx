@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
   },
   notesBox: {
     backgroundColor: palette.neutral50,
-    borderRadius: 16,
+    borderRadius: 8,
     padding: 14,
     width: '100%',
     marginBottom: 20,
@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
     backgroundColor: palette.brand700,
     paddingVertical: 14,
     paddingHorizontal: 24,
-    borderRadius: 18,
+    borderRadius: 8,
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center',

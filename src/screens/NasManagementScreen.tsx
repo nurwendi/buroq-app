@@ -97,7 +97,7 @@ export default function NasManagementScreen() {
   };
 
   const renderNasItem = ({ item }: any) => (
-    <View style={[styles.nasCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.75) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 22 }]}>
+    <View style={[styles.nasCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.75) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 8 }]}>
       <View style={styles.nasHeader}>
         <View style={[styles.nasIconContainer, { backgroundColor: isDark ? alpha(palette.brand500, 0.16) : COLORS.primaryLight, borderColor: isDark ? alpha(palette.brand500, 0.3) : palette.brand100 }]}>
           <Server size={20} color={colors.primary} />
@@ -263,7 +263,7 @@ const styles = StyleSheet.create({
   headerAddBtn: {
     width: 44,
     height: 44,
-    borderRadius: 14,
+    borderRadius: 6,
     backgroundColor: COLORS.primaryLight,
     justifyContent: 'center',
     alignItems: 'center',
@@ -306,7 +306,7 @@ const styles = StyleSheet.create({
   nasIconContainer: {
     width: 48,
     height: 48,
-    borderRadius: 16,
+    borderRadius: 8,
     backgroundColor: COLORS.primaryLight,
     justifyContent: 'center',
     alignItems: 'center',
@@ -337,7 +337,7 @@ const styles = StyleSheet.create({
   actionButton: {
     width: 38,
     height: 38,
-    borderRadius: 12,
+    borderRadius: 6,
     backgroundColor: COLORS.slate[50],
     justifyContent: 'center',
     alignItems: 'center',
@@ -357,7 +357,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.slate[50],
     paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: 10,
+    borderRadius: 6,
     marginRight: 12,
     borderWidth: 1,
     borderColor: COLORS.slate[100],
@@ -438,7 +438,7 @@ const styles = StyleSheet.create({
   },
   input: {
     backgroundColor: COLORS.slate[50],
-    borderRadius: 16,
+    borderRadius: 8,
     paddingHorizontal: 16,
     height: 56,
     fontSize: 15,
@@ -458,7 +458,7 @@ const styles = StyleSheet.create({
   saveBtnFull: {
     backgroundColor: COLORS.primary,
     height: 64,
-    borderRadius: 12,
+    borderRadius: 6,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',

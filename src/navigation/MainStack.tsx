@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Linking, Animated, AppState } from 'react-native';
 import apiClient from '../api/client';
 import TouchableScale from '../components/TouchableScale';
+import { withSwipeTabs } from '../components/SwipeTabs';
 import { useNavigation } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -87,6 +88,13 @@ function AnimatedTabIcon({
 
 const Tab = createBottomTabNavigator();
 
+// Layar tab yang bisa di-swipe kiri/kanan untuk pindah tab.
+// Daftar pelanggan tidak dibungkus: di sana geser kiri/kanan sudah dipakai untuk pindah filter.
+const DashboardTabScreen = withSwipeTabs(DashboardScreen);
+const MenuTabScreen = withSwipeTabs(MenuScreen);
+const ChatTabScreen = withSwipeTabs(ChatScreen);
+const SettingsTabScreen = withSwipeTabs(SettingsScreen);
+
 function MainTabs() {
   const { isDark, colors } = useTheme();
   const { user } = useAuth();
@@ -124,11 +132,11 @@ function MainTabs() {
         tabBarHideOnKeyboard: true, // keyboard chat tidak tertutup dock
         // Tanpa efek ripple kotak Android; diganti animasi tekan halus
         tabBarButton: (props: any) => <DockButton {...props} />,
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: isDark ? palette.brand400 : palette.brand600,
+        tabBarActiveTintColor: isDark ? palette.brand300 : palette.brand600,
+        tabBarInactiveTintColor: isDark ? palette.neutral400 : palette.neutral500,
         tabBarStyle: {
-          backgroundColor: isDark ? palette.neutral950 : '#ffffff',
-          borderTopColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200,
+          backgroundColor: isDark ? '#000000' : '#ffffff',
+          borderTopColor: isDark ? 'rgba(201,162,74,0.35)' : '#e8dcc0',
           height: 60 + Math.max(insets.bottom, 6),
           paddingBottom: Math.max(insets.bottom, 8),
           paddingTop: 6,
@@ -141,7 +149,7 @@ function MainTabs() {
     >
       <Tab.Screen
         name="DashboardTab"
-        component={DashboardScreen}
+        component={DashboardTabScreen}
         options={{
           tabBarLabel: t('sidebar.dashboard'),
           tabBarIcon: ({ color, size, focused }) => (
@@ -163,7 +171,7 @@ function MainTabs() {
       )}
       <Tab.Screen
         name="MenuTab"
-        component={MenuScreen}
+        component={MenuTabScreen}
         options={{
           tabBarLabel: t('sidebar.menu'),
           tabBarIcon: ({ color, size, focused }) => (
@@ -174,7 +182,7 @@ function MainTabs() {
       {!isCustomer && (
         <Tab.Screen
           name="ChatTab"
-          component={ChatScreen}
+          component={ChatTabScreen}
           options={{
             tabBarLabel: t('sidebar.chat') || 'Chat',
             tabBarBadge: unreadChatCount > 0 ? (unreadChatCount > 99 ? '99+' : unreadChatCount) : undefined,
@@ -192,7 +200,7 @@ function MainTabs() {
       )}
       <Tab.Screen
         name="SettingsDockTab"
-        component={SettingsScreen}
+        component={SettingsTabScreen}
         options={{
           tabBarLabel: t('sidebar.settings'),
           tabBarIcon: ({ color, size, focused }) => (

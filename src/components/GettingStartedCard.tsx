@@ -122,9 +122,9 @@ export default function GettingStartedCard({ totalCustomers = 0, systemUserCount
 }
 
 const styles = StyleSheet.create({
-  card: { borderWidth: 1, borderRadius: 20, padding: 16, marginBottom: 16 },
+  card: { borderWidth: 1, borderRadius: 8, padding: 16, marginBottom: 16 },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  iconBox: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  iconBox: { width: 40, height: 40, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
   title: { fontSize: 16, fontWeight: '700' },
   sub: { fontSize: 13, marginTop: 2 },
   track: { height: 6, borderRadius: 3, overflow: 'hidden', marginTop: 12, marginBottom: 6 },

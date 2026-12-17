@@ -191,7 +191,7 @@ export default function MapScreen({ navigation }: any) {
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={[styles.header, { backgroundColor: isDark ? 'rgba(16, 20, 38, 0.8)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
+      <View style={[styles.header, { backgroundColor: isDark ? 'rgba(0, 0, 0, 0.85)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
           <ArrowLeft size={24} color={isDark ? "#ffffff" : "#0f172a"} />
         </TouchableOpacity>
@@ -218,7 +218,7 @@ export default function MapScreen({ navigation }: any) {
                 style={{
                   paddingHorizontal: 12,
                   paddingVertical: 6,
-                  borderRadius: 16,
+                  borderRadius: 8,
                   backgroundColor: active ? item.color : (isDark ? 'rgba(255,255,255,0.08)' : '#ffffff'),
                   borderWidth: 1,
                   borderColor: active ? item.color : (isDark ? 'rgba(255,255,255,0.12)' : palette.neutral300),

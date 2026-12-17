@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
   confirmButton: {
     flex: 1,
     height: 48,
-    borderRadius: 14,
+    borderRadius: 6,
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#000',
@@ -335,7 +335,7 @@ const styles = StyleSheet.create({
   cancelButton: {
     flex: 1,
     height: 48,
-    borderRadius: 14,
+    borderRadius: 6,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,

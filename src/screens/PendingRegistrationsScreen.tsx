@@ -747,7 +747,7 @@ const styles = StyleSheet.create({
   // Card
   card: {
     backgroundColor: '#ffffff',
-    borderRadius: 12,
+    borderRadius: 6,
     padding: 18,
     marginBottom: 14,
     borderWidth: 1,
@@ -776,7 +776,7 @@ const styles = StyleSheet.create({
   expandToggle: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 10 },
   expandText:   { fontSize: 12, color: COLORS.slate[400], fontWeight: '700' },
 
-  detailsArea:  { backgroundColor: palette.neutral50, borderRadius: 14, padding: 14, marginBottom: 14 },
+  detailsArea:  { backgroundColor: palette.neutral50, borderRadius: 6, padding: 14, marginBottom: 14 },
   detailRow:    { flexDirection: 'row', alignItems: 'center', marginBottom: 7, gap: 7 },
   detailLabel:  { fontSize: 12, color: COLORS.slate[400], fontWeight: '600', width: 62 },
   detailValue:  { fontSize: 12, color: COLORS.slate[700], fontWeight: '700', flex: 1 },
@@ -788,13 +788,13 @@ const styles = StyleSheet.create({
   changeKey:        { fontSize: 12, color: COLORS.slate[500], fontWeight: '600', width: 110 },
   changeVal:        { fontSize: 12, color: COLORS.slate[800], fontWeight: '800', flex: 1 },
 
-  deleteWarnInline: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: palette.neutral100, padding: 10, borderRadius: 10 },
+  deleteWarnInline: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: palette.neutral100, padding: 10, borderRadius: 6 },
   deleteWarnText:   { fontSize: 12, color: palette.danger800, fontWeight: '600', flex: 1 },
 
   cardFooter: { flexDirection: 'row', gap: 10, marginTop: 2 },
   btn: {
     flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-    gap: 6, height: 44, borderRadius: 14, borderWidth: 1,
+    gap: 6, height: 44, borderRadius: 6, borderWidth: 1,
   },
   btnCardReject: { backgroundColor: '#ffffff', borderColor: palette.neutral200 },
   btnCardReview: { backgroundColor: palette.brand600, borderColor: palette.brand600 },
@@ -825,7 +825,7 @@ const styles = StyleSheet.create({
 
   formSection: {
     marginHorizontal: 16, marginTop: 16,
-    backgroundColor: palette.neutral50, borderRadius: 16,
+    backgroundColor: palette.neutral50, borderRadius: 8,
     padding: 16, borderWidth: 1, borderColor: palette.neutral200,
   },
   formSectionHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 14 },
@@ -837,20 +837,20 @@ const styles = StyleSheet.create({
 
   input: {
     backgroundColor: '#ffffff', borderWidth: 1, borderColor: palette.neutral200,
-    borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8,
+    borderRadius: 6, paddingHorizontal: 12, paddingVertical: 8,
     fontSize: 14, color: COLORS.slate[900], fontWeight: '600',
   },
   inputMultiline: { height: 60, textAlignVertical: 'top', paddingTop: 8 },
 
   pickerButton: {
     backgroundColor: '#ffffff', borderWidth: 1, borderColor: palette.neutral200,
-    borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10,
+    borderRadius: 6, paddingHorizontal: 12, paddingVertical: 10,
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
   },
   pickerButtonText: { fontSize: 13, fontWeight: '600', color: COLORS.slate[900], flex: 1 },
   pickerDropdown: {
     backgroundColor: '#fff', borderWidth: 1, borderColor: palette.neutral200,
-    borderRadius: 10, marginTop: 2, maxHeight: 180,
+    borderRadius: 6, marginTop: 2, maxHeight: 180,
     ...Platform.select({
       ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 8 },
       android: { elevation: 4 },
@@ -866,7 +866,7 @@ const styles = StyleSheet.create({
   serviceChipText:       { fontSize: 12, fontWeight: '700', color: COLORS.slate[600] },
   serviceChipTextActive: { color: '#ffffff' },
 
-  dropdownWrapper: { backgroundColor: '#fff', borderRadius: 10, borderWidth: 1, borderColor: palette.neutral200, overflow: 'hidden' },
+  dropdownWrapper: { backgroundColor: '#fff', borderRadius: 6, borderWidth: 1, borderColor: palette.neutral200, overflow: 'hidden' },
   assignRow:       { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: palette.neutral100 },
   assignRowActive: { backgroundColor: palette.neutral100 },
   assignRadio:       { width: 16, height: 16, borderRadius: 8, borderWidth: 2, borderColor: palette.neutral300 },
@@ -875,7 +875,7 @@ const styles = StyleSheet.create({
   emptyAgents:     { fontSize: 12, color: COLORS.slate[400], padding: 12, textAlign: 'center' },
 
   deleteWarningBox: {
-    margin: 16, backgroundColor: palette.neutral100, borderRadius: 18,
+    margin: 16, backgroundColor: palette.neutral100, borderRadius: 8,
     padding: 24, alignItems: 'center', borderWidth: 2, borderColor: palette.danger200,
   },
   deleteWarningTitle: { fontSize: 18, fontWeight: '800', color: palette.danger600, marginTop: 12, marginBottom: 10 },
@@ -890,11 +890,11 @@ const styles = StyleSheet.create({
       android: { elevation: 4 },
     }),
   },
-  btnCancel:      { paddingHorizontal: 16, height: 48, justifyContent: 'center', alignItems: 'center', borderRadius: 14 },
+  btnCancel:      { paddingHorizontal: 16, height: 48, justifyContent: 'center', alignItems: 'center', borderRadius: 6 },
   btnCancelText:  { fontSize: 14, fontWeight: '700', color: COLORS.slate[500] },
-  btnReject:      { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 14, borderWidth: 1, borderColor: palette.neutral200, backgroundColor: '#fff' },
+  btnReject:      { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 6, borderWidth: 1, borderColor: palette.neutral200, backgroundColor: '#fff' },
   btnRejectText:  { fontSize: 14, fontWeight: '800', color: palette.danger600 },
-  btnApprove:     { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 14, backgroundColor: palette.brand600 },
-  btnApproveRed:  { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 14, backgroundColor: palette.danger600 },
+  btnApprove:     { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 6, backgroundColor: palette.brand600 },
+  btnApproveRed:  { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 6, backgroundColor: palette.danger600 },
   btnApproveText: { fontSize: 14, fontWeight: '800', color: '#ffffff' },
 });

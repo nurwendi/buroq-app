@@ -850,7 +850,7 @@ const styles = StyleSheet.create({
   statusBadge: {
     paddingHorizontal: 10,
     paddingVertical: 5,
-    borderRadius: 12,
+    borderRadius: 6,
   },
   statusBadgeText: {
     fontSize: 12,
@@ -862,7 +862,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 14,
-    borderRadius: 16,
+    borderRadius: 8,
   },
   periodRow: {
     flexDirection: 'row',
@@ -881,13 +881,13 @@ const styles = StyleSheet.create({
     letterSpacing: -0.4,
   },
   payNowNeonButton: {
-    borderRadius: 14,
+    borderRadius: 6,
     overflow: 'hidden',
   },
   payNowGradient: {
     paddingHorizontal: 16,
     paddingVertical: 9,
-    borderRadius: 14,
+    borderRadius: 6,
   },
   payNowText: {
     color: '#ffffff',
@@ -955,7 +955,7 @@ const styles = StyleSheet.create({
   metricBox: {
     flex: 1,
     padding: 10,
-    borderRadius: 14,
+    borderRadius: 6,
     borderWidth: 1,
   },
   deviceFooter: {
@@ -975,7 +975,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     padding: 12,
-    borderRadius: 14,
+    borderRadius: 6,
     borderWidth: 1,
     gap: 10,
     marginBottom: 8,
@@ -1060,7 +1060,7 @@ const styles = StyleSheet.create({
     backgroundColor: palette.brand500,
     paddingHorizontal: 28,
     paddingVertical: 12,
-    borderRadius: 20,
+    borderRadius: 8,
   },
   retryText: {
     color: '#ffffff',
@@ -1103,7 +1103,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   modalInput: {
-    borderRadius: 14,
+    borderRadius: 6,
     borderWidth: 1,
     paddingHorizontal: 14,
     paddingVertical: 12,
@@ -1112,12 +1112,12 @@ const styles = StyleSheet.create({
   warningBox: {
     flexDirection: 'row',
     padding: 12,
-    borderRadius: 14,
+    borderRadius: 6,
     borderLeftWidth: 3,
   },
   saveGradientBtn: {
     paddingVertical: 14,
-    borderRadius: 18,
+    borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
   },

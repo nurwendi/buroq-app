@@ -246,7 +246,7 @@ export default function SystemUsersScreen() {
 
 
   const renderItem = ({ item }: { item: any }) => (
-    <View style={[styles.userCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 22 }]}>
+    <View style={[styles.userCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 8 }]}>
       <View style={styles.userHeader}>
         <View style={[styles.avatarContainer, { backgroundColor: getRoleColor(item.role) + '20' }]}>
           <User size={24} color={getRoleColor(item.role)} />
@@ -545,7 +545,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: COLORS.slate[50],
     paddingHorizontal: 16,
-    borderRadius: 12,
+    borderRadius: 6,
     height: 52,
     borderWidth: 1.5,
     borderColor: COLORS.slate[100],
@@ -560,7 +560,7 @@ const styles = StyleSheet.create({
   floatingAddBtn: {
     width: 52,
     height: 52,
-    borderRadius: 18,
+    borderRadius: 8,
     backgroundColor: COLORS.primary,
     justifyContent: 'center',
     alignItems: 'center',
@@ -584,7 +584,7 @@ const styles = StyleSheet.create({
   },
   userCard: {
     backgroundColor: COLORS.white,
-    borderRadius: 12,
+    borderRadius: 6,
     padding: 20,
     marginBottom: 16,
     borderWidth: 1.2,
@@ -609,7 +609,7 @@ const styles = StyleSheet.create({
   avatarContainer: {
     width: 52,
     height: 52,
-    borderRadius: 16,
+    borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 16,
@@ -638,7 +638,7 @@ const styles = StyleSheet.create({
   roleBadge: {
     paddingHorizontal: 10,
     paddingVertical: 5,
-    borderRadius: 10,
+    borderRadius: 6,
   },
   roleText: {
     fontSize: 12,
@@ -693,7 +693,7 @@ const styles = StyleSheet.create({
   actionBtn: {
     width: 38,
     height: 38,
-    borderRadius: 12,
+    borderRadius: 6,
     backgroundColor: COLORS.slate[50],
     justifyContent: 'center',
     alignItems: 'center',
@@ -739,7 +739,7 @@ const styles = StyleSheet.create({
   },
   modalInput: {
     backgroundColor: COLORS.slate[50],
-    borderRadius: 16,
+    borderRadius: 8,
     paddingHorizontal: 16,
     height: 56,
     fontSize: 15,
@@ -755,7 +755,7 @@ const styles = StyleSheet.create({
   saveButton: {
     backgroundColor: COLORS.primary,
     height: 60,
-    borderRadius: 12,
+    borderRadius: 6,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
@@ -778,7 +778,7 @@ const styles = StyleSheet.create({
   roleOption: {
     paddingHorizontal: 20,
     height: 48,
-    borderRadius: 16,
+    borderRadius: 8,
     borderWidth: 1.5,
     borderColor: palette.neutral100,
     justifyContent: 'center',
@@ -854,7 +854,7 @@ const styles = StyleSheet.create({
   },
   modalInputSmall: {
     backgroundColor: COLORS.slate[50],
-    borderRadius: 12,
+    borderRadius: 6,
     paddingHorizontal: 12,
     height: 48,
     fontSize: 14,
@@ -869,7 +869,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     backgroundColor: COLORS.slate[50],
-    borderRadius: 16,
+    borderRadius: 8,
     paddingHorizontal: 16,
     height: 56,
     borderWidth: 1.2,
@@ -890,7 +890,7 @@ const styles = StyleSheet.create({
   roleSelectionBox: {
     width: '100%',
     backgroundColor: COLORS.white,
-    borderRadius: 12,
+    borderRadius: 6,
     padding: 24,
     shadowColor: COLORS.black,
     shadowOffset: { width: 0, height: 10 },
@@ -911,7 +911,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 16,
     paddingHorizontal: 12,
-    borderRadius: 12,
+    borderRadius: 6,
     marginBottom: 4,
   },
   roleSelectItemActive: {

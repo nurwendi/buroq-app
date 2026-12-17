@@ -301,7 +301,7 @@ const styles = StyleSheet.create({
   headerSaveBtn: {
     width: 44,
     height: 44,
-    borderRadius: 14,
+    borderRadius: 6,
     backgroundColor: COLORS.primaryLight,
     justifyContent: 'center',
     alignItems: 'center',
@@ -320,7 +320,7 @@ const styles = StyleSheet.create({
   sectionIcon: {
     width: 32,
     height: 32,
-    borderRadius: 10,
+    borderRadius: 6,
     backgroundColor: COLORS.slate[50],
     justifyContent: 'center',
     alignItems: 'center',
@@ -368,7 +368,7 @@ const styles = StyleSheet.create({
   },
   input: {
     backgroundColor: COLORS.slate[50],
-    borderRadius: 16,
+    borderRadius: 8,
     paddingHorizontal: 16,
     height: 56,
     fontSize: 15,
@@ -410,7 +410,7 @@ const styles = StyleSheet.create({
   saveBtnFull: {
     backgroundColor: COLORS.primary,
     height: 64,
-    borderRadius: 12,
+    borderRadius: 6,
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: COLORS.primary,

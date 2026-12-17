@@ -629,7 +629,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     padding: 20,
-    borderRadius: 24,
+    borderRadius: 8,
     marginBottom: 26,
     borderWidth: 1,
     ...Platform.select({
@@ -677,7 +677,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     paddingHorizontal: 10,
     paddingVertical: 4,
-    borderRadius: 10,
+    borderRadius: 6,
     borderWidth: 1,
   },
   roleText: {
@@ -695,7 +695,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1.2,
   },
   settingGroup: {
-    borderRadius: 22,
+    borderRadius: 8,
     paddingVertical: 6,
     paddingHorizontal: 8,
     marginBottom: 24,
@@ -711,7 +711,7 @@ const styles = StyleSheet.create({
   settingIcon: {
     width: 40,
     height: 40,
-    borderRadius: 12,
+    borderRadius: 6,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 14,
@@ -735,7 +735,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     height: 56,
-    borderRadius: 20,
+    borderRadius: 8,
     borderWidth: 1,
     marginTop: 8,
     gap: 10,
@@ -795,7 +795,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     padding: 14,
-    borderRadius: 16,
+    borderRadius: 8,
     borderWidth: 1,
     borderColor: 'transparent',
     marginBottom: 10,
@@ -803,7 +803,7 @@ const styles = StyleSheet.create({
   optionIconBox: {
     width: 42,
     height: 42,
-    borderRadius: 12,
+    borderRadius: 6,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 14,

@@ -110,7 +110,7 @@ export default function PaymentGatewaySettingsScreen() {
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>{t('paymentGateway.providerMode')}</Text>
-          <View style={[styles.card, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 22 }]}>
+          <View style={[styles.card, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 8 }]}>
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.text }]}>{t('paymentGateway.provider')}</Text>
               <View style={[styles.selectBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
@@ -136,7 +136,7 @@ export default function PaymentGatewaySettingsScreen() {
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>{t('paymentGateway.apiCredentials')}</Text>
-          <View style={[styles.card, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 22 }]}>
+          <View style={[styles.card, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 8 }]}>
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.text }]}>Merchant ID</Text>
               <TextInput 
@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
   },
   backButton: {
     padding: 8,
-    borderRadius: 12,
+    borderRadius: 6,
     backgroundColor: palette.neutral100,
   },
   headerTitle: {
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     backgroundColor: palette.neutral50,
     padding: 16,
-    borderRadius: 12,
+    borderRadius: 6,
     borderWidth: 1,
     borderColor: palette.warning100,
     marginBottom: 24,
@@ -256,7 +256,7 @@ const styles = StyleSheet.create({
   iconCircle: {
     width: 48,
     height: 48,
-    borderRadius: 12,
+    borderRadius: 6,
     backgroundColor: '#ffffff',
     justifyContent: 'center',
     alignItems: 'center',
@@ -294,7 +294,7 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: '#ffffff',
-    borderRadius: 12,
+    borderRadius: 6,
     borderWidth: 1,
     borderColor: palette.neutral100,
     overflow: 'hidden',
@@ -316,7 +316,7 @@ const styles = StyleSheet.create({
   selectBox: {
     height: 48,
     backgroundColor: palette.neutral50,
-    borderRadius: 12,
+    borderRadius: 6,
     justifyContent: 'center',
     paddingHorizontal: 16,
     borderWidth: 1,
@@ -341,7 +341,7 @@ const styles = StyleSheet.create({
   input: {
     height: 48,
     backgroundColor: palette.neutral50,
-    borderRadius: 12,
+    borderRadius: 6,
     paddingHorizontal: 16,
     fontSize: 14,
     color: palette.neutral800,
@@ -354,7 +354,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     height: 48,
     backgroundColor: palette.neutral50,
-    borderRadius: 12,
+    borderRadius: 6,
     borderWidth: 1,
     borderColor: palette.neutral200,
   },
@@ -380,7 +380,7 @@ const styles = StyleSheet.create({
   saveButton: {
     backgroundColor: palette.brand600,
     height: 56,
-    borderRadius: 12,
+    borderRadius: 6,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',

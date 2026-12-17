@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: palette.neutral100,
     paddingHorizontal: 16,
-    borderRadius: 12,
+    borderRadius: 6,
     height: 52,
   },
   searchInput: {
@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
   refreshBtn: {
     width: 52,
     height: 52,
-    borderRadius: 18,
+    borderRadius: 8,
     backgroundColor: palette.neutral100,
     justifyContent: 'center',
     alignItems: 'center',
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
   logItem: {
     flexDirection: 'row',
     backgroundColor: '#ffffff',
-    borderRadius: 12,
+    borderRadius: 6,
     padding: 20,
     marginBottom: 16,
     borderWidth: 1.2,
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
   statusIcon: {
     width: 48,
     height: 48,
-    borderRadius: 16,
+    borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 16,

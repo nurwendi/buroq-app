@@ -710,7 +710,7 @@ const styles = StyleSheet.create({
   },
   formCard: {
     backgroundColor: COLORS.white,
-    borderRadius: 12,
+    borderRadius: 6,
     padding: 24,
     borderWidth: 1.5,
     borderColor: COLORS.slate[100],
@@ -735,7 +735,7 @@ const styles = StyleSheet.create({
   sectionIcon: {
     width: 32,
     height: 32,
-    borderRadius: 10,
+    borderRadius: 6,
     backgroundColor: COLORS.slate[50],
     justifyContent: 'center',
     alignItems: 'center',
@@ -819,7 +819,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 10,
     backgroundColor: COLORS.slate[50],
-    borderRadius: 14,
+    borderRadius: 6,
     borderWidth: 1.5,
     borderColor: COLORS.slate[100],
     marginRight: 10,
@@ -854,7 +854,7 @@ const styles = StyleSheet.create({
   saveButton: {
     backgroundColor: COLORS.primary,
     height: 64,
-    borderRadius: 12,
+    borderRadius: 6,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 32,
@@ -907,7 +907,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: COLORS.slate[50],
-    borderRadius: 16,
+    borderRadius: 8,
     paddingHorizontal: 16,
     height: 48,
     marginBottom: 20,
@@ -926,7 +926,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 16,
     paddingHorizontal: 12,
-    borderRadius: 16,
+    borderRadius: 8,
     marginBottom: 4,
   },
   pickerItemActive: {

@@ -1,7 +1,8 @@
 /**
  * PALET WARNA BUROQ (aplikasi admin & aplikasi pelanggan memakai file yang sama)
  * ---------------------------------------------------------------------------
- * Warna utama = BIRU (BRAND_HUE). Skala oren logo disimpan di _ORANGE_SCALE_UNUSED bila ingin dipakai lagi:
+ * Warna utama = EMAS ELEGAN (BRAND_SCALE) di atas hitam AMOLED / gading. Abu-abu hangat (NEUTRAL_SCALE).
+ * Kembali ke biru: set BRAND_SCALE dan NEUTRAL_SCALE = null. Skala oren logo ada di _ORANGE_SCALE_UNUSED:
  *   400 = warna logo (#ff9921), 600 = tombol utama (teks putih kontras 4,7:1, lolos WCAG AA),
  *   700 = tombol ditekan. Skala yang sama persis dipakai di web (app/globals.css).
  * Ingin kembali ke warna hasil hitungan (mis. biru)? Set BRAND_SCALE = null lalu ubah BRAND_HUE
@@ -16,13 +17,22 @@ export const ACCENT_HUE = 189;
 export const NEUTRAL_HUE = 221;
 
 // Oren logo: hasil konversi OKLCH yang sama dengan web, lalu dicek kontrasnya terhadap teks putih
-export const BRAND_SCALE: Record<50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950, string> | null = null;
+// Emas: 300 = emas terang (teks/ikon di latar hitam), 600 = tombol (teks putih lolos kontras AA)
+export const BRAND_SCALE: Record<50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950, string> | null = {
+  50: '#fbf7ec', 100: '#f5ecd2', 200: '#ebd9a6', 300: '#e6c77a', 400: '#d4b05c',
+  500: '#c9a24a', 600: '#8a6a1f', 700: '#735817', 800: '#5c4613', 900: '#4a3910', 950: '#2a2009',
+};
+// Abu-abu hangat agar serasi dengan emas
+export const NEUTRAL_SCALE: Record<50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950, string> | null = {
+  50: '#faf7f0', 100: '#f3eee2', 200: '#e8e1d0', 300: '#cfc6b2', 400: '#a39e91',
+  500: '#716a5d', 600: '#5e574b', 700: '#4a4438', 800: '#2e2a22', 900: '#1c1a16', 950: '#0e0d0a',
+};
 const _ORANGE_SCALE_UNUSED = {
   50: '#fff7ed', 100: '#ffedd5', 200: '#ffd7a7', 300: '#ffb969', 400: '#ff9921',
   500: '#e56d00', 600: '#c15200', 700: '#aa4600', 800: '#8e3903', 900: '#74310e', 950: '#411907',
 };
 const SUCCESS_HUE = 142;
-const WARNING_HUE = 38;
+const WARNING_HUE = 25; // oranye, agar beda jelas dengan emas
 const DANGER_HUE = 0;
 
 export const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
@@ -96,7 +106,7 @@ export const scales = {
   success: makeScale('success', SUCCESS_HUE),
   warning: makeScale('warning', WARNING_HUE),
   danger: makeScale('danger', DANGER_HUE),
-  neutral: makeScale('neutral', NEUTRAL_HUE),
+  neutral: NEUTRAL_SCALE ? { ...(NEUTRAL_SCALE as Scale) } : makeScale('neutral', NEUTRAL_HUE),
 };
 
 type Flat = { [K in `${keyof typeof scales}${Step}`]: string };

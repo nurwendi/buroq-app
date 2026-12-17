@@ -261,7 +261,7 @@ const styles = StyleSheet.create({
   },
   legendCell: {
     flex: 1,
-    borderRadius: 14,
+    borderRadius: 6,
     paddingVertical: 10,
     paddingHorizontal: 12,
     alignItems: 'center',

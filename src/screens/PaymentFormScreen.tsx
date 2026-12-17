@@ -347,7 +347,7 @@ export default function PaymentFormScreen() {
           <View style={styles.section}>
             <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('billing.selectCustomer')}</Text>
             {selectedCustomer ? (
-              <View style={[styles.selectedCustomerCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.75) : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.35) : palette.neutral200, borderRadius: 22 }]}>
+              <View style={[styles.selectedCustomerCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.75) : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.35) : palette.neutral200, borderRadius: 8 }]}>
                  <View style={[styles.customerIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : COLORS.white }]}>
                    <User size={24} color={colors.primary} />
                  </View>
@@ -361,7 +361,7 @@ export default function PaymentFormScreen() {
               </View>
             ) : (
               <View style={styles.searchContainer}>
-                <View style={[styles.searchInputWrapper, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, borderRadius: 16 }]}>
+                <View style={[styles.searchInputWrapper, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, borderRadius: 8 }]}>
                   <Search size={20} color={COLORS.slate[500]} style={{ marginLeft: 15 }} />
                   <TextInput 
                     style={[styles.searchInput, { color: colors.text }]}
@@ -400,11 +400,11 @@ export default function PaymentFormScreen() {
           {/* Payment Details */}
           {selectedCustomer && (
             <>
-              <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 22 }]}>
+              <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 8 }]}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
                   <Text style={[styles.sectionTitle, { marginBottom: 0, color: colors.text }]}>{t('billing.paymentDetails')}</Text>
                   {billingStatus === 'paid' && (
-                    <View style={{ backgroundColor: COLORS.success + '20', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12 }}>
+                    <View style={{ backgroundColor: COLORS.success + '20', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 6 }}>
                       <Text style={{ color: COLORS.success, fontWeight: '800', fontSize: 13 }}>{t('billing.paid') || 'LUNAS!'}</Text>
                     </View>
                   )}
@@ -605,7 +605,7 @@ export default function PaymentFormScreen() {
         >
           <TouchableWithoutFeedback onPress={() => setMonthModalVisible(false)}>
             <View style={[styles.modalOverlay, { backgroundColor: isDark ? 'rgba(0,0,0,0.75)' : 'rgba(0,0,0,0.5)' }]}>
-              <View style={[styles.selectionModal, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : palette.neutral200, borderWidth: 1, borderRadius: 24 }]}>
+              <View style={[styles.selectionModal, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : palette.neutral200, borderWidth: 1, borderRadius: 8 }]}>
                 <View style={[styles.modalHeader, { borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100 }]}>
                   <Text style={[styles.modalTitle, { color: colors.text }]}>{t('billing.selectMonth') || 'Pilih Bulan'}</Text>
                 </View>
@@ -646,7 +646,7 @@ export default function PaymentFormScreen() {
         >
           <TouchableWithoutFeedback onPress={() => setYearModalVisible(false)}>
             <View style={[styles.modalOverlay, { backgroundColor: isDark ? 'rgba(0,0,0,0.75)' : 'rgba(0,0,0,0.5)' }]}>
-              <View style={[styles.selectionModal, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : palette.neutral200, borderWidth: 1, borderRadius: 24 }]}>
+              <View style={[styles.selectionModal, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : palette.neutral200, borderWidth: 1, borderRadius: 8 }]}>
                 <View style={[styles.modalHeader, { borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100 }]}>
                   <Text style={[styles.modalTitle, { color: colors.text }]}>{t('billing.selectYear') || 'Pilih Tahun'}</Text>
                 </View>
@@ -702,7 +702,7 @@ const styles = StyleSheet.create({
   backButton: {
     width: 44,
     height: 44,
-    borderRadius: 12,
+    borderRadius: 6,
     backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.slate[200],
@@ -717,7 +717,7 @@ const styles = StyleSheet.create({
   headerBtn: {
     width: 44,
     height: 44,
-    borderRadius: 14,
+    borderRadius: 6,
     backgroundColor: COLORS.primaryLight,
     justifyContent: 'center',
     alignItems: 'center',
@@ -738,7 +738,7 @@ const styles = StyleSheet.create({
   },
   selectedCustomerCard: {
     backgroundColor: COLORS.primaryLight,
-    borderRadius: 12,
+    borderRadius: 6,
     padding: 20,
     flexDirection: 'row',
     alignItems: 'center',
@@ -785,7 +785,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: COLORS.white,
-    borderRadius: 16,
+    borderRadius: 8,
     borderWidth: 1,
     borderColor: COLORS.slate[200],
     height: 56,
@@ -804,7 +804,7 @@ const styles = StyleSheet.create({
   resultsList: {
     backgroundColor: COLORS.white,
     marginTop: 8,
-    borderRadius: 16,
+    borderRadius: 8,
     borderWidth: 1,
     borderColor: COLORS.slate[200],
     overflow: 'hidden',
@@ -838,7 +838,7 @@ const styles = StyleSheet.create({
   },
   formCard: {
     backgroundColor: COLORS.white,
-    borderRadius: 12,
+    borderRadius: 6,
     padding: 24,
     borderWidth: 1,
     borderColor: COLORS.slate[200],
@@ -863,7 +863,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.slate[200],
-    borderRadius: 16,
+    borderRadius: 8,
     height: 56,
   },
   iconBox: {
@@ -884,14 +884,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     backgroundColor: COLORS.slate[100],
     padding: 6,
-    borderRadius: 16,
+    borderRadius: 8,
   },
   methodBtn: {
     flex: 1,
     height: 48,
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: 12,
+    borderRadius: 6,
     marginHorizontal: 4,
   },
   methodBtnActive: {
@@ -921,7 +921,7 @@ const styles = StyleSheet.create({
   chip: {
     paddingHorizontal: 16,
     paddingVertical: 8,
-    borderRadius: 12,
+    borderRadius: 6,
     marginRight: 10,
     backgroundColor: COLORS.white,
     borderWidth: 1,
@@ -944,7 +944,7 @@ const styles = StyleSheet.create({
   saveButton: {
     backgroundColor: COLORS.primary,
     height: 60,
-    borderRadius: 16,
+    borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 24,
@@ -997,7 +997,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.surface,
     width: '100%',
     padding: 24,
-    borderRadius: 12,
+    borderRadius: 6,
     marginBottom: 32,
     alignItems: 'center',
     borderWidth: 1,
@@ -1033,7 +1033,7 @@ const styles = StyleSheet.create({
   printBtnAction: {
     backgroundColor: COLORS.success,
     height: 56,
-    borderRadius: 16,
+    borderRadius: 8,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
@@ -1051,7 +1051,7 @@ const styles = StyleSheet.create({
   },
   doneBtn: {
     height: 56,
-    borderRadius: 16,
+    borderRadius: 8,
     borderWidth: 1,
     borderColor: COLORS.slate[200],
     justifyContent: 'center',
@@ -1080,7 +1080,7 @@ const styles = StyleSheet.create({
   selectionModal: {
     width: '100%',
     backgroundColor: COLORS.white,
-    borderRadius: 12,
+    borderRadius: 6,
     maxHeight: '70%',
     overflow: 'hidden',
     shadowColor: COLORS.black,
@@ -1108,7 +1108,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     padding: 16,
-    borderRadius: 16,
+    borderRadius: 8,
     marginBottom: 4,
   },
   selectionItemActive: {

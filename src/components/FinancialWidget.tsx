@@ -106,7 +106,7 @@ export default function FinancialWidget({
 
 const styles = StyleSheet.create({
   wrapper: {
-    borderRadius: 12,
+    borderRadius: 6,
     overflow: 'hidden',
     ...Platform.select({
       ios: {
@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
   },
   gradient: {
     padding: 24,
-    borderRadius: 12,
+    borderRadius: 6,
     overflow: 'hidden',
     position: 'relative',
   },
@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
   iconBadge: {
     width: 32,
     height: 32,
-    borderRadius: 10,
+    borderRadius: 6,
     backgroundColor: 'rgba(255,255,255,0.2)',
     justifyContent: 'center',
     alignItems: 'center',

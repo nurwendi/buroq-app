@@ -110,7 +110,7 @@ export default function PppoePieChart({ active, offline, total, loading = false,
 const styles = StyleSheet.create({
   container: {
     backgroundColor: '#ffffff',
-    borderRadius: 12,
+    borderRadius: 6,
     padding: 24,
     marginVertical: 8,
     borderWidth: 1,
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
   iconContainer: {
     padding: 10,
     backgroundColor: palette.neutral100,
-    borderRadius: 12,
+    borderRadius: 6,
   },
   chartContainer: {
     alignItems: 'center',
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     backgroundColor: palette.neutral50,
-    borderRadius: 16,
+    borderRadius: 8,
     borderWidth: 1,
     borderColor: palette.neutral100,
   },

@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
   infoCard: {
     backgroundColor: palette.neutral100,
     padding: 20,
-    borderRadius: 12,
+    borderRadius: 6,
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 32,
@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
   iconCircle: {
     width: 56,
     height: 56,
-    borderRadius: 12,
+    borderRadius: 6,
     backgroundColor: '#ffffff',
     justifyContent: 'center',
     alignItems: 'center',
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: palette.neutral50,
-    borderRadius: 16,
+    borderRadius: 8,
     paddingHorizontal: 16,
     borderWidth: 1.5,
     borderColor: palette.neutral100,
@@ -271,7 +271,7 @@ const styles = StyleSheet.create({
   saveButton: {
     backgroundColor: palette.brand600,
     height: 64,
-    borderRadius: 12,
+    borderRadius: 6,
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: palette.brand600,

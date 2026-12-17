@@ -1517,11 +1517,11 @@ const styles = StyleSheet.create({
   },
   waBackTouch: {
     padding: 6,
-    borderRadius: 20,
+    borderRadius: 8,
   },
   waHeaderAction: {
     padding: 8,
-    borderRadius: 20,
+    borderRadius: 8,
   },
 
   // Filter Chips
@@ -1536,7 +1536,7 @@ const styles = StyleSheet.create({
   waFilterChip: {
     paddingHorizontal: 13,
     paddingVertical: 6,
-    borderRadius: 18,
+    borderRadius: 8,
   },
 
   // WhatsApp Chat Row
@@ -1589,7 +1589,7 @@ const styles = StyleSheet.create({
   waUnreadBadge: {
     minWidth: 21,
     height: 21,
-    borderRadius: 10.5,
+    borderRadius: 6.5,
     paddingHorizontal: 6,
     justifyContent: 'center',
     alignItems: 'center',
@@ -1606,7 +1606,7 @@ const styles = StyleSheet.create({
     right: 18,
     width: 56,
     height: 56,
-    borderRadius: 16,
+    borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 6,
@@ -1662,7 +1662,7 @@ const styles = StyleSheet.create({
   dateChip: {
     paddingHorizontal: 12,
     paddingVertical: 5,
-    borderRadius: 10,
+    borderRadius: 6,
     elevation: 1,
   },
   dateChipText: {
@@ -1679,7 +1679,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end',
   },
   waBubble: {
-    borderRadius: 14,
+    borderRadius: 6,
     paddingHorizontal: 11,
     paddingTop: 7,
     paddingBottom: 6,
@@ -1721,7 +1721,7 @@ const styles = StyleSheet.create({
   chatImage: {
     width: 230,
     height: 230,
-    borderRadius: 10,
+    borderRadius: 6,
     marginBottom: 5,
   },
   waMsgText: {
@@ -1828,7 +1828,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 18,
     paddingVertical: 12,
-    borderRadius: 12,
+    borderRadius: 6,
   },
   emptyRoomText: {
     fontSize: 13,
@@ -1842,8 +1842,8 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   actionSheet: {
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    borderTopLeftRadius: 8,
+    borderTopRightRadius: 8,
     paddingHorizontal: 18,
     paddingTop: 16,
     paddingBottom: 28,
@@ -1875,7 +1875,7 @@ const styles = StyleSheet.create({
   contactSearchPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderRadius: 14,
+    borderRadius: 6,
     paddingHorizontal: 12,
     height: 40,
     gap: 8,
@@ -1902,7 +1902,7 @@ const styles = StyleSheet.create({
   rolePill: {
     paddingHorizontal: 10,
     paddingVertical: 4,
-    borderRadius: 12,
+    borderRadius: 6,
   },
   rolePillText: {
     fontSize: 12.5,
@@ -1937,7 +1937,7 @@ const styles = StyleSheet.create({
     right: 18,
     zIndex: 10,
     padding: 8,
-    borderRadius: 20,
+    borderRadius: 8,
     backgroundColor: 'rgba(255,255,255,0.18)',
   },
   lightboxImage: {

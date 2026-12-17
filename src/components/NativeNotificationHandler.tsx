@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
   },
   content: {
     backgroundColor: '#ffffff',
-    borderRadius: 12,
+    borderRadius: 6,
     padding: 12,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 10 },
@@ -236,7 +236,7 @@ const styles = StyleSheet.create({
   iconContainer: {
     width: 44,
     height: 44,
-    borderRadius: 12,
+    borderRadius: 6,
     backgroundColor: palette.neutral50,
     justifyContent: 'center',
     alignItems: 'center',

@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.06)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.12)',
-    borderRadius: 18,
+    borderRadius: 8,
     height: 58,
     paddingHorizontal: 14,
     marginBottom: 14,
@@ -335,7 +335,7 @@ const styles = StyleSheet.create({
   errorBox: {
     backgroundColor: alpha(palette.danger500, 0.15),
     padding: 12,
-    borderRadius: 14,
+    borderRadius: 6,
     borderWidth: 1,
     borderColor: alpha(palette.danger500, 0.3),
     marginBottom: 14,
@@ -349,7 +349,7 @@ const styles = StyleSheet.create({
   },
   loginGradient: {
     height: 56,
-    borderRadius: 20,
+    borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: palette.brand600,
@@ -380,13 +380,13 @@ const styles = StyleSheet.create({
   serverBox: {
     marginTop: 16,
     backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderRadius: 16,
+    borderRadius: 8,
     padding: 4,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.1)',
   },
   serverInput: {
-    borderRadius: 14,
+    borderRadius: 6,
     paddingHorizontal: 14,
     height: 48,
     fontSize: 13,

@@ -107,7 +107,7 @@ export default function StatCard({
 const styles = StyleSheet.create({
   cardContainer: {
     width: '100%',
-    borderRadius: 22,
+    borderRadius: 8,
     overflow: 'hidden',
     borderWidth: 1,
     ...Platform.select({

@@ -30,10 +30,10 @@ export const LIGHT_COLORS = {
   warning: palette.warning600,
   error: palette.danger600,
 
-  background: '#f6f8fb',
+  background: '#faf7f0', // gading
   card: '#ffffff',
   surface: '#ffffff',
-  border: palette.neutral200,
+  border: '#e8dcc0', // garis emas tipis
   text: palette.neutral900,
   textSecondary: palette.neutral600,
   textMuted: palette.neutral500,
@@ -66,15 +66,15 @@ export const LIGHT_COLORS = {
 // Catatan: pada mode gelap skala slate DIBALIK (50 = latar tergelap, 900 = teks paling terang),
 // mengikuti konvensi lama aplikasi ini.
 export const DARK_COLORS: typeof LIGHT_COLORS = {
-  primary: palette.brand500,
+  primary: palette.brand600, // emas tua: teks putih di atas tombol tetap terbaca
   primaryLight: alpha(palette.brand500, 0.18),
   primaryDark: palette.brand700,
 
   slate: {
-    50: '#0b1220',
-    100: '#111a2b',
-    200: '#172236',
-    300: '#233049',
+    50: '#000000',
+    100: '#0a0a0a',
+    200: '#141414',
+    300: '#2a2414',
     400: palette.neutral400,
     500: palette.neutral300,
     600: palette.neutral200,
@@ -88,11 +88,12 @@ export const DARK_COLORS: typeof LIGHT_COLORS = {
   warning: palette.warning400,
   error: palette.danger400,
 
-  background: '#0b1220',
-  card: '#111a2b',
-  surface: '#172236',
-  border: 'rgba(255, 255, 255, 0.09)',
-  text: '#f1f5f9',
+  // Hitam AMOLED murni: piksel mati, hemat baterai
+  background: '#000000',
+  card: '#0a0a0a',
+  surface: '#121212',
+  border: 'rgba(201, 162, 74, 0.28)', // garis emas
+  text: '#f3eee2',
   textSecondary: palette.neutral300,
   textMuted: palette.neutral400,
   white: '#ffffff',
@@ -131,9 +132,9 @@ const LIGHT_TP: ThemePalette = { ...palette, surface: '#ffffff', bg: LIGHT_COLOR
 const DARK_TP: ThemePalette = (() => {
   const t: any = { ...palette, surface: DARK_COLORS.card, bg: DARK_COLORS.background };
   const inv: Record<number, string> = {
-    50: '#0b1220', 100: '#111a2b', 200: '#233049', 300: '#334155', 400: palette.neutral500,
+    50: '#000000', 100: '#0a0a0a', 200: '#1a1610', 300: '#2a2414', 400: palette.neutral500,
     500: palette.neutral400, 600: palette.neutral300, 700: palette.neutral200, 800: palette.neutral100,
-    900: '#f1f5f9', 950: '#ffffff',
+    900: '#f3eee2', 950: '#ffffff',
   };
   Object.entries(inv).forEach(([k, v]) => { t[`neutral${k}`] = v; });
   (['brand', 'accent', 'success', 'warning', 'danger'] as const).forEach((fam) => {

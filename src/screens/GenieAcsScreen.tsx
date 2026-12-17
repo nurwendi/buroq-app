@@ -134,7 +134,7 @@ export default function GenieAcsScreen({ navigation }: any) {
     const rxColor = !isNaN(rx) && rx < -25 ? palette.danger500 : palette.success500;
 
     return (
-      <View style={[styles.deviceCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 22 }]}>
+      <View style={[styles.deviceCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 8 }]}>
         <View style={styles.cardHeader}>
           <View style={styles.modelInfo}>
             <View style={[styles.iconContainer, { backgroundColor: isDark ? alpha(palette.warning600, 0.18) : palette.neutral50 }]}>
@@ -366,7 +366,7 @@ const styles = StyleSheet.create({
   backButton: {
     width: 44,
     height: 44,
-    borderRadius: 12,
+    borderRadius: 6,
     backgroundColor: palette.neutral50,
     borderWidth: 1,
     borderColor: palette.neutral200,
@@ -381,7 +381,7 @@ const styles = StyleSheet.create({
   refreshButton: {
     width: 44,
     height: 44,
-    borderRadius: 12,
+    borderRadius: 6,
     backgroundColor: palette.neutral50,
     justifyContent: 'center',
     alignItems: 'center',
@@ -398,7 +398,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: palette.neutral100,
     paddingHorizontal: 16,
-    borderRadius: 16,
+    borderRadius: 8,
     height: 48,
   },
   searchInput: {
@@ -414,7 +414,7 @@ const styles = StyleSheet.create({
   },
   deviceCard: {
     backgroundColor: '#ffffff',
-    borderRadius: 12,
+    borderRadius: 6,
     padding: 20,
     marginBottom: 16,
     borderWidth: 1,
@@ -446,7 +446,7 @@ const styles = StyleSheet.create({
   iconContainer: {
     width: 48,
     height: 48,
-    borderRadius: 16,
+    borderRadius: 8,
     backgroundColor: palette.neutral50,
     justifyContent: 'center',
     alignItems: 'center',
@@ -472,7 +472,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 10,
     paddingVertical: 4,
-    borderRadius: 10,
+    borderRadius: 6,
     gap: 6,
   },
   onlineBadge: {
@@ -502,7 +502,7 @@ const styles = StyleSheet.create({
   metadataGrid: {
     flexDirection: 'row',
     backgroundColor: palette.neutral50,
-    borderRadius: 16,
+    borderRadius: 8,
     padding: 16,
     marginBottom: 12,
   },
@@ -559,14 +559,14 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
     borderWidth: 1,
     borderColor: palette.neutral100,
-    borderRadius: 16,
+    borderRadius: 8,
     padding: 12,
     alignItems: 'center',
   },
   metricIconBox: {
     width: 32,
     height: 32,
-    borderRadius: 10,
+    borderRadius: 6,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 8,
@@ -588,7 +588,7 @@ const styles = StyleSheet.create({
   },
   actionButton: {
     height: 48,
-    borderRadius: 14,
+    borderRadius: 6,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -691,7 +691,7 @@ const styles = StyleSheet.create({
   },
   input: {
     backgroundColor: palette.neutral50,
-    borderRadius: 16,
+    borderRadius: 8,
     paddingHorizontal: 16,
     height: 56,
     fontSize: 15,
@@ -711,7 +711,7 @@ const styles = StyleSheet.create({
     height: 56,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 16,
+    borderRadius: 8,
     backgroundColor: palette.neutral100,
   },
   cancelButtonText: {
@@ -724,7 +724,7 @@ const styles = StyleSheet.create({
     height: 56,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 16,
+    borderRadius: 8,
     backgroundColor: palette.brand600,
     elevation: 4,
     shadowColor: palette.brand600,

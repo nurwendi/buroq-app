@@ -234,7 +234,7 @@ export default function TicketScreen() {
               const badge = getStatusBadge(item.status);
               return (
                 <TouchableOpacity
-                  style={[styles.ticketCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 22 }]}
+                  style={[styles.ticketCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 8 }]}
                   onPress={() => navigation.navigate('TicketDetail', { ticketId: item.id })}
                 >
                   <View style={styles.ticketHeader}>
@@ -396,7 +396,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#ffffff',
-    borderRadius: 12,
+    borderRadius: 6,
     paddingHorizontal: 12,
     height: 48,
     borderWidth: 1,
@@ -420,7 +420,7 @@ const styles = StyleSheet.create({
   filterChip: {
     paddingHorizontal: 16,
     paddingVertical: 8,
-    borderRadius: 12,
+    borderRadius: 6,
     backgroundColor: '#ffffff',
     borderWidth: 1,
     borderColor: palette.neutral200
@@ -450,7 +450,7 @@ const styles = StyleSheet.create({
   },
   ticketCard: {
     backgroundColor: '#ffffff',
-    borderRadius: 16,
+    borderRadius: 8,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
@@ -529,7 +529,7 @@ const styles = StyleSheet.create({
     right: 24,
     width: 56,
     height: 56,
-    borderRadius: 12,
+    borderRadius: 6,
     backgroundColor: COLORS.primary,
     justifyContent: 'center',
     alignItems: 'center',
@@ -552,8 +552,8 @@ const styles = StyleSheet.create({
   },
   modalContent: {
     backgroundColor: '#ffffff',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
+    borderTopLeftRadius: 8,
+    borderTopRightRadius: 8,
     padding: 24,
     maxHeight: '90%'
   },
@@ -586,7 +586,7 @@ const styles = StyleSheet.create({
   catChip: {
     flex: 1,
     paddingVertical: 10,
-    borderRadius: 10,
+    borderRadius: 6,
     borderWidth: 1,
     borderColor: palette.neutral300,
     alignItems: 'center',
@@ -606,7 +606,7 @@ const styles = StyleSheet.create({
   },
   modalInput: {
     backgroundColor: palette.neutral50,
-    borderRadius: 12,
+    borderRadius: 6,
     borderWidth: 1,
     borderColor: palette.neutral300,
     paddingHorizontal: 12,
@@ -621,7 +621,7 @@ const styles = StyleSheet.create({
   },
   submitButton: {
     backgroundColor: COLORS.primary,
-    borderRadius: 12,
+    borderRadius: 6,
     height: 52,
     justifyContent: 'center',
     alignItems: 'center',

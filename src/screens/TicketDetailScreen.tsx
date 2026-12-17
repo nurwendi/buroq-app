@@ -375,7 +375,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   messageBubble: {
-    borderRadius: 16,
+    borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 10,
   },
@@ -406,7 +406,7 @@ const styles = StyleSheet.create({
   },
   systemMessageContainer: {
     backgroundColor: palette.neutral100,
-    borderRadius: 10,
+    borderRadius: 6,
     paddingVertical: 8,
     paddingHorizontal: 16,
     alignSelf: 'center',
@@ -445,7 +445,7 @@ const styles = StyleSheet.create({
   textInput: {
     flex: 1,
     backgroundColor: palette.neutral50,
-    borderRadius: 12,
+    borderRadius: 6,
     borderWidth: 1,
     borderColor: palette.neutral300,
     paddingHorizontal: 16,
@@ -457,7 +457,7 @@ const styles = StyleSheet.create({
   sendBtn: {
     width: 40,
     height: 40,
-    borderRadius: 12,
+    borderRadius: 6,
     backgroundColor: COLORS.primary,
     justifyContent: 'center',
     alignItems: 'center',
