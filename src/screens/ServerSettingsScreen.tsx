@@ -91,7 +91,7 @@ export default function ServerSettingsScreen() {
 
   if (loading) {
     return (
-      <View style={[styles.center, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+      <View style={[styles.center, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
         <ActivityIndicator size="large" color={palette.brand600} />
       </View>
     );
@@ -99,7 +99,7 @@ export default function ServerSettingsScreen() {
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={[styles.header, { backgroundColor: isDark ? alpha(palette.neutral900, 0.8) : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 }]}>
+      <View style={[styles.header, { backgroundColor: isDark ? alpha(palette.neutral900, 0.8) : '#ffffff', borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral100 }]}>
           <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
@@ -122,7 +122,7 @@ export default function ServerSettingsScreen() {
         <View style={styles.formGroup}>
           <Text style={[styles.label, { color: colors.text }]}>{t('serverSettings.baseUrlLabel')}</Text>
           <TextInput
-            style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
+            style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
             value={baseUrl}
             onChangeText={setBaseUrl}
             placeholder="https://api.example.com"
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     backgroundColor: '#ffffff',
     borderBottomWidth: 1,
-    borderBottomColor: palette.neutral100,
+    borderBottomColor: 'rgba(201, 162, 74, 0.22)',
     paddingTop: Platform.OS === 'android' ? 40 : 12,
   },
   backButton: {
@@ -230,7 +230,7 @@ const styles = StyleSheet.create({
   input: {
     backgroundColor: '#ffffff',
     borderWidth: 1,
-    borderColor: palette.neutral200,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     borderRadius: 6,
     paddingHorizontal: 16,
     height: 56,

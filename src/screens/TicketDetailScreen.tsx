@@ -184,7 +184,7 @@ export default function TicketDetailScreen() {
         <View style={{ flex: 1 }}>
           {/* Ticket Info Card */}
           {ticket && (
-            <View style={[styles.ticketInfoCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+            <View style={[styles.ticketInfoCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
               <View style={styles.ticketHeaderRow}>
                 <Text style={[styles.ticketTitle, { color: colors.text }]}>{ticket.title}</Text>
                 <View style={[styles.statusBadge, { backgroundColor: ticket.status === 'closed' ? (isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100) : (isDark ? alpha(palette.brand600, 0.2) : palette.neutral100) }]}>
@@ -199,7 +199,7 @@ export default function TicketDetailScreen() {
               </Text>
 
               {user?.role === 'customer' && ticket.status !== 'closed' && ticket.status !== 'resolved' && (
-                <TouchableOpacity style={[styles.closeTicketBtn, { backgroundColor: isDark ? alpha(palette.danger500, 0.15) : palette.neutral100, borderColor: isDark ? alpha(palette.danger500, 0.35) : palette.neutral200 }]} onPress={handleCloseTicket}>
+                <TouchableOpacity style={[styles.closeTicketBtn, { backgroundColor: isDark ? alpha(palette.danger500, 0.15) : palette.neutral100, borderColor: isDark ? alpha(palette.danger500, 0.35) : 'rgba(201, 162, 74, 0.35)' }]} onPress={handleCloseTicket}>
                   <Text style={[styles.closeTicketText, isDark && { color: palette.danger400 }]}>{t('tickets.resolveAndCloseBtn')}</Text>
                 </TouchableOpacity>
               )}
@@ -226,7 +226,7 @@ export default function TicketDetailScreen() {
 
               if (isSystem) {
                 return (
-                  <View style={[styles.systemMessageContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral100, borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200, borderWidth: 1 }]}>
+                  <View style={[styles.systemMessageContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral100, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderWidth: 1 }]}>
                     <Text style={[styles.systemMessageText, { color: colors.textSecondary }]}>{item.message}</Text>
                   </View>
                 );
@@ -235,7 +235,7 @@ export default function TicketDetailScreen() {
               return (
                 <View style={[styles.messageWrapper, isMe ? styles.messageMe : styles.messageOther]}>
                   <Text style={[styles.senderName, { color: colors.textSecondary }]}>{item.senderName}</Text>
-                  <View style={[styles.messageBubble, isMe ? [styles.bubbleMe, { backgroundColor: colors.primary }] : [styles.bubbleOther, { backgroundColor: isDark ? alpha(palette.neutral900, 0.85) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200 }]]}>
+                  <View style={[styles.messageBubble, isMe ? [styles.bubbleMe, { backgroundColor: colors.primary }] : [styles.bubbleOther, { backgroundColor: isDark ? alpha(palette.neutral900, 0.85) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]]}>
                     <Text style={[styles.messageText, isMe ? styles.textMe : [styles.textOther, { color: colors.text }]]}>
                       {item.message}
                     </Text>
@@ -254,13 +254,13 @@ export default function TicketDetailScreen() {
                 {
                   bottom: keyboardHeight + insets.bottom,
                   backgroundColor: isDark ? palette.neutral900 : '#ffffff',
-                  borderTopColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200,
+                  borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)',
                 },
               ]}
             >
               <TextInput
                 ref={inputRef}
-                style={[styles.textInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral300, color: colors.text }]}
+                style={[styles.textInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
                 placeholder={t('tickets.replyPlaceholder')}
                 value={replyText}
                 onChangeText={setReplyText}
@@ -284,7 +284,7 @@ export default function TicketDetailScreen() {
               </TouchableOpacity>
             </View>
           ) : (
-            <View style={[styles.closedBanner, { bottom: insets.bottom, backgroundColor: isDark ? palette.neutral900 : palette.neutral100, borderTopColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+            <View style={[styles.closedBanner, { bottom: insets.bottom, backgroundColor: isDark ? palette.neutral900 : palette.neutral100, borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
               <Text style={[styles.closedBannerText, { color: colors.textSecondary }]}>{t('tickets.conversationClosed')}</Text>
             </View>
           )}
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: palette.neutral200,
+    borderBottomColor: 'rgba(201, 162, 74, 0.22)',
   },
   ticketHeaderRow: {
     flexDirection: 'row',
@@ -341,7 +341,7 @@ const styles = StyleSheet.create({
   closeTicketBtn: {
     backgroundColor: palette.neutral100,
     borderWidth: 1,
-    borderColor: palette.neutral200,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     borderRadius: 8,
     height: 38,
     justifyContent: 'center',
@@ -386,7 +386,7 @@ const styles = StyleSheet.create({
   bubbleOther: {
     backgroundColor: '#ffffff',
     borderWidth: 1,
-    borderColor: palette.neutral200,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     borderTopLeftRadius: 0,
   },
   messageText: {
@@ -429,7 +429,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     backgroundColor: '#ffffff',
     borderTopWidth: 1,
-    borderTopColor: palette.neutral200,
+    borderTopColor: 'rgba(201, 162, 74, 0.22)',
     alignItems: 'center',
     gap: 8,
     ...Platform.select({
@@ -447,7 +447,7 @@ const styles = StyleSheet.create({
     backgroundColor: palette.neutral50,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: palette.neutral300,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     paddingHorizontal: 16,
     paddingVertical: 10,
     fontSize: 13,
@@ -471,7 +471,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderTopWidth: 1,
-    borderTopColor: palette.neutral200,
+    borderTopColor: 'rgba(201, 162, 74, 0.22)',
   },
   closedBannerText: {
     fontSize: 13,

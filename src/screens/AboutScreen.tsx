@@ -39,7 +39,7 @@ export default function AboutScreen() {
       .finally(() => setLoading(false));
   }, []);
 
-  const card = { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200 };
+  const card = { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' };
   const muted = colors.textSecondary;
   const hasUpdate = !!server && server.versionCode > app.buildNumber;
   const notes: string[] = server?.notes?.length
@@ -133,7 +133,7 @@ export default function AboutScreen() {
             [t('about.device'), getDeviceLabel()],
             [t('about.developer'), 'PT. Buroq Sarana Informatika'],
           ].map(([k, v], i, arr) => (
-            <View key={k} style={[styles.infoRow, i < arr.length - 1 && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200 }]}>
+            <View key={k} style={[styles.infoRow, i < arr.length - 1 && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
               <Text style={[styles.infoKey, { color: muted }]}>{k}</Text>
               <Text style={[styles.infoVal, { color: colors.text }]} numberOfLines={1}>{v}</Text>
             </View>

@@ -123,7 +123,7 @@ export default function StaffDashboardView() {
             styles.circleButton,
             {
               backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
-              borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border,
+              borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
             }
           ]}
           onPress={() => navigation.navigate('Profile')}
@@ -151,7 +151,7 @@ export default function StaffDashboardView() {
             styles.circleButton,
             {
               backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
-              borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border,
+              borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
             }
           ]}
           onPress={() => navigation.navigate('Notification')}
@@ -298,7 +298,7 @@ export default function StaffDashboardView() {
 
             {(stats?.recentTransactions || []).length > 0 ? (
               stats.recentTransactions.slice(0, 5).map((item: any) => (
-                <View key={item.id} style={[styles.transactionItem, { borderBottomColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)' }]}>
+                <View key={item.id} style={[styles.transactionItem, { borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(0,0,0,0.04)' }]}>
                   <View style={[styles.txAvatarCircle, { backgroundColor: isDark ? alpha(palette.brand500, 0.18) : palette.neutral100 }]}>
                     <Text style={[styles.txAvatarText, { color: isDark ? palette.brand500 : colors.primary }]}>
                       {item.customerName ? String(item.customerName).charAt(0).toUpperCase() : '?'}

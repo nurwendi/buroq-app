@@ -154,7 +154,7 @@ export default function SuperadminDashboardView() {
             styles.circleButton,
             {
               backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
-              borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border,
+              borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
             }
           ]}
           onPress={() => navigation.navigate('Profile')}
@@ -182,7 +182,7 @@ export default function SuperadminDashboardView() {
             styles.circleButton,
             {
               backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
-              borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border,
+              borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
             }
           ]}
           onPress={() => navigation.navigate('Notification')}
@@ -259,7 +259,7 @@ export default function SuperadminDashboardView() {
             </Text>
 
             {systemInfo && (
-              <View style={[styles.systemSpecs, { borderTopColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border }]}>
+              <View style={[styles.systemSpecs, { borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : colors.border }]}>
                 <View style={styles.specItem}>
                   <Text style={[styles.specLabel, { color: colors.textSecondary }]}>{t('dashboard.platform')}</Text>
                   <Text style={[styles.specValue, { color: colors.text }]}>{systemInfo.platform}</Text>

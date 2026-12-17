@@ -79,7 +79,7 @@ export default function PaymentGatewaySettingsScreen() {
 
   if (loading) {
     return (
-      <View style={[styles.center, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+      <View style={[styles.center, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
         <ActivityIndicator size="large" color={palette.brand600} />
       </View>
     );
@@ -87,7 +87,7 @@ export default function PaymentGatewaySettingsScreen() {
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={[styles.header, { backgroundColor: isDark ? alpha(palette.neutral900, 0.8) : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 }]}>
+      <View style={[styles.header, { backgroundColor: isDark ? alpha(palette.neutral900, 0.8) : '#ffffff', borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral100 }]}>
           <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
@@ -110,10 +110,10 @@ export default function PaymentGatewaySettingsScreen() {
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>{t('paymentGateway.providerMode')}</Text>
-          <View style={[styles.card, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 8 }]}>
+          <View style={[styles.card, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderRadius: 8 }]}>
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.text }]}>{t('paymentGateway.provider')}</Text>
-              <View style={[styles.selectBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+              <View style={[styles.selectBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
                 <Text style={[styles.selectText, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>Midtrans (Official)</Text>
               </View>
             </View>
@@ -136,11 +136,11 @@ export default function PaymentGatewaySettingsScreen() {
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>{t('paymentGateway.apiCredentials')}</Text>
-          <View style={[styles.card, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 8 }]}>
+          <View style={[styles.card, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderRadius: 8 }]}>
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.text }]}>Merchant ID</Text>
               <TextInput 
-                style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
+                style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
                 value={config.merchantId}
                 onChangeText={(text) => setConfig({...config, merchantId: text})}
                 placeholder="G12345678"
@@ -152,7 +152,7 @@ export default function PaymentGatewaySettingsScreen() {
 
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.text }]}>Client Key</Text>
-              <View style={[styles.inputWithIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+              <View style={[styles.inputWithIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
                 <Lock size={18} color={palette.brand500} style={styles.inputIcon} />
                 <TextInput 
                   style={[styles.flexInput, { color: isDark ? palette.neutral50 : palette.neutral900 }]}
@@ -169,7 +169,7 @@ export default function PaymentGatewaySettingsScreen() {
 
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.text }]}>Server Key</Text>
-              <View style={[styles.inputWithIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+              <View style={[styles.inputWithIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
                 <ShieldCheck size={18} color={palette.brand500} style={styles.inputIcon} />
                 <TextInput 
                   style={[styles.flexInput, { color: isDark ? palette.neutral50 : palette.neutral900 }]}
@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     backgroundColor: '#ffffff',
     borderBottomWidth: 1,
-    borderBottomColor: palette.neutral100,
+    borderBottomColor: 'rgba(201, 162, 74, 0.22)',
     paddingTop: Platform.OS === 'android' ? 40 : 12,
   },
   backButton: {
@@ -296,7 +296,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: palette.neutral100,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     overflow: 'hidden',
   },
   inputGroup: {
@@ -320,7 +320,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 16,
     borderWidth: 1,
-    borderColor: palette.neutral200,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
   },
   selectText: {
     fontSize: 14,
@@ -346,7 +346,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: palette.neutral800,
     borderWidth: 1,
-    borderColor: palette.neutral200,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     fontWeight: '600',
   },
   inputWithIcon: {
@@ -356,7 +356,7 @@ const styles = StyleSheet.create({
     backgroundColor: palette.neutral50,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: palette.neutral200,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
   },
   inputIcon: {
     marginLeft: 12,

@@ -208,7 +208,7 @@ export default function PppoeNotifyScreen() {
           <Text style={[styles.body, { color: isDark ? palette.neutral300 : palette.brand700 }]}>{item.body}</Text>
         )}
         {!!extractedUser && (
-          <View style={[styles.userLinkRow, { borderTopColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 }]}>
+          <View style={[styles.userLinkRow, { borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
             <Text style={{ fontSize: 12, fontWeight: '700', color: colors.primary }}>
               {t('monitor.viewCustomerDetail')} ({extractedUser})
             </Text>
@@ -246,7 +246,7 @@ export default function PppoeNotifyScreen() {
               styles.searchBar,
               {
                 backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff',
-                borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200,
+                borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)',
               },
             ]}
           >
@@ -280,7 +280,7 @@ export default function PppoeNotifyScreen() {
                     styles.chip,
                     {
                       backgroundColor: active ? f.color : (isDark ? 'rgba(255,255,255,0.08)' : '#ffffff'),
-                      borderColor: active ? f.color : (isDark ? 'rgba(255,255,255,0.12)' : palette.neutral300),
+                      borderColor: active ? f.color : (isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)'),
                     },
                   ]}
                 >

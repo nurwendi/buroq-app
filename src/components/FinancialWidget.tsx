@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderLeftWidth: 1,
     borderRightWidth: 1,
-    borderColor: 'rgba(255,255,255,0.15)',
+    borderColor: 'rgba(201, 162, 74, 0.35)',
   },
   colIcon: {
     width: 28,

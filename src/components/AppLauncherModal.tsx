@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.5)',
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     shadowColor: palette.brand500,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.1,

@@ -57,7 +57,7 @@ export default function NeonPill({
           styles.inactivePill,
           {
             backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.05)',
-            borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border,
+            borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
           },
         ]}
       >

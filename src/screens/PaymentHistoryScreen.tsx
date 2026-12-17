@@ -262,7 +262,7 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
               styles.notesBox,
               {
                 backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50,
-                borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border,
+                borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
               },
             ]}
           >
@@ -278,7 +278,7 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
               styles.printButton,
               {
                 backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
-                borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border,
+                borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
               },
             ]}
             onPress={() => handlePrint(item)}
@@ -372,7 +372,7 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
               styles.searchBar,
               {
                 backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card,
-                borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border,
+                borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
               },
             ]}
           >

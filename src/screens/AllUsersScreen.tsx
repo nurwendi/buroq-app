@@ -225,7 +225,7 @@ export default function AllUsersScreen() {
   };
 
   const renderItem = ({ item }: { item: any }) => (
-    <View style={[styles.userCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 8 }]}>
+    <View style={[styles.userCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderRadius: 8 }]}>
       <View style={styles.userHeader}>
         <View style={[styles.avatarContainer, { backgroundColor: getRoleColor(item.role) + '10' }]}>
           {item.avatar ? (
@@ -253,7 +253,7 @@ export default function AllUsersScreen() {
         </View>
       </View>
 
-      <View style={[styles.cardInfoGrid, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200, borderWidth: 1 }]}>
+      <View style={[styles.cardInfoGrid, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderWidth: 1 }]}>
         <View style={styles.infoRow}>
           <Shield size={14} color={palette.brand500} />
           <Text style={styles.infoLabel}>{t('users.prefix')}:</Text>
@@ -274,8 +274,8 @@ export default function AllUsersScreen() {
       </View>
 
       {(currentUser?.role === 'superadmin' || currentUser?.role === 'admin') && item.role !== 'superadmin' && (
-        <View style={[styles.cardFooter, { borderTopColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 }]}>
-          <TouchableOpacity onPress={() => handleOpenModal(item)} style={[styles.actionBtn, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200 }]}>
+        <View style={[styles.cardFooter, { borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
+          <TouchableOpacity onPress={() => handleOpenModal(item)} style={[styles.actionBtn, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
             <Edit size={16} color={colors.textSecondary} />
             <Text style={[styles.actionBtnText, { color: colors.text }]}>{t('common.edit') || 'Edit'}</Text>
           </TouchableOpacity>
@@ -289,8 +289,8 @@ export default function AllUsersScreen() {
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={[styles.header, { backgroundColor: isDark ? alpha(palette.neutral900, 0.8) : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 }]}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200 }]}>
+      <View style={[styles.header, { backgroundColor: isDark ? alpha(palette.neutral900, 0.8) : '#ffffff', borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
           <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
         <Text style={[styles.title, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{t('users.allSystemUsers')}</Text>
@@ -303,8 +303,8 @@ export default function AllUsersScreen() {
         )}
       </View>
 
-      <View style={[styles.searchContainer, { backgroundColor: isDark ? alpha(palette.neutral900, 0.5) : '#ffffff', borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 }]}>
-        <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+      <View style={[styles.searchContainer, { backgroundColor: isDark ? alpha(palette.neutral900, 0.5) : '#ffffff', borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
+        <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
           <Search size={20} color={palette.brand500} />
           <TextInput
             style={[styles.searchInput, { color: colors.text }]}
@@ -346,7 +346,7 @@ export default function AllUsersScreen() {
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
           <TouchableOpacity style={{ flex: 1 }} activeOpacity={1} onPress={() => { Keyboard.dismiss(); setModalVisible(false); }} />
-          <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : palette.neutral200, borderWidth: 1 }]}>
+          <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : 'rgba(201, 162, 74, 0.35)', borderWidth: 1 }]}>
             <View style={styles.modalHeader}>
               <Text style={[styles.modalTitle, { color: colors.text }]}>
                 {editingUser ? t('users.editUserModal') : t('users.addUserModal')}
@@ -359,7 +359,7 @@ export default function AllUsersScreen() {
             <ScrollView style={styles.modalBody} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
               <Text style={[styles.label, { color: colors.text }]}>{t('users.username')}</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
                 value={formData.username}
                 onChangeText={(text) => setFormData({...formData, username: text})}
                 autoCapitalize="none"
@@ -367,7 +367,7 @@ export default function AllUsersScreen() {
 
               <Text style={[styles.label, { color: colors.text }]}>{editingUser ? t('users.passwordHint') : t('users.password')}</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
                 value={formData.password}
                 onChangeText={(text) => setFormData({...formData, password: text})}
                 secureTextEntry
@@ -375,7 +375,7 @@ export default function AllUsersScreen() {
 
               <Text style={[styles.label, { color: colors.text }]}>{t('users.fullName')}</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
                 value={formData.fullName}
                 onChangeText={(text) => setFormData({...formData, fullName: text})}
               />
@@ -384,7 +384,7 @@ export default function AllUsersScreen() {
                 <View style={{ flex: 1, marginRight: 8 }}>
                   <Text style={[styles.label, { color: colors.text }]}>{t('users.phone')}</Text>
                   <TextInput
-                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
+                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
                     value={formData.phone}
                     onChangeText={(text) => setFormData({...formData, phone: text})}
                     keyboardType="phone-pad"
@@ -393,7 +393,7 @@ export default function AllUsersScreen() {
                 <View style={{ flex: 1, marginLeft: 8 }}>
                   <Text style={[styles.label, { color: colors.text }]}>{t('users.prefix')}</Text>
                   <TextInput
-                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
+                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
                     value={formData.prefix}
                     onChangeText={(text) => setFormData({...formData, prefix: text})}
                     placeholder="BUROQ-..."
@@ -405,7 +405,7 @@ export default function AllUsersScreen() {
                 <View style={{ flex: 1, marginRight: 8 }}>
                   <Text style={[styles.label, { color: colors.text }]}>{t('users.agentId')}</Text>
                   <TextInput
-                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
+                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
                     value={formData.agentNumber}
                     onChangeText={(text) => setFormData({...formData, agentNumber: text})}
                     placeholder="Otomatis (01001)"
@@ -416,7 +416,7 @@ export default function AllUsersScreen() {
                   <View style={{ flex: 1, marginLeft: 8 }}>
                     <Text style={[styles.label, { color: colors.text }]}>{t('users.technicianRate')}</Text>
                     <TextInput
-                      style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
+                      style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
                       value={formData.technicianRate}
                       onChangeText={(text) => setFormData({...formData, technicianRate: text, agentRate: text})}
                       keyboardType="numeric"
@@ -429,7 +429,7 @@ export default function AllUsersScreen() {
 
               <Text style={[styles.label, { color: colors.text }]}>{t('users.poolRadius')}</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
                 value={formData.radiusPool}
                 placeholder="P-Radius-..."
                 onChangeText={(text) => setFormData({...formData, radiusPool: text})}
@@ -442,7 +442,7 @@ export default function AllUsersScreen() {
                     key={r}
                     style={[
                       styles.roleChip,
-                      { borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200, backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : 'transparent' },
+                      { borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : 'transparent' },
                       formData.role === r && [styles.roleChipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
                     ]}
                     onPress={() => setFormData({...formData, role: r})}
@@ -494,7 +494,7 @@ const styles = StyleSheet.create({
     paddingBottom: 16,
     backgroundColor: '#ffffff',
     borderBottomWidth: 1,
-    borderBottomColor: palette.neutral100,
+    borderBottomColor: 'rgba(201, 162, 74, 0.22)',
   },
   backButton: {
     width: 44,
@@ -502,7 +502,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     backgroundColor: palette.neutral50,
     borderWidth: 1,
-    borderColor: palette.neutral200,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -529,7 +529,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     backgroundColor: '#ffffff',
     borderBottomWidth: 1,
-    borderBottomColor: palette.neutral100,
+    borderBottomColor: 'rgba(201, 162, 74, 0.22)',
   },
   searchBar: {
     flexDirection: 'row',
@@ -561,7 +561,7 @@ const styles = StyleSheet.create({
     padding: 20,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: palette.neutral100,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -654,7 +654,7 @@ const styles = StyleSheet.create({
   cardFooter: {
     flexDirection: 'row',
     borderTopWidth: 1,
-    borderTopColor: palette.neutral100,
+    borderTopColor: 'rgba(201, 162, 74, 0.22)',
     marginTop: 16,
     paddingTop: 16,
     justifyContent: 'flex-end',
@@ -669,7 +669,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     backgroundColor: palette.neutral50,
     borderWidth: 1,
-    borderColor: palette.neutral200,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
   },
   actionBtnText: {
     fontSize: 13,
@@ -678,7 +678,7 @@ const styles = StyleSheet.create({
   },
   deleteBtn: {
     backgroundColor: palette.neutral100,
-    borderColor: palette.neutral200,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     width: 40,
     justifyContent: 'center',
   },
@@ -749,7 +749,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: palette.neutral900,
     borderWidth: 1,
-    borderColor: palette.neutral100,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     fontWeight: '500',
   },
   roleGrid: {
@@ -763,7 +763,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: palette.neutral200,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     alignItems: 'center',
     flex: 1,
     minWidth: '30%',

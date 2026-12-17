@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
     padding: 24,
     marginVertical: 8,
     borderWidth: 1,
-    borderColor: palette.neutral200,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     shadowColor: palette.brand600,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.1,
@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
     backgroundColor: palette.neutral50,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: palette.neutral100,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
   },
   statusDot: {
     width: 6,

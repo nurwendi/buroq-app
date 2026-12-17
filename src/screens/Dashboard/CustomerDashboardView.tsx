@@ -257,7 +257,7 @@ export default function CustomerDashboardView() {
             styles.circleButton,
             {
               backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
-              borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border,
+              borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
             }
           ]}
           onPress={() => navigation.navigate('Profile')}
@@ -283,7 +283,7 @@ export default function CustomerDashboardView() {
             styles.circleButton,
             {
               backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
-              borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border,
+              borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
             }
           ]}
           onPress={() => navigation.navigate('Notification')}
@@ -515,7 +515,7 @@ export default function CustomerDashboardView() {
                       styles.circleButton,
                       {
                         backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
-                        borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border,
+                        borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
                       }
                     ]}
                     onPress={() => setWifiModalVisible(true)}
@@ -588,7 +588,7 @@ export default function CustomerDashboardView() {
                     styles.notifItem,
                     {
                       backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.03)',
-                      borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border,
+                      borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
                     }
                   ]}
                   onPress={() => navigation.navigate('Notification')}
@@ -686,7 +686,7 @@ export default function CustomerDashboardView() {
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
           <AnimatedPressable style={{ flex: 1 }} onPress={() => { Keyboard.dismiss(); setWifiModalVisible(false); }} />
-          <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral950 : colors.card, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border }]}>
+          <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral950 : colors.card, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border }]}>
             <View style={styles.modalHeader}>
               <Text style={[styles.modalTitle, { color: colors.text }]}>{t('genieacs.editWifiTitle')}</Text>
               <AnimatedPressable onPress={() => { Keyboard.dismiss(); setWifiModalVisible(false); }}>
@@ -698,7 +698,7 @@ export default function CustomerDashboardView() {
               <View>
                 <Text style={[styles.modalLabel, { color: colors.textSecondary }]}>{t('dashboard.wifiName')}</Text>
                 <TextInput 
-                  style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.surface, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border, color: colors.text }]}
+                  style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.surface, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border, color: colors.text }]}
                   value={ssid}
                   onChangeText={setSsid}
                   placeholder={t('dashboard.wifiPlaceholder')}
@@ -709,7 +709,7 @@ export default function CustomerDashboardView() {
               <View>
                 <Text style={[styles.modalLabel, { color: colors.textSecondary }]}>{t('genieacs.newPassword')}</Text>
                 <TextInput 
-                  style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.surface, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border, color: colors.text }]}
+                  style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.surface, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border, color: colors.text }]}
                   value={password}
                   onChangeText={setPassword}
                   placeholder={t('dashboard.wifiPassPlaceholder')}
@@ -965,7 +965,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
     paddingTop: 10,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255, 255, 255, 0.08)',
+    borderTopColor: 'rgba(201, 162, 74, 0.22)',
   },
   securityText: {
     fontSize: 12,

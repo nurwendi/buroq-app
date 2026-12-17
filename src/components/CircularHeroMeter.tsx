@@ -127,7 +127,7 @@ export default function CircularHeroMeter({
         style={[
           styles.outerRing,
           {
-            borderColor: isDark ? 'rgba(255, 255, 255, 0.18)' : 'rgba(0, 0, 0, 0.10)',
+            borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(0, 0, 0, 0.10)',
             backgroundColor: isDark ? alpha(palette.neutral950, 0.85) : '#ffffff',
           },
         ]}

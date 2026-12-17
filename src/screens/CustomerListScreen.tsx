@@ -360,7 +360,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
               styles.sortBtn,
               {
                 backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.surface,
-                borderColor: sortBy !== 'default' ? palette.brand500 : (isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border),
+                borderColor: sortBy !== 'default' ? palette.brand500 : (isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border),
               },
             ]}
           >
@@ -379,7 +379,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
               styles.searchBar,
               {
                 backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card,
-                borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border,
+                borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
               },
             ]}
           >
@@ -541,7 +541,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
                             onPress={onRefresh}
                             style={[
                               styles.emptyActionBtn,
-                              { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : palette.neutral300 },
+                              { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' },
                             ]}
                           >
                             <RotateCcw size={14} color={colors.text} />

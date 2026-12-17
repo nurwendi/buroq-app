@@ -42,7 +42,7 @@ export default function GradientHeader({
       { 
         height: headerHeight,
         backgroundColor: isDark ? alpha(palette.neutral950, 0.92) : colors.card,
-        borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border
+        borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : colors.border
       }
     ]}>
       <View style={[styles.navbar, { paddingTop: insets.top }]}>
@@ -54,7 +54,7 @@ export default function GradientHeader({
                   styles.circleButton,
                   { 
                     backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.surface, 
-                    borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border 
+                    borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border 
                   }
                 ]}
               >
@@ -92,7 +92,7 @@ export default function GradientHeader({
                 styles.circleButton,
                 { 
                   backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.surface, 
-                  borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border 
+                  borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border 
                 }
               ]}
               onPress={() => navigation.navigate('Notification')}
@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
     height: 44,
     borderRadius: 22,
     borderWidth: 1.5,
-    borderColor: 'rgba(255, 255, 255, 0.2)',
+    borderColor: 'rgba(201, 162, 74, 0.35)',
   },
   avatarGlowDark: {
     borderColor: palette.brand600,
@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1.5,
-    borderColor: 'rgba(255, 255, 255, 0.25)',
+    borderColor: 'rgba(201, 162, 74, 0.35)',
   },
   avatarInitial: {
     fontSize: 18,

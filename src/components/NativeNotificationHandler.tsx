@@ -126,7 +126,7 @@ export default function NativeNotificationHandler() {
     <Animated.View style={[styles.container, animatedStyle, { top: 0 }]}>
       <TouchableOpacity 
         activeOpacity={0.9} 
-        style={[styles.content, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.05)' }]}
+        style={[styles.content, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(0,0,0,0.05)' }]}
         onPress={() => {
           const current = notification;
           hideNotification();

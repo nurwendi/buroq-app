@@ -277,7 +277,7 @@ export default function SuperadminCustomerListScreen({ navigation }: any) {
             styles.searchBar,
             {
               backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card,
-              borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border,
+              borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
             },
           ]}
         >

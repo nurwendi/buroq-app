@@ -177,7 +177,7 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
       <View style={styles.content}>
         {/* Search & Filter Bar */}
         <View style={styles.searchBarContainer}>
-          <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200 }]}>
+          <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
             <Search size={18} color={palette.brand500} />
             <TextInput
               style={[styles.searchInput, { color: colors.text }]}
@@ -203,7 +203,7 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
                 key={f.id}
                 style={[
                   styles.filterChip,
-                  { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral200 },
+                  { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' },
                   statusFilter === f.id && [styles.filterChipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
                 ]}
                 onPress={() => setStatusFilter(f.id)}
@@ -236,7 +236,7 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
               const badge = getStatusBadge(item.status);
               return (
                 <TouchableOpacity
-                  style={[styles.ticketCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 8 }]}
+                  style={[styles.ticketCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderRadius: 8 }]}
                   onPress={() => navigation.navigate('TicketDetail', { ticketId: item.id })}
                 >
                   <View style={styles.ticketHeader}>
@@ -249,7 +249,7 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
                   <Text style={[styles.ticketTitle, { color: colors.text }]} numberOfLines={1}>{item.title}</Text>
                   <Text style={[styles.ticketDesc, { color: isDark ? palette.neutral300 : palette.brand600 }]} numberOfLines={2}>{item.description}</Text>
 
-                  <View style={[styles.ticketFooter, { borderTopColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 }]}>
+                  <View style={[styles.ticketFooter, { borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
                     <Text style={styles.ticketInfo}>
                       {getCategoryLabel(item.category)} • {t('tickets.priority')}: {item.priority}
                     </Text>
@@ -297,7 +297,7 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
               setCreateModalVisible(false);
             }}
           />
-          <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.3) : palette.neutral200, borderWidth: isDark ? 1 : 0 }]}>
+          <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.3) : 'rgba(201, 162, 74, 0.35)', borderWidth: isDark ? 1 : 0 }]}>
             <View style={styles.modalHeader}>
               <Text style={[styles.modalTitle, { color: colors.text }]}>{t('tickets.createTitle')}</Text>
               <TouchableOpacity onPress={() => {
@@ -324,7 +324,7 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
                     key={cat.id}
                     style={[
       styles.catChip,
-      { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral100, borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : palette.neutral200 },
+      { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral100, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' },
       newTicket.category === cat.id && (isDark ? { backgroundColor: alpha(palette.brand500, 0.2), borderColor: palette.brand500 } : styles.catChipActive)
     ]}
                     onPress={() => setNewTicket({ ...newTicket, category: cat.id })}
@@ -342,7 +342,7 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
 
               <Text style={[styles.fieldLabel, { color: colors.text }]}>{t('tickets.subjectLabel')}</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
                 placeholder={t('tickets.subjectPlaceholder')}
                 value={newTicket.title}
                 onChangeText={text => setNewTicket({ ...newTicket, title: text })}
@@ -352,7 +352,7 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
 
               <Text style={[styles.fieldLabel, { color: colors.text }]}>{t('tickets.descLabel')}</Text>
               <TextInput
-                style={[styles.modalInput, styles.multilineInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral200, color: colors.text }]}
+                style={[styles.modalInput, styles.multilineInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
                 placeholder={t('tickets.descPlaceholder')}
                 value={newTicket.description}
                 onChangeText={text => setNewTicket({ ...newTicket, description: text })}
@@ -402,7 +402,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     height: 48,
     borderWidth: 1,
-    borderColor: palette.neutral200
+    borderColor: 'rgba(201, 162, 74, 0.35)'
   },
   searchInput: {
     flex: 1,
@@ -425,7 +425,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     backgroundColor: '#ffffff',
     borderWidth: 1,
-    borderColor: palette.neutral200
+    borderColor: 'rgba(201, 162, 74, 0.35)'
   },
   filterChipActive: {
     backgroundColor: COLORS.primary,
@@ -456,7 +456,7 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: palette.neutral100,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -507,7 +507,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderTopWidth: 1,
-    borderTopColor: palette.neutral100,
+    borderTopColor: 'rgba(201, 162, 74, 0.22)',
     paddingTop: 10
   },
   ticketInfo: {
@@ -590,7 +590,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: palette.neutral300,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     alignItems: 'center',
     backgroundColor: palette.neutral50
   },
@@ -610,7 +610,7 @@ const styles = StyleSheet.create({
     backgroundColor: palette.neutral50,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: palette.neutral300,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     paddingHorizontal: 12,
     height: 48,
     fontSize: 14,

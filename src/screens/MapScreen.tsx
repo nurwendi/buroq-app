@@ -191,7 +191,7 @@ export default function MapScreen({ navigation }: any) {
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={[styles.header, { backgroundColor: isDark ? 'rgba(0, 0, 0, 0.85)' : '#ffffff', borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9' }]}>
+      <View style={[styles.header, { backgroundColor: isDark ? 'rgba(0, 0, 0, 0.85)' : '#ffffff', borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
           <ArrowLeft size={24} color={isDark ? "#ffffff" : "#0f172a"} />
         </TouchableOpacity>
@@ -201,7 +201,7 @@ export default function MapScreen({ navigation }: any) {
         </TouchableOpacity>
       </View>
 
-      <View style={{ paddingVertical: 8, paddingHorizontal: 12, backgroundColor: isDark ? 'rgba(16, 20, 38, 0.7)' : '#f8fafc', borderBottomWidth: 1, borderBottomColor: isDark ? 'rgba(255,255,255,0.06)' : '#e2e8f0' }}>
+      <View style={{ paddingVertical: 8, paddingHorizontal: 12, backgroundColor: isDark ? 'rgba(16, 20, 38, 0.7)' : '#f8fafc', borderBottomWidth: 1, borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
           {[
             { key: 'all', label: `Semua (${counts.all})`, color: '#3b82f6' },
@@ -221,7 +221,7 @@ export default function MapScreen({ navigation }: any) {
                   borderRadius: 8,
                   backgroundColor: active ? item.color : (isDark ? 'rgba(255,255,255,0.08)' : '#ffffff'),
                   borderWidth: 1,
-                  borderColor: active ? item.color : (isDark ? 'rgba(255,255,255,0.12)' : palette.neutral300),
+                  borderColor: active ? item.color : (isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)'),
                 }}
               >
                 <Text style={{ fontSize: 12, fontWeight: '700', color: active ? '#ffffff' : (isDark ? palette.neutral200 : palette.brand900) }}>
@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 14,
     borderBottomWidth: 1,
-    borderBottomColor: palette.neutral100,
+    borderBottomColor: 'rgba(201, 162, 74, 0.22)',
     backgroundColor: '#fff',
   },
   backButton: {

@@ -630,7 +630,7 @@ export default function ChatScreen() {
             borderRadius: size / 2,
             backgroundColor: '#ffffff',
             borderWidth: 1,
-            borderColor: isDark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.1)',
+            borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(15,23,42,0.1)',
           }}
         />
       );

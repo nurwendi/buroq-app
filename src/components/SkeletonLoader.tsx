@@ -66,7 +66,7 @@ export function CustomerListSkeleton({ count = 5 }: { count?: number }) {
             styles.card,
             {
               backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : colors.card,
-              borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : colors.border,
+              borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
             },
           ]}
         >
@@ -85,7 +85,7 @@ export function CustomerListSkeleton({ count = 5 }: { count?: number }) {
           <View
             style={[
               styles.footer,
-              { borderTopColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.border },
+              { borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : colors.border },
             ]}
           >
             <SkeletonBox width="45%" height={11} borderRadius={5} />

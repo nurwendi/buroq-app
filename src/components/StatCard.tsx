@@ -43,7 +43,7 @@ export default function StatCard({
           styles.iconContainer, 
           { 
             backgroundColor: isPrimary ? 'rgba(255,255,255,0.2)' : `${color}20`, 
-            borderColor: isPrimary ? 'rgba(255,255,255,0.3)' : `${color}30` 
+            borderColor: isPrimary ? 'rgba(201, 162, 74, 0.35)' : `${color}30` 
           }
         ]}>
           <Icon size={20} color={isPrimary ? '#ffffff' : color} />
@@ -70,7 +70,7 @@ export default function StatCard({
   const cardStyle = [
     styles.cardContainer,
     {
-      borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border,
+      borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
       backgroundColor: isDark ? alpha(palette.neutral900, 0.70) : colors.card,
     },
     isPrimary && isDark && styles.primaryGlow

@@ -179,14 +179,14 @@ export default function NotificationScreen() {
         onBackPress={navigation.canGoBack() ? () => navigation.goBack() : undefined}
         rightElement={
           unreadCount > 0 ? (
-            <TouchableOpacity onPress={markAllRead} style={[styles.iconButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral100, borderColor: isDark ? 'rgba(255,255,255,0.2)' : palette.brand100 }]}>
+            <TouchableOpacity onPress={markAllRead} style={[styles.iconButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral100, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : palette.brand100 }]}>
               <CheckCheck size={22} color={isDark ? '#ffffff' : palette.brand600} />
             </TouchableOpacity>
           ) : undefined
         }
       />
 
-      <View style={[styles.filtersWrapper, { backgroundColor: isDark ? alpha(palette.neutral900, 0.6) : '#ffffff', borderBottomColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100 }]}>
+      <View style={[styles.filtersWrapper, { backgroundColor: isDark ? alpha(palette.neutral900, 0.6) : '#ffffff', borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
         <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral100 }]}>
           <Search size={18} color={palette.brand500} />
           <TextInput
@@ -310,7 +310,7 @@ export default function NotificationScreen() {
                   </TouchableOpacity>
                 )}
 
-                <View style={[styles.cardFooter, { borderTopColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100 }]}>
+                <View style={[styles.cardFooter, { borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
                   <View style={styles.senderBox}>
                     {n.notification?.sender?.avatar ? (
                       <View style={[styles.avatarMini, { backgroundColor: isDark ? palette.brand900 : palette.neutral200 }]} />
@@ -546,7 +546,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: palette.neutral100,
+    borderTopColor: 'rgba(201, 162, 74, 0.22)',
   },
   senderBox: {
     flexDirection: 'row',

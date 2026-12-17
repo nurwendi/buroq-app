@@ -213,7 +213,7 @@ export default function UnpaidBillsScreen() {
                   styles.periodBadge,
                   {
                     backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.slate[100],
-                    borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : colors.border,
+                    borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
                   },
                 ]}
               >
@@ -246,7 +246,7 @@ export default function UnpaidBillsScreen() {
         <View
           style={[
             styles.actionsRow,
-            { borderTopColor: isDark ? 'rgba(255,255,255,0.08)' : colors.border },
+            { borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : colors.border },
           ]}
         >
           <AnimatedPressable
@@ -332,7 +332,7 @@ export default function UnpaidBillsScreen() {
               styles.historyCircleBtn,
               {
                 backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
-                borderColor: isDark ? 'rgba(255, 255, 255, 0.14)' : colors.border,
+                borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
               },
             ]}
           >
@@ -347,7 +347,7 @@ export default function UnpaidBillsScreen() {
             styles.searchBar,
             {
               backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card,
-              borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : colors.border,
+              borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
             },
           ]}
         >

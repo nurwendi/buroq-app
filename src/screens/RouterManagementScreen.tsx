@@ -60,7 +60,7 @@ export default function RouterManagementScreen({ navigation }: any) {
           styles.card,
           {
             backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff',
-            borderColor: isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200,
+            borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)',
           },
         ]}
       >
@@ -83,7 +83,7 @@ export default function RouterManagementScreen({ navigation }: any) {
         </View>
 
         {isOnline && (
-          <View style={[styles.metaRow, { borderTopColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 }]}>
+          <View style={[styles.metaRow, { borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
             <View style={styles.metaItem}>
               <Cpu size={14} color={palette.brand500} />
               <Text style={[styles.metaText, { color: isDark ? palette.neutral300 : palette.brand700 }]}>
@@ -105,7 +105,7 @@ export default function RouterManagementScreen({ navigation }: any) {
   return (
     <CyberGlowBackground style={styles.container}>
       <SafeAreaView style={{ flex: 1 }} edges={['top']}>
-        <View style={[styles.header, { borderBottomColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral200 }]}>
+        <View style={[styles.header, { borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
           <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
             <ArrowLeft size={22} color={isDark ? '#ffffff' : palette.neutral900} />
           </TouchableOpacity>

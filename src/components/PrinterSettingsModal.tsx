@@ -580,7 +580,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     backgroundColor: palette.neutral50,
     borderWidth: 1,
-    borderColor: palette.neutral200,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     borderRadius: 6,
     padding: 12,
     marginBottom: 12,
@@ -682,7 +682,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: palette.neutral200,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
   },
   deviceItemSelected: {
     borderColor: palette.brand600,
@@ -761,7 +761,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     marginBottom: 8,
     borderWidth: 1,
-    borderColor: palette.neutral200,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
   },
   profileCardSelected: {
     borderColor: palette.brand600,
@@ -810,7 +810,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: palette.neutral200,
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     padding: 14,
   },
   settingRow: {
@@ -852,7 +852,7 @@ const styles = StyleSheet.create({
   footer: {
     paddingTop: 14,
     borderTopWidth: 1,
-    borderTopColor: palette.neutral100,
+    borderTopColor: 'rgba(201, 162, 74, 0.22)',
   },
   testBtn: {
     backgroundColor: palette.brand600,

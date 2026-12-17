@@ -97,7 +97,7 @@ export default function NasManagementScreen() {
   };
 
   const renderNasItem = ({ item }: any) => (
-    <View style={[styles.nasCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.75) : '#ffffff', borderColor: isDark ? 'rgba(255, 255, 255, 0.12)' : palette.neutral100, borderRadius: 8 }]}>
+    <View style={[styles.nasCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.75) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderRadius: 8 }]}>
       <View style={styles.nasHeader}>
         <View style={[styles.nasIconContainer, { backgroundColor: isDark ? alpha(palette.brand500, 0.16) : COLORS.primaryLight, borderColor: isDark ? alpha(palette.brand500, 0.3) : palette.brand100 }]}>
           <Server size={20} color={colors.primary} />
@@ -109,14 +109,14 @@ export default function NasManagementScreen() {
         <View style={styles.nasActions}>
           <TouchableOpacity 
             onPress={() => { setForm(item); setModalVisible(true); }} 
-            style={[styles.actionButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}
+            style={[styles.actionButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}
           >
             <Edit2 size={18} color={colors.textSecondary} />
           </TouchableOpacity>
         </View>
       </View>
-      <View style={[styles.nasFooter, { borderTopColor: isDark ? 'rgba(255,255,255,0.08)' : COLORS.slate[50] }]}>
-        <View style={[styles.secretBadge, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100] }]}>
+      <View style={[styles.nasFooter, { borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
+        <View style={[styles.secretBadge, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
           <Shield size={12} color={colors.primary} style={{ marginRight: 4 }} />
           <Text style={[styles.secretText, { color: colors.textSecondary }]}>{item.secret}</Text>
         </View>
@@ -137,7 +137,7 @@ export default function NasManagementScreen() {
         rightElement={
           <TouchableOpacity 
             onPress={() => { resetForm(); setModalVisible(true); }} 
-            style={[styles.headerAddBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.primaryLight, borderColor: isDark ? 'rgba(255,255,255,0.2)' : palette.brand100 }]}
+            style={[styles.headerAddBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.primaryLight, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : palette.brand100 }]}
           >
             <Plus size={24} color={isDark ? '#ffffff' : COLORS.primary} />
           </TouchableOpacity>
@@ -173,7 +173,7 @@ export default function NasManagementScreen() {
         <View style={styles.modalOverlay}>
           <KeyboardAvoidingView 
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'} 
-            style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : palette.neutral200, borderWidth: 1 }]}
+            style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : 'rgba(201, 162, 74, 0.35)', borderWidth: 1 }]}
           >
             <View style={styles.modalTopHeader}>
               <Text style={[styles.modalTitle, { color: colors.text }]}>
@@ -188,7 +188,7 @@ export default function NasManagementScreen() {
               <View style={styles.inputGroup}>
                 <Text style={[styles.label, { color: colors.textSecondary }]}>{t('nas.ipAddress')}</Text>
                 <TextInput
-                  style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100], color: colors.text }]}
+                  style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
                   value={form.nasname}
                   onChangeText={(text) => setForm({ ...form, nasname: text })}
                   placeholder="192.168.88.1"
@@ -199,7 +199,7 @@ export default function NasManagementScreen() {
               <View style={styles.inputGroup}>
                 <Text style={[styles.label, { color: colors.textSecondary }]}>{t('nas.secret')}</Text>
                 <TextInput
-                  style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100], color: colors.text }]}
+                  style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
                   value={form.secret}
                   onChangeText={(text) => setForm({ ...form, secret: text })}
                   placeholder="radius-secret"
@@ -210,7 +210,7 @@ export default function NasManagementScreen() {
               <View style={styles.inputGroup}>
                 <Text style={[styles.label, { color: colors.textSecondary }]}>{t('nas.shortname')}</Text>
                 <TextInput
-                  style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100], color: colors.text }]}
+                  style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
                   value={form.shortname}
                   onChangeText={(text) => setForm({ ...form, shortname: text })}
                   placeholder="mikrotik-pusat"
@@ -221,7 +221,7 @@ export default function NasManagementScreen() {
               <View style={styles.inputGroup}>
                 <Text style={[styles.label, { color: colors.textSecondary }]}>{t('nas.description')}</Text>
                 <TextInput
-                  style={[styles.input, styles.textArea, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.slate[100], color: colors.text }]}
+                  style={[styles.input, styles.textArea, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
                   value={form.description}
                   onChangeText={(text) => setForm({ ...form, description: text })}
                   placeholder="Keterangan router..."
@@ -285,7 +285,7 @@ const styles = StyleSheet.create({
     padding: 24,
     marginBottom: 20,
     borderWidth: 1.5,
-    borderColor: COLORS.slate[100],
+    borderColor: 'rgba(201, 162, 74, 0.35)',
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -342,14 +342,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: COLORS.slate[100],
+    borderColor: 'rgba(201, 162, 74, 0.35)',
   },
   nasFooter: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingTop: 16,
     borderTopWidth: 1.5,
-    borderTopColor: COLORS.slate[50],
+    borderTopColor: 'rgba(201, 162, 74, 0.22)',
   },
   secretBadge: {
     flexDirection: 'row',
@@ -360,7 +360,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     marginRight: 12,
     borderWidth: 1,
-    borderColor: COLORS.slate[100],
+    borderColor: 'rgba(201, 162, 74, 0.35)',
   },
   secretText: {
     fontSize: 12,
@@ -445,7 +445,7 @@ const styles = StyleSheet.create({
     color: COLORS.slate[900],
     fontWeight: '700',
     borderWidth: 1.5,
-    borderColor: COLORS.slate[100],
+    borderColor: 'rgba(201, 162, 74, 0.35)',
   },
   textArea: {
     height: 100,
