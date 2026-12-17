@@ -27,7 +27,7 @@ import { useAuth } from '../context/AuthContext';
 import { navigateFromNotification } from '../navigation/navigationRef';
 import { takeNewNotifications } from '../utils/notificationSeen';
 
-import { palette } from '../theme/palette';
+import { palette, GOLD_BORDER } from '../theme/palette';
 const { width } = Dimensions.get('window');
 
 export default function NativeNotificationHandler() {
@@ -126,7 +126,7 @@ export default function NativeNotificationHandler() {
     <Animated.View style={[styles.container, animatedStyle, { top: 0 }]}>
       <TouchableOpacity 
         activeOpacity={0.9} 
-        style={[styles.content, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(0,0,0,0.05)' }]}
+        style={[styles.content, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? GOLD_BORDER : 'rgba(0,0,0,0.05)' }]}
         onPress={() => {
           const current = notification;
           hideNotification();

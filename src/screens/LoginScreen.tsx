@@ -27,7 +27,7 @@ import { resolveUrl } from '../utils/url';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import AnimatedPressable from '../components/AnimatedPressable';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER } from '../theme/palette';
 const { width, height } = Dimensions.get('window');
 
 export default function LoginScreen() {
@@ -152,7 +152,7 @@ export default function LoginScreen() {
               }
             ]}
           >
-            <View style={[styles.formCard, !darkCard && { backgroundColor: '#ffffff', borderColor: 'rgba(201, 162, 74, 0.35)', shadowColor: palette.brand600, shadowOpacity: 0.12 }]}>
+            <View style={[styles.formCard, !darkCard && { backgroundColor: '#ffffff', borderColor: GOLD_BORDER, shadowColor: palette.brand600, shadowOpacity: 0.12 }]}>
               <View style={styles.header}>
                 <Image 
                   source={{ uri: logoUrl }} 
@@ -161,7 +161,7 @@ export default function LoginScreen() {
                 />
               </View>
 
-              <View style={[styles.inputContainer, !darkCard && { backgroundColor: palette.neutral50, borderColor: 'rgba(201, 162, 74, 0.35)' }]}>
+              <View style={[styles.inputContainer, !darkCard && { backgroundColor: palette.neutral50, borderColor: GOLD_BORDER }]}>
                 <View style={[styles.iconWrapper, !darkCard && { backgroundColor: palette.neutral100 }]}>
                   <User size={18} color={darkCard ? palette.brand500 : palette.brand600} />
                 </View>
@@ -176,7 +176,7 @@ export default function LoginScreen() {
                 />
               </View>
 
-              <View style={[styles.inputContainer, !darkCard && { backgroundColor: palette.neutral50, borderColor: 'rgba(201, 162, 74, 0.35)' }]}>
+              <View style={[styles.inputContainer, !darkCard && { backgroundColor: palette.neutral50, borderColor: GOLD_BORDER }]}>
                 <View style={[styles.iconWrapper, !darkCard && { backgroundColor: palette.neutral100 }]}>
                   <Lock size={18} color={darkCard ? palette.brand600 : palette.brand600} />
                 </View>
@@ -235,7 +235,7 @@ export default function LoginScreen() {
               {showServerSetting && (
                 <Reanimated.View 
                   entering={SlideInDown.duration(300)}
-                  style={[styles.serverBox, !darkCard && { backgroundColor: palette.neutral50, borderColor: 'rgba(201, 162, 74, 0.35)' }]}
+                  style={[styles.serverBox, !darkCard && { backgroundColor: palette.neutral50, borderColor: GOLD_BORDER }]}
                 >
                   <TextInput
                     style={[styles.serverInput, !darkCard && { color: palette.neutral900 }]}
@@ -288,7 +288,7 @@ const styles = StyleSheet.create({
     padding: 26,
     borderRadius: 28,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     backgroundColor: alpha(palette.neutral950, 0.78),
     ...Platform.select({
       ios: {
@@ -307,7 +307,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: 'rgba(255, 255, 255, 0.06)',
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     borderRadius: 8,
     height: 58,
     paddingHorizontal: 14,
@@ -383,7 +383,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 4,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   serverInput: {
     borderRadius: 6,

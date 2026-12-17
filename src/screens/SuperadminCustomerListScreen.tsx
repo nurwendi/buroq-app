@@ -27,7 +27,7 @@ import CustomerItem from '../components/CustomerItem';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import NeonPill from '../components/NeonPill';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER } from '../theme/palette';
 const FILTER_TABS = ['all', 'online', 'offline', 'isolir'] as const;
 type FilterKey = (typeof FILTER_TABS)[number];
 
@@ -277,7 +277,7 @@ export default function SuperadminCustomerListScreen({ navigation }: any) {
             styles.searchBar,
             {
               backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card,
-              borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
+              borderColor: isDark ? GOLD_BORDER : colors.border,
             },
           ]}
         >

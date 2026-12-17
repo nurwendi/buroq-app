@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import PrintingOverlay from './src/components/PrintingOverlay';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider } from './src/context/AuthContext';
 import { LanguageProvider } from './src/context/LanguageContext';
@@ -84,6 +85,7 @@ export default function App() {
                 <PushTokenHandler />
                 <AppUpdateChecker appId="manager" />
                 <ThemedNavigationContainer />
+                <PrintingOverlay />
               </AlertProvider>
             </LanguageProvider>
           </AuthProvider>

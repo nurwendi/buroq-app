@@ -6,7 +6,7 @@ import { Users } from 'lucide-react-native';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER } from '../theme/palette';
 interface PppoePieChartProps {
   active: number;
   offline: number;
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
     padding: 24,
     marginVertical: 8,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     shadowColor: palette.brand600,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.1,
@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
     backgroundColor: palette.neutral50,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   statusDot: {
     width: 6,

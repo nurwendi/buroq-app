@@ -41,7 +41,7 @@ import NeonPill from '../../components/NeonPill';
 import GlassCard from '../../components/GlassCard';
 import AnimatedPressable from '../../components/AnimatedPressable';
 
-import { palette, alpha } from '../../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../../theme/palette';
 export default function StaffDashboardView() {
   const { user, logout } = useAuth();
   const { isDark, colors } = useTheme();
@@ -123,7 +123,7 @@ export default function StaffDashboardView() {
             styles.circleButton,
             {
               backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
-              borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
+              borderColor: isDark ? GOLD_BORDER : colors.border,
             }
           ]}
           onPress={() => navigation.navigate('Profile')}
@@ -151,7 +151,7 @@ export default function StaffDashboardView() {
             styles.circleButton,
             {
               backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
-              borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
+              borderColor: isDark ? GOLD_BORDER : colors.border,
             }
           ]}
           onPress={() => navigation.navigate('Notification')}
@@ -298,7 +298,7 @@ export default function StaffDashboardView() {
 
             {(stats?.recentTransactions || []).length > 0 ? (
               stats.recentTransactions.slice(0, 5).map((item: any) => (
-                <View key={item.id} style={[styles.transactionItem, { borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(0,0,0,0.04)' }]}>
+                <View key={item.id} style={[styles.transactionItem, { borderBottomColor: isDark ? GOLD_DIVIDER : 'rgba(0,0,0,0.04)' }]}>
                   <View style={[styles.txAvatarCircle, { backgroundColor: isDark ? alpha(palette.brand500, 0.18) : palette.neutral100 }]}>
                     <Text style={[styles.txAvatarText, { color: isDark ? palette.brand500 : colors.primary }]}>
                       {item.customerName ? String(item.customerName).charAt(0).toUpperCase() : '?'}

@@ -35,7 +35,7 @@ import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import { resolveUrl } from '../utils/url';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
 import { resolveNotificationTarget } from '../navigation/navigationRef';
 export default function NotificationScreen() {
   const { isDark, colors } = useTheme();
@@ -179,14 +179,14 @@ export default function NotificationScreen() {
         onBackPress={navigation.canGoBack() ? () => navigation.goBack() : undefined}
         rightElement={
           unreadCount > 0 ? (
-            <TouchableOpacity onPress={markAllRead} style={[styles.iconButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral100, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : palette.brand100 }]}>
+            <TouchableOpacity onPress={markAllRead} style={[styles.iconButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral100, borderColor: isDark ? GOLD_BORDER : palette.brand100 }]}>
               <CheckCheck size={22} color={isDark ? '#ffffff' : palette.brand600} />
             </TouchableOpacity>
           ) : undefined
         }
       />
 
-      <View style={[styles.filtersWrapper, { backgroundColor: isDark ? alpha(palette.neutral900, 0.6) : '#ffffff', borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
+      <View style={[styles.filtersWrapper, { backgroundColor: isDark ? alpha(palette.neutral900, 0.6) : '#ffffff', borderBottomColor: GOLD_DIVIDER }]}>
         <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral100 }]}>
           <Search size={18} color={palette.brand500} />
           <TextInput
@@ -310,7 +310,7 @@ export default function NotificationScreen() {
                   </TouchableOpacity>
                 )}
 
-                <View style={[styles.cardFooter, { borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
+                <View style={[styles.cardFooter, { borderTopColor: GOLD_DIVIDER }]}>
                   <View style={styles.senderBox}>
                     {n.notification?.sender?.avatar ? (
                       <View style={[styles.avatarMini, { backgroundColor: isDark ? palette.brand900 : palette.neutral200 }]} />
@@ -546,7 +546,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(201, 162, 74, 0.22)',
+    borderTopColor: GOLD_DIVIDER,
   },
   senderBox: {
     flexDirection: 'row',

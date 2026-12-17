@@ -45,7 +45,7 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import { useTheme } from '../context/ThemeContext';
 import { COLORS } from '../constants/theme';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
 const InputField = ({ label, icon: Icon, value, onChangeText, placeholder, secureTextEntry = false, keyboardType = 'default', rightIcon: RightIcon, onRightIconPress, editable = true, multiline = false }: any) => {
   const { isDark, colors } = useTheme();
   return (
@@ -53,11 +53,11 @@ const InputField = ({ label, icon: Icon, value, onChangeText, placeholder, secur
       <Text style={[styles.label, { color: colors.textSecondary }]}>{label}</Text>
       <View style={[
         styles.inputWrapper,
-        { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' },
-        !editable && { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.03)' : COLORS.slate[100], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' },
+        { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER },
+        !editable && { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.03)' : COLORS.slate[100], borderColor: GOLD_BORDER },
         multiline && styles.inputWrapperMultiline
       ]}>
-        <View style={[styles.iconBox, { borderRightColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }, multiline && { height: 56, justifyContent: 'center' }]}>
+        <View style={[styles.iconBox, { borderRightColor: GOLD_BORDER }, multiline && { height: 56, justifyContent: 'center' }]}>
           <Icon size={20} color={editable ? colors.textSecondary : COLORS.slate[400]} />
         </View>
         <TextInput 
@@ -73,7 +73,7 @@ const InputField = ({ label, icon: Icon, value, onChangeText, placeholder, secur
         />
         {RightIcon && editable && (
           <TouchableOpacity 
-            style={[styles.rightIconBox, { borderLeftColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]} 
+            style={[styles.rightIconBox, { borderLeftColor: GOLD_BORDER }]} 
             onPress={onRightIconPress}
           >
             <RightIcon size={20} color={colors.primary} />
@@ -88,7 +88,7 @@ const SectionHeader = ({ title, icon: Icon }: any) => {
   const { isDark, colors } = useTheme();
   return (
     <View style={styles.sectionHeader}>
-      <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+      <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER }]}>
         <Icon size={18} color={colors.primary} />
       </View>
       <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{title}</Text>
@@ -415,7 +415,7 @@ export default function CustomerFormScreen() {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+          <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: GOLD_BORDER }]}>
             
             <SectionHeader title={t('users.pppoeCredentials')} icon={Key} />
             
@@ -439,10 +439,10 @@ export default function CustomerFormScreen() {
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.textSecondary }]}>{t('users.profile')}</Text>
               <TouchableOpacity 
-                style={[styles.inputWrapper, { paddingRight: 12, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}
+                style={[styles.inputWrapper, { paddingRight: 12, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER }]}
                 onPress={() => setShowProfilePicker(true)}
               >
-                <View style={[styles.iconBox, { borderRightColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+                <View style={[styles.iconBox, { borderRightColor: GOLD_BORDER }]}>
                   <Package size={20} color={colors.textSecondary} />
                 </View>
                 <Text style={[
@@ -546,7 +546,7 @@ export default function CustomerFormScreen() {
                       key={r.id} 
                       style={[
                         styles.chip,
-                        { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' },
+                        { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER },
                         active && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
                       ]}
                       onPress={() => {
@@ -570,7 +570,7 @@ export default function CustomerFormScreen() {
                   <TouchableOpacity 
                       style={[
                         styles.chip,
-                        { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' },
+                        { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER },
                         !(formData.technicianId || formData.agentId) && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
                       ]}
                       onPress={() => setFormData({ ...formData, technicianId: '', agentId: '' })}
@@ -582,7 +582,7 @@ export default function CustomerFormScreen() {
                       key={t.id} 
                       style={[
                         styles.chip,
-                        { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' },
+                        { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER },
                         (formData.technicianId || formData.agentId) === t.id && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
                       ]}
                       onPress={() => setFormData({ ...formData, technicianId: t.id, agentId: t.id })}
@@ -617,7 +617,7 @@ export default function CustomerFormScreen() {
         onRequestClose={() => setShowProfilePicker(false)}
       >
         <View style={styles.modalOverlay}>
-          <View style={[styles.modalContainer, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : 'rgba(201, 162, 74, 0.35)', borderWidth: 1 }]}>
+          <View style={[styles.modalContainer, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : GOLD_BORDER, borderWidth: 1 }]}>
             <View style={styles.modalHeader}>
               <Text style={[styles.modalTitle, { color: colors.text }]}>{t('users.selectProfile')}</Text>
               <TouchableOpacity onPress={() => setShowProfilePicker(false)} style={styles.closeButton}>
@@ -625,7 +625,7 @@ export default function CustomerFormScreen() {
               </TouchableOpacity>
             </View>
 
-            <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+            <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
               <Search size={18} color={COLORS.slate[400]} style={{ marginRight: 8 }} />
               <TextInput
                 style={[styles.searchInput, { color: colors.text }]}
@@ -644,7 +644,7 @@ export default function CustomerFormScreen() {
                 <TouchableOpacity 
                   style={[
       styles.pickerItem,
-      { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#ffffff', borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' },
+      { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#ffffff', borderBottomColor: GOLD_DIVIDER },
       formData.profile === item.name && (isDark ? { backgroundColor: alpha(palette.brand500, 0.18) } : styles.pickerItemActive)
     ]}
                   onPress={() => {
@@ -713,7 +713,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     padding: 24,
     borderWidth: 1.5,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -741,7 +741,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginRight: 10,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   sectionTitle: {
     fontSize: 14,
@@ -770,7 +770,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: COLORS.slate[50],
     borderWidth: 1.5,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     borderRadius: 6,
     height: 56,
   },
@@ -780,7 +780,7 @@ const styles = StyleSheet.create({
   },
   inputWrapperDisabled: {
     backgroundColor: COLORS.slate[100],
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   iconBox: {
     width: 56,
@@ -788,7 +788,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRightWidth: 1.5,
-    borderRightColor: 'rgba(201, 162, 74, 0.35)',
+    borderRightColor: GOLD_BORDER,
   },
   rightIconBox: {
     width: 56,
@@ -796,7 +796,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderLeftWidth: 1.5,
-    borderLeftColor: 'rgba(201, 162, 74, 0.35)',
+    borderLeftColor: GOLD_BORDER,
   },
   input: {
     flex: 1,
@@ -821,7 +821,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.slate[50],
     borderRadius: 6,
     borderWidth: 1.5,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     marginRight: 10,
     flexDirection: 'row',
     alignItems: 'center',
@@ -912,7 +912,7 @@ const styles = StyleSheet.create({
     height: 48,
     marginBottom: 20,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   searchInput: {
     flex: 1,

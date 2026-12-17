@@ -22,7 +22,7 @@ import AnimatedPressable from '../components/AnimatedPressable';
 import GradientHeader from '../components/GradientHeader';
 import { resolveUrl } from '../utils/url';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER } from '../theme/palette';
 export default function MenuScreen({ navigation }: any) {
   const { isDark, colors } = useTheme();
   const { user } = useAuth();
@@ -125,7 +125,7 @@ export default function MenuScreen({ navigation }: any) {
                         styles.card,
                         {
                           backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff',
-                          borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : '#e8dcc0',
+                          borderColor: isDark ? GOLD_BORDER : '#e8dcc0',
                         },
                       ]}
                     >

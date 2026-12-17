@@ -26,7 +26,7 @@ import Animated, { SlideInDown, SlideOutDown, Easing } from 'react-native-reanim
 import { BlurView } from 'expo-blur';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER } from '../theme/palette';
 const { width } = Dimensions.get('window');
 
 interface Props {
@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     shadowColor: palette.brand500,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.1,

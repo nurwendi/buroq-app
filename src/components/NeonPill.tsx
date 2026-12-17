@@ -5,7 +5,7 @@ import { LucideIcon } from 'lucide-react-native';
 import AnimatedPressable from './AnimatedPressable';
 import { useTheme } from '../context/ThemeContext';
 
-import { palette } from '../theme/palette';
+import { palette, GOLD_BORDER } from '../theme/palette';
 interface NeonPillProps {
   label: string;
   active?: boolean;
@@ -57,7 +57,7 @@ export default function NeonPill({
           styles.inactivePill,
           {
             backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.05)',
-            borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
+            borderColor: isDark ? GOLD_BORDER : colors.border,
           },
         ]}
       >

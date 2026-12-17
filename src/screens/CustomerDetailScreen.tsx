@@ -59,7 +59,7 @@ import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import { StatusBar } from 'react-native';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
 
 export default function CustomerDetailScreen({ route, navigation }: any) {
   const { isDark, colors } = useTheme();
@@ -331,7 +331,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         rightElement={
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <TouchableOpacity
-              style={[styles.iconButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral100, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : palette.brand100 }]}
+              style={[styles.iconButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : palette.neutral100, borderColor: isDark ? GOLD_BORDER : palette.brand100 }]}
               onPress={() => navigation.navigate('CustomerForm', { 
                 customer: stats ? { ...customer, ...stats } : customer, 
                 mode: 'edit' 
@@ -342,7 +342,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
             {(['admin', 'manager', 'staff', 'agent', 'technician', 'superadmin'].includes(currentUser?.role)) && (
 
               <TouchableOpacity
-                style={[styles.iconButton, { borderColor: isDark ? alpha(palette.danger500, 0.4) : 'rgba(201, 162, 74, 0.35)', backgroundColor: isDark ? alpha(palette.danger500, 0.18) : palette.neutral100 }]}
+                style={[styles.iconButton, { borderColor: isDark ? alpha(palette.danger500, 0.4) : GOLD_BORDER, backgroundColor: isDark ? alpha(palette.danger500, 0.18) : palette.neutral100 }]}
                 onPress={handleDeleteCustomer}
               >
                 <Trash2 size={22} color={isDark ? palette.danger400 : palette.danger500} />
@@ -366,8 +366,8 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
           />
         }
       >
-        <View style={[styles.profileCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.3) : 'rgba(201, 162, 74, 0.35)', borderRadius: 8 }]}>
-          <View style={[styles.avatar, { backgroundColor: isDark ? alpha(palette.brand600, 0.2) : palette.neutral100, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+        <View style={[styles.profileCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.3) : GOLD_BORDER, borderRadius: 8 }]}>
+          <View style={[styles.avatar, { backgroundColor: isDark ? alpha(palette.brand600, 0.2) : palette.neutral100, borderColor: GOLD_BORDER }]}>
             {customer.avatar ? (
               <Image 
                 source={{ uri: resolveUrl(customer.avatar) }} 
@@ -379,7 +379,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
           </View>
           <View style={styles.profileInfo}>
             <Text style={[styles.name, { color: colors.text }]} numberOfLines={1}>{customer.name || customer.username}</Text>
-            <View style={[styles.idBadge, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+            <View style={[styles.idBadge, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderColor: GOLD_BORDER }]}>
               <Text style={[styles.idText, { color: isDark ? palette.neutral300 : palette.brand600 }]}>{t('users.id')}: {customer.customerId || customer.username}</Text>
             </View>
             {customer.address && (
@@ -424,7 +424,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
           <View style={styles.sectionTitleRow}>
             <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('users.connectionStatusMk')}</Text>
           </View>
-          <View style={[styles.statusBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderRadius: 8 }]}>
+          <View style={[styles.statusBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
             {loading ? (
               <ActivityIndicator color={palette.brand600} />
             ) : (
@@ -442,7 +442,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                 </View>
 
                 {stats?.session?.active && (
-                  <View style={[styles.connectionActions, { borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
+                  <View style={[styles.connectionActions, { borderTopColor: GOLD_DIVIDER }]}>
                     <Text style={[styles.ipText, { color: colors.text }]}>{stats.session.ipAddress}</Text>
                     <TouchableOpacity 
                       style={[styles.dropSessionBtn, isDark && { backgroundColor: alpha(palette.danger500, 0.15), borderColor: alpha(palette.danger500, 0.35) }]}
@@ -467,7 +467,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('billing.billingStatus')}</Text>
-          <View style={[styles.statusBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderRadius: 8 }]}>
+          <View style={[styles.statusBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
             {loading ? (
               <ActivityIndicator color={palette.brand600} />
             ) : (() => {
@@ -632,7 +632,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                         styles.billingDetails,
                         {
                           backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50,
-                          borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)',
+                          borderColor: GOLD_BORDER,
                           borderWidth: 1,
                         },
                       ]}
@@ -652,7 +652,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                         <Text style={[styles.billingDetailValue, { color: colors.text }]}>{stats.billing.invoice}</Text>
                       </View>
                       {openInvs.length > 0 && (
-                        <View style={{ marginTop: 10, borderTopWidth: 1, borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)', paddingTop: 8, gap: 2 }}>
+                        <View style={{ marginTop: 10, borderTopWidth: 1, borderTopColor: GOLD_DIVIDER, paddingTop: 8, gap: 2 }}>
                           <Text style={{ color: colors.textSecondary, fontSize: 12, fontWeight: '700', marginBottom: 4 }}>RINCIAN TAGIHAN ({openInvs.length} bulan)</Text>
                           {openInvs.map((inv: any) => (
                             <TouchableOpacity
@@ -685,11 +685,11 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
          <View style={styles.section}>
            <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('users.deviceInfoAcs')}</Text>
            {loadingAcs ? (
-            <View style={[styles.statusBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderRadius: 8 }]}>
+            <View style={[styles.statusBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
               <ActivityIndicator color={palette.brand600} />
             </View>
           ) : acsDevice ? (
-            <View style={[styles.acsContainer, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderRadius: 8 }]}>
+            <View style={[styles.acsContainer, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
               <View style={styles.acsHeader}>
                 <View style={styles.acsModelRow}>
                   <Router size={20} color={palette.warning600} />
@@ -707,8 +707,8 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                 </View>
               </View>
 
-              <View style={[styles.acsMetrics, { backgroundColor: isDark ? '#000000' : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
-                <View style={[styles.acsMetricItem, { backgroundColor: isDark ? '#0a0a0a' : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderWidth: 1 }]}>
+              <View style={[styles.acsMetrics, { backgroundColor: isDark ? '#000000' : '#ffffff', borderColor: GOLD_BORDER }]}>
+                <View style={[styles.acsMetricItem, { backgroundColor: isDark ? '#0a0a0a' : '#ffffff', borderColor: GOLD_BORDER, borderWidth: 1 }]}>
                   <View style={styles.acsMetricHeader}>
                     <Wifi size={14} color={isDark ? palette.brand300 : palette.brand600} />
                     <Text style={[styles.acsMetricLabel, { color: isDark ? palette.brand300 : palette.brand700 }]}>{t('genieacs.ssid')}</Text>
@@ -716,7 +716,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                   <Text style={[styles.acsMetricValue, { color: colors.text }]} numberOfLines={1}>{acsDevice.ssid || '-'}</Text>
                 </View>
 
-                <View style={[styles.acsMetricItem, { backgroundColor: isDark ? '#0a0a0a' : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderWidth: 1 }]}>
+                <View style={[styles.acsMetricItem, { backgroundColor: isDark ? '#0a0a0a' : '#ffffff', borderColor: GOLD_BORDER, borderWidth: 1 }]}>
                   <View style={styles.acsMetricHeader}>
                     <Activity size={14} color={parseFloat(acsDevice.rx_power) < -25 ? (isDark ? palette.danger400 : palette.danger700) : (isDark ? palette.success400 : palette.success700)} />
                     <Text style={[styles.acsMetricLabel, { color: isDark ? palette.brand300 : palette.brand700 }]}>{t('genieacs.signal')}</Text>
@@ -726,7 +726,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                   </Text>
                 </View>
 
-                <View style={[styles.acsMetricItem, { backgroundColor: isDark ? '#0a0a0a' : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderWidth: 1 }]}>
+                <View style={[styles.acsMetricItem, { backgroundColor: isDark ? '#0a0a0a' : '#ffffff', borderColor: GOLD_BORDER, borderWidth: 1 }]}>
                   <View style={styles.acsMetricHeader}>
                     <Cpu size={14} color={isDark ? palette.brand300 : palette.brand600} />
                     <Text style={[styles.acsMetricLabel, { color: isDark ? palette.brand300 : palette.brand700 }]}>{t('genieacs.temp')}</Text>
@@ -753,7 +753,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
               </View>
             </View>
           ) : (
-             <View style={[styles.emptyAcs, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+             <View style={[styles.emptyAcs, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
                <Info size={20} color={palette.brand500} />
                <Text style={styles.emptyAcsText}>{t('users.noAcsDevice')}</Text>
                <TouchableOpacity onPress={fetchAcsDevice} style={styles.refreshAcs}>
@@ -763,9 +763,9 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
              </View>
           )}
         </View>
-        <View style={[styles.infoSection, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderRadius: 8, borderWidth: 1 }]}>
+        <View style={[styles.infoSection, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8, borderWidth: 1 }]}>
           <View style={styles.infoRow}>
-             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
                <Mail size={18} color={palette.brand600} />
              </View>
              <View style={styles.infoContent}>
@@ -775,7 +775,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
           </View>
           <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral50 }]} />
           <View style={styles.infoRow}>
-             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
                <CreditCard size={18} color={palette.brand600} />
              </View>
              <View style={styles.infoContent}>
@@ -785,7 +785,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
           </View>
           <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral50 }]} />
           <View style={styles.infoRow}>
-             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+             <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
                <Terminal size={18} color={palette.brand600} />
              </View>
              <View style={styles.infoContent}>
@@ -802,7 +802,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
               <>
                 <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral50 }]} />
                 <View style={styles.infoRow}>
-                  <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+                  <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
                     <MapPin size={18} color={palette.brand600} />
                   </View>
                   <View style={styles.infoContent}>
@@ -868,7 +868,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         </View>
 
         <TouchableOpacity
-           style={[styles.menuItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderRadius: 8 }]}
+           style={[styles.menuItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}
            onPress={() => navigation.navigate('PaymentHistory', { username: customer.username, name: customer.name })}
         >
           <View style={styles.menuLeft}>
@@ -881,7 +881,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         </TouchableOpacity>
 
         <TouchableOpacity
-           style={[styles.menuItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderRadius: 8, marginTop: 10 }]}
+           style={[styles.menuItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8, marginTop: 10 }]}
            onPress={() => navigation.navigate('BillingSummary', { username: customer.username, name: customer.name })}
         >
           <View style={styles.menuLeft}>
@@ -895,7 +895,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
         {['superadmin', 'admin', 'manager', 'editor', 'staff', 'agent', 'technician'].includes(currentUser?.role || '') && (
           <TouchableOpacity
-             style={[styles.menuItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderRadius: 8, marginTop: 10 }]}
+             style={[styles.menuItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8, marginTop: 10 }]}
              onPress={() => {
                setNewPasswordInput('');
                setResetModalVisible(true);
@@ -915,7 +915,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         )}
 
 
-         <View style={[styles.usageBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.85) : palette.neutral900, borderWidth: isDark ? 1 : 0, borderColor: 'rgba(201, 162, 74, 0.35)' }]}>
+         <View style={[styles.usageBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.85) : palette.neutral900, borderWidth: isDark ? 1 : 0, borderColor: GOLD_BORDER }]}>
             <Text style={styles.usageTitle}>{t('users.usageThisMonth')}</Text>
             {loading ? (
              <ActivityIndicator color={palette.brand600} />
@@ -956,7 +956,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                 <Text style={[styles.modalTitle, { color: colors.text }]}>{t('users.resetPasswordTitle') || 'Reset Password Akun'}</Text>
                 <Text style={styles.modalSubtitle}>{customer.name || customer.username} ({customer.customerId || '-'})</Text>
               </View>
-              <TouchableOpacity onPress={() => { Keyboard.dismiss(); setResetModalVisible(false); }} style={[styles.modalCloseBtn, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+              <TouchableOpacity onPress={() => { Keyboard.dismiss(); setResetModalVisible(false); }} style={[styles.modalCloseBtn, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
                 <CloseIcon size={24} color={palette.brand600} />
               </TouchableOpacity>
             </View>
@@ -971,7 +971,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
               <Text style={[styles.inputLabel, { color: colors.text, marginTop: 12 }]}>{t('users.enterNewPassword') || 'Password Baru'}</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, color: colors.text, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, color: colors.text, borderColor: GOLD_BORDER }]}
                 value={newPasswordInput}
                 onChangeText={setNewPasswordInput}
                 placeholder="Masukkan password baru (min. 4 karakter)"
@@ -1001,7 +1001,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
               </View>
 
               <TouchableOpacity
-                style={[styles.saveButtonModal, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderWidth: 1, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }, isSubmitting && { opacity: 0.7 }]}
+                style={[styles.saveButtonModal, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderWidth: 1, borderColor: GOLD_BORDER }, isSubmitting && { opacity: 0.7 }]}
                 onPress={() => {
                   showAlert({
                     title: t('users.resetPasswordTitle') || 'Reset Password',
@@ -1030,7 +1030,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
           <TouchableOpacity style={{ flex: 1 }} activeOpacity={1} onPress={() => { Keyboard.dismiss(); setWifiModalVisible(false); }} />
-          <View style={[styles.modalContentFixed, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.35) : 'rgba(201, 162, 74, 0.35)', borderWidth: 1 }]}>
+          <View style={[styles.modalContentFixed, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.35) : GOLD_BORDER, borderWidth: 1 }]}>
             <View style={styles.modalHeader}>
               <View>
                 <Text style={[styles.modalTitle, { color: colors.text }]}>{t('genieacs.editWifiTitle')}</Text>
@@ -1051,7 +1051,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
               <Text style={[styles.inputLabel, { color: colors.text }]}>{t('genieacs.ssid')} ({t('dashboard.wifiName')})</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 value={wifiForm.ssid}
                 onChangeText={(text) => setWifiForm({...wifiForm, ssid: text})}
                 placeholder={t('genieacs.ssidPlaceholder') || 'Masukkan SSID'}
@@ -1061,7 +1061,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
               <Text style={[styles.inputLabel, { color: colors.text }]}>{t('genieacs.newPassword')} ({t('dashboard.wifiMin8')})</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
+                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 value={wifiForm.password}
                 onChangeText={(text) => setWifiForm({...wifiForm, password: text})}
                 placeholder={t('genieacs.leaveEmpty') || 'Biarkan kosong jika tidak diubah'}
@@ -1120,7 +1120,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 24,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -1143,7 +1143,7 @@ const styles = StyleSheet.create({
     marginRight: 20,
     overflow: 'hidden',
     borderWidth: 4,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   avatarImage: {
     width: '100%',
@@ -1172,7 +1172,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     marginBottom: 8,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   idText: {
     fontSize: 12,
@@ -1278,7 +1278,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     padding: 24,
     borderWidth: 1.2,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     minHeight: 80,
     justifyContent: 'center',
     ...Platform.select({
@@ -1314,7 +1314,7 @@ const styles = StyleSheet.create({
   badgeOffline: {
     backgroundColor: palette.neutral100,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   badgeText: {
     fontSize: 12,
@@ -1333,7 +1333,7 @@ const styles = StyleSheet.create({
     marginTop: 20,
     paddingTop: 20,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(201, 162, 74, 0.22)',
+    borderTopColor: GOLD_DIVIDER,
     gap: 12,
   },
   ipText: {
@@ -1352,7 +1352,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     gap: 6,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   dropSessionText: {
     fontSize: 12,
@@ -1399,7 +1399,7 @@ const styles = StyleSheet.create({
   badgeUnpaid: {
     backgroundColor: palette.neutral100,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   badgePaid: {
     backgroundColor: palette.neutral50,
@@ -1448,7 +1448,7 @@ const styles = StyleSheet.create({
     padding: 24,
     marginBottom: 24,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   infoRow: {
     flexDirection: 'row',
@@ -1463,7 +1463,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   infoContent: {
     flex: 1,
@@ -1511,7 +1511,7 @@ const styles = StyleSheet.create({
     padding: 20,
     marginBottom: 32,
     borderWidth: 1.2,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -1546,7 +1546,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     padding: 20,
     borderWidth: 1.2,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   acsHeader: {
     flexDirection: 'row',
@@ -1616,7 +1616,7 @@ const styles = StyleSheet.create({
   },
   acsRebootBtn: {
     backgroundColor: palette.neutral100,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   acsRebootText: {
     color: palette.danger500,
@@ -1627,7 +1627,7 @@ const styles = StyleSheet.create({
     padding: 24,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     borderStyle: 'dashed',
   },
   emptyAcsText: {
@@ -1732,7 +1732,7 @@ const styles = StyleSheet.create({
   modalInput: {
     backgroundColor: palette.neutral50,
     borderWidth: 1.5,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     borderRadius: 8,
     paddingHorizontal: 16,
     paddingVertical: 14,
@@ -1758,7 +1758,7 @@ const styles = StyleSheet.create({
     gap: 12,
     marginBottom: 24,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   infoText: {
     flex: 1,
@@ -1797,7 +1797,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     position: 'relative',
     borderWidth: 1.2,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   staticMapImage: {
     width: '100%',

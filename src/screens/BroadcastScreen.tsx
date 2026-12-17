@@ -24,7 +24,7 @@ import { COLORS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER } from '../theme/palette';
 type TargetType = 'all' | 'customers' | 'staff' | 'specific';
 type NotificationType = 'info' | 'success' | 'alert' | 'error';
 
@@ -123,7 +123,7 @@ export default function BroadcastScreen({ embedded = false }: { embedded?: boole
                   key={opt.id}
                   style={[
       styles.targetCard,
-      { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' },
+      { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER },
       targetType === opt.id && (isDark ? { backgroundColor: alpha(palette.brand500, 0.18), borderColor: palette.brand500 } : styles.targetCardActive)
     ]}
                   onPress={() => setTargetType(opt.id as TargetType)}
@@ -140,7 +140,7 @@ export default function BroadcastScreen({ embedded = false }: { embedded?: boole
             <View style={styles.section}>
               <Text style={[styles.label, { color: colors.text }]}>{t('broadcast.targetUsername')}</Text>
               <TextInput
-                style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
+                style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 placeholder={t('broadcast.usernamePlaceholder')}
                 placeholderTextColor={palette.neutral500}
                 value={targetUsername}
@@ -163,7 +163,7 @@ export default function BroadcastScreen({ embedded = false }: { embedded?: boole
                   key={t.id}
                   style={[
       styles.typeBtn,
-      { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' },
+      { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER },
       notifType === t.id && { borderColor: t.color, backgroundColor: isDark ? t.color + '25' : t.color + '15' }
     ]}
                   onPress={() => setNotifType(t.id as NotificationType)}
@@ -180,7 +180,7 @@ export default function BroadcastScreen({ embedded = false }: { embedded?: boole
           <View style={styles.section}>
             <Text style={[styles.label, { color: colors.text }]}>{t('broadcast.notifTitle')}</Text>
             <TextInput
-              style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
+              style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
               placeholder={t('broadcast.notifTitlePlaceholder')}
               placeholderTextColor={palette.neutral500}
               value={title}
@@ -191,7 +191,7 @@ export default function BroadcastScreen({ embedded = false }: { embedded?: boole
           <View style={styles.section}>
             <Text style={[styles.label, { color: colors.text }]}>{t('broadcast.messageContent')}</Text>
             <TextInput
-              style={[styles.input, styles.textArea, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
+              style={[styles.input, styles.textArea, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
               placeholder={t('broadcast.messagePlaceholder')}
               placeholderTextColor={palette.neutral500}
               value={message}
@@ -262,7 +262,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1.2,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     gap: 12,
     ...Platform.select({
       ios: {
@@ -330,7 +330,7 @@ const styles = StyleSheet.create({
     padding: 16,
     fontSize: 15,
     borderWidth: 1.2,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     color: palette.neutral900,
     fontWeight: '500',
   },
@@ -373,7 +373,7 @@ const styles = StyleSheet.create({
     marginTop: 32,
     gap: 12,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   infoText: {
     fontSize: 12,

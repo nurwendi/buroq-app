@@ -38,7 +38,7 @@ import AnimatedPressable from '../components/AnimatedPressable';
 import { StatusBar } from 'react-native';
 import { COLORS } from '../constants/theme';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER } from '../theme/palette';
 import { getAppVersion } from '../utils/appInfo';
 export default function SettingsScreen() {
   const { user, logout } = useAuth();
@@ -160,7 +160,7 @@ export default function SettingsScreen() {
           styles.settingGroup, 
           { 
             backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : colors.card,
-            borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border
+            borderColor: isDark ? GOLD_BORDER : colors.border
           }
         ]}>
           <TouchableOpacity 
@@ -198,7 +198,7 @@ export default function SettingsScreen() {
           styles.settingGroup, 
           { 
             backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : colors.card,
-            borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border
+            borderColor: isDark ? GOLD_BORDER : colors.border
           }
         ]}>
           {/* Theme Selector */}
@@ -323,7 +323,7 @@ export default function SettingsScreen() {
               styles.settingGroup, 
               { 
                 backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : colors.card,
-                borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border
+                borderColor: isDark ? GOLD_BORDER : colors.border
               }
             ]}>
               <TouchableOpacity 
@@ -406,7 +406,7 @@ export default function SettingsScreen() {
             styles.logoutButton, 
             { 
               backgroundColor: isDark ? alpha(palette.danger500, 0.12) : palette.neutral100,
-              borderColor: isDark ? alpha(palette.danger500, 0.35) : 'rgba(201, 162, 74, 0.35)'
+              borderColor: isDark ? alpha(palette.danger500, 0.35) : GOLD_BORDER
             }
           ]} 
           onPress={logout}
@@ -438,7 +438,7 @@ export default function SettingsScreen() {
             styles.modalContent, 
             { 
               backgroundColor: isDark ? palette.neutral900 : '#ffffff',
-              borderColor: isDark ? alpha(palette.brand500, 0.3) : 'rgba(201, 162, 74, 0.35)'
+              borderColor: isDark ? alpha(palette.brand500, 0.3) : GOLD_BORDER
             }
           ]}>
             <View style={styles.modalHeader}>
@@ -500,7 +500,7 @@ export default function SettingsScreen() {
         onRequestClose={() => setWidgetModalVisible(false)}
       >
         <TouchableOpacity style={styles.modalOverlay} activeOpacity={1} onPress={() => setWidgetModalVisible(false)}>
-          <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.3) : 'rgba(201, 162, 74, 0.35)' }]}>
+          <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.3) : GOLD_BORDER }]}>
             <View style={styles.modalHeader}>
               <Text style={[styles.modalTitle, { color: colors.text }]}>Tampilan widget layar utama</Text>
               <TouchableOpacity onPress={() => setWidgetModalVisible(false)}>
@@ -559,7 +559,7 @@ export default function SettingsScreen() {
             styles.modalContent, 
             { 
               backgroundColor: isDark ? palette.neutral900 : '#ffffff',
-              borderColor: isDark ? alpha(palette.brand500, 0.3) : 'rgba(201, 162, 74, 0.35)'
+              borderColor: isDark ? alpha(palette.brand500, 0.3) : GOLD_BORDER
             }
           ]}>
             <View style={styles.modalHeader}>

@@ -8,7 +8,7 @@ import { useTheme } from '../context/ThemeContext';
 import { formatBytes } from '../utils/format';
 import AnimatedPressable from './AnimatedPressable';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
 interface CustomerItemProps {
   customer: any;
   onPress: (customer: any) => void;
@@ -57,7 +57,7 @@ function CustomerItemComponent({ customer, onPress, index = 0 }: CustomerItemPro
       <View style={styles.topRow}>
         <View style={styles.left}>
           <View style={styles.avatarContainer}>
-            <View style={[styles.avatar, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.slate[100], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border }]}>
+            <View style={[styles.avatar, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.slate[100], borderColor: isDark ? GOLD_BORDER : colors.border }]}>
               {customer.avatar ? (
                 <Image 
                   source={{ uri: resolveUrl(customer.avatar) }} 
@@ -90,7 +90,7 @@ function CustomerItemComponent({ customer, onPress, index = 0 }: CustomerItemPro
                 </View>
               )}
               {customer.customer_id && (
-                <View style={[styles.idBadge, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.slate[50], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border }]}>
+                <View style={[styles.idBadge, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.slate[50], borderColor: isDark ? GOLD_BORDER : colors.border }]}>
                   <Text style={[styles.idText, { color: colors.textSecondary }]}>ID: {customer.customer_id}</Text>
                 </View>
               )}
@@ -118,7 +118,7 @@ function CustomerItemComponent({ customer, onPress, index = 0 }: CustomerItemPro
         </View>
       </View>
 
-      <View style={[styles.statusFooter, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.03)' : colors.slate[50], borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : colors.border }]}>
+      <View style={[styles.statusFooter, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.03)' : colors.slate[50], borderTopColor: isDark ? GOLD_DIVIDER : colors.border }]}>
          <View style={styles.statusItem}>
             <Clock size={12} color={colors.textSecondary} style={{ marginRight: 4 }} />
             <Text style={[styles.statusFooterText, { color: colors.textSecondary }]}>

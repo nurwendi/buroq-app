@@ -22,7 +22,7 @@ import GradientHeader from '../components/GradientHeader';
 import { CustomerListSkeleton } from '../components/SkeletonLoader';
 import AnimatedPressable from '../components/AnimatedPressable';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
 function extractUsernameFromNotify(item: any): string | null {
   const title = String(item?.title || '');
   const body = String(item?.body || '');
@@ -208,7 +208,7 @@ export default function PppoeNotifyScreen() {
           <Text style={[styles.body, { color: isDark ? palette.neutral300 : palette.brand700 }]}>{item.body}</Text>
         )}
         {!!extractedUser && (
-          <View style={[styles.userLinkRow, { borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
+          <View style={[styles.userLinkRow, { borderTopColor: GOLD_DIVIDER }]}>
             <Text style={{ fontSize: 12, fontWeight: '700', color: colors.primary }}>
               {t('monitor.viewCustomerDetail')} ({extractedUser})
             </Text>
@@ -246,7 +246,7 @@ export default function PppoeNotifyScreen() {
               styles.searchBar,
               {
                 backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff',
-                borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)',
+                borderColor: GOLD_BORDER,
               },
             ]}
           >
@@ -280,7 +280,7 @@ export default function PppoeNotifyScreen() {
                     styles.chip,
                     {
                       backgroundColor: active ? f.color : (isDark ? 'rgba(255,255,255,0.08)' : '#ffffff'),
-                      borderColor: active ? f.color : (isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)'),
+                      borderColor: active ? f.color : (GOLD_BORDER),
                     },
                   ]}
                 >

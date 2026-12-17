@@ -20,7 +20,7 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import { resolveUrl } from '../utils/url';
 import { TextInput, StatusBar, Platform } from 'react-native';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER } from '../theme/palette';
 export default function LogsScreen() {
   const { isDark, colors } = useTheme();
   const navigation = useNavigation();
@@ -67,7 +67,7 @@ export default function LogsScreen() {
     const isConnected = item.status === 'connected';
     
     return (
-      <View style={[styles.logItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+      <View style={[styles.logItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
         <View style={[styles.statusIcon, { backgroundColor: isConnected ? (isDark ? alpha(palette.success500, 0.18) : palette.neutral50) : (isDark ? alpha(palette.danger500, 0.18) : palette.neutral100) }]}>
           {isConnected ? <Wifi size={18} color={palette.success500} /> : <WifiOff size={18} color={palette.danger500} />}
         </View>
@@ -102,7 +102,7 @@ export default function LogsScreen() {
       />
 
       <View style={styles.searchContainer}>
-        <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+        <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
           <Search size={20} color={palette.brand500} />
           <TextInput
             style={[styles.searchInput, { color: isDark ? palette.neutral50 : palette.neutral900 }]}
@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
     padding: 20,
     marginBottom: 16,
     borderWidth: 1.2,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     ...Platform.select({
       ios: {
         shadowColor: '#000',

@@ -52,7 +52,7 @@ import BroadcastScreen from './BroadcastScreen';
 import { useLanguage } from '../context/LanguageContext';
 import { resolveUrl } from '../utils/url';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER } from '../theme/palette';
 import { useAlert } from '../context/AlertContext';
 import { alertButtons } from '../utils/alertButtons';
 interface ChatUser {
@@ -630,7 +630,7 @@ export default function ChatScreen() {
             borderRadius: size / 2,
             backgroundColor: '#ffffff',
             borderWidth: 1,
-            borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(15,23,42,0.1)',
+            borderColor: isDark ? GOLD_BORDER : 'rgba(15,23,42,0.1)',
           }}
         />
       );

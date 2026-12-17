@@ -32,7 +32,7 @@ import NeonPill from '../components/NeonPill';
 import AnimatedPressable from '../components/AnimatedPressable';
 import { CustomerListSkeleton } from '../components/SkeletonLoader';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER } from '../theme/palette';
 const FILTER_TABS = ['all', 'online', 'offline', 'isolir', 'unpaid'] as const;
 type FilterKey = (typeof FILTER_TABS)[number];
 type SortKey = 'default' | 'name' | 'nominal';
@@ -360,7 +360,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
               styles.sortBtn,
               {
                 backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.surface,
-                borderColor: sortBy !== 'default' ? palette.brand500 : (isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border),
+                borderColor: sortBy !== 'default' ? palette.brand500 : (isDark ? GOLD_BORDER : colors.border),
               },
             ]}
           >
@@ -379,7 +379,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
               styles.searchBar,
               {
                 backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card,
-                borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
+                borderColor: isDark ? GOLD_BORDER : colors.border,
               },
             ]}
           >
@@ -541,7 +541,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
                             onPress={onRefresh}
                             style={[
                               styles.emptyActionBtn,
-                              { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' },
+                              { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, borderColor: GOLD_BORDER },
                             ]}
                           >
                             <RotateCcw size={14} color={colors.text} />

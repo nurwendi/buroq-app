@@ -21,7 +21,7 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import GlassCard from '../components/GlassCard';
 import AnimatedPressable from '../components/AnimatedPressable';
 import NeonPill from '../components/NeonPill';
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
 
 type TabKey = 'all' | 'pending' | 'postponed';
 
@@ -213,7 +213,7 @@ export default function UnpaidBillsScreen() {
                   styles.periodBadge,
                   {
                     backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.slate[100],
-                    borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
+                    borderColor: isDark ? GOLD_BORDER : colors.border,
                   },
                 ]}
               >
@@ -246,7 +246,7 @@ export default function UnpaidBillsScreen() {
         <View
           style={[
             styles.actionsRow,
-            { borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : colors.border },
+            { borderTopColor: isDark ? GOLD_DIVIDER : colors.border },
           ]}
         >
           <AnimatedPressable
@@ -332,7 +332,7 @@ export default function UnpaidBillsScreen() {
               styles.historyCircleBtn,
               {
                 backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
-                borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
+                borderColor: isDark ? GOLD_BORDER : colors.border,
               },
             ]}
           >
@@ -347,7 +347,7 @@ export default function UnpaidBillsScreen() {
             styles.searchBar,
             {
               backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card,
-              borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
+              borderColor: isDark ? GOLD_BORDER : colors.border,
             },
           ]}
         >

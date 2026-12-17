@@ -43,7 +43,7 @@ import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import GradientHeader from '../components/GradientHeader';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
 // ─── Interfaces ───────────────────────────────────────────────────────────────
 
 interface Registration {
@@ -320,9 +320,9 @@ export default function PendingRegistrationsScreen() {
           style={styles.modalBackdrop}
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
-          <View style={[styles.modalContainer, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.35) : 'rgba(201, 162, 74, 0.35)', borderWidth: 1 }]}>
+          <View style={[styles.modalContainer, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.35) : GOLD_BORDER, borderWidth: 1 }]}>
             {/* Header */}
-            <View style={[styles.modalHeader, { borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
+            <View style={[styles.modalHeader, { borderBottomColor: GOLD_DIVIDER }]}>
               <Text style={[styles.modalTitle, { color: colors.text }]}>
                 {isDelete ? t('registrations.reviewDelete') :
                  isEdit   ? t('registrations.reviewEdit') :
@@ -347,7 +347,7 @@ export default function PendingRegistrationsScreen() {
               ) : (
                 <>
                   {/* ── PPPoE Account ── */}
-                  <View style={[styles.formSection, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+                  <View style={[styles.formSection, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
                     <View style={styles.formSectionHeader}>
                       <Shield size={16} color={colors.primary} />
                       <Text style={[styles.formSectionTitle, { color: colors.text }]}>{t('registrations.pppoeAccount')}</Text>
@@ -357,7 +357,7 @@ export default function PendingRegistrationsScreen() {
                       <View style={styles.fieldHalf}>
                         <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>Username</Text>
                         <TextInput
-                          style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
+                          style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
                           value={reviewForm.username}
                           onChangeText={v => setReviewForm(f => ({ ...f, username: v }))}
                           autoCapitalize="none"
@@ -366,7 +366,7 @@ export default function PendingRegistrationsScreen() {
                       <View style={styles.fieldHalf}>
                         <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>Password</Text>
                         <TextInput
-                          style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
+                          style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
                           value={reviewForm.password}
                           onChangeText={v => setReviewForm(f => ({ ...f, password: v }))}
                           autoCapitalize="none"
@@ -378,7 +378,7 @@ export default function PendingRegistrationsScreen() {
                       <View style={styles.fieldHalf}>
                         <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('registrations.profilePackage')}</Text>
                         <TouchableOpacity
-                          style={[styles.pickerButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}
+                          style={[styles.pickerButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER }]}
                           onPress={() => setShowProfilePicker(!showProfilePicker)}
                         >
                           <Text style={[styles.pickerButtonText, { color: colors.text }, !reviewForm.profile && { color: colors.textSecondary }]}>
@@ -387,13 +387,13 @@ export default function PendingRegistrationsScreen() {
                           <ChevronDown size={16} color={colors.textSecondary} />
                         </TouchableOpacity>
                         {showProfilePicker && (
-                          <View style={[styles.pickerDropdown, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+                          <View style={[styles.pickerDropdown, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: GOLD_BORDER }]}>
                             {profiles.map(p => (
                               <TouchableOpacity
                                 key={p.name}
                                 style={[
                                   styles.pickerItem,
-                                  { borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' },
+                                  { borderBottomColor: GOLD_DIVIDER },
                                   reviewForm.profile === p.name && { backgroundColor: isDark ? alpha(palette.brand500, 0.18) : palette.neutral100 }
                                 ]}
                                 onPress={() => {
@@ -417,7 +417,7 @@ export default function PendingRegistrationsScreen() {
                               key={s}
                               style={[
                                 styles.serviceChip,
-                                { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' },
+                                { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER },
                                 reviewForm.service === s && [styles.serviceChipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
                               ]}
                               onPress={() => setReviewForm(f => ({ ...f, service: s }))}
@@ -433,7 +433,7 @@ export default function PendingRegistrationsScreen() {
                   </View>
 
                   {/* ── Customer Info ── */}
-                  <View style={[styles.formSection, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+                  <View style={[styles.formSection, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
                     <View style={styles.formSectionHeader}>
                       <User size={16} color={colors.primary} />
                       <Text style={[styles.formSectionTitle, { color: colors.text }]}>{t('registrations.customerInfo')}</Text>
@@ -443,7 +443,7 @@ export default function PendingRegistrationsScreen() {
                       <View style={styles.fieldHalf}>
                         <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('users.fullName')}</Text>
                         <TextInput
-                          style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
+                          style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
                           value={reviewForm.name}
                           onChangeText={v => setReviewForm(f => ({ ...f, name: v }))}
                         />
@@ -451,7 +451,7 @@ export default function PendingRegistrationsScreen() {
                       <View style={styles.fieldHalf}>
                         <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('users.phone')}</Text>
                         <TextInput
-                          style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
+                          style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
                           value={reviewForm.phone}
                           onChangeText={v => setReviewForm(f => ({ ...f, phone: v }))}
                           keyboardType="phone-pad"
@@ -461,7 +461,7 @@ export default function PendingRegistrationsScreen() {
 
                     <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('users.address')}</Text>
                     <TextInput
-                      style={[styles.input, styles.inputMultiline, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
+                      style={[styles.input, styles.inputMultiline, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
                       value={reviewForm.address}
                       onChangeText={v => setReviewForm(f => ({ ...f, address: v }))}
                       multiline
@@ -470,7 +470,7 @@ export default function PendingRegistrationsScreen() {
 
                     <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('users.coordinates')}</Text>
                     <TextInput
-                      style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
+                      style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
                       value={reviewForm.coordinates}
                       onChangeText={v => setReviewForm(f => ({ ...f, coordinates: v }))}
                       placeholder="-6.1234, 106.1234"
@@ -479,7 +479,7 @@ export default function PendingRegistrationsScreen() {
 
                     <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('users.comment')}</Text>
                     <TextInput
-                      style={[styles.input, styles.inputMultiline, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text }]}
+                      style={[styles.input, styles.inputMultiline, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
                       value={reviewForm.comment}
                       onChangeText={v => setReviewForm(f => ({ ...f, comment: v }))}
                       multiline
@@ -488,25 +488,25 @@ export default function PendingRegistrationsScreen() {
                   </View>
 
                   {/* ── Registration Info ── */}
-                  <View style={[styles.formSection, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+                  <View style={[styles.formSection, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
                     <View style={styles.formSectionHeader}>
                       <Layers size={16} color={colors.primary} />
                       <Text style={[styles.formSectionTitle, { color: colors.text }]}>{t('registrations.registrationInfo')}</Text>
                     </View>
 
                     <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>Teknisi penanggung jawab</Text>
-                    <View style={[styles.dropdownWrapper, { backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+                    <View style={[styles.dropdownWrapper, { backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : '#ffffff', borderColor: GOLD_BORDER }]}>
                       {systemUsers.filter(u => u.isTechnician || u.isAgent || ['technician', 'staff', 'agent'].includes(u.role || '')).map(u => (
                         <TouchableOpacity
                           key={u.id}
                           style={[
                             styles.assignRow,
-                            { borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' },
+                            { borderBottomColor: GOLD_DIVIDER },
                             reviewForm.technicianId === u.id && { backgroundColor: isDark ? alpha(palette.brand500, 0.16) : palette.neutral100 }
                           ]}
                           onPress={() => setReviewForm(f => { const id = f.technicianId === u.id ? '' : u.id; return { ...f, technicianId: id, agentId: id }; })}
                         >
-                          <View style={[styles.assignRadio, { borderColor: isDark ? palette.brand600 : 'rgba(201, 162, 74, 0.35)' }, reviewForm.technicianId === u.id && [styles.assignRadioActive, { backgroundColor: colors.primary, borderColor: colors.primary }]]} />
+                          <View style={[styles.assignRadio, { borderColor: isDark ? palette.brand600 : GOLD_BORDER }, reviewForm.technicianId === u.id && [styles.assignRadioActive, { backgroundColor: colors.primary, borderColor: colors.primary }]]} />
                           <Text style={[styles.assignLabel, { color: colors.text }]}>{u.fullName || u.username}</Text>
                         </TouchableOpacity>
                       ))}
@@ -520,7 +520,7 @@ export default function PendingRegistrationsScreen() {
             </ScrollView>
 
             {/* Footer Actions */}
-            <View style={[styles.modalFooter, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
+            <View style={[styles.modalFooter, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderTopColor: GOLD_DIVIDER }]}>
               <TouchableOpacity
                 style={styles.btnCancel}
                 onPress={() => setShowReviewModal(false)}
@@ -530,7 +530,7 @@ export default function PendingRegistrationsScreen() {
               </TouchableOpacity>
 
               <TouchableOpacity
-                style={[styles.btnReject, { backgroundColor: isDark ? alpha(palette.danger500, 0.12) : '#ffffff', borderColor: isDark ? alpha(palette.danger500, 0.35) : 'rgba(201, 162, 74, 0.35)' }, submitting && { opacity: 0.5 }]}
+                style={[styles.btnReject, { backgroundColor: isDark ? alpha(palette.danger500, 0.12) : '#ffffff', borderColor: isDark ? alpha(palette.danger500, 0.35) : GOLD_BORDER }, submitting && { opacity: 0.5 }]}
                 onPress={() => handleRegistrationAction('reject')}
                 disabled={submitting}
               >
@@ -571,7 +571,7 @@ export default function PendingRegistrationsScreen() {
     }
 
     return (
-      <View style={[styles.card, { backgroundColor: isDark ? alpha(palette.neutral900, 0.75) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }, isEdit && styles.cardEdit, isDelete && styles.cardDelete]}>
+      <View style={[styles.card, { backgroundColor: isDark ? alpha(palette.neutral900, 0.75) : '#ffffff', borderColor: GOLD_BORDER }, isEdit && styles.cardEdit, isDelete && styles.cardDelete]}>
         {/* Card Header */}
         <View style={styles.cardHeader}>
           <View style={[
@@ -617,7 +617,7 @@ export default function PendingRegistrationsScreen() {
 
         {/* Expanded Detail */}
         {isExpanded && (
-          <View style={[styles.detailsArea, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderWidth: 1 }]}>
+          <View style={[styles.detailsArea, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: GOLD_BORDER, borderWidth: 1 }]}>
             {item.type === 'register' && (
               <>
                 {item.profile && <View style={styles.detailRow}><Layers size={13} color={colors.textSecondary} /><Text style={[styles.detailLabel, { color: colors.textSecondary }]}>Profile:</Text><Text style={[styles.detailValue, { color: colors.text }]}>{item.profile}</Text></View>}
@@ -656,7 +656,7 @@ export default function PendingRegistrationsScreen() {
         {/* Footer Actions */}
         <View style={styles.cardFooter}>
           <TouchableOpacity
-            style={[styles.btn, styles.btnCardReject, { backgroundColor: isDark ? alpha(palette.danger500, 0.12) : '#ffffff', borderColor: isDark ? alpha(palette.danger500, 0.35) : 'rgba(201, 162, 74, 0.35)' }]}
+            style={[styles.btn, styles.btnCardReject, { backgroundColor: isDark ? alpha(palette.danger500, 0.12) : '#ffffff', borderColor: isDark ? alpha(palette.danger500, 0.35) : GOLD_BORDER }]}
             onPress={() => {
               // Quick reject langsung tanpa modal (sama dengan web: Tolak dari list)
               showAlert({
@@ -751,7 +751,7 @@ const styles = StyleSheet.create({
     padding: 18,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     ...Platform.select({
       ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 3 }, shadowOpacity: 0.06, shadowRadius: 8 },
       android: { elevation: 3 },
@@ -796,7 +796,7 @@ const styles = StyleSheet.create({
     flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
     gap: 6, height: 44, borderRadius: 6, borderWidth: 1,
   },
-  btnCardReject: { backgroundColor: '#ffffff', borderColor: 'rgba(201, 162, 74, 0.35)' },
+  btnCardReject: { backgroundColor: '#ffffff', borderColor: GOLD_BORDER },
   btnCardReview: { backgroundColor: palette.brand600, borderColor: palette.brand600 },
   btnTextReject: { fontSize: 13, fontWeight: '800', color: palette.danger600 },
   btnTextReview: { fontSize: 13, fontWeight: '800', color: '#ffffff' },
@@ -819,14 +819,14 @@ const styles = StyleSheet.create({
   modalHeader: {
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
     paddingHorizontal: 20, paddingVertical: 16,
-    borderBottomWidth: 1, borderBottomColor: 'rgba(201, 162, 74, 0.22)',
+    borderBottomWidth: 1, borderBottomColor: GOLD_DIVIDER,
   },
   modalTitle: { fontSize: 18, fontWeight: '800', color: COLORS.slate[900] },
 
   formSection: {
     marginHorizontal: 16, marginTop: 16,
     backgroundColor: palette.neutral50, borderRadius: 8,
-    padding: 16, borderWidth: 1, borderColor: 'rgba(201, 162, 74, 0.35)',
+    padding: 16, borderWidth: 1, borderColor: GOLD_BORDER,
   },
   formSectionHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 14 },
   formSectionTitle:  { fontSize: 13, fontWeight: '800', color: COLORS.slate[600], textTransform: 'uppercase', letterSpacing: 0.5 },
@@ -836,40 +836,40 @@ const styles = StyleSheet.create({
   fieldLabel:{ fontSize: 12, fontWeight: '600', color: COLORS.slate[500], marginBottom: 4, textTransform: 'uppercase' },
 
   input: {
-    backgroundColor: '#ffffff', borderWidth: 1, borderColor: 'rgba(201, 162, 74, 0.35)',
+    backgroundColor: '#ffffff', borderWidth: 1, borderColor: GOLD_BORDER,
     borderRadius: 6, paddingHorizontal: 12, paddingVertical: 8,
     fontSize: 14, color: COLORS.slate[900], fontWeight: '600',
   },
   inputMultiline: { height: 60, textAlignVertical: 'top', paddingTop: 8 },
 
   pickerButton: {
-    backgroundColor: '#ffffff', borderWidth: 1, borderColor: 'rgba(201, 162, 74, 0.35)',
+    backgroundColor: '#ffffff', borderWidth: 1, borderColor: GOLD_BORDER,
     borderRadius: 6, paddingHorizontal: 12, paddingVertical: 10,
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
   },
   pickerButtonText: { fontSize: 13, fontWeight: '600', color: COLORS.slate[900], flex: 1 },
   pickerDropdown: {
-    backgroundColor: '#fff', borderWidth: 1, borderColor: 'rgba(201, 162, 74, 0.35)',
+    backgroundColor: '#fff', borderWidth: 1, borderColor: GOLD_BORDER,
     borderRadius: 6, marginTop: 2, maxHeight: 180,
     ...Platform.select({
       ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 8 },
       android: { elevation: 4 },
     }),
   },
-  pickerItem:       { paddingHorizontal: 14, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: 'rgba(201, 162, 74, 0.22)' },
+  pickerItem:       { paddingHorizontal: 14, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: GOLD_DIVIDER },
   pickerItemActive: { backgroundColor: palette.neutral100 },
   pickerItemText:   { fontSize: 13, fontWeight: '600', color: COLORS.slate[800] },
 
   serviceRow:        { flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 2 },
-  serviceChip:       { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8, borderWidth: 1, borderColor: 'rgba(201, 162, 74, 0.35)', backgroundColor: '#fff' },
+  serviceChip:       { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8, borderWidth: 1, borderColor: GOLD_BORDER, backgroundColor: '#fff' },
   serviceChipActive: { backgroundColor: COLORS.primary, borderColor: COLORS.primary },
   serviceChipText:       { fontSize: 12, fontWeight: '700', color: COLORS.slate[600] },
   serviceChipTextActive: { color: '#ffffff' },
 
-  dropdownWrapper: { backgroundColor: '#fff', borderRadius: 6, borderWidth: 1, borderColor: 'rgba(201, 162, 74, 0.35)', overflow: 'hidden' },
-  assignRow:       { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: 'rgba(201, 162, 74, 0.22)' },
+  dropdownWrapper: { backgroundColor: '#fff', borderRadius: 6, borderWidth: 1, borderColor: GOLD_BORDER, overflow: 'hidden' },
+  assignRow:       { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: GOLD_DIVIDER },
   assignRowActive: { backgroundColor: palette.neutral100 },
-  assignRadio:       { width: 16, height: 16, borderRadius: 8, borderWidth: 2, borderColor: 'rgba(201, 162, 74, 0.35)' },
+  assignRadio:       { width: 16, height: 16, borderRadius: 8, borderWidth: 2, borderColor: GOLD_BORDER },
   assignRadioActive: { backgroundColor: COLORS.primary, borderColor: COLORS.primary },
   assignLabel:     { fontSize: 13, fontWeight: '600', color: COLORS.slate[800] },
   emptyAgents:     { fontSize: 12, color: COLORS.slate[400], padding: 12, textAlign: 'center' },
@@ -883,7 +883,7 @@ const styles = StyleSheet.create({
 
   modalFooter: {
     flexDirection: 'row', gap: 10, paddingHorizontal: 16, paddingVertical: 16,
-    borderTopWidth: 1, borderTopColor: 'rgba(201, 162, 74, 0.22)',
+    borderTopWidth: 1, borderTopColor: GOLD_DIVIDER,
     backgroundColor: '#fff',
     ...Platform.select({
       ios: { shadowColor: '#000', shadowOffset: { width: 0, height: -2 }, shadowOpacity: 0.05, shadowRadius: 6 },
@@ -892,7 +892,7 @@ const styles = StyleSheet.create({
   },
   btnCancel:      { paddingHorizontal: 16, height: 48, justifyContent: 'center', alignItems: 'center', borderRadius: 6 },
   btnCancelText:  { fontSize: 14, fontWeight: '700', color: COLORS.slate[500] },
-  btnReject:      { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 6, borderWidth: 1, borderColor: 'rgba(201, 162, 74, 0.35)', backgroundColor: '#fff' },
+  btnReject:      { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 6, borderWidth: 1, borderColor: GOLD_BORDER, backgroundColor: '#fff' },
   btnRejectText:  { fontSize: 14, fontWeight: '800', color: palette.danger600 },
   btnApprove:     { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 6, backgroundColor: palette.brand600 },
   btnApproveRed:  { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 6, backgroundColor: palette.danger600 },

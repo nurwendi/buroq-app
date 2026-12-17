@@ -1,3 +1,4 @@
+import { withPrinting } from './printingState';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { BLEPrinter } from '@poriyaalar/react-native-thermal-receipt-printer';
 import { requestBluetoothPermissions } from './permissions';
@@ -136,7 +137,7 @@ function formatDivider(width: '58mm' | '80mm') {
     : '--------------------------------';
 }
 
-export const printReceipt = async (data: ReceiptData) => {
+const _printReceipt = async (data: ReceiptData) => {
   const config = await getPrinterConfig();
   if (!config || !config.mac) {
     throw new Error('Printer belum disetting. Silakan pilih printer di pengaturan.');
@@ -201,7 +202,7 @@ ${data.agentFullName ? `<L>Petugas   : ${data.agentFullName}\n` : ''}${data.agen
   }
 };
 
-export const printReport = async (monthName: string, year: number, data: any) => {
+const _printReport = async (monthName: string, year: number, data: any) => {
   const config = await getPrinterConfig();
   if (!config || !config.mac) {
     throw new Error('Printer belum disetting. Silakan pilih printer di pengaturan.');
@@ -272,7 +273,7 @@ ${!data?.isAgentView && data?.staffBreakdown?.length > 0 ? '<C><B>PERFORMA STAFF
   }
 };
 
-export const printTest = async () => {
+const _printTest = async () => {
   const config = await getPrinterConfig();
   if (!config || !config.mac) {
     throw new Error('Printer belum disetting. Silakan pilih printer di pengaturan.');
@@ -329,3 +330,9 @@ export const printTest = async () => {
     throw error;
   }
 };
+
+export const printReceipt: typeof _printReceipt = (...args: Parameters<typeof _printReceipt>) => withPrinting('Mencetak struk', () => _printReceipt(...args));
+
+export const printReport: typeof _printReport = (...args: Parameters<typeof _printReport>) => withPrinting('Mencetak laporan', () => _printReport(...args));
+
+export const printTest: typeof _printTest = (...args: Parameters<typeof _printTest>) => withPrinting('Tes cetak', () => _printTest(...args));

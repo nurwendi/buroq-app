@@ -15,7 +15,7 @@ import apiClient from '../api/client';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 
-import { palette } from '../theme/palette';
+import { palette, GOLD_BORDER } from '../theme/palette';
 interface UpdateInfo {
   appId: string;
   appName: string;
@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
     width: '100%',
     marginBottom: 20,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   notesLabel: {
     fontSize: 12,

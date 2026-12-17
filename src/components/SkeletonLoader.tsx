@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, View, ViewStyle, StyleProp } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
 interface SkeletonBoxProps {
   width?: number | `${number}%`;
   height?: number;
@@ -66,7 +66,7 @@ export function CustomerListSkeleton({ count = 5 }: { count?: number }) {
             styles.card,
             {
               backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : colors.card,
-              borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
+              borderColor: isDark ? GOLD_BORDER : colors.border,
             },
           ]}
         >
@@ -85,7 +85,7 @@ export function CustomerListSkeleton({ count = 5 }: { count?: number }) {
           <View
             style={[
               styles.footer,
-              { borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : colors.border },
+              { borderTopColor: isDark ? GOLD_DIVIDER : colors.border },
             ]}
           >
             <SkeletonBox width="45%" height={11} borderRadius={5} />

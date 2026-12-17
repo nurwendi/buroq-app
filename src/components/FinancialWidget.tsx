@@ -7,7 +7,7 @@ import { useNavigation } from '@react-navigation/native';
 import { COLORS } from '../constants/theme';
 import { useLanguage } from '../context/LanguageContext';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER } from '../theme/palette';
 interface FinancialWidgetProps {
   grossRevenue: number;
   commission: number;
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderLeftWidth: 1,
     borderRightWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   colIcon: {
     width: 28,

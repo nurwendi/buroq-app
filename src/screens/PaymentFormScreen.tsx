@@ -44,7 +44,7 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import GradientHeader from '../components/GradientHeader';
 import { resolveUrl } from '../utils/url';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
 export default function PaymentFormScreen() {
   const { isDark, colors } = useTheme();
   const navigation = useNavigation<any>();
@@ -351,7 +351,7 @@ export default function PaymentFormScreen() {
         userAvatar={resolveUrl(user?.avatar)}
         onBackPress={() => navigation.goBack()}
         rightElement={
-          <TouchableOpacity onPress={() => setPrinterModalVisible(true)} style={[styles.headerBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.primaryLight, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : palette.brand100 }]}>
+          <TouchableOpacity onPress={() => setPrinterModalVisible(true)} style={[styles.headerBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.primaryLight, borderColor: isDark ? GOLD_BORDER : palette.brand100 }]}>
             <Settings size={22} color={isDark ? '#ffffff' : COLORS.primary} />
           </TouchableOpacity>
         }
@@ -367,7 +367,7 @@ export default function PaymentFormScreen() {
           <View style={styles.section}>
             <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('billing.selectCustomer')}</Text>
             {selectedCustomer ? (
-              <View style={[styles.selectedCustomerCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.75) : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.35) : 'rgba(201, 162, 74, 0.35)', borderRadius: 8 }]}>
+              <View style={[styles.selectedCustomerCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.75) : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.35) : GOLD_BORDER, borderRadius: 8 }]}>
                  <View style={[styles.customerIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : COLORS.white }]}>
                    <User size={24} color={colors.primary} />
                  </View>
@@ -381,7 +381,7 @@ export default function PaymentFormScreen() {
               </View>
             ) : (
               <View style={styles.searchContainer}>
-                <View style={[styles.searchInputWrapper, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderRadius: 8 }]}>
+                <View style={[styles.searchInputWrapper, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
                   <Search size={20} color={COLORS.slate[500]} style={{ marginLeft: 15 }} />
                   <TextInput 
                     style={[styles.searchInput, { color: colors.text }]}
@@ -393,11 +393,11 @@ export default function PaymentFormScreen() {
                   {searching && <ActivityIndicator size="small" color={COLORS.primary} style={{ marginRight: 15 }} />}
                 </View>
                 {searchResults.length > 0 && (
-                  <View style={[styles.resultsList, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+                  <View style={[styles.resultsList, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: GOLD_BORDER }]}>
                     {searchResults.map((item: any) => (
                       <TouchableOpacity 
                         key={item.username} 
-                        style={[styles.resultItem, { borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}
+                        style={[styles.resultItem, { borderBottomColor: GOLD_DIVIDER }]}
                         onPress={() => {
                           setSelectedCustomer(item);
                           setSearchText('');
@@ -420,7 +420,7 @@ export default function PaymentFormScreen() {
           {/* Payment Details */}
           {selectedCustomer && (
             <>
-              <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderRadius: 8 }]}>
+              <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
                   <Text style={[styles.sectionTitle, { marginBottom: 0, color: colors.text }]}>{t('billing.paymentDetails')}</Text>
                   {billingStatus === 'paid' && (
@@ -432,8 +432,8 @@ export default function PaymentFormScreen() {
 
                 <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.text }]}>{t('billing.paymentAmount')}</Text>
-              <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
-                <View style={[styles.iconBox, { borderRightColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+              <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
+                <View style={[styles.iconBox, { borderRightColor: GOLD_BORDER }]}>
                   <Banknote size={20} color={colors.textSecondary} />
                 </View>
                 <TextInput 
@@ -489,7 +489,7 @@ export default function PaymentFormScreen() {
                         accessibilityState={{ checked: on }}
                         style={{
                           flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 6, borderWidth: 1,
-                          borderColor: on ? palette.brand500 : (isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)'),
+                          borderColor: on ? palette.brand500 : (GOLD_BORDER),
                           backgroundColor: on ? alpha(palette.brand500, isDark ? 0.16 : 0.1) : 'transparent',
                         }}
                       >
@@ -519,17 +519,17 @@ export default function PaymentFormScreen() {
               <Text style={[styles.label, { color: colors.text }]}>{t('billing.billingPeriod')}</Text>
               <View style={styles.periodRow}>
                  <TouchableOpacity 
-                    style={[styles.inputWrapper, { flex: 1.5, marginRight: 10, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}
+                    style={[styles.inputWrapper, { flex: 1.5, marginRight: 10, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER }]}
                     onPress={() => setMonthModalVisible(true)}
                  >
-                    <View style={[styles.iconBox, { borderRightColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+                    <View style={[styles.iconBox, { borderRightColor: GOLD_BORDER }]}>
                       <Calendar size={20} color={colors.textSecondary} />
                     </View>
                     <Text style={[styles.dropdownValue, { color: colors.text }]}>{months[selectedMonth]}</Text>
                     <ChevronDown size={18} color={COLORS.slate[400]} style={{ marginRight: 16 }} />
                  </TouchableOpacity>
                  <TouchableOpacity 
-                    style={[styles.inputWrapper, { flex: 0.8, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}
+                    style={[styles.inputWrapper, { flex: 0.8, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER }]}
                     onPress={() => setYearModalVisible(true)}
                  >
                     <Text style={[styles.dropdownValue, { textAlign: 'center', marginLeft: 16, color: colors.text }]}>{selectedYear}</Text>
@@ -541,8 +541,8 @@ export default function PaymentFormScreen() {
 
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.text }]}>{t('billing.notesOptional')}</Text>
-              <View style={[styles.inputWrapper, { height: 100, alignItems: 'flex-start', paddingTop: 10, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
-                <View style={[styles.iconBox, { height: 40, borderRightColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+              <View style={[styles.inputWrapper, { height: 100, alignItems: 'flex-start', paddingTop: 10, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
+                <View style={[styles.iconBox, { height: 40, borderRightColor: GOLD_BORDER }]}>
                   <FileText size={20} color={colors.textSecondary} />
                 </View>
                 <TextInput 
@@ -620,12 +620,12 @@ export default function PaymentFormScreen() {
         {/* Success Overlay */}
         {showSuccess && (
           <View style={[styles.successOverlay, { backgroundColor: isDark ? alpha(palette.neutral950, 0.92) : 'rgba(255,255,255,0.95)' }]}>
-             <View style={[styles.successCard, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.success500, 0.4) : 'rgba(201, 162, 74, 0.35)', borderWidth: 1 }]}>
+             <View style={[styles.successCard, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.success500, 0.4) : GOLD_BORDER, borderWidth: 1 }]}>
                 <CheckCircle2 size={70} color={COLORS.success} />
                 <Text style={[styles.successTitle, { color: colors.text }]}>{t('billing.paymentSuccess')}</Text>
                 <Text style={[styles.successSub, { color: colors.textSecondary }]}>{t('billing.dataSavedServer')}</Text>
                 
-                <View style={[styles.invoicePreview, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderWidth: 1 }]}>
+                <View style={[styles.invoicePreview, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: GOLD_BORDER, borderWidth: 1 }]}>
                    <Text style={[styles.previewLabel, { color: colors.textSecondary }]}>{t('billing.invoice')}</Text>
                    <Text style={[styles.previewValue, { color: colors.text }]}>{lastPayment?.invoiceNumber}</Text>
                    <View style={[styles.previewDivider, { backgroundColor: colors.border }]} />
@@ -667,8 +667,8 @@ export default function PaymentFormScreen() {
         >
           <TouchableWithoutFeedback onPress={() => setMonthModalVisible(false)}>
             <View style={[styles.modalOverlay, { backgroundColor: isDark ? 'rgba(0,0,0,0.75)' : 'rgba(0,0,0,0.5)' }]}>
-              <View style={[styles.selectionModal, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : 'rgba(201, 162, 74, 0.35)', borderWidth: 1, borderRadius: 8 }]}>
-                <View style={[styles.modalHeader, { borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
+              <View style={[styles.selectionModal, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : GOLD_BORDER, borderWidth: 1, borderRadius: 8 }]}>
+                <View style={[styles.modalHeader, { borderBottomColor: GOLD_DIVIDER }]}>
                   <Text style={[styles.modalTitle, { color: colors.text }]}>{t('billing.selectMonth') || 'Pilih Bulan'}</Text>
                 </View>
                 <ScrollView contentContainerStyle={styles.selectionList}>
@@ -677,7 +677,7 @@ export default function PaymentFormScreen() {
                       key={m} 
                       style={[
                         styles.selectionItem,
-                        { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderWidth: 1 },
+                        { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: GOLD_BORDER, borderWidth: 1 },
                         selectedMonth === idx && (isDark ? { backgroundColor: alpha(palette.brand500, 0.2), borderColor: palette.brand500 } : styles.selectionItemActive)
                       ]}
                       onPress={() => {
@@ -708,8 +708,8 @@ export default function PaymentFormScreen() {
         >
           <TouchableWithoutFeedback onPress={() => setYearModalVisible(false)}>
             <View style={[styles.modalOverlay, { backgroundColor: isDark ? 'rgba(0,0,0,0.75)' : 'rgba(0,0,0,0.5)' }]}>
-              <View style={[styles.selectionModal, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : 'rgba(201, 162, 74, 0.35)', borderWidth: 1, borderRadius: 8 }]}>
-                <View style={[styles.modalHeader, { borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
+              <View style={[styles.selectionModal, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : GOLD_BORDER, borderWidth: 1, borderRadius: 8 }]}>
+                <View style={[styles.modalHeader, { borderBottomColor: GOLD_DIVIDER }]}>
                   <Text style={[styles.modalTitle, { color: colors.text }]}>{t('billing.selectYear') || 'Pilih Tahun'}</Text>
                 </View>
                 <View style={styles.selectionList}>
@@ -718,7 +718,7 @@ export default function PaymentFormScreen() {
                       key={y} 
                       style={[
       styles.selectionItem,
-      { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', borderWidth: 1 },
+      { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: GOLD_BORDER, borderWidth: 1 },
       selectedYear === y && (isDark ? { backgroundColor: alpha(palette.brand500, 0.2), borderColor: palette.brand500 } : styles.selectionItemActive)
     ]}
                       onPress={() => {
@@ -767,7 +767,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     backgroundColor: COLORS.surface,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -849,7 +849,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.white,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     height: 56,
     shadowColor: COLORS.slate[500],
     shadowOffset: { width: 0, height: 2 },
@@ -868,7 +868,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     overflow: 'hidden',
     position: 'absolute',
     top: 60,
@@ -903,7 +903,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     padding: 24,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     shadowColor: COLORS.slate[500],
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
@@ -924,7 +924,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: COLORS.surface,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     borderRadius: 8,
     height: 56,
   },
@@ -933,7 +933,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRightWidth: 1,
-    borderRightColor: 'rgba(201, 162, 74, 0.35)',
+    borderRightColor: GOLD_BORDER,
   },
   input: {
     flex: 1,
@@ -987,7 +987,7 @@ const styles = StyleSheet.create({
     marginRight: 10,
     backgroundColor: COLORS.white,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     minHeight: 44,
     justifyContent: 'center',
   },
@@ -1036,7 +1036,7 @@ const styles = StyleSheet.create({
     borderRadius: 32,
     padding: 32,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     shadowColor: COLORS.black,
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.1,
@@ -1063,7 +1063,7 @@ const styles = StyleSheet.create({
     marginBottom: 32,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   previewLabel: {
     fontSize: 13,
@@ -1115,7 +1115,7 @@ const styles = StyleSheet.create({
     height: 56,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 10,
@@ -1154,7 +1154,7 @@ const styles = StyleSheet.create({
   modalHeader: {
     padding: 20,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(201, 162, 74, 0.22)',
+    borderBottomColor: GOLD_DIVIDER,
     alignItems: 'center',
   },
   modalTitle: {

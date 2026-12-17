@@ -15,7 +15,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
 export default function RouterManagementScreen({ navigation }: any) {
   const { isDark, colors } = useTheme();
   const { t } = useLanguage();
@@ -60,7 +60,7 @@ export default function RouterManagementScreen({ navigation }: any) {
           styles.card,
           {
             backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff',
-            borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)',
+            borderColor: GOLD_BORDER,
           },
         ]}
       >
@@ -83,7 +83,7 @@ export default function RouterManagementScreen({ navigation }: any) {
         </View>
 
         {isOnline && (
-          <View style={[styles.metaRow, { borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
+          <View style={[styles.metaRow, { borderTopColor: GOLD_DIVIDER }]}>
             <View style={styles.metaItem}>
               <Cpu size={14} color={palette.brand500} />
               <Text style={[styles.metaText, { color: isDark ? palette.neutral300 : palette.brand700 }]}>
@@ -105,7 +105,7 @@ export default function RouterManagementScreen({ navigation }: any) {
   return (
     <CyberGlowBackground style={styles.container}>
       <SafeAreaView style={{ flex: 1 }} edges={['top']}>
-        <View style={[styles.header, { borderBottomColor: isDark ? 'rgba(201, 162, 74, 0.22)' : 'rgba(201, 162, 74, 0.22)' }]}>
+        <View style={[styles.header, { borderBottomColor: GOLD_DIVIDER }]}>
           <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
             <ArrowLeft size={22} color={isDark ? '#ffffff' : palette.neutral900} />
           </TouchableOpacity>

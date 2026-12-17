@@ -31,7 +31,7 @@ import { COLORS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER } from '../theme/palette';
 const InputField = ({ label, value, onChangeText, placeholder, keyboardType = 'default', secureTextEntry = false, multiline = false }: any) => {
   const { isDark, colors } = useTheme();
   return (
@@ -40,7 +40,7 @@ const InputField = ({ label, value, onChangeText, placeholder, keyboardType = 'd
       <TextInput
         style={[
           styles.input,
-          { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)', color: colors.text },
+          { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER, color: colors.text },
           multiline && styles.textArea
         ]}
         value={value}
@@ -126,7 +126,7 @@ export default function SystemSettingsScreen() {
         onBackPress={() => navigation.goBack()}
         rightElement={
           <TouchableOpacity 
-            style={[styles.headerSaveBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.primaryLight, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : palette.brand100 }]} 
+            style={[styles.headerSaveBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.12)' : COLORS.primaryLight, borderColor: isDark ? GOLD_BORDER : palette.brand100 }]} 
             onPress={handleSave} 
             disabled={saving}
           >
@@ -151,13 +151,13 @@ export default function SystemSettingsScreen() {
           {user?.role === 'superadmin' && (
             <>
               <View style={styles.sectionHeader}>
-                <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+                <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER }]}>
                   <Building size={18} color={colors.primary} />
                 </View>
                 <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{t('systemSettings.companyInfo')}</Text>
               </View>
 
-              <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+              <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: GOLD_BORDER }]}>
                 <InputField 
                   label={t('systemSettings.companyName')}
                   value={settings.companyName}
@@ -186,13 +186,13 @@ export default function SystemSettingsScreen() {
 
           {/* Billing Automation Section */}
           <View style={styles.sectionHeader}>
-            <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+            <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER }]}>
               <Calendar size={18} color={colors.primary} />
             </View>
             <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{t('systemSettings.billingAutomation')}</Text>
           </View>
 
-          <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+          <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: GOLD_BORDER }]}>
             <InputField 
               label={t('systemSettings.autoDropDate')}
               value={settings.autoDropDate ? String(settings.autoDropDate) : ''}
@@ -215,13 +215,13 @@ export default function SystemSettingsScreen() {
 
           {/* SMTP Configuration Section */}
           <View style={styles.sectionHeader}>
-            <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+            <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER }]}>
               <Mail size={18} color={colors.primary} />
             </View>
             <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{t('systemSettings.smtpConfig')}</Text>
           </View>
 
-          <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+          <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: GOLD_BORDER }]}>
             <InputField 
               label={t('systemSettings.smtpHost')}
               value={settings.email?.host}
@@ -326,7 +326,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginRight: 10,
     borderWidth: 1,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   sectionTitle: {
     fontSize: 14,
@@ -340,7 +340,7 @@ const styles = StyleSheet.create({
     borderRadius: 32,
     padding: 24,
     borderWidth: 1.5,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     marginBottom: 32,
     ...Platform.select({
       ios: {
@@ -375,7 +375,7 @@ const styles = StyleSheet.create({
     color: COLORS.slate[900],
     fontWeight: '700',
     borderWidth: 1.5,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   textArea: {
     height: 100,

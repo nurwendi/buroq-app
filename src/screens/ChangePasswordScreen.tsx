@@ -19,7 +19,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER } from '../theme/palette';
 import { useAlert } from '../context/AlertContext';
 import { alertButtons } from '../utils/alertButtons';
 export default function ChangePasswordScreen() {
@@ -86,7 +86,7 @@ export default function ChangePasswordScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <View style={[styles.infoCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : palette.neutral100, borderColor: isDark ? alpha(palette.brand500, 0.3) : palette.brand200 }]}>
-            <View style={[styles.iconCircle, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+            <View style={[styles.iconCircle, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
               <ShieldCheck size={24} color={palette.brand600} />
             </View>
             <View style={styles.infoTextContainer}>
@@ -97,10 +97,10 @@ export default function ChangePasswordScreen() {
             </View>
           </View>
 
-          <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+          <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
             <View style={styles.formGroup}>
               <Text style={[styles.label, { color: colors.text }]}>{t('auth.currentPassword') || 'Password Saat Ini'}</Text>
-              <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+              <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
                 <Key size={20} color={palette.brand500} style={styles.inputIcon} />
                 <TextInput
                   style={[styles.input, { color: colors.text }]}
@@ -113,11 +113,11 @@ export default function ChangePasswordScreen() {
               </View>
             </View>
 
-            <View style={[styles.divider, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]} />
+            <View style={[styles.divider, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]} />
 
             <View style={styles.formGroup}>
               <Text style={[styles.label, { color: colors.text }]}>{t('auth.newPassword') || 'Password Baru'}</Text>
-              <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+              <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
                 <Lock size={20} color={palette.brand500} style={styles.inputIcon} />
                 <TextInput
                   style={[styles.input, { color: colors.text }]}
@@ -130,11 +130,11 @@ export default function ChangePasswordScreen() {
               </View>
             </View>
 
-            <View style={[styles.divider, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]} />
+            <View style={[styles.divider, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]} />
 
             <View style={styles.formGroup}>
               <Text style={[styles.label, { color: colors.text }]}>{t('auth.confirmNewPassword') || 'Konfirmasi Password Baru'}</Text>
-              <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(201, 162, 74, 0.35)' }]}>
+              <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
                 <Lock size={20} color={palette.brand500} style={styles.inputIcon} />
                 <TextInput
                   style={[styles.input, { color: colors.text }]}
@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
     padding: 24,
     marginBottom: 32,
     borderWidth: 1.5,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -250,7 +250,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 16,
     borderWidth: 1.5,
-    borderColor: 'rgba(201, 162, 74, 0.35)',
+    borderColor: GOLD_BORDER,
   },
   inputIcon: {
     marginRight: 12,

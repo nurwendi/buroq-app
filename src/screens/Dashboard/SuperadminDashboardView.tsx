@@ -42,7 +42,7 @@ import NeonPill from '../../components/NeonPill';
 import GlassCard from '../../components/GlassCard';
 import AnimatedPressable from '../../components/AnimatedPressable';
 
-import { palette, alpha } from '../../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../../theme/palette';
 const ProgressMeter = ({ value, label, color }: { value: number, label: string, color: string }) => (
   <View style={styles.meterContainer}>
     <View style={styles.meterLabelRow}>
@@ -154,7 +154,7 @@ export default function SuperadminDashboardView() {
             styles.circleButton,
             {
               backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
-              borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
+              borderColor: isDark ? GOLD_BORDER : colors.border,
             }
           ]}
           onPress={() => navigation.navigate('Profile')}
@@ -182,7 +182,7 @@ export default function SuperadminDashboardView() {
             styles.circleButton,
             {
               backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
-              borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : colors.border,
+              borderColor: isDark ? GOLD_BORDER : colors.border,
             }
           ]}
           onPress={() => navigation.navigate('Notification')}
@@ -259,7 +259,7 @@ export default function SuperadminDashboardView() {
             </Text>
 
             {systemInfo && (
-              <View style={[styles.systemSpecs, { borderTopColor: isDark ? 'rgba(201, 162, 74, 0.22)' : colors.border }]}>
+              <View style={[styles.systemSpecs, { borderTopColor: isDark ? GOLD_DIVIDER : colors.border }]}>
                 <View style={styles.specItem}>
                   <Text style={[styles.specLabel, { color: colors.textSecondary }]}>{t('dashboard.platform')}</Text>
                   <Text style={[styles.specValue, { color: colors.text }]}>{systemInfo.platform}</Text>

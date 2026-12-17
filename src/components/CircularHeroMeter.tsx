@@ -15,7 +15,7 @@ import AnimatedPressable from './AnimatedPressable';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER } from '../theme/palette';
 interface CircularHeroMeterProps {
   status: 'online' | 'offline' | 'unpaid' | 'active';
   planName?: string;
@@ -127,7 +127,7 @@ export default function CircularHeroMeter({
         style={[
           styles.outerRing,
           {
-            borderColor: isDark ? 'rgba(201, 162, 74, 0.35)' : 'rgba(0, 0, 0, 0.10)',
+            borderColor: isDark ? GOLD_BORDER : 'rgba(0, 0, 0, 0.10)',
             backgroundColor: isDark ? alpha(palette.neutral950, 0.85) : '#ffffff',
           },
         ]}

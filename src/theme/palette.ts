@@ -135,3 +135,11 @@ export function alpha(hex: string, opacity: number): string {
   const n = parseInt(full, 16);
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${opacity})`;
 }
+
+/**
+ * Garis tepi global (emas). Ubah di sini untuk mengganti warna SEMUA bingkai & garis pemisah di aplikasi.
+ *   GOLD_BORDER  = bingkai kartu, kolom isian, tombol
+ *   GOLD_DIVIDER = garis pemisah antarbaris (lebih tipis)
+ */
+export const GOLD_BORDER = 'rgba(201, 162, 74, 0.35)';
+export const GOLD_DIVIDER = 'rgba(201, 162, 74, 0.22)';
