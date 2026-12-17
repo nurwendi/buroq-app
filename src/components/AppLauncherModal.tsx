@@ -99,7 +99,7 @@ export default function AppLauncherModal({ visible, onClose }: Props) {
                     style={styles.gridItem}
                     onPress={() => handleNavigate(item.nav)}
                   >
-                    <View style={[styles.iconContainer, { backgroundColor: isDark ? colors.surface : palette.neutral100, borderColor: colors.border }]}>
+                    <View style={[styles.iconContainer, { backgroundColor: colors.subtle, borderColor: colors.border }]}>
                       <Icon size={32} color={palette.brand600} />
                     </View>
                     <Text style={[styles.itemText, { color: colors.text }]} numberOfLines={1}>{item.name}</Text>

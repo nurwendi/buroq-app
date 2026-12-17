@@ -16,7 +16,7 @@ import { billingService } from '../services/billingService';
 import GradientHeader from '../components/GradientHeader';
 import { useTheme } from '../context/ThemeContext';
 import { useAlert } from '../context/AlertContext';
-import { palette, alpha } from '../theme/palette';
+import { palette, alpha, TEXT_ON_PRIMARY } from '../theme/palette';
 import { BORDER_RADIUS, FONT_SIZE } from '../constants/theme';
 
 /**
@@ -150,7 +150,7 @@ export default function BillingSummaryScreen({ route, navigation }: any) {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
+      <StatusBar barStyle={colors.statusBar} />
       <GradientHeader title="Ringkasan Tagihan" subtitle={subtitle} onBackPress={() => navigation.goBack()} />
 
       {loading ? (
@@ -246,13 +246,13 @@ export default function BillingSummaryScreen({ route, navigation }: any) {
                                 <ActivityIndicator size="small" color={palette.warning600} />
                               ) : inv.status === 'postponed' ? (
                                 <>
-                                  <RotateCcw size={13} color={isDark ? palette.warning400 : palette.warning700} />
-                                  <Text style={[styles.payBtnText, { color: isDark ? palette.warning400 : palette.warning700 }]}>Batal Tunda</Text>
+                                  <RotateCcw size={13} color={colors.warningText} />
+                                  <Text style={[styles.payBtnText, { color: colors.warningText }]}>Batal Tunda</Text>
                                 </>
                               ) : (
                                 <>
-                                  <PauseCircle size={13} color={isDark ? palette.warning400 : palette.warning700} />
-                                  <Text style={[styles.payBtnText, { color: isDark ? palette.warning400 : palette.warning700 }]}>Tunda Bayar</Text>
+                                  <PauseCircle size={13} color={colors.warningText} />
+                                  <Text style={[styles.payBtnText, { color: colors.warningText }]}>Tunda Bayar</Text>
                                 </>
                               )}
                             </TouchableOpacity>
@@ -305,10 +305,10 @@ const makeStyles = (c: any, isDark: boolean) =>
     center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
     content: { padding: 16, paddingBottom: 40 },
     errorBox: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: BORDER_RADIUS.md, backgroundColor: alpha(palette.danger600, isDark ? 0.18 : 0.08), marginBottom: 12 },
-    errorText: { color: isDark ? palette.danger300 : palette.danger700, fontSize: FONT_SIZE.sm, flex: 1 },
+    errorText: { color: palette.danger600, fontSize: FONT_SIZE.sm, flex: 1 },
     totalCard: { borderRadius: BORDER_RADIUS.lg, padding: 18, marginBottom: 14 },
     totalLabel: { color: 'rgba(255, 255, 255, 0.8)', fontSize: FONT_SIZE.sm, fontWeight: '600' },
-    totalAmount: { color: '#ffffff', fontSize: FONT_SIZE.display, fontWeight: '800', marginTop: 4 },
+    totalAmount: { color: TEXT_ON_PRIMARY, fontSize: FONT_SIZE.display, fontWeight: '800', marginTop: 4 },
     totalHint: { color: 'rgba(255, 255, 255, 0.88)', fontSize: FONT_SIZE.xs, marginTop: 6, lineHeight: 17 },
     statsRow: { flexDirection: 'row', gap: 8, marginBottom: 18 },
     statBox: { flex: 1, backgroundColor: c.card, borderRadius: BORDER_RADIUS.md, padding: 10, borderWidth: 1, borderColor: c.border },
@@ -326,7 +326,7 @@ const makeStyles = (c: any, isDark: boolean) =>
     amountText: { fontSize: FONT_SIZE.lg, fontWeight: '800', color: c.text },
     payBtn: { backgroundColor: c.primary, paddingHorizontal: 18, paddingVertical: 9, borderRadius: BORDER_RADIUS.md, minWidth: 84, alignItems: 'center' },
     payBtnSecondary: { backgroundColor: 'transparent', borderWidth: 1, borderColor: c.primary },
-    payBtnText: { color: '#ffffff', fontWeight: '700', fontSize: FONT_SIZE.sm },
+    payBtnText: { color: TEXT_ON_PRIMARY, fontWeight: '700', fontSize: FONT_SIZE.sm },
     emptyBox: { alignItems: 'center', paddingVertical: 40 },
     emptyText: { marginTop: 8, color: c.textSecondary, fontWeight: '600', fontSize: FONT_SIZE.md },
     footNote: { fontSize: FONT_SIZE.xs, color: c.textSecondary, textAlign: 'center', marginTop: 6 },

@@ -41,6 +41,16 @@ export const LIGHT_COLORS = {
   black: '#000000',
   transparent: 'transparent',
 
+  // ── Token semantik GLOBAL (ubah di sini untuk mengganti warna di seluruh aplikasi) ──
+  gold: palette.brand700,            // teks/ikon emas (label, judul bagian)
+  goldSoft: palette.brand100,        // latar ikon emas
+  textOnPrimary: '#ffffff',          // teks di atas tombol utama
+  subtle: palette.neutral50,         // latar kotak kecil di dalam kartu
+  successText: palette.success700,
+  warningText: palette.warning700,
+  dangerText: palette.danger700,
+  statusBar: 'dark-content' as 'dark-content' | 'light-content',
+
   // Dulu "neon"; kini dipetakan ke warna utama/aksen agar seragam
   neon: {
     purple: palette.brand600,
@@ -99,6 +109,15 @@ export const DARK_COLORS: typeof LIGHT_COLORS = {
   white: '#ffffff',
   black: '#000000',
   transparent: 'transparent',
+
+  gold: palette.brand300,
+  goldSoft: alpha(palette.brand500, 0.18),
+  textOnPrimary: '#ffffff',
+  subtle: '#121212',
+  successText: palette.success400,
+  warningText: palette.warning400,
+  dangerText: palette.danger400,
+  statusBar: 'light-content',
 
   neon: {
     purple: palette.brand400,

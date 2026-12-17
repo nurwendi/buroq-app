@@ -42,7 +42,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useAlert } from '../context/AlertContext';
 import { useTheme } from '../context/ThemeContext';
 
-import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 interface PrinterSettingsModalProps {
   visible: boolean;
   onClose: () => void;
@@ -211,20 +211,20 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
           <View style={styles.header}>
             <View style={styles.headerTitleRow}>
               <View style={[styles.iconCircle, { backgroundColor: isDark ? alpha(palette.brand600, 0.2) : palette.neutral100 }]}>
-                <Bluetooth size={18} color={isDark ? palette.brand400 : palette.brand600} />
+                <Bluetooth size={18} color={colors.gold} />
               </View>
               <View>
                 <Text style={[styles.headerTitle, { color: colors.text }]}>Printer Thermal POS</Text>
                 <Text style={[styles.headerSub, { color: colors.textSecondary }]}>Kompatibel 58mm & 80mm ESC/POS</Text>
               </View>
             </View>
-            <TouchableOpacity onPress={onClose} style={[styles.closeBtn, { backgroundColor: isDark ? colors.surface : palette.neutral100 }]}>
+            <TouchableOpacity onPress={onClose} style={[styles.closeBtn, { backgroundColor: colors.subtle }]}>
               <X size={20} color={colors.textSecondary} />
             </TouchableOpacity>
           </View>
 
           {/* Tab Navigation */}
-          <View style={[styles.tabBar, { backgroundColor: isDark ? colors.surface : palette.neutral100 }]}>
+          <View style={[styles.tabBar, { backgroundColor: colors.subtle }]}>
             <TouchableOpacity 
               style={[styles.tabItem, activeTab === 'scan' && [styles.tabItemActive, { backgroundColor: colors.card }]]}
               onPress={() => setActiveTab('scan')}
@@ -253,7 +253,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
 
           {/* Active Status Card */}
           {config?.mac && (
-            <View style={[styles.statusCard, { backgroundColor: isDark ? colors.surface : palette.neutral50, borderColor: colors.border }]}>
+            <View style={[styles.statusCard, { backgroundColor: colors.subtle, borderColor: colors.border }]}>
               <View style={styles.statusInfo}>
                 <Text style={[styles.statusLabel, { color: colors.primary }]}>PRINTER AKTIF</Text>
                 <Text style={[styles.statusName, { color: colors.text }]} numberOfLines={1}>{config.deviceName || 'Thermal Printer'}</Text>
@@ -301,7 +301,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
                         <TouchableOpacity 
                           style={[
                             styles.deviceItem,
-                            { backgroundColor: isDark ? colors.surface : palette.neutral50, borderColor: colors.border },
+                            { backgroundColor: colors.subtle, borderColor: colors.border },
                             isSelected && (isDark ? { borderColor: colors.primary, backgroundColor: alpha(palette.brand500, 0.14) } : styles.deviceItemSelected)
                           ]}
                           onPress={() => handleSelectDevice(item)}
@@ -352,7 +352,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
               <View style={{ flex: 1 }}>
                 <View style={styles.filterRow}>
                   <TouchableOpacity 
-                    style={[styles.filterChip, { backgroundColor: isDark ? colors.surface : palette.neutral100 }, searchFilter === 'ALL' && [styles.filterChipActive, { backgroundColor: colors.primary }]]}
+                    style={[styles.filterChip, { backgroundColor: colors.subtle }, searchFilter === 'ALL' && [styles.filterChipActive, { backgroundColor: colors.primary }]]}
                     onPress={() => setSearchFilter('ALL')}
                   >
                     <Text style={[styles.filterChipText, { color: colors.textSecondary }, searchFilter === 'ALL' && styles.filterChipTextActive]}>
@@ -360,7 +360,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
                     </Text>
                   </TouchableOpacity>
                   <TouchableOpacity 
-                    style={[styles.filterChip, { backgroundColor: isDark ? colors.surface : palette.neutral100 }, searchFilter === '58mm' && [styles.filterChipActive, { backgroundColor: colors.primary }]]}
+                    style={[styles.filterChip, { backgroundColor: colors.subtle }, searchFilter === '58mm' && [styles.filterChipActive, { backgroundColor: colors.primary }]]}
                     onPress={() => setSearchFilter('58mm')}
                   >
                     <Text style={[styles.filterChipText, { color: colors.textSecondary }, searchFilter === '58mm' && styles.filterChipTextActive]}>
@@ -368,7 +368,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
                     </Text>
                   </TouchableOpacity>
                   <TouchableOpacity 
-                    style={[styles.filterChip, { backgroundColor: isDark ? colors.surface : palette.neutral100 }, searchFilter === '80mm' && [styles.filterChipActive, { backgroundColor: colors.primary }]]}
+                    style={[styles.filterChip, { backgroundColor: colors.subtle }, searchFilter === '80mm' && [styles.filterChipActive, { backgroundColor: colors.primary }]]}
                     onPress={() => setSearchFilter('80mm')}
                   >
                     <Text style={[styles.filterChipText, { color: colors.textSecondary }, searchFilter === '80mm' && styles.filterChipTextActive]}>
@@ -386,7 +386,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
                       <TouchableOpacity 
                         style={[
                           styles.profileCard,
-                          { backgroundColor: isDark ? colors.surface : palette.neutral50, borderColor: colors.border },
+                          { backgroundColor: colors.subtle, borderColor: colors.border },
                           isSelected && (isDark ? { borderColor: colors.primary, backgroundColor: alpha(palette.brand500, 0.14) } : styles.profileCardSelected)
                         ]}
                         onPress={() => handleSelectProfile(item)}
@@ -423,7 +423,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
 
             {activeTab === 'advanced' && (
               <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 20 }}>
-                <View style={[styles.settingCard, { backgroundColor: isDark ? colors.surface : palette.neutral50, borderColor: colors.border }]}>
+                <View style={[styles.settingCard, { backgroundColor: colors.subtle, borderColor: colors.border }]}>
                   <View style={styles.settingRow}>
                     <View style={{ flex: 1 }}>
                       <Text style={[styles.settingLabel, { color: colors.text }]}>Cetak Logo Buroq di Atas Struk</Text>
@@ -469,7 +469,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
                 </View>
 
                 <View style={[styles.infoBox, { backgroundColor: isDark ? alpha(palette.brand600, 0.16) : palette.neutral100 }]}>
-                  <Info size={16} color={isDark ? palette.brand400 : palette.brand600} />
+                  <Info size={16} color={colors.gold} />
                   <Text style={[styles.infoText, { color: isDark ? palette.brand200 : palette.brand900 }]}>
                     Aplikasi mendukung protokol standar internasional ESC/POS yang kompatibel dengan printer thermal Bluetooth mini 58mm (Goojprt, EPPOS, VSC, Panda, Kassen, Iware, ZJiang) dan printer kasir meja 80mm (Epson, Star, Xprinter, Bixolon).
                   </Text>
@@ -727,7 +727,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   activeText: {
-    color: '#fff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 12,
     fontWeight: '700',
   },
@@ -751,7 +751,7 @@ const styles = StyleSheet.create({
     color: palette.brand600,
   },
   filterChipTextActive: {
-    color: '#fff',
+    color: TEXT_ON_PRIMARY,
   },
   profileCard: {
     flexDirection: 'row',
@@ -874,7 +874,7 @@ const styles = StyleSheet.create({
     elevation: 0,
   },
   testBtnText: {
-    color: '#fff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 14,
     fontWeight: '700',
   },

@@ -24,7 +24,7 @@ import { COLORS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
-import { palette, alpha, GOLD_BORDER } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, TEXT_ON_PRIMARY } from '../theme/palette';
 type TargetType = 'all' | 'customers' | 'staff' | 'specific';
 type NotificationType = 'info' | 'success' | 'alert' | 'error';
 
@@ -359,7 +359,7 @@ const styles = StyleSheet.create({
     elevation: 0,
   },
   sendBtnText: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 16,
     fontWeight: '800',
     letterSpacing: 0.5,

@@ -42,7 +42,7 @@ import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import { useAlert } from '../context/AlertContext';
 
-import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 export default function PppoeProfilesScreen() {
   const { isDark, colors } = useTheme();
   const { user } = useAuth();
@@ -216,7 +216,7 @@ export default function PppoeProfilesScreen() {
     <View style={[styles.card, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
       <View style={styles.cardHeader}>
         <View style={[styles.iconContainer, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral100 }]}>
-          <Gauge size={22} color={isDark ? palette.brand400 : palette.brand600} />
+          <Gauge size={22} color={colors.gold} />
         </View>
         <View style={styles.nameContainer}>
           <Text style={[styles.profileName, { color: colors.text }]}>{item.name}</Text>
@@ -315,7 +315,7 @@ export default function PppoeProfilesScreen() {
         <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
           <Search size={18} color={palette.brand500} />
           <TextInput
-            style={[styles.searchInput, { color: isDark ? palette.neutral50 : palette.neutral900 }]}
+            style={[styles.searchInput, { color: colors.text }]}
             placeholder={t('pppoe.searchPlaceholder')}
             value={searchTerm}
             onChangeText={setSearchTerm}
@@ -361,7 +361,7 @@ export default function PppoeProfilesScreen() {
             </View>
 
             <ScrollView style={styles.modalBody} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-              <Text style={[styles.label, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{t('pppoe.name')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('pppoe.name')}</Text>
               <TextInput
                 style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 value={formData.name}
@@ -371,7 +371,7 @@ export default function PppoeProfilesScreen() {
 
               <View style={styles.gridRow}>
                 <View style={styles.gridCol}>
-                  <Text style={[styles.label, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{t('pppoe.localAddress')}</Text>
+                  <Text style={[styles.label, { color: colors.text }]}>{t('pppoe.localAddress')}</Text>
                   <TextInput
                     style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                     value={formData.localAddress}
@@ -380,7 +380,7 @@ export default function PppoeProfilesScreen() {
                   />
                 </View>
                 <View style={styles.gridCol}>
-                  <Text style={[styles.label, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{t('pppoe.remoteAddress')}</Text>
+                  <Text style={[styles.label, { color: colors.text }]}>{t('pppoe.remoteAddress')}</Text>
                   <TextInput
                     style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                     value={formData.remoteAddress}
@@ -392,7 +392,7 @@ export default function PppoeProfilesScreen() {
 
               <View style={styles.gridRow}>
                 <View style={styles.gridCol}>
-                  <Text style={[styles.label, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{t('pppoe.download')}</Text>
+                  <Text style={[styles.label, { color: colors.text }]}>{t('pppoe.download')}</Text>
                   <TextInput
                     style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                     value={formData.speedDown}
@@ -401,7 +401,7 @@ export default function PppoeProfilesScreen() {
                   />
                 </View>
                 <View style={styles.gridCol}>
-                  <Text style={[styles.label, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{t('pppoe.upload')}</Text>
+                  <Text style={[styles.label, { color: colors.text }]}>{t('pppoe.upload')}</Text>
                   <TextInput
                     style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                     value={formData.speedUp}
@@ -411,7 +411,7 @@ export default function PppoeProfilesScreen() {
                 </View>
               </View>
 
-              <Text style={[styles.label, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{t('pppoe.price')}</Text>
+              <Text style={[styles.label, { color: colors.text }]}>{t('pppoe.price')}</Text>
               <TextInput
                 style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 value={formData.price}
@@ -741,7 +741,7 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
   },
   saveButtonText: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 16,
     fontWeight: '800',
   }

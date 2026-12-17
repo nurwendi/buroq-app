@@ -27,7 +27,7 @@ import { resolveUrl } from '../utils/url';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import AnimatedPressable from '../components/AnimatedPressable';
 
-import { palette, alpha, GOLD_BORDER } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, TEXT_ON_PRIMARY } from '../theme/palette';
 const { width, height } = Dimensions.get('window');
 
 export default function LoginScreen() {
@@ -325,7 +325,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 15,
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     height: '100%',
     fontWeight: '600',
   },
@@ -359,7 +359,7 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   loginButtonText: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 15,
     fontWeight: '800',
     letterSpacing: 1.5,
@@ -390,6 +390,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     height: 48,
     fontSize: 13,
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
   }
 });

@@ -15,7 +15,7 @@ import apiClient from '../api/client';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 
-import { palette, GOLD_BORDER } from '../theme/palette';
+import { palette, GOLD_BORDER, TEXT_ON_PRIMARY } from '../theme/palette';
 interface UpdateInfo {
   appId: string;
   appName: string;
@@ -98,7 +98,7 @@ export const AppUpdateChecker: React.FC<{ appId?: string }> = ({ appId = 'manage
       <View style={styles.overlay}>
         <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1 }]}>
           {/* Header Icon */}
-          <View style={[styles.iconCircle, { backgroundColor: isDark ? colors.surface : palette.neutral100 }]}>
+          <View style={[styles.iconCircle, { backgroundColor: colors.subtle }]}>
             <Sparkles size={32} color={palette.brand700} />
           </View>
 
@@ -118,7 +118,7 @@ export const AppUpdateChecker: React.FC<{ appId?: string }> = ({ appId = 'manage
           </Text>
 
           {/* Release Notes */}
-          <View style={[styles.notesBox, { backgroundColor: isDark ? colors.surface : palette.neutral50, borderColor: colors.border }]}>
+          <View style={[styles.notesBox, { backgroundColor: colors.subtle, borderColor: colors.border }]}>
             <Text style={[styles.notesLabel, { color: colors.text }]}>{t('updater.whatsNew')}</Text>
             <Text style={[styles.notesText, { color: colors.textSecondary }]}>{updateInfo.releaseNotes}</Text>
           </View>
@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   updateButtonText: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 15,
     fontWeight: '700',
   },

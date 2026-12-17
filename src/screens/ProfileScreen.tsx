@@ -78,14 +78,14 @@ export default function ProfileScreen() {
         </View>
 
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('profile.accountInfo')}</Text>
+          <Text style={[styles.sectionTitle, { color: colors.gold }]}>{t('profile.accountInfo')}</Text>
           <View style={[styles.infoCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
             <View style={styles.infoRow}>
               <View style={[styles.infoIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
                 <User size={18} color={palette.brand600} />
               </View>
               <View style={styles.infoText}>
-                <Text style={[styles.infoLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('profile.username')}</Text>
+                <Text style={[styles.infoLabel, { color: colors.gold }]}>{t('profile.username')}</Text>
                 <Text style={[styles.infoValue, { color: colors.text }]}>{user?.username || '-'}</Text>
               </View>
             </View>
@@ -96,7 +96,7 @@ export default function ProfileScreen() {
               </View>
               <View style={styles.infoText}>
                 <Text style={styles.infoLabel}>{t('profile.phoneNumber')}</Text>
-                <Text style={[styles.infoValue, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{user?.phone || '-'}</Text>
+                <Text style={[styles.infoValue, { color: colors.text }]}>{user?.phone || '-'}</Text>
               </View>
             </View>
             <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral50 }]} />
@@ -106,7 +106,7 @@ export default function ProfileScreen() {
               </View>
               <View style={styles.infoText}>
                 <Text style={styles.infoLabel}>{t('profile.email')}</Text>
-                <Text style={[styles.infoValue, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{user?.email || '-'}</Text>
+                <Text style={[styles.infoValue, { color: colors.text }]}>{user?.email || '-'}</Text>
               </View>
             </View>
           </View>
@@ -120,7 +120,7 @@ export default function ProfileScreen() {
               onPress={() => navigation.navigate('Settings')}
             >
               <View style={[styles.menuIcon, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral100 }]}>
-                <User size={20} color={isDark ? palette.brand400 : palette.brand600} />
+                <User size={20} color={colors.gold} />
               </View>
               <Text style={[styles.menuLabel, { color: colors.text }]}>{t('profile.editProfile')}</Text>
               <ChevronRight size={20} color={palette.neutral300} />

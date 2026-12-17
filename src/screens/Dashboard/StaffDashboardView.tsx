@@ -114,7 +114,7 @@ export default function StaffDashboardView() {
 
   return (
     <CyberGlowBackground>
-      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} translucent backgroundColor="transparent" />
+      <StatusBar barStyle={colors.statusBar} translucent backgroundColor="transparent" />
 
       {/* Cyber-Aurora Top Navbar */}
       <View style={[styles.topNavBar, { paddingTop: insets.top + 8 }]}>
@@ -131,7 +131,7 @@ export default function StaffDashboardView() {
           {user?.avatar ? (
             <Image source={{ uri: resolveUrl(user.avatar) }} style={styles.avatarMini} />
           ) : (
-            <Text style={{ fontSize: 16, fontWeight: '800', color: isDark ? '#ffffff' : colors.text }}>
+            <Text style={{ fontSize: 16, fontWeight: '800', color: colors.text }}>
               {(user?.fullName || user?.username || 'S').charAt(0).toUpperCase()}
             </Text>
           )}
@@ -156,7 +156,7 @@ export default function StaffDashboardView() {
           ]}
           onPress={() => navigation.navigate('Notification')}
         >
-          <Bell size={18} color={isDark ? palette.neutral200 : colors.text} />
+          <Bell size={18} color={colors.text} />
         </AnimatedPressable>
       </View>
 
@@ -216,10 +216,10 @@ export default function StaffDashboardView() {
           >
             <View style={styles.chartHeaderRow}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                <Users size={18} color={isDark ? palette.brand500 : colors.primary} />
+                <Users size={18} color={colors.gold} />
                 <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('dashboard.customerStatus')}</Text>
               </View>
-              <Text style={{ fontSize: 12, color: isDark ? palette.brand500 : colors.primary, fontWeight: '800' }}>
+              <Text style={{ fontSize: 12, color: colors.gold, fontWeight: '800' }}>
                 {t('dashboard.seeAll') || 'Detail'}
               </Text>
             </View>
@@ -290,7 +290,7 @@ export default function StaffDashboardView() {
                 <Text style={[styles.sectionSubtitle, { color: colors.textSecondary }]}>{t('dashboard.latestPaid') || 'Transaksi terbayar terakhir'}</Text>
               </View>
               <AnimatedPressable onPress={() => navigation.navigate('FinancialReport')}>
-                <Text style={{ fontSize: 12, color: isDark ? palette.brand500 : colors.primary, fontWeight: '800' }}>
+                <Text style={{ fontSize: 12, color: colors.gold, fontWeight: '800' }}>
                   {t('dashboard.seeAll') || 'Semua'}
                 </Text>
               </AnimatedPressable>
@@ -300,7 +300,7 @@ export default function StaffDashboardView() {
               stats.recentTransactions.slice(0, 5).map((item: any) => (
                 <View key={item.id} style={[styles.transactionItem, { borderBottomColor: isDark ? GOLD_DIVIDER : 'rgba(0,0,0,0.04)' }]}>
                   <View style={[styles.txAvatarCircle, { backgroundColor: isDark ? alpha(palette.brand500, 0.18) : palette.neutral100 }]}>
-                    <Text style={[styles.txAvatarText, { color: isDark ? palette.brand500 : colors.primary }]}>
+                    <Text style={[styles.txAvatarText, { color: colors.gold }]}>
                       {item.customerName ? String(item.customerName).charAt(0).toUpperCase() : '?'}
                     </Text>
                   </View>
@@ -313,11 +313,11 @@ export default function StaffDashboardView() {
                     )}
                     <View style={styles.txMethodRow}>
                       <ArrowUpRight size={11} color={palette.success500} />
-                      <Text style={[styles.txMethodText, { color: isDark ? palette.success400 : palette.success600 }]}>{(item.method || 'CASH').toUpperCase()}</Text>
+                      <Text style={[styles.txMethodText, { color: colors.successText }]}>{(item.method || 'CASH').toUpperCase()}</Text>
                     </View>
                   </View>
                   <View style={{ alignItems: 'flex-end' }}>
-                    <Text style={[styles.transactionAmount, { color: isDark ? palette.success400 : palette.success600, backgroundColor: isDark ? alpha(palette.success500, 0.15) : palette.neutral50 }]}>
+                    <Text style={[styles.transactionAmount, { color: colors.successText, backgroundColor: isDark ? alpha(palette.success500, 0.15) : palette.neutral50 }]}>
                       Rp {(item.amount || 0).toLocaleString('id-ID')}
                     </Text>
                     <Text style={[styles.transactionDate, { color: colors.textSecondary }]}>
@@ -339,13 +339,13 @@ export default function StaffDashboardView() {
             >
               <View style={styles.listRow}>
                 <View style={[styles.menuListIconWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)' }]}>
-                  <Settings size={20} color={isDark ? palette.neutral200 : colors.text} />
+                  <Settings size={20} color={colors.text} />
                 </View>
                 <View style={{ flex: 1, marginLeft: 12 }}>
                   <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('sidebar.settings')}</Text>
                   <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('dashboard.accountSettingsPrefs')}</Text>
                 </View>
-                <ChevronRight size={18} color={isDark ? palette.brand400 : palette.brand600} />
+                <ChevronRight size={18} color={colors.gold} />
               </View>
             </GlassCard>
 
@@ -368,7 +368,7 @@ export default function StaffDashboardView() {
                 </View>
                 <View style={{ flex: 1, marginLeft: 12 }}>
                   <Text style={[styles.menuListTitle, { color: palette.danger500 }]}>{t('common.logout') || 'Keluar'}</Text>
-                  <Text style={[styles.menuListSubtitle, { color: isDark ? palette.danger400 : palette.danger600 }]}>{t('dashboard.endSessionNow')}</Text>
+                  <Text style={[styles.menuListSubtitle, { color: colors.dangerText }]}>{t('dashboard.endSessionNow')}</Text>
                 </View>
                 <ChevronRight size={18} color={palette.danger500} />
               </View>
@@ -380,7 +380,7 @@ export default function StaffDashboardView() {
       {loadingStats && !refreshing && (
         <View style={styles.loadingOverlay}>
           <ActivityIndicator size="large" color={palette.brand500} />
-          <Text style={[styles.loadingText, { color: isDark ? palette.neutral200 : colors.text }]}>{t('common.loading')}</Text>
+          <Text style={[styles.loadingText, { color: colors.text }]}>{t('common.loading')}</Text>
         </View>
       )}
     </CyberGlowBackground>

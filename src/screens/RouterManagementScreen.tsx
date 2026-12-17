@@ -70,7 +70,7 @@ export default function RouterManagementScreen({ navigation }: any) {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[styles.name, { color: colors.text }]}>{item.name || t('routers.mikrotikRouter')}</Text>
-            <Text style={[styles.host, { color: isDark ? palette.brand400 : palette.brand600 }]}>
+            <Text style={[styles.host, { color: colors.gold }]}>
               {item.host || item.ip || '-'}{item.port ? `:${item.port}` : ''}
             </Text>
           </View>
@@ -107,7 +107,7 @@ export default function RouterManagementScreen({ navigation }: any) {
       <SafeAreaView style={{ flex: 1 }} edges={['top']}>
         <View style={[styles.header, { borderBottomColor: GOLD_DIVIDER }]}>
           <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
-            <ArrowLeft size={22} color={isDark ? '#ffffff' : palette.neutral900} />
+            <ArrowLeft size={22} color={colors.text} />
           </TouchableOpacity>
           <Text style={[styles.headerTitle, { color: colors.text }]}>{t('routers.managementTitle')}</Text>
           <TouchableOpacity onPress={fetchRouters} style={styles.refreshBtn}>
@@ -130,7 +130,7 @@ export default function RouterManagementScreen({ navigation }: any) {
             }
             ListEmptyComponent={
               <View style={styles.center}>
-                <Text style={{ color: isDark ? palette.brand400 : palette.brand600, marginTop: 40 }}>
+                <Text style={{ color: colors.gold, marginTop: 40 }}>
                   {t('routers.empty')}
                 </Text>
               </View>

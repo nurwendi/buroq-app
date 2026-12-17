@@ -143,3 +143,6 @@ export function alpha(hex: string, opacity: number): string {
  */
 export const GOLD_BORDER = 'rgba(201, 162, 74, 0.35)';
 export const GOLD_DIVIDER = 'rgba(201, 162, 74, 0.22)';
+
+/** Warna teks di atas tombol/latar warna utama (sama di mode gelap & terang). */
+export const TEXT_ON_PRIMARY = '#ffffff';

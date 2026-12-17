@@ -47,7 +47,7 @@ export default function CommunicationScreen() {
 
   return (
     <CyberGlowBackground>
-      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} translucent backgroundColor="transparent" />
+      <StatusBar barStyle={colors.statusBar} translucent backgroundColor="transparent" />
       <GradientHeader title="Komunikasi" onBackPress={() => navigation.goBack()} />
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.grid}>
@@ -60,13 +60,13 @@ export default function CommunicationScreen() {
             >
               <View style={styles.cardInner}>
                 <View style={[styles.iconContainer, { backgroundColor: isDark ? alpha(palette.brand500, 0.18) : palette.brand100 }]}>
-                  <Icon size={28} color={isDark ? palette.brand300 : palette.brand600} />
+                  <Icon size={28} color={colors.gold} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={[styles.cardTitle, { color: colors.text }]}>{title}</Text>
                   <Text style={[styles.cardDesc, { color: colors.textSecondary }]}>{desc}</Text>
                 </View>
-                <ChevronRight size={20} color={isDark ? palette.neutral300 : colors.textSecondary} />
+                <ChevronRight size={20} color={colors.textSecondary} />
               </View>
             </GlassCard>
           ))}

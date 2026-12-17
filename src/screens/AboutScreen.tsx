@@ -8,7 +8,7 @@ import { useLanguage } from '../context/LanguageContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import apiClient from '../api/client';
 import { getAppVersion, getDeviceLabel } from '../utils/appInfo';
-import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 
 const APP = {
   id: 'manager',
@@ -64,7 +64,7 @@ export default function AboutScreen() {
           </View>
           <Text style={[styles.appName, { color: colors.text }]}>{APP.name}</Text>
           <View style={[styles.versionChip, { backgroundColor: alpha(palette.brand500, isDark ? 0.2 : 0.1) }]}>
-            <Text style={[styles.versionText, { color: isDark ? palette.brand300 : palette.brand700 }]}>{app.label}</Text>
+            <Text style={[styles.versionText, { color: colors.gold }]}>{app.label}</Text>
           </View>
           {!loading && server && (
             hasUpdate ? (
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
   versionChip: { marginTop: 8, paddingHorizontal: 12, paddingVertical: 4, borderRadius: 999 },
   versionText: { fontSize: 13, fontWeight: '700' },
   updateBtn: { marginTop: 14, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 6 },
-  updateBtnText: { color: '#fff', fontWeight: '700', fontSize: 14 },
+  updateBtnText: { color: TEXT_ON_PRIMARY, fontWeight: '700', fontSize: 14 },
   upToDate: { marginTop: 10, flexDirection: 'row', alignItems: 'center', gap: 6 },
   upToDateText: { fontSize: 13, fontWeight: '600' },
   sectionTitle: { fontSize: 13, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.3, marginBottom: 8, marginTop: 4 },

@@ -133,7 +133,7 @@ function MainTabs() {
         tabBarHideOnKeyboard: true, // keyboard chat tidak tertutup dock
         // Tanpa efek ripple kotak Android; diganti animasi tekan halus
         tabBarButton: (props: any) => <DockButton {...props} />,
-        tabBarActiveTintColor: isDark ? palette.brand300 : palette.brand600,
+        tabBarActiveTintColor: colors.gold,
         tabBarInactiveTintColor: isDark ? palette.neutral400 : palette.neutral500,
         tabBarStyle: {
           backgroundColor: isDark ? '#000000' : '#ffffff',
@@ -189,7 +189,7 @@ function MainTabs() {
             tabBarBadge: unreadChatCount > 0 ? (unreadChatCount > 99 ? '99+' : unreadChatCount) : undefined,
             tabBarBadgeStyle: {
               backgroundColor: palette.danger500,
-              color: '#ffffff',
+              color: colors.textOnPrimary,
               fontSize: 12,
               fontWeight: '800',
             },

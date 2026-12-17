@@ -261,7 +261,7 @@ export default function SuperadminCustomerListScreen({ navigation }: any) {
   return (
     <CyberGlowBackground>
       <StatusBar
-        barStyle={isDark ? 'light-content' : 'dark-content'}
+        barStyle={colors.statusBar}
         translucent
         backgroundColor="transparent"
       />
@@ -281,7 +281,7 @@ export default function SuperadminCustomerListScreen({ navigation }: any) {
             },
           ]}
         >
-          <Search size={18} color={isDark ? palette.neutral300 : colors.textSecondary} />
+          <Search size={18} color={colors.textSecondary} />
           <TextInput
             style={[styles.searchInput, { color: colors.text }]}
             placeholder={t('users.searchPlaceholder')}

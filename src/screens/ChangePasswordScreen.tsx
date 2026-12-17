@@ -19,7 +19,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
-import { palette, alpha, GOLD_BORDER } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, TEXT_ON_PRIMARY } from '../theme/palette';
 import { useAlert } from '../context/AlertContext';
 import { alertButtons } from '../utils/alertButtons';
 export default function ChangePasswordScreen() {
@@ -281,7 +281,7 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   saveButtonText: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 17,
     fontWeight: '800',
     letterSpacing: 0.5,

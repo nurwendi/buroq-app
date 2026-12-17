@@ -59,7 +59,7 @@ import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import { StatusBar } from 'react-native';
 
-import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 
 export default function CustomerDetailScreen({ route, navigation }: any) {
   const { isDark, colors } = useTheme();
@@ -422,7 +422,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
         <View style={styles.section}>
           <View style={styles.sectionTitleRow}>
-            <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('users.connectionStatusMk')}</Text>
+            <Text style={[styles.sectionTitle, { color: colors.gold }]}>{t('users.connectionStatusMk')}</Text>
           </View>
           <View style={[styles.statusBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
             {loading ? (
@@ -455,7 +455,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                       style={[styles.openRouterBtn, isDark && { backgroundColor: alpha(palette.brand600, 0.18), borderColor: alpha(palette.brand500, 0.35) }]}
                       onPress={() => Linking.openURL(`http://${stats.session.ipAddress}`)}
                     >
-                      <ExternalLink size={14} color={isDark ? palette.brand400 : palette.brand600} />
+                      <ExternalLink size={14} color={colors.gold} />
                       <Text style={[styles.openRouterText, isDark && { color: palette.brand600 }]}>{t('users.open')}</Text>
                     </TouchableOpacity>
                   </View>
@@ -466,7 +466,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         </View>
 
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('billing.billingStatus')}</Text>
+          <Text style={[styles.sectionTitle, { color: colors.gold }]}>{t('billing.billingStatus')}</Text>
           <View style={[styles.statusBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
             {loading ? (
               <ActivityIndicator color={palette.brand600} />
@@ -544,7 +544,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                       ]}
                     >
                       {isUnpaid && allPostponed ? (
-                        <PauseCircle size={14} color={isDark ? palette.warning400 : palette.warning700} />
+                        <PauseCircle size={14} color={colors.warningText} />
                       ) : (
                         <CreditCard
                           size={14}
@@ -566,9 +566,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                                 ? isDark
                                   ? palette.warning400
                                   : palette.warning800
-                                : isDark
-                                ? palette.danger300
-                                : palette.danger800
+                                : colors.dangerText
                               : isDark
                               ? palette.success400
                               : palette.success800,
@@ -600,15 +598,15 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                           >
                             {primaryInv.status === 'postponed' ? (
                               <>
-                                <RotateCcw size={15} color={isDark ? palette.warning400 : palette.warning700} />
-                                <Text style={[styles.payNowText, { color: isDark ? palette.warning400 : palette.warning700 }]}>
+                                <RotateCcw size={15} color={colors.warningText} />
+                                <Text style={[styles.payNowText, { color: colors.warningText }]}>
                                   {t('billing.unpostponePay') || 'Batal Tunda'}
                                 </Text>
                               </>
                             ) : (
                               <>
-                                <PauseCircle size={15} color={isDark ? palette.warning400 : palette.warning700} />
-                                <Text style={[styles.payNowText, { color: isDark ? palette.warning400 : palette.warning700 }]}>
+                                <PauseCircle size={15} color={colors.warningText} />
+                                <Text style={[styles.payNowText, { color: colors.warningText }]}>
                                   {t('billing.postponePay') || 'Tunda Bayar'}
                                 </Text>
                               </>
@@ -638,7 +636,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                       ]}
                     >
                       <View style={styles.billingDetailRow}>
-                        <Text style={[styles.billingDetailLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>
+                        <Text style={[styles.billingDetailLabel, { color: colors.gold }]}>
                           {t('billing.unpaidAmount')}
                         </Text>
                         <Text style={[styles.billingDetailValue, { color: colors.text }]}>
@@ -646,7 +644,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                         </Text>
                       </View>
                       <View style={styles.billingDetailRow}>
-                        <Text style={[styles.billingDetailLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>
+                        <Text style={[styles.billingDetailLabel, { color: colors.gold }]}>
                           {t('billing.invoice')}
                         </Text>
                         <Text style={[styles.billingDetailValue, { color: colors.text }]}>{stats.billing.invoice}</Text>
@@ -683,7 +681,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         </View>
 
          <View style={styles.section}>
-           <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('users.deviceInfoAcs')}</Text>
+           <Text style={[styles.sectionTitle, { color: colors.gold }]}>{t('users.deviceInfoAcs')}</Text>
            {loadingAcs ? (
             <View style={[styles.statusBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
               <ActivityIndicator color={palette.brand600} />
@@ -708,28 +706,28 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
               </View>
 
               <View style={[styles.acsMetrics, { backgroundColor: isDark ? '#000000' : '#ffffff', borderColor: GOLD_BORDER }]}>
-                <View style={[styles.acsMetricItem, { backgroundColor: isDark ? '#0a0a0a' : '#ffffff', borderColor: GOLD_BORDER, borderWidth: 1 }]}>
+                <View style={[styles.acsMetricItem, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderWidth: 1 }]}>
                   <View style={styles.acsMetricHeader}>
-                    <Wifi size={14} color={isDark ? palette.brand300 : palette.brand600} />
-                    <Text style={[styles.acsMetricLabel, { color: isDark ? palette.brand300 : palette.brand700 }]}>{t('genieacs.ssid')}</Text>
+                    <Wifi size={14} color={colors.gold} />
+                    <Text style={[styles.acsMetricLabel, { color: colors.gold }]}>{t('genieacs.ssid')}</Text>
                   </View>
                   <Text style={[styles.acsMetricValue, { color: colors.text }]} numberOfLines={1}>{acsDevice.ssid || '-'}</Text>
                 </View>
 
-                <View style={[styles.acsMetricItem, { backgroundColor: isDark ? '#0a0a0a' : '#ffffff', borderColor: GOLD_BORDER, borderWidth: 1 }]}>
+                <View style={[styles.acsMetricItem, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderWidth: 1 }]}>
                   <View style={styles.acsMetricHeader}>
                     <Activity size={14} color={parseFloat(acsDevice.rx_power) < -25 ? (isDark ? palette.danger400 : palette.danger700) : (isDark ? palette.success400 : palette.success700)} />
-                    <Text style={[styles.acsMetricLabel, { color: isDark ? palette.brand300 : palette.brand700 }]}>{t('genieacs.signal')}</Text>
+                    <Text style={[styles.acsMetricLabel, { color: colors.gold }]}>{t('genieacs.signal')}</Text>
                   </View>
                   <Text style={[styles.acsMetricValue, { color: parseFloat(acsDevice.rx_power) < -25 ? (isDark ? palette.danger400 : palette.danger700) : (isDark ? palette.success400 : palette.success700) }]}>
                     {acsDevice.rx_power !== '-' ? `${acsDevice.rx_power} dBm` : '-'}
                   </Text>
                 </View>
 
-                <View style={[styles.acsMetricItem, { backgroundColor: isDark ? '#0a0a0a' : '#ffffff', borderColor: GOLD_BORDER, borderWidth: 1 }]}>
+                <View style={[styles.acsMetricItem, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderWidth: 1 }]}>
                   <View style={styles.acsMetricHeader}>
-                    <Cpu size={14} color={isDark ? palette.brand300 : palette.brand600} />
-                    <Text style={[styles.acsMetricLabel, { color: isDark ? palette.brand300 : palette.brand700 }]}>{t('genieacs.temp')}</Text>
+                    <Cpu size={14} color={colors.gold} />
+                    <Text style={[styles.acsMetricLabel, { color: colors.gold }]}>{t('genieacs.temp')}</Text>
                   </View>
                   <Text style={[styles.acsMetricValue, { color: colors.text }]}>{acsDevice.temp !== '-' ? `${acsDevice.temp}°C` : '-'}</Text>
                 </View>
@@ -740,7 +738,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                    style={[styles.acsActionBtn, isDark && { backgroundColor: alpha(palette.brand600, 0.18), borderColor: alpha(palette.brand500, 0.35) }]}
                    onPress={() => setWifiModalVisible(true)}
                 >
-                  <Edit size={16} color={isDark ? palette.brand400 : palette.brand600} />
+                  <Edit size={16} color={colors.gold} />
                   <Text style={[styles.acsActionText, isDark && { color: palette.brand600 }]}>{t('users.wifiSettingsShort')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity 
@@ -769,7 +767,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                <Mail size={18} color={palette.brand600} />
              </View>
              <View style={styles.infoContent}>
-               <Text style={[styles.infoLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('users.emailPackage')}</Text>
+               <Text style={[styles.infoLabel, { color: colors.gold }]}>{t('users.emailPackage')}</Text>
                <Text style={[styles.infoValue, { color: colors.text }]}>{customer.email || '-'} ({stats?.profileName || '-'}) • Rp {(stats?.profilePrice || 0).toLocaleString('id-ID')}</Text>
              </View>
           </View>
@@ -779,7 +777,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                <CreditCard size={18} color={palette.brand600} />
              </View>
              <View style={styles.infoContent}>
-               <Text style={[styles.infoLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('users.identityNumber')}</Text>
+               <Text style={[styles.infoLabel, { color: colors.gold }]}>{t('users.identityNumber')}</Text>
                <Text style={[styles.infoValue, { color: colors.text }]}>{customer.identityNumber || stats?.customer?.identityNumber || '-'}</Text>
              </View>
           </View>
@@ -789,7 +787,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                <Terminal size={18} color={palette.brand600} />
              </View>
              <View style={styles.infoContent}>
-               <Text style={[styles.infoLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('users.technician')}</Text>
+               <Text style={[styles.infoLabel, { color: colors.gold }]}>{t('users.technician')}</Text>
                <Text style={[styles.infoValue, { color: colors.text }]}>
                  {stats?.technician?.fullName || stats?.technician?.username || stats?.agent?.fullName || stats?.agent?.username || '-'}
                </Text>
@@ -806,7 +804,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                     <MapPin size={18} color={palette.brand600} />
                   </View>
                   <View style={styles.infoContent}>
-                    <Text style={[styles.infoLabel, { color: isDark ? palette.brand400 : palette.brand600 }]}>{t('users.gpsCoordinates')}</Text>
+                    <Text style={[styles.infoLabel, { color: colors.gold }]}>{t('users.gpsCoordinates')}</Text>
                     <Text style={[styles.infoValue, { color: colors.text }]}>{coordinates}</Text>
                   </View>
                   <TouchableOpacity 
@@ -821,7 +819,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                       if (url) Linking.openURL(url);
                     }}
                   >
-                    <Globe size={18} color={isDark ? palette.brand400 : palette.brand600} />
+                    <Globe size={18} color={colors.gold} />
                     <Text style={[styles.mapButtonText, isDark && { color: palette.brand600 }]}>{t('users.open')}</Text>
                   </TouchableOpacity>
                 </View>
@@ -875,7 +873,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
              <View style={[styles.menuIcon, { backgroundColor: isDark ? alpha(palette.brand500, 0.18) : palette.neutral50 }]}>
                 <CreditCard size={20} color={palette.brand500} />
              </View>
-             <Text style={[styles.menuLabel, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{t('users.paymentHistory')}</Text>
+             <Text style={[styles.menuLabel, { color: colors.text }]}>{t('users.paymentHistory')}</Text>
            </View>
           <ChevronRight size={20} color={palette.neutral300} />
         </TouchableOpacity>
@@ -888,7 +886,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
              <View style={[styles.menuIcon, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral100 }]}>
                 <Receipt size={20} color={palette.brand600} />
              </View>
-             <Text style={[styles.menuLabel, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>Ringkasan Tagihan</Text>
+             <Text style={[styles.menuLabel, { color: colors.text }]}>Ringkasan Tagihan</Text>
            </View>
           <ChevronRight size={20} color={palette.neutral300} />
         </TouchableOpacity>
@@ -907,7 +905,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                </View>
                <View>
                  <Text style={[styles.menuLabel, { color: colors.text }]}>{t('users.resetCustomerPassword') || 'Reset Password Akun'}</Text>
-                 <Text style={{ fontSize: 12, color: isDark ? palette.brand400 : palette.brand600, marginTop: 2 }}>Reset ke buroq atau buat password baru</Text>
+                 <Text style={{ fontSize: 12, color: colors.gold, marginTop: 2 }}>Reset ke buroq atau buat password baru</Text>
                </View>
              </View>
             <ChevronRight size={20} color={palette.neutral300} />
@@ -1248,7 +1246,7 @@ const styles = StyleSheet.create({
     backgroundColor: palette.brand600,
   },
   actionBtnText: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontWeight: '800',
     fontSize: 12,
     textTransform: 'uppercase',
@@ -1417,7 +1415,7 @@ const styles = StyleSheet.create({
   },
   payNowText: {
     fontSize: 13,
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontWeight: '800',
   },
   billingDetails: {
@@ -1679,7 +1677,7 @@ const styles = StyleSheet.create({
   usageValue: {
     fontSize: 20,
     fontWeight: '800',
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
   },
   verticalDivider: {
     width: 1,
@@ -1785,7 +1783,7 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   saveButtonText: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 17,
     fontWeight: '800',
     letterSpacing: 0.5,
@@ -1817,7 +1815,7 @@ const styles = StyleSheet.create({
   },
   mapOverlayText: {
     fontSize: 12,
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontWeight: '800',
   },
 });

@@ -73,7 +73,7 @@ export default function GettingStartedCard({ totalCustomers = 0, systemUserCount
     <View style={[styles.card, { backgroundColor: cardBg, borderColor: border }]}>
       <View style={styles.header}>
         <View style={[styles.iconBox, { backgroundColor: alpha(palette.brand500, isDark ? 0.18 : 0.1) }]}>
-          <Rocket size={20} color={isDark ? palette.brand300 : palette.brand600} />
+          <Rocket size={20} color={colors.gold} />
         </View>
         <View style={{ flex: 1 }}>
           <Text style={[styles.title, { color: colors.text }]}>{title}</Text>

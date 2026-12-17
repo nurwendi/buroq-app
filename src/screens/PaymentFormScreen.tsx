@@ -460,7 +460,7 @@ export default function PaymentFormScreen() {
     ]}
                   onPress={() => setMethod('cash')}
                 >
-                   <Text style={[styles.methodText, { color: isDark ? palette.neutral300 : COLORS.slate[600] }, method === 'cash' && { color: '#ffffff', fontWeight: '800' }]}>{t('billing.cash')}</Text>
+                   <Text style={[styles.methodText, { color: isDark ? palette.neutral300 : COLORS.slate[600] }, method === 'cash' && { color: colors.textOnPrimary, fontWeight: '800' }]}>{t('billing.cash')}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity 
                   style={[
@@ -469,7 +469,7 @@ export default function PaymentFormScreen() {
     ]}
                   onPress={() => setMethod('transfer')}
                 >
-                   <Text style={[styles.methodText, { color: isDark ? palette.neutral300 : COLORS.slate[600] }, method === 'transfer' && { color: '#ffffff', fontWeight: '800' }]}>{t('billing.transfer')}</Text>
+                   <Text style={[styles.methodText, { color: isDark ? palette.neutral300 : COLORS.slate[600] }, method === 'transfer' && { color: colors.textOnPrimary, fontWeight: '800' }]}>{t('billing.transfer')}</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -593,15 +593,15 @@ export default function PaymentFormScreen() {
                 >
                   {selectedPeriodInvoice.status === 'postponed' ? (
                     <>
-                      <RotateCcw size={18} color={isDark ? palette.warning400 : palette.warning700} />
-                      <Text style={[styles.saveButtonText, { color: isDark ? palette.warning400 : palette.warning700 }]}>
+                      <RotateCcw size={18} color={colors.warningText} />
+                      <Text style={[styles.saveButtonText, { color: colors.warningText }]}>
                         {t('billing.unpostponePay') || 'Batalkan Tunda Bayar'}
                       </Text>
                     </>
                   ) : (
                     <>
-                      <PauseCircle size={18} color={isDark ? palette.warning400 : palette.warning700} />
-                      <Text style={[styles.saveButtonText, { color: isDark ? palette.warning400 : palette.warning700 }]}>
+                      <PauseCircle size={18} color={colors.warningText} />
+                      <Text style={[styles.saveButtonText, { color: colors.warningText }]}>
                         {t('billing.postponePay') || 'Tunda Bayar'}
                       </Text>
                     </>

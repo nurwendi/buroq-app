@@ -341,7 +341,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
   return (
     <CyberGlowBackground>
       <StatusBar
-        barStyle={isDark ? 'light-content' : 'dark-content'}
+        barStyle={colors.statusBar}
         translucent
         backgroundColor="transparent"
       />
@@ -383,7 +383,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
               },
             ]}
           >
-            <Search size={18} color={isDark ? palette.neutral300 : colors.textSecondary} />
+            <Search size={18} color={colors.textSecondary} />
             <TextInput
               style={[styles.searchInput, { color: colors.text }]}
               placeholder={t('users.searchPlaceholder')}
@@ -397,7 +397,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
                 style={styles.clearBtn}
                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
               >
-                <X size={16} color={isDark ? palette.brand400 : palette.brand600} />
+                <X size={16} color={colors.gold} />
               </AnimatedPressable>
             )}
           </View>
@@ -531,8 +531,8 @@ export default function CustomerListScreen({ navigation, route }: any) {
                               { backgroundColor: isDark ? alpha(palette.brand500, 0.18) : palette.neutral100, borderColor: isDark ? alpha(palette.brand500, 0.35) : palette.brand200 },
                             ]}
                           >
-                            <RotateCcw size={14} color={isDark ? palette.brand400 : palette.brand600} />
-                            <Text style={{ fontSize: 12, fontWeight: '700', color: isDark ? palette.brand400 : palette.brand600 }}>
+                            <RotateCcw size={14} color={colors.gold} />
+                            <Text style={{ fontSize: 12, fontWeight: '700', color: colors.gold }}>
                               Reset Filter
                             </Text>
                           </AnimatedPressable>

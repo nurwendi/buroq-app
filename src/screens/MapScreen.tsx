@@ -12,7 +12,7 @@ import { COLORS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
-import { palette, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
+import { palette, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 const escapeHtml = (value: any): string =>
   String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -330,7 +330,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   retryText: {
-    color: '#fff',
+    color: TEXT_ON_PRIMARY,
     fontWeight: '600',
   }
 });

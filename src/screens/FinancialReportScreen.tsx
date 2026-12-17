@@ -275,7 +275,7 @@ export default function FinancialReportScreen() {
         <Icon size={18} color={isPrimary ? '#ffffff' : color} />
       </View>
       <Text style={[styles.cardLabel, { color: isDark ? palette.brand400 : COLORS.slate[500] }, isPrimary && { color: 'rgba(255,255,255,0.9)' }]}>{title}</Text>
-      <Text style={[styles.cardValue, isPrimary ? { color: '#ffffff' } : { color: isDark ? '#ffffff' : color }]}>{formatCurrency(amount)}</Text>
+      <Text style={[styles.cardValue, isPrimary ? { color: colors.textOnPrimary } : { color: isDark ? '#ffffff' : color }]}>{formatCurrency(amount)}</Text>
     </View>
   );
 

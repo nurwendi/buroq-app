@@ -52,7 +52,7 @@ import BroadcastScreen from './BroadcastScreen';
 import { useLanguage } from '../context/LanguageContext';
 import { resolveUrl } from '../utils/url';
 
-import { palette, alpha, GOLD_BORDER } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, TEXT_ON_PRIMARY } from '../theme/palette';
 import { useAlert } from '../context/AlertContext';
 import { alertButtons } from '../utils/alertButtons';
 interface ChatUser {
@@ -179,7 +179,7 @@ export default function ChatScreen() {
       sentTick: isDark ? alpha(palette.neutral50, 0.65) : 'rgba(255,255,255,0.75)',
       chipBg: isDark ? palette.neutral800 : palette.neutral200,
       chipActiveBg: isDark ? alpha(palette.brand500, 0.22) : palette.brand100,
-      chipActiveText: isDark ? palette.brand400 : palette.brand700,
+      chipActiveText: colors.gold,
     }),
     [isDark, colors]
   );
@@ -656,7 +656,7 @@ export default function ChatScreen() {
           alignItems: 'center',
         }}
       >
-        <Text style={{ color: '#ffffff', fontWeight: '800', fontSize: Math.round(size * 0.4) }}>
+        <Text style={{ color: colors.textOnPrimary, fontWeight: '800', fontSize: Math.round(size * 0.4) }}>
           {(name || '?').charAt(0).toUpperCase()}
         </Text>
       </View>
@@ -1539,7 +1539,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   waBrandTitle: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 20,
     fontWeight: '800',
     marginLeft: 6,
@@ -1551,7 +1551,7 @@ const styles = StyleSheet.create({
   },
   waHeaderSearchInput: {
     flex: 1,
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 16,
     marginLeft: 8,
     paddingVertical: 4,
@@ -1636,7 +1636,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   waUnreadText: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 12,
     fontWeight: '800',
   },
@@ -1680,7 +1680,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   waRoomTitle: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 16.5,
     fontWeight: '700',
     flexShrink: 1,

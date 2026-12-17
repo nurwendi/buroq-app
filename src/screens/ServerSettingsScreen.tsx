@@ -21,7 +21,7 @@ import { updateApiBaseUrl } from '../api/client';
 import { useAlert } from '../context/AlertContext';
 import { CONFIG } from '../api/config';
 
-import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 export default function ServerSettingsScreen() {
   const { isDark, colors } = useTheme();
   const { t } = useLanguage();
@@ -112,7 +112,7 @@ export default function ServerSettingsScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={[styles.infoCard, isDark && { backgroundColor: alpha(palette.brand600, 0.14), borderColor: alpha(palette.brand500, 0.35) }]}>
           <View style={[styles.iconCircle, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#ffffff' }]}>
-            <Globe size={24} color={isDark ? palette.brand400 : palette.brand600} />
+            <Globe size={24} color={colors.gold} />
           </View>
           <Text style={[styles.infoText, isDark && { color: palette.brand200 }]}>
             {t('serverSettings.info')}
@@ -259,7 +259,7 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   saveButtonText: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 16,
     fontWeight: '700',
   },

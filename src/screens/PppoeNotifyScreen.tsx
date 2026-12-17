@@ -199,7 +199,7 @@ export default function PppoeNotifyScreen() {
               {isBatch ? t('monitor.batchSummary') : isDown ? t('monitor.disconnected') : t('monitor.connected')}
             </Text>
           </View>
-          <Text style={[styles.timeText, { color: isDark ? palette.brand400 : palette.brand600 }]}>
+          <Text style={[styles.timeText, { color: colors.gold }]}>
             {new Date(item.ts).toLocaleTimeString(language === 'en' ? 'en-US' : 'id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
           </Text>
         </View>
@@ -306,7 +306,7 @@ export default function PppoeNotifyScreen() {
             }
             ListEmptyComponent={
               <View style={styles.center}>
-                <Text style={{ color: isDark ? palette.brand400 : palette.brand600, marginTop: 40 }}>
+                <Text style={{ color: colors.gold, marginTop: 40 }}>
                   {t('monitor.empty')}
                 </Text>
               </View>

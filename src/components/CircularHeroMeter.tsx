@@ -190,7 +190,7 @@ export default function CircularHeroMeter({
               <Wifi size={28} color={isOnline ? palette.brand500 : palette.danger500} />
             </View>
             <Text
-              style={[styles.planTitle, { color: isDark ? '#ffffff' : colors.text }]}
+              style={[styles.planTitle, { color: colors.text }]}
               numberOfLines={1}
             >
               {planName}

@@ -145,7 +145,7 @@ export default function SuperadminDashboardView() {
 
   return (
     <CyberGlowBackground>
-      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} translucent backgroundColor="transparent" />
+      <StatusBar barStyle={colors.statusBar} translucent backgroundColor="transparent" />
 
       {/* Cyber-Aurora Top Navbar */}
       <View style={[styles.topNavBar, { paddingTop: insets.top + 8 }]}>
@@ -162,7 +162,7 @@ export default function SuperadminDashboardView() {
           {user?.avatar ? (
             <Image source={{ uri: resolveUrl(user.avatar) }} style={styles.avatarMini} />
           ) : (
-            <Text style={{ fontSize: 16, fontWeight: '800', color: isDark ? '#ffffff' : colors.text }}>
+            <Text style={{ fontSize: 16, fontWeight: '800', color: colors.text }}>
               {(user?.fullName || user?.username || 'S').charAt(0).toUpperCase()}
             </Text>
           )}
@@ -187,7 +187,7 @@ export default function SuperadminDashboardView() {
           ]}
           onPress={() => navigation.navigate('Notification')}
         >
-          <Bell size={18} color={isDark ? palette.neutral200 : colors.text} />
+          <Bell size={18} color={colors.text} />
         </AnimatedPressable>
       </View>
 
@@ -238,7 +238,7 @@ export default function SuperadminDashboardView() {
                 <Activity size={18} color={isDark ? palette.accent500 : colors.primary} />
                 <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('dashboard.serverStatus')}</Text>
               </View>
-              <Text style={{ fontSize: 12, fontWeight: '700', color: isDark ? palette.success400 : palette.success600 }}>
+              <Text style={{ fontSize: 12, fontWeight: '700', color: colors.successText }}>
                 {t('dashboard.running')}
               </Text>
             </View>
@@ -281,10 +281,10 @@ export default function SuperadminDashboardView() {
           >
             <View style={styles.chartHeaderRow}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                <Users size={18} color={isDark ? palette.brand500 : colors.primary} />
+                <Users size={18} color={colors.gold} />
                 <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('dashboard.customerStatus')}</Text>
               </View>
-              <Text style={{ fontSize: 12, color: isDark ? palette.brand500 : colors.primary, fontWeight: '800' }}>
+              <Text style={{ fontSize: 12, color: colors.gold, fontWeight: '800' }}>
                 {t('dashboard.seeAll') || 'Detail'}
               </Text>
             </View>
@@ -344,7 +344,7 @@ export default function SuperadminDashboardView() {
                     <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('monitor.title')}</Text>
                     <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('monitor.subtitle')}</Text>
                   </View>
-                  <ChevronRight size={18} color={isDark ? palette.brand400 : palette.brand600} />
+                  <ChevronRight size={18} color={colors.gold} />
                 </View>
               </GlassCard>
 
@@ -360,7 +360,7 @@ export default function SuperadminDashboardView() {
                     <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('sidebar.users') || 'Pelanggan'}</Text>
                     <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('dashboard.viewManageCustomers')}</Text>
                   </View>
-                  <ChevronRight size={18} color={isDark ? palette.brand400 : palette.brand600} />
+                  <ChevronRight size={18} color={colors.gold} />
                 </View>
               </GlassCard>
 
@@ -376,7 +376,7 @@ export default function SuperadminDashboardView() {
                     <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('dashboard.customerMap') || 'Peta Pelanggan'}</Text>
                     <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('dashboard.customerMapSubtitle')}</Text>
                   </View>
-                  <ChevronRight size={18} color={isDark ? palette.brand400 : palette.brand600} />
+                  <ChevronRight size={18} color={colors.gold} />
                 </View>
               </GlassCard>
 
@@ -392,7 +392,7 @@ export default function SuperadminDashboardView() {
                     <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('sidebar.allUsers') || 'Semua Pengguna'}</Text>
                     <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('dashboard.allSystemUsers')}</Text>
                   </View>
-                  <ChevronRight size={18} color={isDark ? palette.brand400 : palette.brand600} />
+                  <ChevronRight size={18} color={colors.gold} />
                 </View>
               </GlassCard>
 
@@ -408,7 +408,7 @@ export default function SuperadminDashboardView() {
                     <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('sidebar.broadcast') || 'Broadcast Pesan'}</Text>
                     <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('dashboard.broadcastMassMessage')}</Text>
                   </View>
-                  <ChevronRight size={18} color={isDark ? palette.brand400 : palette.brand600} />
+                  <ChevronRight size={18} color={colors.gold} />
                 </View>
               </GlassCard>
 
@@ -424,7 +424,7 @@ export default function SuperadminDashboardView() {
                     <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('sidebar.approvals') || 'Persetujuan User'}</Text>
                     <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('dashboard.awaitingValidation')}</Text>
                   </View>
-                  <ChevronRight size={18} color={isDark ? palette.brand400 : palette.brand600} />
+                  <ChevronRight size={18} color={colors.gold} />
                 </View>
               </GlassCard>
 
@@ -440,7 +440,7 @@ export default function SuperadminDashboardView() {
                     <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('tickets.title')}</Text>
                     <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('tickets.subtitle')}</Text>
                   </View>
-                  <ChevronRight size={18} color={isDark ? palette.brand400 : palette.brand600} />
+                  <ChevronRight size={18} color={colors.gold} />
                 </View>
               </GlassCard>
             </View>
@@ -454,13 +454,13 @@ export default function SuperadminDashboardView() {
             >
               <View style={styles.listRow}>
                 <View style={[styles.menuListIconWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)' }]}>
-                  <Settings size={20} color={isDark ? palette.neutral200 : colors.text} />
+                  <Settings size={20} color={colors.text} />
                 </View>
                 <View style={{ flex: 1, marginLeft: 12 }}>
                   <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('sidebar.settings')}</Text>
                   <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('dashboard.mainSystemConfig')}</Text>
                 </View>
-                <ChevronRight size={18} color={isDark ? palette.brand400 : palette.brand600} />
+                <ChevronRight size={18} color={colors.gold} />
               </View>
             </GlassCard>
 
@@ -483,7 +483,7 @@ export default function SuperadminDashboardView() {
                 </View>
                 <View style={{ flex: 1, marginLeft: 12 }}>
                   <Text style={[styles.menuListTitle, { color: palette.danger500 }]}>{t('common.logout') || 'Keluar'}</Text>
-                  <Text style={[styles.menuListSubtitle, { color: isDark ? palette.danger400 : palette.danger600 }]}>{t('dashboard.endSessionNow')}</Text>
+                  <Text style={[styles.menuListSubtitle, { color: colors.dangerText }]}>{t('dashboard.endSessionNow')}</Text>
                 </View>
                 <ChevronRight size={18} color={palette.danger500} />
               </View>
@@ -495,7 +495,7 @@ export default function SuperadminDashboardView() {
       {loading && !refreshing && (
         <View style={styles.loadingOverlay}>
           <ActivityIndicator size="large" color={palette.brand500} />
-          <Text style={[styles.loadingText, { color: isDark ? palette.neutral200 : colors.text }]}>{t('common.loading')}</Text>
+          <Text style={[styles.loadingText, { color: colors.text }]}>{t('common.loading')}</Text>
         </View>
       )}
     </CyberGlowBackground>

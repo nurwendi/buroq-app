@@ -46,7 +46,7 @@ import { useAlert } from '../context/AlertContext';
 import { resolveUrl } from '../utils/url';
 import { Image } from 'react-native';
 
-import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 export default function AllUsersScreen() {
   const { isDark, colors } = useTheme();
   const { user: currentUser } = useAuth();
@@ -293,7 +293,7 @@ export default function AllUsersScreen() {
         <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
           <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
-        <Text style={[styles.title, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{t('users.allSystemUsers')}</Text>
+        <Text style={[styles.title, { color: colors.text }]}>{t('users.allSystemUsers')}</Text>
         {(currentUser?.role === 'superadmin' || currentUser?.role === 'admin') ? (
           <TouchableOpacity onPress={() => handleOpenModal()} style={styles.addButton}>
             <Plus size={24} color="#ffffff" />
@@ -778,7 +778,7 @@ const styles = StyleSheet.create({
     color: palette.brand600,
   },
   roleChipTextActive: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
   },
   modalFooter: {
     paddingTop: 16,
@@ -799,7 +799,7 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
   },
   saveButtonText: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 16,
     fontWeight: '800',
   }

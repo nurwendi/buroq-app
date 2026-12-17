@@ -24,7 +24,7 @@ import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 import { useAlert } from '../context/AlertContext';
 import { alertButtons } from '../utils/alertButtons';
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
@@ -394,7 +394,7 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
   textMe: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
   },
   textOther: {
     color: palette.neutral800,

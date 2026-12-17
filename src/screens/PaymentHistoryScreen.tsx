@@ -283,8 +283,8 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
             ]}
             onPress={() => handlePrint(item)}
           >
-            <Printer size={15} color={isDark ? palette.neutral200 : colors.text} />
-            <Text style={[styles.printButtonText, { color: isDark ? '#ffffff' : colors.text }]}>
+            <Printer size={15} color={colors.text} />
+            <Text style={[styles.printButtonText, { color: colors.text }]}>
               {t('billing.printReceipt') || 'Cetak Struk'}
             </Text>
           </AnimatedPressable>
@@ -306,15 +306,15 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
                 <ActivityIndicator size="small" color={palette.warning500} />
               ) : postponed ? (
                 <>
-                  <RotateCcw size={14} color={isDark ? palette.warning400 : palette.warning700} />
-                  <Text style={[styles.printButtonText, { color: isDark ? palette.warning400 : palette.warning700 }]}>
+                  <RotateCcw size={14} color={colors.warningText} />
+                  <Text style={[styles.printButtonText, { color: colors.warningText }]}>
                     {t('billing.unpostponePay') || 'Batal Tunda'}
                   </Text>
                 </>
               ) : (
                 <>
-                  <PauseCircle size={14} color={isDark ? palette.warning400 : palette.warning700} />
-                  <Text style={[styles.printButtonText, { color: isDark ? palette.warning400 : palette.warning700 }]}>
+                  <PauseCircle size={14} color={colors.warningText} />
+                  <Text style={[styles.printButtonText, { color: colors.warningText }]}>
                     {t('billing.postponePay') || 'Tunda Bayar'}
                   </Text>
                 </>
@@ -342,7 +342,7 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
               }
             >
               <Banknote size={15} color="#ffffff" />
-              <Text style={[styles.printButtonText, { color: '#ffffff' }]}>
+              <Text style={[styles.printButtonText, { color: colors.textOnPrimary }]}>
                 {t('billing.payBill') || 'Bayar'}
               </Text>
             </AnimatedPressable>
@@ -355,7 +355,7 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
   return (
     <CyberGlowBackground>
       <StatusBar
-        barStyle={isDark ? 'light-content' : 'dark-content'}
+        barStyle={colors.statusBar}
         translucent
         backgroundColor="transparent"
       />
@@ -376,7 +376,7 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
               },
             ]}
           >
-            <Search size={18} color={isDark ? palette.neutral300 : colors.textSecondary} />
+            <Search size={18} color={colors.textSecondary} />
             <TextInput
               style={[styles.searchInput, { color: colors.text }]}
               placeholder={t('billing.searchInvoicePlaceholder')}

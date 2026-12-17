@@ -25,7 +25,7 @@ import { useLanguage } from '../context/LanguageContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import apiClient from '../api/client';
 
-import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 import { useAlert } from '../context/AlertContext';
 export default function PaymentGatewaySettingsScreen() {
   const { showAlert } = useAlert();
@@ -114,7 +114,7 @@ export default function PaymentGatewaySettingsScreen() {
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.text }]}>{t('paymentGateway.provider')}</Text>
               <View style={[styles.selectBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
-                <Text style={[styles.selectText, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>Midtrans (Official)</Text>
+                <Text style={[styles.selectText, { color: colors.text }]}>Midtrans (Official)</Text>
               </View>
             </View>
 
@@ -155,7 +155,7 @@ export default function PaymentGatewaySettingsScreen() {
               <View style={[styles.inputWithIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
                 <Lock size={18} color={palette.brand500} style={styles.inputIcon} />
                 <TextInput 
-                  style={[styles.flexInput, { color: isDark ? palette.neutral50 : palette.neutral900 }]}
+                  style={[styles.flexInput, { color: colors.text }]}
                   value={config.clientKey}
                   onChangeText={(text) => setConfig({...config, clientKey: text})}
                   placeholder="SB-Mid-client-..."
@@ -172,7 +172,7 @@ export default function PaymentGatewaySettingsScreen() {
               <View style={[styles.inputWithIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
                 <ShieldCheck size={18} color={palette.brand500} style={styles.inputIcon} />
                 <TextInput 
-                  style={[styles.flexInput, { color: isDark ? palette.neutral50 : palette.neutral900 }]}
+                  style={[styles.flexInput, { color: colors.text }]}
                   value={config.serverKey}
                   onChangeText={(text) => setConfig({...config, serverKey: text})}
                   placeholder="SB-Mid-server-..."
@@ -392,7 +392,7 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   saveButtonText: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 16,
     fontWeight: '700',
   }

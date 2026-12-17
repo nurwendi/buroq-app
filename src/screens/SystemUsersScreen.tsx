@@ -44,7 +44,7 @@ import { COLORS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
-import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 export default function SystemUsersScreen() {
   const { isDark, colors } = useTheme();
   const { user: currentUser } = useAuth();
@@ -795,7 +795,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   roleOptionTextActive: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
   },
   roleHint: {
     fontSize: 12,

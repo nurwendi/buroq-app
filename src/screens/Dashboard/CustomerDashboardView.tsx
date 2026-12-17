@@ -52,7 +52,7 @@ import NeonPill from '../../components/NeonPill';
 import GlassCard from '../../components/GlassCard';
 import AnimatedPressable from '../../components/AnimatedPressable';
 
-import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../../theme/palette';
 const { width } = Dimensions.get('window');
 
 export default function CustomerDashboardView() {
@@ -248,7 +248,7 @@ export default function CustomerDashboardView() {
 
   return (
     <CyberGlowBackground>
-      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} translucent backgroundColor="transparent" />
+      <StatusBar barStyle={colors.statusBar} translucent backgroundColor="transparent" />
 
       {/* Cyber-Aurora Top Navbar */}
       <View style={[styles.topNavBar, { paddingTop: insets.top + 8 }]}>
@@ -265,7 +265,7 @@ export default function CustomerDashboardView() {
           {user?.avatar ? (
             <Image source={{ uri: resolveUrl(user.avatar) }} style={styles.avatarMini} />
           ) : (
-            <UserIcon size={18} color={isDark ? palette.neutral200 : colors.text} />
+            <UserIcon size={18} color={colors.text} />
           )}
         </AnimatedPressable>
 
@@ -288,7 +288,7 @@ export default function CustomerDashboardView() {
           ]}
           onPress={() => navigation.navigate('Notification')}
         >
-          <Bell size={18} color={isDark ? palette.neutral200 : colors.text} />
+          <Bell size={18} color={colors.text} />
         </AnimatedPressable>
       </View>
 
@@ -385,7 +385,7 @@ export default function CustomerDashboardView() {
             <View style={[styles.billingBodyInner, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.03)' }]}>
               <View style={{ flex: 1 }}>
                 <View style={styles.periodRow}>
-                  <Clock size={13} color={isDark ? palette.brand400 : palette.brand600} />
+                  <Clock size={13} color={colors.gold} />
                   <Text style={[styles.periodText, { color: colors.textSecondary }]}>
                     {t('users.period') || 'Periode'}: {getMonthName(stats?.billing?.month)} {stats?.billing?.year || ''}
                   </Text>
@@ -409,7 +409,7 @@ export default function CustomerDashboardView() {
                   </LinearGradient>
                 </AnimatedPressable>
               ) : (
-                <ChevronRight size={20} color={isDark ? palette.brand400 : palette.brand600} />
+                <ChevronRight size={20} color={colors.gold} />
               )}
             </View>
           </GlassCard>
@@ -520,7 +520,7 @@ export default function CustomerDashboardView() {
                     ]}
                     onPress={() => setWifiModalVisible(true)}
                   >
-                    <Settings size={18} color={isDark ? palette.neutral200 : colors.text} />
+                    <Settings size={18} color={colors.text} />
                   </AnimatedPressable>
                 </View>
 
@@ -530,7 +530,7 @@ export default function CustomerDashboardView() {
                       <View style={[styles.metricBox, { backgroundColor: isDark ? alpha(palette.success500, 0.12) : palette.success100, borderColor: palette.success500 }]}>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                           <Signal size={12} color={palette.success500} />
-                          <Text style={{ fontSize: 12, color: isDark ? palette.success400 : palette.success800, fontWeight: '700' }}>{t('genieacs.signal')}</Text>
+                          <Text style={{ fontSize: 12, color: colors.successText, fontWeight: '700' }}>{t('genieacs.signal')}</Text>
                         </View>
                         <Text style={{ fontSize: 14, fontWeight: '800', color: isDark ? '#ffffff' : palette.success800, marginTop: 2 }}>{device.rx_power} dBm</Text>
                       </View>
@@ -539,7 +539,7 @@ export default function CustomerDashboardView() {
                       <View style={[styles.metricBox, { backgroundColor: isDark ? alpha(palette.warning500, 0.12) : palette.warning100, borderColor: palette.warning500 }]}>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                           <Thermometer size={12} color={palette.warning500} />
-                          <Text style={{ fontSize: 12, color: isDark ? palette.warning400 : palette.warning800, fontWeight: '700' }}>{t('genieacs.temp')}</Text>
+                          <Text style={{ fontSize: 12, color: colors.warningText, fontWeight: '700' }}>{t('genieacs.temp')}</Text>
                         </View>
                         <Text style={{ fontSize: 14, fontWeight: '800', color: isDark ? '#ffffff' : palette.warning800, marginTop: 2 }}>{device.temp}°C</Text>
                       </View>
@@ -549,7 +549,7 @@ export default function CustomerDashboardView() {
 
                 <View style={styles.deviceFooter}>
                   <ShieldCheck size={15} color={palette.success500} />
-                  <Text style={[styles.securityText, { color: isDark ? palette.success400 : palette.success600 }]}>
+                  <Text style={[styles.securityText, { color: colors.successText }]}>
                     {t('dashboard.securityWpa2')}
                   </Text>
                 </View>
@@ -568,13 +568,13 @@ export default function CustomerDashboardView() {
           <GlassCard style={styles.cardSpacing}>
             <View style={styles.sectionHeaderBetween}>
               <View style={styles.cardHeaderRow}>
-                <Bell size={18} color={isDark ? palette.brand500 : colors.primary} />
+                <Bell size={18} color={colors.gold} />
                 <Text style={[styles.cardTitle, { color: colors.text }]}>
                   {t('notifications.title') || 'NOTIFIKASI TERBARU'}
                 </Text>
               </View>
               <AnimatedPressable onPress={() => navigation.navigate('Notification')}>
-                <Text style={{ fontSize: 12, color: isDark ? palette.brand500 : colors.primary, fontWeight: '800' }}>
+                <Text style={{ fontSize: 12, color: colors.gold, fontWeight: '800' }}>
                   {t('dashboard.seeAll') || 'Lihat Semua'}
                 </Text>
               </AnimatedPressable>
@@ -597,7 +597,7 @@ export default function CustomerDashboardView() {
                   <Text style={[styles.notifTitle, { color: colors.text }]} numberOfLines={1}>
                     {n.notification?.title || t('notifications.system')}
                   </Text>
-                  <ChevronRight size={16} color={isDark ? palette.brand400 : palette.brand600} />
+                  <ChevronRight size={16} color={colors.gold} />
                 </AnimatedPressable>
               ))
             ) : (
@@ -664,7 +664,7 @@ export default function CustomerDashboardView() {
                 <Text style={{ fontSize: 15, fontWeight: '800', color: palette.danger500 }}>
                   {t('common.logout') || 'Keluar'}
                 </Text>
-                <Text style={{ fontSize: 12, color: isDark ? palette.danger400 : palette.danger600, fontWeight: '500' }}>
+                <Text style={{ fontSize: 12, color: colors.dangerText, fontWeight: '500' }}>
                   {t('dashboard.endSessionNow')}
                 </Text>
               </View>
@@ -716,12 +716,12 @@ export default function CustomerDashboardView() {
                   placeholderTextColor={isDark ? palette.brand600 : palette.brand600}
                   secureTextEntry
                 />
-                <Text style={{ fontSize: 12, color: isDark ? palette.brand400 : palette.brand600, marginTop: 4 }}>{t('dashboard.wifiMin8')}</Text>
+                <Text style={{ fontSize: 12, color: colors.gold, marginTop: 4 }}>{t('dashboard.wifiMin8')}</Text>
               </View>
 
               <View style={[styles.warningBox, { backgroundColor: isDark ? alpha(palette.warning500, 0.12) : palette.neutral50, borderColor: palette.warning500 }]}>
                 <Zap size={16} color={palette.warning500} style={{ marginRight: 8, marginTop: 2 }} />
-                <Text style={{ flex: 1, fontSize: 12, color: isDark ? palette.warning400 : palette.warning700, lineHeight: 18 }}>
+                <Text style={{ flex: 1, fontSize: 12, color: colors.warningText, lineHeight: 18 }}>
                   {t('dashboard.wifiWarning')}
                 </Text>
               </View>
@@ -740,7 +740,7 @@ export default function CustomerDashboardView() {
                   {updatingWifi ? (
                     <ActivityIndicator color="#fff" />
                   ) : (
-                    <Text style={{ color: '#ffffff', fontSize: 15, fontWeight: '800' }}>{t('common.save')}</Text>
+                    <Text style={{ color: colors.textOnPrimary, fontSize: 15, fontWeight: '800' }}>{t('common.save')}</Text>
                   )}
                 </LinearGradient>
               </AnimatedPressable>
@@ -890,7 +890,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   payNowText: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 12,
     fontWeight: '800',
     letterSpacing: 0.4,
@@ -1063,7 +1063,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   retryText: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 14,
     fontWeight: '800',
   },

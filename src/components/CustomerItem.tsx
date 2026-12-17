@@ -85,8 +85,8 @@ function CustomerItemComponent({ customer, onPress, index = 0 }: CustomerItemPro
             <View style={styles.detailsRow}>
               {customer.profile && (
                 <View style={[styles.profileBadge, { backgroundColor: isDark ? alpha(palette.brand600, 0.15) : alpha(palette.brand600, 0.12), borderColor: isDark ? alpha(palette.brand500, 0.3) : alpha(palette.brand600, 0.2) }]}>
-                  <Globe size={10} color={isDark ? palette.brand500 : colors.primary} style={{ marginRight: 4 }} />
-                  <Text style={[styles.profileText, { color: isDark ? palette.brand500 : colors.primary }]}>{customer.profile}</Text>
+                  <Globe size={10} color={colors.gold} style={{ marginRight: 4 }} />
+                  <Text style={[styles.profileText, { color: colors.gold }]}>{customer.profile}</Text>
                 </View>
               )}
               {customer.customer_id && (
@@ -113,7 +113,7 @@ function CustomerItemComponent({ customer, onPress, index = 0 }: CustomerItemPro
             </TouchableOpacity>
           )}
           <View style={[styles.arrowIcon, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : colors.slate[100] }]}>
-            <ChevronRight size={16} color={isDark ? palette.neutral300 : colors.textSecondary} />
+            <ChevronRight size={16} color={colors.textSecondary} />
           </View>
         </View>
       </View>

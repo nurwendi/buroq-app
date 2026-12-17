@@ -16,7 +16,7 @@ export default function BillingScreen() {
 
   return (
     <CyberGlowBackground>
-      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} translucent backgroundColor="transparent" />
+      <StatusBar barStyle={colors.statusBar} translucent backgroundColor="transparent" />
       <GradientHeader
         title={t('billing.title')}
         onBackPress={() => navigation.goBack()}
@@ -31,13 +31,13 @@ export default function BillingScreen() {
           >
             <View style={styles.cardInner}>
               <View style={[styles.iconContainer, { backgroundColor: isDark ? alpha(palette.brand500, 0.18) : palette.brand100 }]}>
-                <Banknote size={28} color={isDark ? palette.brand400 : palette.brand600} />
+                <Banknote size={28} color={colors.gold} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={[styles.cardTitle, { color: colors.text }]}>{t('billing.recordPayment') || 'Catat Pembayaran'}</Text>
                 <Text style={[styles.cardDesc, { color: colors.textSecondary }]}>{t('billing.payBillDesc') || 'Catat pembayaran atau tunda bayar pelanggan'}</Text>
               </View>
-              <ChevronRight size={20} color={isDark ? palette.neutral300 : colors.textSecondary} />
+              <ChevronRight size={20} color={colors.textSecondary} />
             </View>
           </GlassCard>
 
@@ -55,7 +55,7 @@ export default function BillingScreen() {
                 <Text style={[styles.cardTitle, { color: colors.text }]}>{t('billing.unpaidBills') || 'Tagihan Belum Bayar'}</Text>
                 <Text style={[styles.cardDesc, { color: colors.textSecondary }]}>{t('billing.unpaidDesc') || 'Daftar tagihan pelanggan yang belum lunas'}</Text>
               </View>
-              <ChevronRight size={20} color={isDark ? palette.neutral300 : colors.textSecondary} />
+              <ChevronRight size={20} color={colors.textSecondary} />
             </View>
           </GlassCard>
 
@@ -73,7 +73,7 @@ export default function BillingScreen() {
                 <Text style={[styles.cardTitle, { color: colors.text }]}>{t('billing.postponedBills') || 'Tunda Bayar'}</Text>
                 <Text style={[styles.cardDesc, { color: colors.textSecondary }]}>{t('billing.postponedDesc') || 'Tagihan yang ditunda agar tidak terisolir otomatis'}</Text>
               </View>
-              <ChevronRight size={20} color={isDark ? palette.neutral300 : colors.textSecondary} />
+              <ChevronRight size={20} color={colors.textSecondary} />
             </View>
           </GlassCard>
 
@@ -91,7 +91,7 @@ export default function BillingScreen() {
                 <Text style={[styles.cardTitle, { color: colors.text }]}>{t('billing.paidBills') || 'Tagihan Lunas'}</Text>
                 <Text style={[styles.cardDesc, { color: colors.textSecondary }]}>{t('billing.historyDesc') || 'Lihat catatan pembayaran yang sudah lunas'}</Text>
               </View>
-              <ChevronRight size={20} color={isDark ? palette.neutral300 : colors.textSecondary} />
+              <ChevronRight size={20} color={colors.textSecondary} />
             </View>
           </GlassCard>
 
@@ -109,7 +109,7 @@ export default function BillingScreen() {
                 <Text style={[styles.cardTitle, { color: colors.text }]}>{t('financial.title') || 'Laporan Keuangan'}</Text>
                 <Text style={[styles.cardDesc, { color: colors.textSecondary }]}>{t('financial.desc') || 'Ringkasan performa dan pendapatan'}</Text>
               </View>
-              <ChevronRight size={20} color={isDark ? palette.neutral300 : colors.textSecondary} />
+              <ChevronRight size={20} color={colors.textSecondary} />
             </View>
           </GlassCard>
         </View>

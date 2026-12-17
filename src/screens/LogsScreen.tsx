@@ -73,7 +73,7 @@ export default function LogsScreen() {
         </View>
         <View style={styles.logDetails}>
           <View style={styles.logHeader}>
-            <Text style={[styles.username, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{item.username || t('common.system')}</Text>
+            <Text style={[styles.username, { color: colors.text }]}>{item.username || t('common.system')}</Text>
             <View style={styles.timeWrapper}>
               <Clock size={10} color={palette.brand500} />
               <Text style={styles.timeText}>
@@ -105,7 +105,7 @@ export default function LogsScreen() {
         <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
           <Search size={20} color={palette.brand500} />
           <TextInput
-            style={[styles.searchInput, { color: isDark ? palette.neutral50 : palette.neutral900 }]}
+            style={[styles.searchInput, { color: colors.text }]}
             placeholder={t('systemUsers.searchPlaceholder')}
             value={searchTerm}
             onChangeText={setSearchTerm}
@@ -113,7 +113,7 @@ export default function LogsScreen() {
           />
         </View>
         <TouchableOpacity onPress={onRefresh} style={[styles.refreshBtn, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral100, borderColor: isDark ? alpha(palette.brand500, 0.35) : palette.brand100 }]}>
-          <ClipboardList size={22} color={isDark ? palette.brand400 : palette.brand600} />
+          <ClipboardList size={22} color={colors.gold} />
         </TouchableOpacity>
       </View>
 
@@ -133,7 +133,7 @@ export default function LogsScreen() {
           ListEmptyComponent={
             <View style={styles.emptyState}>
               <ClipboardList size={48} color={palette.neutral300} />
-              <Text style={[styles.emptyTitle, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{t('logs.noLogs')}</Text>
+              <Text style={[styles.emptyTitle, { color: colors.text }]}>{t('logs.noLogs')}</Text>
               <Text style={styles.emptyText}>{t('logs.noLogsDesc')}</Text>
             </View>
           }

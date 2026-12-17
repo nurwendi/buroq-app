@@ -43,7 +43,7 @@ import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import GradientHeader from '../components/GradientHeader';
 
-import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 // ─── Interfaces ───────────────────────────────────────────────────────────────
 
 interface Registration {
@@ -582,12 +582,12 @@ export default function PendingRegistrationsScreen() {
               ? { backgroundColor: isDark ? alpha(palette.danger500, 0.18) : palette.neutral100 }
               : { backgroundColor: isDark ? alpha(palette.success500, 0.18) : palette.neutral50 },
           ]}>
-            {item.type === 'register' ? <UserPlus size={13} color={isDark ? palette.success400 : palette.success600} /> :
-             isEdit ? <Edit size={13} color={isDark ? palette.warning400 : palette.warning600} /> :
-             <Trash2 size={13} color={isDark ? palette.danger400 : palette.danger600} />}
+            {item.type === 'register' ? <UserPlus size={13} color={colors.successText} /> :
+             isEdit ? <Edit size={13} color={colors.warningText} /> :
+             <Trash2 size={13} color={colors.dangerText} />}
             <Text style={[
               styles.typeText,
-              isEdit ? { color: isDark ? palette.warning400 : palette.warning600 } : isDelete ? { color: isDark ? palette.danger400 : palette.danger600 } : { color: isDark ? palette.success400 : palette.success600 }
+              isEdit ? { color: colors.warningText } : isDelete ? { color: colors.dangerText } : { color: colors.successText }
             ]}>
               {item.type === 'register' ? t('registrations.badgeRegister') : isEdit ? t('registrations.badgeEdit') : t('registrations.badgeDelete')}
             </Text>
@@ -646,7 +646,7 @@ export default function PendingRegistrationsScreen() {
             )}
             {isDelete && (
               <View style={[styles.deleteWarnInline, isDark && { backgroundColor: alpha(palette.danger500, 0.15) }]}>
-                <Info size={14} color={isDark ? palette.danger400 : palette.danger600} />
+                <Info size={14} color={colors.dangerText} />
                 <Text style={[styles.deleteWarnText, isDark && { color: palette.danger200 }]}>{t('registrations.confirmDeleteBody', { name: displayUser || '' })}</Text>
               </View>
             )}
@@ -799,7 +799,7 @@ const styles = StyleSheet.create({
   btnCardReject: { backgroundColor: '#ffffff', borderColor: GOLD_BORDER },
   btnCardReview: { backgroundColor: palette.brand600, borderColor: palette.brand600 },
   btnTextReject: { fontSize: 13, fontWeight: '800', color: palette.danger600 },
-  btnTextReview: { fontSize: 13, fontWeight: '800', color: '#ffffff' },
+  btnTextReview: { fontSize: 13, fontWeight: '800', color: TEXT_ON_PRIMARY },
 
   // Empty
   emptyContainer: { alignItems: 'center', justifyContent: 'center', paddingTop: 100 },
@@ -864,7 +864,7 @@ const styles = StyleSheet.create({
   serviceChip:       { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8, borderWidth: 1, borderColor: GOLD_BORDER, backgroundColor: '#fff' },
   serviceChipActive: { backgroundColor: COLORS.primary, borderColor: COLORS.primary },
   serviceChipText:       { fontSize: 12, fontWeight: '700', color: COLORS.slate[600] },
-  serviceChipTextActive: { color: '#ffffff' },
+  serviceChipTextActive: { color: TEXT_ON_PRIMARY },
 
   dropdownWrapper: { backgroundColor: '#fff', borderRadius: 6, borderWidth: 1, borderColor: GOLD_BORDER, overflow: 'hidden' },
   assignRow:       { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: GOLD_DIVIDER },
@@ -896,5 +896,5 @@ const styles = StyleSheet.create({
   btnRejectText:  { fontSize: 14, fontWeight: '800', color: palette.danger600 },
   btnApprove:     { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 6, backgroundColor: palette.brand600 },
   btnApproveRed:  { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 6, backgroundColor: palette.danger600 },
-  btnApproveText: { fontSize: 14, fontWeight: '800', color: '#ffffff' },
+  btnApproveText: { fontSize: 14, fontWeight: '800', color: TEXT_ON_PRIMARY },
 });

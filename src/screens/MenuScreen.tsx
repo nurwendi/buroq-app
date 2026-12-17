@@ -97,7 +97,7 @@ export default function MenuScreen({ navigation }: any) {
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         {sections.map((sec) => (
           <View key={sec.title} style={styles.section}>
-            <Text style={[styles.sectionTitle, { color: isDark ? palette.brand300 : palette.brand700 }]}>{sec.title.toUpperCase()}</Text>
+            <Text style={[styles.sectionTitle, { color: colors.gold }]}>{sec.title.toUpperCase()}</Text>
             <View style={styles.grid}>
                     {sec.items.map((item: any) => {
                       const idx = items.indexOf(item);

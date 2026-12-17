@@ -35,7 +35,7 @@ import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 import { resolveUrl } from '../utils/url';
 
-import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 import { resolveNotificationTarget } from '../navigation/navigationRef';
 export default function NotificationScreen() {
   const { isDark, colors } = useTheme();
@@ -135,10 +135,10 @@ export default function NotificationScreen() {
 
   const getBadgeStyles = (type: string) => {
     switch (type) {
-      case 'success': return { bg: isDark ? alpha(palette.success500, 0.2) : palette.neutral50, text: isDark ? palette.success400 : palette.success600 };
-      case 'error': return { bg: isDark ? alpha(palette.danger500, 0.2) : palette.neutral100, text: isDark ? palette.danger400 : palette.danger600 };
-      case 'alert': return { bg: isDark ? alpha(palette.warning500, 0.2) : palette.neutral50, text: isDark ? palette.warning400 : palette.warning600 };
-      default: return { bg: isDark ? alpha(palette.brand500, 0.2) : palette.neutral100, text: isDark ? palette.brand400 : palette.brand600 };
+      case 'success': return { bg: isDark ? alpha(palette.success500, 0.2) : palette.neutral50, text: colors.successText };
+      case 'error': return { bg: isDark ? alpha(palette.danger500, 0.2) : palette.neutral100, text: colors.dangerText };
+      case 'alert': return { bg: isDark ? alpha(palette.warning500, 0.2) : palette.neutral50, text: colors.warningText };
+      default: return { bg: isDark ? alpha(palette.brand500, 0.2) : palette.neutral100, text: colors.gold };
     }
   };
 
@@ -224,7 +224,7 @@ export default function NotificationScreen() {
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
         >
           <Bell size={64} color={isDark ? palette.brand900 : palette.neutral300} />
-          <Text style={[styles.emptyTitle, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{t('notifications.noNotifications')}</Text>
+          <Text style={[styles.emptyTitle, { color: colors.text }]}>{t('notifications.noNotifications')}</Text>
           <Text style={styles.emptySubtitle}>
             {searchTerm ? t('notifications.noSearchFound') : t('notifications.noNewNews')}
           </Text>
@@ -316,7 +316,7 @@ export default function NotificationScreen() {
                       <View style={[styles.avatarMini, { backgroundColor: isDark ? palette.brand900 : palette.neutral200 }]} />
                     ) : (
                       <View style={[styles.initialsMini, { backgroundColor: isDark ? alpha(palette.brand500, 0.2) : palette.neutral100 }]}>
-                        <Text style={[styles.initialsMiniText, { color: isDark ? palette.brand400 : palette.brand600 }]}>
+                        <Text style={[styles.initialsMiniText, { color: colors.gold }]}>
                           {(n.notification?.sender?.fullName || 'S')[0]}
                         </Text>
                       </View>
@@ -586,7 +586,7 @@ const styles = StyleSheet.create({
   },
   markReadText: {
     fontSize: 12,
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontWeight: '800',
   },
   readIndicator: {

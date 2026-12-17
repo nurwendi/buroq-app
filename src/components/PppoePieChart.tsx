@@ -53,7 +53,7 @@ export default function PppoePieChart({ active, offline, total, loading = false,
           <Text style={[styles.subtitle, { color: colors.textSecondary }]}>{t('dashboard.realtimeConnStatus')}</Text>
         </View>
         <View style={[styles.iconContainer, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral100 }]}>
-          <Users size={18} color={isDark ? palette.brand400 : palette.brand600} />
+          <Users size={18} color={colors.gold} />
         </View>
       </View>
 

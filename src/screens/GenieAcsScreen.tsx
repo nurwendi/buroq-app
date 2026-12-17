@@ -33,7 +33,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
-import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 import { useAlert } from '../context/AlertContext';
 import { alertButtons } from '../utils/alertButtons';
 export default function GenieAcsScreen({ navigation }: any) {
@@ -142,7 +142,7 @@ export default function GenieAcsScreen({ navigation }: any) {
             </View>
             <View style={styles.modelTextContainer}>
               <Text style={[styles.modelName, { color: colors.text }]} numberOfLines={1}>{item.model || t('genieacs.unknownDevice')}</Text>
-              <Text style={[styles.manufacturer, { color: isDark ? palette.brand300 : palette.brand700 }]}>{item.manufacturer}</Text>
+              <Text style={[styles.manufacturer, { color: colors.gold }]}>{item.manufacturer}</Text>
             </View>
           </View>
           <View style={[styles.statusBadge, isOnline ? { backgroundColor: isDark ? alpha(palette.success500, 0.18) : palette.neutral50 } : { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderWidth: 1, borderColor: GOLD_BORDER }]}>
@@ -153,54 +153,54 @@ export default function GenieAcsScreen({ navigation }: any) {
           </View>
         </View>
 
-        <View style={[styles.metadataGrid, { backgroundColor: isDark ? '#0a0a0a' : '#ffffff', borderColor: GOLD_BORDER, borderWidth: 1 }]}>
+        <View style={[styles.metadataGrid, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderWidth: 1 }]}>
           <View style={styles.metadataItem}>
             <View style={styles.metadataLabelRow}>
-               <Text style={[styles.metadataLabel, { color: isDark ? palette.brand300 : palette.brand700 }]}>{t('genieacs.user')}</Text>
+               <Text style={[styles.metadataLabel, { color: colors.gold }]}>{t('genieacs.user')}</Text>
             </View>
             <Text style={[styles.metadataValue, { color: colors.text }]}>{item.pppoe_user || '-'}</Text>
           </View>
           <View style={[styles.metadataDivider, { backgroundColor: GOLD_BORDER }]} />
           <View style={styles.metadataItem}>
             <View style={styles.metadataLabelRow}>
-               <Text style={[styles.metadataLabel, { color: isDark ? palette.brand300 : palette.brand700 }]}>{t('genieacs.ip')}</Text>
+               <Text style={[styles.metadataLabel, { color: colors.gold }]}>{t('genieacs.ip')}</Text>
             </View>
             <Text style={[styles.metadataValue, { color: colors.text }]}>{item.ip || '-'}</Text>
           </View>
         </View>
 
         <View style={styles.snRow}>
-           <Text style={[styles.snLabel, { color: isDark ? palette.brand300 : palette.brand700 }]}>{t('genieacs.sn')}:</Text>
+           <Text style={[styles.snLabel, { color: colors.gold }]}>{t('genieacs.sn')}:</Text>
            <Text style={[styles.snValue, { color: colors.textSecondary }]}>{item.serial}</Text>
         </View>
 
         <View style={styles.metricsContainer}>
-          <View style={[styles.metricCard, { backgroundColor: isDark ? '#0a0a0a' : '#ffffff', borderColor: GOLD_BORDER }]}>
+          <View style={[styles.metricCard, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
             <View style={[styles.metricIconBox, { backgroundColor: isDark ? alpha(palette.brand500, 0.18) : palette.neutral100 }]}>
-               <Wifi size={14} color={isDark ? palette.brand300 : palette.brand600} />
+               <Wifi size={14} color={colors.gold} />
             </View>
             <Text style={[styles.metricMainText, { color: colors.text }]} numberOfLines={1}>{item.ssid || '-'}</Text>
-            <Text style={[styles.metricSubText, { color: isDark ? palette.brand300 : palette.brand700 }]}>SSID</Text>
+            <Text style={[styles.metricSubText, { color: colors.gold }]}>SSID</Text>
           </View>
           
-          <View style={[styles.metricCard, { backgroundColor: isDark ? '#0a0a0a' : '#ffffff', borderColor: GOLD_BORDER }]}>
+          <View style={[styles.metricCard, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
             <View style={[styles.metricIconBox, { backgroundColor: isNaN(rx) || rx < -25 ? (isDark ? alpha(palette.danger500, 0.18) : palette.neutral100) : (isDark ? alpha(palette.success500, 0.18) : palette.neutral50) }]}>
                <Signal size={14} color={rxColor} />
             </View>
             <Text style={[styles.metricMainText, { color: rxColor }]}>
               {item.rx_power !== '-' ? item.rx_power : '-'}
             </Text>
-            <Text style={[styles.metricSubText, { color: isDark ? palette.brand300 : palette.brand700 }]}>dBm</Text>
+            <Text style={[styles.metricSubText, { color: colors.gold }]}>dBm</Text>
           </View>
 
-          <View style={[styles.metricCard, { backgroundColor: isDark ? '#0a0a0a' : '#ffffff', borderColor: GOLD_BORDER }]}>
+          <View style={[styles.metricCard, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
             <View style={[styles.metricIconBox, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral100 }]}>
-               <Thermometer size={14} color={isDark ? palette.brand300 : palette.brand600} />
+               <Thermometer size={14} color={colors.gold} />
             </View>
             <Text style={[styles.metricMainText, { color: colors.text }]}>
               {item.temp !== '-' ? item.temp + '°' : '-'}
             </Text>
-            <Text style={[styles.metricSubText, { color: isDark ? palette.brand300 : palette.brand700 }]}>Temp</Text>
+            <Text style={[styles.metricSubText, { color: colors.gold }]}>Temp</Text>
           </View>
         </View>
 
@@ -209,7 +209,7 @@ export default function GenieAcsScreen({ navigation }: any) {
             style={[styles.actionButton, styles.wifiButton, isDark && { backgroundColor: alpha(palette.brand600, 0.18), borderColor: alpha(palette.brand500, 0.35) }]}
             onPress={() => openEditWifi(item)}
           >
-            <Wifi size={16} color={isDark ? palette.brand400 : palette.brand600} />
+            <Wifi size={16} color={colors.gold} />
             <Text style={[styles.wifiButtonText, isDark && { color: palette.brand600 }]}>{t('users.wifiSettingsShort')}</Text>
           </TouchableOpacity>
           <TouchableOpacity 
@@ -229,7 +229,7 @@ export default function GenieAcsScreen({ navigation }: any) {
         <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
           <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: isDark ? palette.neutral50 : palette.neutral900 }]}>{t('genieacs.title')}</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }]}>{t('genieacs.title')}</Text>
         <TouchableOpacity onPress={() => fetchDevices(search)} style={[styles.refreshButton, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
           <Hourglass size={20} color={palette.brand600} />
         </TouchableOpacity>
@@ -735,6 +735,6 @@ const styles = StyleSheet.create({
   saveButtonText: {
     fontSize: 15,
     fontWeight: '800',
-    color: '#fff',
+    color: TEXT_ON_PRIMARY,
   },
 });

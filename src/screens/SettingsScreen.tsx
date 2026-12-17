@@ -38,7 +38,7 @@ import AnimatedPressable from '../components/AnimatedPressable';
 import { StatusBar } from 'react-native';
 import { COLORS } from '../constants/theme';
 
-import { palette, alpha, GOLD_BORDER } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, TEXT_ON_PRIMARY } from '../theme/palette';
 import { getAppVersion } from '../utils/appInfo';
 export default function SettingsScreen() {
   const { user, logout } = useAuth();
@@ -126,7 +126,7 @@ export default function SettingsScreen() {
             borderColor: isDark ? alpha(palette.brand500, 0.3) : colors.border
           }
         ]}>
-          <View style={[styles.avatar, { borderColor: isDark ? palette.brand500 : colors.primary }]}>
+          <View style={[styles.avatar, { borderColor: colors.gold }]}>
             {user?.avatar ? (
               <Image 
                 source={{ uri: resolveUrl(user.avatar) }} 
@@ -230,7 +230,7 @@ export default function SettingsScreen() {
                 activeOpacity={0.7}
               >
                 <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.brand500, 0.16) : palette.neutral100 }]}>
-                  <LayoutGrid size={20} color={isDark ? palette.brand400 : palette.brand600} />
+                  <LayoutGrid size={20} color={colors.gold} />
                 </View>
                 <Text style={[styles.settingLabel, { color: colors.text }]}>Tampilan widget</Text>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -478,7 +478,7 @@ export default function SettingsScreen() {
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.optionLabel, { color: colors.text }]}>{item.label}</Text>
-                    <Text style={[styles.optionDesc, { color: isDark ? palette.brand400 : palette.brand600 }]}>{item.desc}</Text>
+                    <Text style={[styles.optionDesc, { color: colors.gold }]}>{item.desc}</Text>
                   </View>
                   {active && (
                     <View style={[styles.checkCircle, { backgroundColor: item.color }]}>
@@ -529,7 +529,7 @@ export default function SettingsScreen() {
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.optionLabel, { color: colors.text }]}>{item.label}</Text>
-                    <Text style={[styles.optionDesc, { color: isDark ? palette.brand400 : palette.brand600 }]}>{item.desc}</Text>
+                    <Text style={[styles.optionDesc, { color: colors.gold }]}>{item.desc}</Text>
                   </View>
                   {active && (
                     <View style={[styles.checkCircle, { backgroundColor: item.color }]}>
@@ -595,7 +595,7 @@ export default function SettingsScreen() {
                   <Text style={{ fontSize: 24, marginRight: 14 }}>{item.flag}</Text>
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.optionLabel, { color: colors.text }]}>{item.label}</Text>
-                    <Text style={[styles.optionDesc, { color: isDark ? palette.brand400 : palette.brand600 }]}>{item.desc}</Text>
+                    <Text style={[styles.optionDesc, { color: colors.gold }]}>{item.desc}</Text>
                   </View>
                   {active && (
                     <View style={[styles.checkCircle, { backgroundColor: palette.brand500 }]}>
@@ -662,7 +662,7 @@ const styles = StyleSheet.create({
   avatarText: {
     fontSize: 24,
     fontWeight: '800',
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
   },
   profileInfo: {
     flex: 1,

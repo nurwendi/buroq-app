@@ -37,7 +37,7 @@ import { COLORS } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
-import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
+import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 import { useAlert } from '../context/AlertContext';
 export default function TicketScreen({ embedded = false }: { embedded?: boolean } = {}) {
   const { showAlert } = useAlert();
@@ -142,15 +142,15 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'open':
-        return { bg: isDark ? alpha(palette.brand600, 0.2) : palette.neutral100, text: isDark ? palette.brand400 : palette.brand600, label: t('tickets.open') };
+        return { bg: isDark ? alpha(palette.brand600, 0.2) : palette.neutral100, text: colors.gold, label: t('tickets.open') };
       case 'in_progress':
-        return { bg: isDark ? alpha(palette.warning500, 0.2) : palette.neutral50, text: isDark ? palette.warning400 : palette.warning600, label: t('tickets.inProgress') };
+        return { bg: isDark ? alpha(palette.warning500, 0.2) : palette.neutral50, text: colors.warningText, label: t('tickets.inProgress') };
       case 'resolved':
         return { bg: isDark ? alpha(palette.success500, 0.2) : palette.neutral50, text: isDark ? palette.success400 : palette.success500, label: t('tickets.resolved') };
       case 'closed':
-        return { bg: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, text: isDark ? palette.brand400 : palette.brand600, label: t('tickets.closed') };
+        return { bg: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, text: colors.gold, label: t('tickets.closed') };
       default:
-        return { bg: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, text: isDark ? palette.brand400 : palette.brand600, label: status };
+        return { bg: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral100, text: colors.gold, label: status };
     }
   };
 
@@ -437,7 +437,7 @@ const styles = StyleSheet.create({
     fontWeight: '600'
   },
   filterChipTextActive: {
-    color: '#ffffff'
+    color: TEXT_ON_PRIMARY
   },
   centerContainer: {
     flex: 1,
@@ -631,7 +631,7 @@ const styles = StyleSheet.create({
     marginBottom: 40
   },
   submitButtonText: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 15,
     fontWeight: '700'
   }

@@ -5,7 +5,7 @@ import { LucideIcon } from 'lucide-react-native';
 import AnimatedPressable from './AnimatedPressable';
 import { useTheme } from '../context/ThemeContext';
 
-import { palette, GOLD_BORDER } from '../theme/palette';
+import { palette, GOLD_BORDER, TEXT_ON_PRIMARY } from '../theme/palette';
 interface NeonPillProps {
   label: string;
   active?: boolean;
@@ -64,7 +64,7 @@ export default function NeonPill({
         {Icon && (
           <Icon
             size={15}
-            color={isDark ? palette.neutral300 : colors.textSecondary}
+            color={colors.textSecondary}
             style={styles.icon}
           />
         )}
@@ -87,7 +87,7 @@ export default function NeonPill({
             <Text
               style={[
                 styles.inactiveBadgeText,
-                { color: isDark ? '#ffffff' : colors.text },
+                { color: colors.text },
               ]}
             >
               {badge}
@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
   activeText: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     letterSpacing: 0.2,
   },
   inactiveText: {
@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   activeBadgeText: {
-    color: '#ffffff',
+    color: TEXT_ON_PRIMARY,
     fontSize: 12,
     fontWeight: '800',
   },

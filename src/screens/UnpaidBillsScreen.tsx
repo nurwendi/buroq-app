@@ -266,15 +266,15 @@ export default function UnpaidBillsScreen() {
               <ActivityIndicator size="small" color={palette.warning500} />
             ) : isPostponed ? (
               <>
-                <RotateCcw size={14} color={isDark ? palette.warning400 : palette.warning700} />
-                <Text style={[styles.actionBtnText, { color: isDark ? palette.warning400 : palette.warning700 }]}>
+                <RotateCcw size={14} color={colors.warningText} />
+                <Text style={[styles.actionBtnText, { color: colors.warningText }]}>
                   {t('billing.unpostponePay') || 'Batal Tunda'}
                 </Text>
               </>
             ) : (
               <>
-                <PauseCircle size={14} color={isDark ? palette.warning400 : palette.warning700} />
-                <Text style={[styles.actionBtnText, { color: isDark ? palette.warning400 : palette.warning700 }]}>
+                <PauseCircle size={14} color={colors.warningText} />
+                <Text style={[styles.actionBtnText, { color: colors.warningText }]}>
                   {t('billing.postponePay') || 'Tunda Bayar'}
                 </Text>
               </>
@@ -301,7 +301,7 @@ export default function UnpaidBillsScreen() {
             ]}
           >
             <Banknote size={14} color="#ffffff" />
-            <Text style={[styles.actionBtnText, { color: '#ffffff' }]}>
+            <Text style={[styles.actionBtnText, { color: colors.textOnPrimary }]}>
               {t('billing.payBill') || 'Bayar'}
             </Text>
           </AnimatedPressable>
@@ -313,7 +313,7 @@ export default function UnpaidBillsScreen() {
   return (
     <CyberGlowBackground>
       <StatusBar
-        barStyle={isDark ? 'light-content' : 'dark-content'}
+        barStyle={colors.statusBar}
         translucent
         backgroundColor="transparent"
       />
@@ -336,7 +336,7 @@ export default function UnpaidBillsScreen() {
               },
             ]}
           >
-            <FileText size={18} color={isDark ? palette.neutral200 : colors.text} />
+            <FileText size={18} color={colors.text} />
           </AnimatedPressable>
         }
       />
@@ -351,7 +351,7 @@ export default function UnpaidBillsScreen() {
             },
           ]}
         >
-          <Search size={18} color={isDark ? palette.neutral300 : colors.textSecondary} />
+          <Search size={18} color={colors.textSecondary} />
           <TextInput
             style={[styles.searchInput, { color: colors.text }]}
             placeholder={t('billing.searchInvoicePlaceholder')}
