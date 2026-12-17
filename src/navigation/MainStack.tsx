@@ -18,6 +18,7 @@ import DashboardScreen from '../screens/DashboardScreen';
 import CustomerListScreen from '../screens/CustomerListScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import BillingScreen from '../screens/BillingScreen';
+import CommunicationScreen from '../screens/CommunicationScreen';
 import SystemUsersScreen from '../screens/SystemUsersScreen';
 import CustomerDetailScreen from '../screens/CustomerDetailScreen';
 import CustomerFormScreen from '../screens/CustomerFormScreen';
@@ -263,6 +264,7 @@ export default function MainStack() {
       <Stack.Screen name="CustomerDetail" component={CustomerDetailScreen} />
       <Stack.Screen name="CustomerForm" component={CustomerFormScreen} />
       <Stack.Screen name="BillingTab" component={BillingScreen} />
+      <Stack.Screen name="Communication" component={CommunicationScreen} />
       <Stack.Screen name="SettingsTab" component={SettingsScreen} />
       <Stack.Screen name="Settings" component={SettingsScreen} />
       <Stack.Screen name="SystemUsers" component={SystemUsersScreen} />
