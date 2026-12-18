@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import LaunchAnimation from './src/components/LaunchAnimation';
 import PrintingOverlay from './src/components/PrintingOverlay';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider } from './src/context/AuthContext';
@@ -91,6 +92,7 @@ export default function App() {
           </AuthProvider>
         </ThemeProvider>
       </SafeAreaProvider>
+      <LaunchAnimation title="Buroq Manager" subtitle="BUROQ SARANA INFORMATIKA" />
     </GestureHandlerRootView>
   );
 }
