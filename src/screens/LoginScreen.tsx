@@ -83,7 +83,13 @@ export default function LoginScreen() {
       const res = await fetch(`${currentUrl}/api/app-settings`);
       const data = await res.json();
       if (data.logoUrl) setLogoUrl(resolveUrl(data.logoUrl));
-      if (data.loginBgUrl) setLoginBgUrl(resolveUrl(data.loginBgUrl));
+      if (data.loginBgUrl) {
+        // Foto acak hitam-putih (Picsum): ukuran potret + parameter waktu agar berbeda setiap dibuka
+        const isRandom = String(data.loginBgUrl).startsWith('/api/random-wallpaper');
+        setLoginBgUrl(isRandom
+          ? resolveUrl(`/api/random-wallpaper?w=1080&h=1920&t=${Date.now()}`)
+          : resolveUrl(data.loginBgUrl));
+      }
     } catch (e) {
       console.log('Failed to fetch app settings gracefully');
     }
