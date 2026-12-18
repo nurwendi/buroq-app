@@ -1,3 +1,5 @@
+import StaggerIn from '../../components/StaggerIn';
+import { loadScreenCache, saveScreenCache } from '../../utils/screenCache';
 import RevenueChartCard from '../../components/RevenueChartCard';
 import React, { useState, useEffect } from 'react';
 import {
@@ -85,9 +87,24 @@ export default function AdminDashboardView() {
   // Tutup skeleton pembuka begitu data halaman pertama selesai dimuat
   useEffect(() => { if (!loadingStats) markAppReady(); }, [loadingStats]);
 
+  // Buka seketika: tampilkan data terakhir yang tersimpan, lalu perbarui dari server di belakang
+  const hasCacheRef = React.useRef(false);
+  useEffect(() => {
+    loadScreenCache('admin-dash', user?.id).then((cached: any) => {
+      if (cached && !hasCacheRef.current) {
+        hasCacheRef.current = true;
+        setStats((prev: any) => ({ ...prev, ...cached }));
+        setLoadingStats(false);
+      }
+    });
+  }, []);
+  useEffect(() => {
+    if (!loadingStats) saveScreenCache('admin-dash', user?.id, stats);
+  }, [stats, loadingStats]);
+
   const fetchStats = async () => {
     try {
-      setLoadingStats(true);
+      if (!hasCacheRef.current) setLoadingStats(true); // ada data tersimpan: perbarui tanpa layar tunggu
       const [adminRes, dashRes, billRes] = await Promise.allSettled([
         apiClient.get('/api/admin/stats'),
         apiClient.get('/api/dashboard/stats'),
@@ -237,7 +254,7 @@ export default function AdminDashboardView() {
           </ScrollView>
         </View>
 
-        <View style={styles.bodyContent}>
+        <StaggerIn style={styles.bodyContent}>
           {!loadingStats && <GettingStartedCard totalCustomers={stats.totalCustomers} systemUserCount={(stats as any).systemUserCount} />}
 
           {/* Pendaftaran pelanggan baru */}
@@ -489,10 +506,10 @@ export default function AdminDashboardView() {
               </View>
             </GlassCard>
           </View>
-        </View>
+        </StaggerIn>
       </ScrollView>
 
-      {loadingStats && !refreshing && (
+      {loadingStats && !refreshing && !hasCacheRef.current && (
         <View style={styles.loadingOverlay}>
           <ActivityIndicator size="large" color={colors.gold} />
           <Text style={[styles.loadingText, { color: colors.text }]}>{t('common.loading')}</Text>

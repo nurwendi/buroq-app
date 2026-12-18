@@ -2,7 +2,7 @@
   "expo": {
     "name": "buroq",
     "slug": "buroq-app-android",
-    "version": "1.3.4",
+    "version": "1.3.5",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -16,7 +16,7 @@
     },
     "android": {
       "package": "com.buroq.manager",
-      "versionCode": 37,
+      "versionCode": 38,
       "permissions": [
         "android.permission.BLUETOOTH",
         "android.permission.BLUETOOTH_ADMIN",

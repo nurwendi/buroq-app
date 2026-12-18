@@ -1,3 +1,5 @@
+import StaggerIn from '../../components/StaggerIn';
+import { loadScreenCache, saveScreenCache } from '../../utils/screenCache';
 import React, { useState, useEffect } from 'react';
 import { 
   StyleSheet, 
@@ -82,6 +84,21 @@ export default function SuperadminDashboardView() {
   const [loading, setLoading] = useState(true);
   // Tutup skeleton pembuka begitu data halaman pertama selesai dimuat
   useEffect(() => { if (!loading) markAppReady(); }, [loading]);
+
+  // Buka seketika: tampilkan data terakhir yang tersimpan, lalu perbarui dari server di belakang
+  const hasCacheRef = React.useRef(false);
+  useEffect(() => {
+    loadScreenCache('super-dash', user?.id).then((cached: any) => {
+      if (cached && !hasCacheRef.current) {
+        hasCacheRef.current = true;
+        setStats((prev: any) => ({ ...prev, ...cached }));
+        setLoading(false);
+      }
+    });
+  }, []);
+  useEffect(() => {
+    if (!loading) saveScreenCache('super-dash', user?.id, stats);
+  }, [stats, loading]);
 
   const fetchStats = async () => {
     try {
@@ -233,7 +250,7 @@ export default function SuperadminDashboardView() {
           </ScrollView>
         </View>
 
-        <View style={styles.bodyContent}>
+        <StaggerIn style={styles.bodyContent}>
           {/* Server Status Hero Card */}
           <GlassCard style={styles.cardSpacing}>
             <View style={styles.sectionHeaderBetween}>
@@ -492,7 +509,7 @@ export default function SuperadminDashboardView() {
               </View>
             </GlassCard>
           </View>
-        </View>
+        </StaggerIn>
       </ScrollView>
 
       {loading && !refreshing && (

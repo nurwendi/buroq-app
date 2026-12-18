@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import LaunchSkeleton from './src/components/LaunchSkeleton';
 import PrintingOverlay from './src/components/PrintingOverlay';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider } from './src/context/AuthContext';
@@ -90,7 +89,6 @@ export default function App() {
               </AlertProvider>
             </LanguageProvider>
           </AuthProvider>
-          <LaunchSkeleton />
         </ThemeProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
