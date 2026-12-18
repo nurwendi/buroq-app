@@ -14,13 +14,37 @@ export interface ReceiptData {
   customerName: string;
   username?: string; // Fallback if name is unknown
   customerId?: string;
-  date: string;
+  date: string | Date; // waktu pembayaran (ISO/Date); dicetak sebagai tanggal dd-Mmm-yyyy + jam
   amount: number;
   paymentMethod: string;
   agentFullName?: string;
   agentPhone?: string;
   period?: string;
   status?: string;
+}
+
+const ID_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const ID_MONTHS_LONG = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+/** "18-Des-2026" dan "16:05 WIB" (zona Asia/Jakarta). Jika tanggal tidak bisa dibaca, teks aslinya dipakai. */
+export function formatReceiptDateTime(value: string | Date | undefined) {
+  const d = value instanceof Date ? value : new Date(String(value || ''));
+  if (isNaN(d.getTime())) return { date: String(value || '-'), time: '' };
+  const wib = new Date(d.getTime() + 7 * 3600 * 1000); // WIB = UTC+7
+  const dd = String(wib.getUTCDate()).padStart(2, '0');
+  const hh = String(wib.getUTCHours()).padStart(2, '0');
+  const mi = String(wib.getUTCMinutes()).padStart(2, '0');
+  return { date: `${dd}-${ID_MONTHS[wib.getUTCMonth()]}-${wib.getUTCFullYear()}`, time: `${hh}:${mi} WIB` };
+}
+
+/** Periode tagihan yang mudah dibaca: "Desember 2026". Menerima "12/2026", "2026-12", atau teks yang sudah jadi. */
+export function formatPeriod(period?: string) {
+  if (!period) return '';
+  const m1 = String(period).match(/^\s*(\d{1,2})\s*\/\s*(\d{4})\s*$/);
+  if (m1) return `${ID_MONTHS_LONG[Number(m1[1]) - 1] || m1[1]} ${m1[2]}`;
+  const m2 = String(period).match(/^\s*(\d{4})-(\d{1,2})\s*$/);
+  if (m2) return `${ID_MONTHS_LONG[Number(m2[2]) - 1] || m2[2]} ${m2[1]}`;
+  return String(period);
 }
 
 export interface PrinterConfig {
@@ -150,13 +174,15 @@ const _printReceipt = async (data: ReceiptData) => {
     ? data.customerName
     : (data.username || data.customerName || 'Unknown');
 
+  const when = formatReceiptDateTime(data.date);
+  const period = formatPeriod(data.period);
   const payload = `<C>STRUK PEMBAYARAN
 <C>${data.invoiceNumber}
 <C>${divider}
 <L>Pelanggan : ${displayCustomer}
-${data.customerId ? `<L>ID Pel.   : ${data.customerId}\n` : ''}<L>Tanggal   : ${data.date}
-<L>Metode    : ${data.paymentMethod}
-${data.period ? `<L>Periode   : ${data.period}\n` : ''}${data.status ? `<L>Status    : ${data.status.toUpperCase() === 'PAID' ? 'LUNAS' : 'BELUM BAYAR'}\n` : ''}<C>${divider}
+${data.customerId ? `<L>ID Pel.   : ${data.customerId}\n` : ''}<L>Tanggal   : ${when.date}
+${when.time ? `<L>Waktu     : ${when.time}\n` : ''}<L>Metode    : ${data.paymentMethod}
+${period ? `<L>Periode   : ${period}\n` : ''}${data.status ? `<L>Status    : ${data.status.toUpperCase() === 'PAID' ? 'LUNAS' : 'BELUM BAYAR'}\n` : ''}<C>${divider}
 <C><B>Rp ${(Number(data.amount) || 0).toLocaleString('id-ID')}</B>
 <C>${divider}
 ${data.agentFullName ? `<L>Petugas   : ${data.agentFullName}\n` : ''}${data.agentPhone ? `<L>No HP     : ${data.agentPhone}\n` : ''}<C>${divider}

@@ -77,10 +77,13 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
         customerName: item.customerName || item.username,
         username: item.username,
         amount: item.amount,
-        period: `${(item.month ?? 0) + 1}/${item.year}`,
+        customerId: item.customerId || undefined,
+        period: item.month !== undefined && item.year ? `${(item.month ?? 0) + 1}/${item.year}` : undefined,
         date: item.date || item.createdAt,
-        paymentMethod: item.method || 'CASH',
-        agentFullName: item.technicianFullName || item.agentFullName || item.adminName || 'Petugas',
+        status: ['completed', 'paid'].includes(String(item.status)) ? 'PAID' : 'UNPAID',
+        paymentMethod: String(item.method || 'cash').toLowerCase() === 'cash' ? 'Tunai' : String(item.method).toLowerCase() === 'transfer' ? 'Transfer' : String(item.method || 'Tunai'),
+        // Petugas: teknisi/agen yang menangani pelanggan (data dari server)
+        agentFullName: (item.agentFullName && item.agentFullName !== '-') ? item.agentFullName : (item.technicianName && item.technicianName !== '-') ? item.technicianName : 'Petugas',
       });
       showAlert({
         title: t('common.success'),

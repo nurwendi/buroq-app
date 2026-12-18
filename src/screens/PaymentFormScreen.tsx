@@ -284,7 +284,8 @@ export default function PaymentFormScreen() {
         showAlert({ title: 'Sebagian berhasil', message: `${(response.data.payments || []).length} bulan tercatat. ${response.data.partialError}`, type: 'warning' });
       }
       
-      setLastPayment(response.data.payment);
+      // Simpan semua bulan yang dibayar (bisa lebih dari satu) untuk dicetak dalam satu struk
+      setLastPayment({ ...response.data.payment, _all: response.data.payments || [response.data.payment], _total: response.data.totalPaid ?? response.data.payment?.amount });
       setShowSuccess(true);
       
       // If cash, automatically suggest printing?
@@ -305,20 +306,20 @@ export default function PaymentFormScreen() {
       const res = await apiClient.get(`/api/billing/payments?username=${selectedCustomer.username}`);
       const enrichedPayment = Array.isArray(res.data) ? res.data.find((p: any) => p.invoiceNumber === lastPayment.invoiceNumber) : null;
       
+      const allPaid: any[] = lastPayment._all || [lastPayment];
       await printReceipt({
-        invoiceNumber: lastPayment.invoiceNumber,
+        invoiceNumber: allPaid.map((p: any) => p.invoiceNumber).join(', '),
         customerName: selectedCustomer.name,
         username: selectedCustomer.username,
         customerId: selectedCustomer.customerId || selectedCustomer.username,
         status: 'PAID',
-        date: new Date(lastPayment.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }),
-        amount: lastPayment.amount,
+        date: lastPayment.date || new Date().toISOString(),
+        amount: Number(lastPayment._total ?? lastPayment.amount),
         paymentMethod: lastPayment.method === 'cash' ? t('billing.cash') : t('billing.transfer'),
         agentFullName: enrichedPayment?.agentFullName || user?.fullName || user?.name || user?.username,
         agentPhone: enrichedPayment?.agentFullName ? '' : user?.phone,
-        period: pickedInvoices.length > 0
-          ? pickedInvoices.map((i: any) => `${months[i.month]} ${i.year}`).join(', ')
-          : `${months[selectedMonth]} ${selectedYear}`
+        // Periode diambil dari tagihan yang benar-benar tercatat lunas
+        period: allPaid.map((p: any) => `${months[p.month]} ${p.year}`).join(', ')
       });
       showAlert({ title: t('common.success'), message: t('billing.printingReceipt'), type: 'success' });
     } catch (e: any) {
