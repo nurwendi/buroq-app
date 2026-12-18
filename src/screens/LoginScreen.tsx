@@ -28,9 +28,12 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import AnimatedPressable from '../components/AnimatedPressable';
 
 import { palette, alpha, GOLD_BORDER, TEXT_ON_PRIMARY } from '../theme/palette';
+import { markAppReady } from '../utils/appReady';
 const { width, height } = Dimensions.get('window');
 
 export default function LoginScreen() {
+  // Layar login tidak memuat data: langsung tutup skeleton pembuka
+  useEffect(() => { markAppReady(); }, []);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);

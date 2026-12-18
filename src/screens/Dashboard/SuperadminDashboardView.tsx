@@ -43,6 +43,7 @@ import GlassCard from '../../components/GlassCard';
 import AnimatedPressable from '../../components/AnimatedPressable';
 
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../../theme/palette';
+import { markAppReady } from '../../utils/appReady';
 const ProgressMeter = ({ value, label, color }: { value: number, label: string, color: string }) => (
   <View style={styles.meterContainer}>
     <View style={styles.meterLabelRow}>
@@ -79,6 +80,8 @@ export default function SuperadminDashboardView() {
   const [systemInfo, setSystemInfo] = useState<any>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [loading, setLoading] = useState(true);
+  // Tutup skeleton pembuka begitu data halaman pertama selesai dimuat
+  useEffect(() => { if (!loading) markAppReady(); }, [loading]);
 
   const fetchStats = async () => {
     try {

@@ -50,6 +50,7 @@ import GlassCard from '../../components/GlassCard';
 import AnimatedPressable from '../../components/AnimatedPressable';
 
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../../theme/palette';
+import { markAppReady } from '../../utils/appReady';
 export default function AdminDashboardView() {
   const { user, logout } = useAuth();
   const { isDark, colors } = useTheme();
@@ -79,6 +80,8 @@ export default function AdminDashboardView() {
     recentTransactions: [] as any[]
   });
   const [loadingStats, setLoadingStats] = useState(true);
+  // Tutup skeleton pembuka begitu data halaman pertama selesai dimuat
+  useEffect(() => { if (!loadingStats) markAppReady(); }, [loadingStats]);
 
   const fetchStats = async () => {
     try {
