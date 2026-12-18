@@ -1,8 +1,9 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   View,
   Text,
   StyleSheet,
+  ActivityIndicator,
   SafeAreaView,
   Image,
   ScrollView,
@@ -11,7 +12,8 @@ import {
   StatusBar,
 } from 'react-native';
 import TouchableOpacity from '../components/TouchableScale';
-import { User, Shield, LogOut, ChevronRight, Phone, Mail, MapPin } from 'lucide-react-native';
+import { User, Shield, LogOut, ChevronRight, Phone, Mail, MapPin, Camera } from 'lucide-react-native';
+import * as ImagePicker from 'expo-image-picker';
 import { useAuth } from '../context/AuthContext';
 import { useNavigation } from '@react-navigation/native';
 import { useLanguage } from '../context/LanguageContext';
@@ -26,7 +28,37 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import { palette, alpha, GOLD_BORDER } from '../theme/palette';
 import { getAppVersion } from '../utils/appInfo';
 export default function ProfileScreen() {
-  const { user, logout } = useAuth();
+  const { user, logout, updateUser } = useAuth();
+  const [uploading, setUploading] = useState(false);
+
+  // Ganti foto profil (admin, staf, teknisi, dll.)
+  const pickPhoto = async () => {
+    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!perm.granted) {
+      showAlert({ title: 'Izin dibutuhkan', message: 'Izinkan akses galeri untuk mengganti foto profil.', type: 'warning' });
+      return;
+    }
+    const res = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.7 });
+    if (res.canceled || !res.assets?.length) return;
+    const asset = res.assets[0];
+    const ext = (asset.fileName?.split('.').pop() || asset.uri.split('.').pop() || 'jpg').toLowerCase();
+    const name = `avatar.${['png', 'jpg', 'jpeg', 'webp'].includes(ext) ? ext : 'jpg'}`;
+    const form = new FormData();
+    form.append('file', { uri: asset.uri, name, type: asset.mimeType || 'image/jpeg' } as any);
+    setUploading(true);
+    try {
+      const r = await apiClient.post('/api/profile/upload', form, { headers: { 'Content-Type': 'multipart/form-data' } });
+      const url = r.data?.avatarUrl;
+      if (url) {
+        await updateUser({ avatar: url });
+        showAlert({ title: 'Berhasil', message: 'Foto profil diperbarui.', type: 'success' });
+      }
+    } catch (e: any) {
+      showAlert({ title: 'Gagal', message: e?.response?.data?.error || 'Foto gagal diunggah.', type: 'error' });
+    } finally {
+      setUploading(false);
+    }
+  };
   const { isDark, colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const navigation = useNavigation<any>();
@@ -59,7 +91,7 @@ export default function ProfileScreen() {
       />
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={[styles.header, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8, marginHorizontal: 16, marginTop: 12, borderWidth: 1 }]}>
-          <View style={[styles.avatarWrapper, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+          <TouchableOpacity onPress={pickPhoto} disabled={uploading} accessibilityLabel="Ganti foto profil" style={[styles.avatarWrapper, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
             {user?.photo || user?.avatar || user?.profilePicture ? (
               <Image 
                 source={{ uri: resolveUrl(user?.photo || user?.avatar || user?.profilePicture) }} 
@@ -70,7 +102,16 @@ export default function ProfileScreen() {
                 <User size={48} color={COLORS.white} />
               </View>
             )}
-          </View>
+            {uploading && (
+              <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.45)', alignItems: 'center', justifyContent: 'center', borderRadius: 999 }]}>
+                <ActivityIndicator color="#fff" />
+              </View>
+            )}
+          </TouchableOpacity>
+          <TouchableOpacity onPress={pickPhoto} disabled={uploading} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 10, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 6, borderWidth: 1, borderColor: GOLD_BORDER }}>
+            <Camera size={15} color={colors.gold} />
+            <Text style={{ color: colors.gold, fontWeight: '700', fontSize: 13 }}>Ganti foto</Text>
+          </TouchableOpacity>
           <Text style={[styles.name, { color: colors.text }, { color: colors.text }]}>{user?.fullName || user?.username}</Text>
           <View style={[styles.roleBadge, isDark && { backgroundColor: alpha(palette.brand500, 0.16), borderColor: alpha(palette.brand500, 0.35) }]}>
             <Shield size={14} color={colors.gold} />

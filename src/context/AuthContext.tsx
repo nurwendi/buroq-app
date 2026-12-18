@@ -14,6 +14,7 @@ interface AuthContextType {
   loading: boolean;
   login: (username: string, pppoePassword?: string) => Promise<void>;
   logout: () => Promise<void>;
+  updateUser: (patch: any) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -113,8 +114,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  // Perbarui sebagian data pengguna (mis. foto profil) di memori & penyimpanan HP
+  const updateUser = async (patch: any) => {
+    const next = { ...(user || {}), ...patch };
+    setUser(next);
+    try { await AsyncStorage.setItem(CONFIG.USER_KEY, JSON.stringify(next)); } catch {}
+  };
+
   return (
-    <AuthContext.Provider value={{ user, token, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, token, loading, login, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   );
