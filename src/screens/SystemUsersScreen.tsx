@@ -1,3 +1,4 @@
+import BottomSearchDock from '../components/BottomSearchDock';
 import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState, useEffect } from 'react';
 import {
@@ -316,16 +317,6 @@ export default function SystemUsersScreen() {
       />
 
       <View style={[styles.searchContainer, { backgroundColor: 'transparent' }]}>
-        <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : COLORS.slate[50], borderColor: GOLD_BORDER }]}>
-          <Search size={20} color={colors.gold} />
-          <TextInput
-            style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}
-            placeholder={t('systemUsers.searchPlaceholder')}
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            placeholderTextColor={palette.neutral500}
-          />
-        </View>
         {(currentUser?.role === 'superadmin' || currentUser?.role === 'admin') && (
           <TouchableOpacity onPress={() => handleOpenModal()} style={styles.floatingAddBtn}>
             <Plus size={24} color={COLORS.white} />
@@ -525,6 +516,19 @@ export default function SystemUsersScreen() {
           </View>
         </TouchableWithoutFeedback>
       </Modal>
+      {/* Pencarian di bawah: naik mengikuti keyboard */}
+      <BottomSearchDock>
+        <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : COLORS.slate[50], borderColor: GOLD_BORDER }]}>
+          <Search size={20} color={colors.gold} />
+          <TextInput
+            style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}
+            placeholder={t('systemUsers.searchPlaceholder')}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            placeholderTextColor={palette.neutral500}
+          />
+        </View>
+      </BottomSearchDock>
     </CyberGlowBackground>
   );
 }

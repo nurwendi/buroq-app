@@ -1,3 +1,4 @@
+import BottomSearchDock from '../components/BottomSearchDock';
 import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState, useEffect } from 'react';
 import {
@@ -178,18 +179,6 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
 
       <View style={styles.content}>
         {/* Search & Filter Bar */}
-        <View style={styles.searchBarContainer}>
-          <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
-            <Search size={18} color={colors.gold} />
-            <TextInput
-              style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}
-              placeholder={t('tickets.searchPlaceholder')}
-              value={searchTerm}
-              onChangeText={setSearchTerm}
-              placeholderTextColor={palette.neutral500}
-            />
-          </View>
-        </View>
 
         {/* Status Filters */}
         <View style={styles.filterScrollContainer}>
@@ -379,6 +368,19 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
           </View>
         </KeyboardAvoidingView>
       </Modal>
+      {/* Pencarian di bawah: naik mengikuti keyboard */}
+      <BottomSearchDock>
+        <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+          <Search size={18} color={colors.gold} />
+          <TextInput
+            style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}
+            placeholder={t('tickets.searchPlaceholder')}
+            value={searchTerm}
+            onChangeText={setSearchTerm}
+            placeholderTextColor={palette.neutral500}
+          />
+        </View>
+      </BottomSearchDock>
     </CyberGlowBackground>
   );
 }

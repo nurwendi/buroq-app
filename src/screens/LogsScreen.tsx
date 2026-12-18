@@ -1,3 +1,4 @@
+import BottomSearchDock from '../components/BottomSearchDock';
 import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState, useEffect } from 'react';
 import {
@@ -104,16 +105,6 @@ export default function LogsScreen() {
       />
 
       <View style={styles.searchContainer}>
-        <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
-          <Search size={20} color={colors.gold} />
-          <TextInput
-            style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}
-            placeholder={t('systemUsers.searchPlaceholder')}
-            value={searchTerm}
-            onChangeText={setSearchTerm}
-            placeholderTextColor={palette.neutral500}
-          />
-        </View>
         <TouchableOpacity onPress={onRefresh} style={[styles.refreshBtn, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral100, borderColor: isDark ? alpha(palette.brand500, 0.35) : palette.brand100 }]}>
           <ClipboardList size={22} color={colors.gold} />
         </TouchableOpacity>
@@ -141,6 +132,19 @@ export default function LogsScreen() {
           }
         />
       )}
+      {/* Pencarian di bawah: naik mengikuti keyboard */}
+      <BottomSearchDock>
+        <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+          <Search size={20} color={colors.gold} />
+          <TextInput
+            style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}
+            placeholder={t('systemUsers.searchPlaceholder')}
+            value={searchTerm}
+            onChangeText={setSearchTerm}
+            placeholderTextColor={palette.neutral500}
+          />
+        </View>
+      </BottomSearchDock>
     </CyberGlowBackground>
   );
 }

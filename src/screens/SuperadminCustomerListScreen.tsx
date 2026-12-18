@@ -1,3 +1,4 @@
+import BottomSearchDock from '../components/BottomSearchDock';
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import {
   StyleSheet,
@@ -271,26 +272,6 @@ export default function SuperadminCustomerListScreen({ navigation }: any) {
         onBackPress={navigation.canGoBack() ? () => navigation.goBack() : undefined}
       />
 
-      <View style={styles.searchSection}>
-        <View
-          style={[
-            styles.searchBar,
-            {
-              backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card,
-              borderColor: isDark ? GOLD_BORDER : colors.border,
-            },
-          ]}
-        >
-          <Search size={18} color={colors.textSecondary} />
-          <TextInput
-            style={[styles.searchInput, { color: colors.text }]}
-            placeholder={t('users.searchPlaceholder')}
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            placeholderTextColor={isDark ? palette.brand600 : palette.brand600}
-          />
-        </View>
-      </View>
 
       <View style={styles.filterContainer}>
         <ScrollView
@@ -413,6 +394,27 @@ export default function SuperadminCustomerListScreen({ navigation }: any) {
           })}
         </Animated.ScrollView>
       )}
+      {/* Pencarian di bawah: naik mengikuti keyboard */}
+      <BottomSearchDock>
+        <View
+          style={[
+            styles.searchBar,
+            {
+              backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card,
+              borderColor: isDark ? GOLD_BORDER : colors.border,
+            },
+          ]}
+        >
+          <Search size={18} color={colors.textSecondary} />
+          <TextInput
+            style={[styles.searchInput, { color: colors.text }]}
+            placeholder={t('users.searchPlaceholder')}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            placeholderTextColor={isDark ? palette.brand600 : palette.brand600}
+          />
+        </View>
+      </BottomSearchDock>
     </CyberGlowBackground>
   );
 }

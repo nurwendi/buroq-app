@@ -1,3 +1,4 @@
+import BottomSearchDock from '../components/BottomSearchDock';
 import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
@@ -188,16 +189,6 @@ export default function NotificationScreen() {
       />
 
       <View style={[styles.filtersWrapper, { backgroundColor: isDark ? alpha(palette.neutral900, 0.6) : '#ffffff', borderBottomColor: GOLD_DIVIDER }]}>
-        <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral100 }]}>
-          <Search size={18} color={colors.gold} />
-          <TextInput
-            style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}
-            placeholder={t('notifications.searchPlaceholder')}
-            value={searchTerm}
-            onChangeText={setSearchTerm}
-            placeholderTextColor={palette.neutral500}
-          />
-        </View>
 
         <View style={[styles.tabContainer, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral100 }]}>
           {['all', 'unread', 'read'].map((f) => (
@@ -340,6 +331,19 @@ export default function NotificationScreen() {
           })}
         </ScrollView>
       )}
+      {/* Pencarian di bawah: naik mengikuti keyboard */}
+      <BottomSearchDock>
+        <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral100 }]}>
+          <Search size={18} color={colors.gold} />
+          <TextInput
+            style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}
+            placeholder={t('notifications.searchPlaceholder')}
+            value={searchTerm}
+            onChangeText={setSearchTerm}
+            placeholderTextColor={palette.neutral500}
+          />
+        </View>
+      </BottomSearchDock>
     </CyberGlowBackground>
   );
 }

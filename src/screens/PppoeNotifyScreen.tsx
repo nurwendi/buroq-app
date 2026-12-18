@@ -1,3 +1,4 @@
+import BottomSearchDock from '../components/BottomSearchDock';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   View,
@@ -241,29 +242,6 @@ export default function PppoeNotifyScreen() {
       />
 
       <View style={styles.controls}>
-          <View
-            style={[
-              styles.searchBar,
-              {
-                backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff',
-                borderColor: GOLD_BORDER,
-              },
-            ]}
-          >
-            <Search size={16} color={colors.gold} />
-            <TextInput
-              value={search}
-              onChangeText={setSearch}
-              placeholder={t('monitor.searchPlaceholder')}
-              placeholderTextColor={palette.neutral500}
-              style={[styles.searchInput, { color: colors.text }]}
-            />
-            {search.length > 0 && (
-              <AnimatedPressable onPress={() => setSearch('')} style={{ padding: 4 }}>
-                <X size={15} color={colors.gold} />
-              </AnimatedPressable>
-            )}
-          </View>
 
           <View style={styles.filterRow}>
             {[
@@ -313,6 +291,32 @@ export default function PppoeNotifyScreen() {
             }
           />
         )}
+      {/* Pencarian di bawah: naik mengikuti keyboard */}
+      <BottomSearchDock>
+        <View
+          style={[
+            styles.searchBar,
+            {
+              backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff',
+              borderColor: GOLD_BORDER,
+            },
+          ]}
+        >
+          <Search size={16} color={colors.gold} />
+          <TextInput
+            value={search}
+            onChangeText={setSearch}
+            placeholder={t('monitor.searchPlaceholder')}
+            placeholderTextColor={palette.neutral500}
+            style={[styles.searchInput, { color: colors.text }]}
+          />
+          {search.length > 0 && (
+            <AnimatedPressable onPress={() => setSearch('')} style={{ padding: 4 }}>
+              <X size={15} color={colors.gold} />
+            </AnimatedPressable>
+          )}
+        </View>
+      </BottomSearchDock>
     </CyberGlowBackground>
   );
 }

@@ -1,3 +1,4 @@
+import BottomSearchDock from '../components/BottomSearchDock';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
@@ -378,35 +379,6 @@ export default function CustomerListScreen({ navigation, route }: any) {
       />
 
       <View style={styles.topSection}>
-        <View style={styles.searchContainer}>
-          <View
-            style={[
-              styles.searchBar,
-              {
-                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card,
-                borderColor: isDark ? GOLD_BORDER : colors.border,
-              },
-            ]}
-          >
-            <Search size={18} color={colors.textSecondary} />
-            <TextInput
-              style={[styles.searchInput, { color: colors.text }]}
-              placeholder={t('users.searchPlaceholder')}
-              value={searchQuery}
-              onChangeText={setSearchQuery}
-              placeholderTextColor={isDark ? palette.brand600 : palette.brand600}
-            />
-            {searchQuery.length > 0 && (
-              <AnimatedPressable
-                onPress={() => setSearchQuery('')}
-                style={styles.clearBtn}
-                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-              >
-                <X size={16} color={colors.gold} />
-              </AnimatedPressable>
-            )}
-          </View>
-        </View>
 
         <View style={styles.filterContainer}>
           <ScrollView
@@ -571,7 +543,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
 
       {/* Floating Add Button with Neon Gradient */}
       <AnimatedPressable
-        style={[styles.fabWrapper, { bottom: 24 + fabBottomInset }]}
+        style={[styles.fabWrapper, { bottom: 24 + 64 + fabBottomInset }]}
         scaleTo={0.92}
         onPress={() => navigation.navigate('CustomerForm', { mode: 'add' })}
       >
@@ -584,6 +556,36 @@ export default function CustomerListScreen({ navigation, route }: any) {
           <Plus size={26} color="#ffffff" />
         </LinearGradient>
       </AnimatedPressable>
+      {/* Pencarian di bawah: naik mengikuti keyboard */}
+      <BottomSearchDock>
+        <View
+          style={[
+            styles.searchBar,
+            {
+              backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card,
+              borderColor: isDark ? GOLD_BORDER : colors.border,
+            },
+          ]}
+        >
+          <Search size={18} color={colors.textSecondary} />
+          <TextInput
+            style={[styles.searchInput, { color: colors.text }]}
+            placeholder={t('users.searchPlaceholder')}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            placeholderTextColor={isDark ? palette.brand600 : palette.brand600}
+          />
+          {searchQuery.length > 0 && (
+            <AnimatedPressable
+              onPress={() => setSearchQuery('')}
+              style={styles.clearBtn}
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            >
+              <X size={16} color={colors.gold} />
+            </AnimatedPressable>
+          )}
+        </View>
+      </BottomSearchDock>
     </CyberGlowBackground>
   );
 }

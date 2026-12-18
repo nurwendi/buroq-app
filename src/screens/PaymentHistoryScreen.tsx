@@ -1,3 +1,4 @@
+import BottomSearchDock from '../components/BottomSearchDock';
 import { goBackSafe } from '../utils/goBackSafe';
 import React, { useState, useCallback } from 'react';
 import {
@@ -414,26 +415,6 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
       />
 
       <View style={styles.filterHeader}>
-        {!username && (
-          <View
-            style={[
-              styles.searchBar,
-              {
-                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card,
-                borderColor: isDark ? GOLD_BORDER : colors.border,
-              },
-            ]}
-          >
-            <Search size={18} color={colors.textSecondary} />
-            <TextInput
-              style={[styles.searchInput, { color: colors.text }]}
-              placeholder={t('billing.searchInvoicePlaceholder')}
-              placeholderTextColor={palette.brand600}
-              value={searchQuery}
-              onChangeText={setSearchQuery}
-            />
-          </View>
-        )}
 
         <ScrollView
           horizontal
@@ -501,6 +482,29 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
         onClose={() => setPrinterModalVisible(false)}
       />
       {receiptHost}
+      {/* Pencarian di bawah: naik mengikuti keyboard */}
+      {!username && (
+      <BottomSearchDock>
+        <View
+          style={[
+            styles.searchBar,
+            {
+              backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card,
+              borderColor: isDark ? GOLD_BORDER : colors.border,
+            },
+          ]}
+        >
+          <Search size={18} color={colors.textSecondary} />
+          <TextInput
+            style={[styles.searchInput, { color: colors.text }]}
+            placeholder={t('billing.searchInvoicePlaceholder')}
+            placeholderTextColor={palette.brand600}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+          />
+        </View>
+      </BottomSearchDock>
+      )}
     </CyberGlowBackground>
   );
 }

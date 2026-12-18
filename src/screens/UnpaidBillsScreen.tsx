@@ -1,3 +1,4 @@
+import BottomSearchDock from '../components/BottomSearchDock';
 import { goBackSafe } from '../utils/goBackSafe';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
@@ -343,24 +344,6 @@ export default function UnpaidBillsScreen() {
       />
 
       <View style={styles.searchSection}>
-        <View
-          style={[
-            styles.searchBar,
-            {
-              backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card,
-              borderColor: isDark ? GOLD_BORDER : colors.border,
-            },
-          ]}
-        >
-          <Search size={18} color={colors.textSecondary} />
-          <TextInput
-            style={[styles.searchInput, { color: colors.text }]}
-            placeholder={t('billing.searchInvoicePlaceholder')}
-            placeholderTextColor={palette.brand600}
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-          />
-        </View>
 
         <ScrollView
           horizontal
@@ -417,6 +400,27 @@ export default function UnpaidBillsScreen() {
           }
         />
       )}
+      {/* Pencarian di bawah: naik mengikuti keyboard */}
+      <BottomSearchDock>
+        <View
+          style={[
+            styles.searchBar,
+            {
+              backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : colors.card,
+              borderColor: isDark ? GOLD_BORDER : colors.border,
+            },
+          ]}
+        >
+          <Search size={18} color={colors.textSecondary} />
+          <TextInput
+            style={[styles.searchInput, { color: colors.text }]}
+            placeholder={t('billing.searchInvoicePlaceholder')}
+            placeholderTextColor={palette.brand600}
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+          />
+        </View>
+      </BottomSearchDock>
     </CyberGlowBackground>
   );
 }

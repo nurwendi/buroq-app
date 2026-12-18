@@ -1,3 +1,4 @@
+import BottomSearchDock from '../components/BottomSearchDock';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import React, { useMemo, useState, useEffect } from 'react';
 import {
@@ -314,18 +315,6 @@ export default function PppoeProfilesScreen() {
         </View>
       </View>
 
-      <View style={[styles.searchContainer, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
-        <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
-          <Search size={18} color={colors.gold} />
-          <TextInput
-            style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}
-            placeholder={t('pppoe.searchPlaceholder')}
-            value={searchTerm}
-            onChangeText={setSearchTerm}
-            placeholderTextColor={palette.neutral500}
-          />
-        </View>
-      </View>
 
       {loading ? (
         <View style={styles.center}>
@@ -444,6 +433,19 @@ export default function PppoeProfilesScreen() {
           </View>
         </KeyboardAvoidingView>
       </Modal>
+      {/* Pencarian di bawah: naik mengikuti keyboard */}
+      <BottomSearchDock>
+        <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+          <Search size={18} color={colors.gold} />
+          <TextInput
+            style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}
+            placeholder={t('pppoe.searchPlaceholder')}
+            value={searchTerm}
+            onChangeText={setSearchTerm}
+            placeholderTextColor={palette.neutral500}
+          />
+        </View>
+      </BottomSearchDock>
     </CyberGlowBackground>
   );
 }
