@@ -1,3 +1,4 @@
+import { LITE_MODE } from '../utils/liteMode';
 import React, { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, View, Text, Image, Platform, Linking } from 'react-native';
 import TouchableOpacity from './TouchableScale';
@@ -228,7 +229,7 @@ const styles = StyleSheet.create({
         shadowRadius: 10,
       },
       android: {
-        elevation: 3,
+        elevation: LITE_MODE ? 0 : 3, // mode ringan: tanpa bayangan
       },
     }),
   },

@@ -23,7 +23,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useNavigation } from '@react-navigation/native';
 import Animated, { SlideInDown, SlideOutDown, Easing } from 'react-native-reanimated';
-import { BlurView } from 'expo-blur';
+import { BlurView } from './LiteBlur';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { palette, alpha, GOLD_BORDER } from '../theme/palette';

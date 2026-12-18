@@ -1,3 +1,4 @@
+import { LITE_MODE } from '../utils/liteMode';
 import React, { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, View, ViewStyle, StyleProp } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
@@ -20,6 +21,7 @@ export function SkeletonBox({
   const opacity = useRef(new Animated.Value(0.35)).current;
 
   useEffect(() => {
+    if (LITE_MODE) return; // mode ringan: skeleton diam
     const loop = Animated.loop(
       Animated.sequence([
         Animated.timing(opacity, {

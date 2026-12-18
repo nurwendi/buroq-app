@@ -1,3 +1,4 @@
+import { LITE_MODE } from '../utils/liteMode';
 import React from 'react';
 import { View, StyleProp, ViewStyle, Platform } from 'react-native';
 import AnimatedPressable from './AnimatedPressable';
@@ -42,7 +43,7 @@ export default function GlassCard({
         shadowRadius: 8,
       },
       android: {
-        elevation: isDark ? 0 : 2,
+        elevation: isDark || LITE_MODE ? 0 : 2, // mode ringan: tanpa bayangan
       },
     }),
   };

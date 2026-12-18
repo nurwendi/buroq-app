@@ -1,6 +1,7 @@
 import React from 'react';
-import { StyleSheet, StyleProp, ViewStyle, ImageBackground } from 'react-native';
+import { View, StyleSheet, StyleProp, ViewStyle, ImageBackground } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
+import { LITE_MODE } from '../utils/liteMode';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 
@@ -22,6 +23,10 @@ export default function CyberGlowBackground({ children, style, bottomInset = tru
   // Di luar tab (layar tumpukan), isi tidak boleh tertutup tombol Back/Home Android di bawah
   const inTabs = React.useContext(BottomTabBarHeightContext) !== undefined;
   const padBottom = bottomInset && !inTabs ? insets.bottom : 0;
+  // Mode ringan (HP spek rendah): latar warna polos tanpa gambar
+  if (LITE_MODE) {
+    return <View style={[styles.container, { backgroundColor: isDark ? '#000000' : colors.background }, style, padBottom ? { paddingBottom: padBottom } : null]}>{children}</View>;
+  }
   return (
     <ImageBackground
       source={isDark ? DARK_BG : LIGHT_BG}

@@ -9,7 +9,7 @@ import {
   useColorScheme,
 } from 'react-native';
 import TouchableOpacity from './TouchableScale';
-import { BlurView } from 'expo-blur';
+import { BlurView } from './LiteBlur';
 import Animated, { 
   FadeIn, 
   FadeOut, 

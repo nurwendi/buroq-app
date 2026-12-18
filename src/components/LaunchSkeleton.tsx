@@ -1,3 +1,4 @@
+import { LITE_MODE } from '../utils/liteMode';
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, View, AccessibilityInfo, useWindowDimensions } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
@@ -22,11 +23,11 @@ export default function LaunchSkeleton() {
 
   useEffect(() => {
     const start = Date.now();
-    let reduce = false;
+    let reduce = LITE_MODE; // mode ringan: tanpa animasi kilau
     let finished = false;
     AccessibilityInfo.isReduceMotionEnabled().then((r) => { reduce = !!r; }).catch(() => {});
     const loop = Animated.loop(Animated.timing(shimmer, { toValue: 1, duration: 1200, easing: Easing.inOut(Easing.ease), useNativeDriver: true }));
-    loop.start();
+    if (!LITE_MODE) loop.start();
     const finish = () => {
       if (finished) return;
       finished = true;

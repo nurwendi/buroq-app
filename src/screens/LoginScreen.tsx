@@ -13,7 +13,7 @@ import {
   Animated, 
   StatusBar 
 } from 'react-native';
-import { BlurView } from 'expo-blur';
+import { BlurView } from '../components/LiteBlur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';

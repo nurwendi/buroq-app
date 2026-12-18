@@ -1,3 +1,4 @@
+import { LITE_MODE } from '../utils/liteMode';
 import React, { useEffect } from 'react';
 import { StyleSheet, View, Text, Dimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -54,6 +55,7 @@ export default function CircularHeroMeter({
   const wave6 = useSharedValue(14);
 
   useEffect(() => {
+    if (LITE_MODE) return; // mode ringan: tanpa animasi berulang
     pulseScale.value = withRepeat(
       withSequence(
         withTiming(1.08, { duration: 2000, easing: Easing.inOut(Easing.ease) }),
