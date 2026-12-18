@@ -1,3 +1,4 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
@@ -37,6 +38,7 @@ import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../t
 import { useAlert } from '../context/AlertContext';
 import { alertButtons } from '../utils/alertButtons';
 export default function GenieAcsScreen({ navigation }: any) {
+  const insets = useSafeAreaInsets(); // jarak aman dari status bar Android
   const { showAlert } = useAlert();
   const { isDark, colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -226,7 +228,7 @@ export default function GenieAcsScreen({ navigation }: any) {
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={[styles.header, { backgroundColor: isDark ? alpha(palette.neutral900, 0.8) : '#ffffff', borderBottomColor: GOLD_DIVIDER }]}>
+      <View style={[styles.header, { paddingTop: insets.top + 10 }, { backgroundColor: isDark ? alpha(palette.neutral900, 0.8) : '#ffffff', borderBottomColor: GOLD_DIVIDER }]}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
           <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>

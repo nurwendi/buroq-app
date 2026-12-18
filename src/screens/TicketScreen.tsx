@@ -1,3 +1,4 @@
+import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
@@ -171,7 +172,7 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
       {!embedded && (
         <GradientHeader 
           title={t('tickets.title')} 
-          onBackPress={() => navigation.goBack()}
+          onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
         />
       )}
 

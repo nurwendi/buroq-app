@@ -1,3 +1,4 @@
+import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState, useEffect } from 'react';
 import {
   View,
@@ -134,7 +135,7 @@ export default function NasManagementScreen() {
         subtitle={nasList.length > 0 ? `${nasList.length} ${t('nas.countSuffix') || 'Routers'}` : t('nas.subtitle')}
         role={user?.role?.toUpperCase()}
         userAvatar={resolveUrl(user?.avatar)}
-        onBackPress={() => navigation.goBack()}
+        onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
         rightElement={
           <TouchableOpacity 
             onPress={() => { resetForm(); setModalVisible(true); }} 

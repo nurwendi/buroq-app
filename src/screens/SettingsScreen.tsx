@@ -1,3 +1,4 @@
+import { goBackSafe } from '../utils/goBackSafe';
 import React, { useEffect, useState } from 'react';
 import { getWidgetTheme, setWidgetTheme, isWidgetSupported, WidgetThemeMode } from '../utils/widgetSync';
 import { View, Text, StyleSheet, ScrollView, Platform, Modal } from 'react-native';
@@ -114,7 +115,7 @@ export default function SettingsScreen() {
         subtitle={user?.fullName || user?.username}
         role={user?.role?.toUpperCase()}
         userAvatar={resolveUrl(user?.avatar)}
-        onBackPress={() => navigation.goBack()}
+        onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
       />
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>

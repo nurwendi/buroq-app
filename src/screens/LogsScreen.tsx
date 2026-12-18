@@ -1,3 +1,4 @@
+import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState, useEffect } from 'react';
 import {
   View,
@@ -99,7 +100,7 @@ export default function LogsScreen() {
         subtitle={t('logs.subtitle')}
         role={user?.role?.toUpperCase()}
         userAvatar={resolveUrl(user?.avatar)}
-        onBackPress={() => navigation.goBack()}
+        onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
       />
 
       <View style={styles.searchContainer}>

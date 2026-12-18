@@ -1,3 +1,4 @@
+import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
@@ -450,7 +451,7 @@ export default function FinancialReportScreen() {
       <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
       <GradientHeader 
         title={t('financial.title') || 'Laporan Keuangan'}
-        onBackPress={() => navigation.goBack()}
+        onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
       />
 
       {/* Month & Year Selectors (Dropdowns) */}

@@ -1,10 +1,14 @@
 import React from 'react';
 import { StyleSheet, StyleProp, ViewStyle, ImageBackground } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 
 interface CyberGlowBackgroundProps {
   children?: React.ReactNode;
   style?: StyleProp<ViewStyle>;
+  /** false jika layar sudah mengatur jarak bawahnya sendiri */
+  bottomInset?: boolean;
 }
 
 // Corak luar angkasa garis: emas/perak di atas hitam (gelap) atau emas tua/abu di atas gading (terang)
@@ -12,13 +16,17 @@ const DARK_BG = require('../../assets/bg_space_lines.png');
 const LIGHT_BG = require('../../assets/bg_space_lines_light.png');
 
 /** Latar halaman standar aplikasi admin (nama komponen dipertahankan agar kompatibel). Statis, hemat baterai. */
-export default function CyberGlowBackground({ children, style }: CyberGlowBackgroundProps) {
+export default function CyberGlowBackground({ children, style, bottomInset = true }: CyberGlowBackgroundProps) {
   const { isDark, colors } = useTheme();
+  const insets = useSafeAreaInsets();
+  // Di luar tab (layar tumpukan), isi tidak boleh tertutup tombol Back/Home Android di bawah
+  const inTabs = React.useContext(BottomTabBarHeightContext) !== undefined;
+  const padBottom = bottomInset && !inTabs ? insets.bottom : 0;
   return (
     <ImageBackground
       source={isDark ? DARK_BG : LIGHT_BG}
       resizeMode="cover"
-      style={[styles.container, { backgroundColor: isDark ? '#000000' : colors.background }, style]}
+      style={[styles.container, { backgroundColor: isDark ? '#000000' : colors.background }, style, padBottom ? { paddingBottom: padBottom } : null]}
       imageStyle={styles.image}
       fadeDuration={0}
     >

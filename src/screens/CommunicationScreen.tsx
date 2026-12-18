@@ -1,3 +1,4 @@
+import { goBackSafe } from '../utils/goBackSafe';
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, StatusBar } from 'react-native';
 import { MessageCircle, MessageSquare, Megaphone, ChevronRight } from 'lucide-react-native';
@@ -48,7 +49,7 @@ export default function CommunicationScreen() {
   return (
     <CyberGlowBackground>
       <StatusBar barStyle={colors.statusBar} translucent backgroundColor="transparent" />
-      <GradientHeader title="Komunikasi" onBackPress={() => navigation.goBack()} />
+      <GradientHeader title="Komunikasi" onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })} />
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.grid}>
           {items.map(({ key, title, desc, Icon, screen }) => (

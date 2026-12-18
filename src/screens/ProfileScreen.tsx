@@ -1,3 +1,4 @@
+import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState } from 'react';
 import {
   View,
@@ -119,7 +120,7 @@ export default function ProfileScreen() {
         subtitle={user?.fullName || user?.username}
         role={user?.role?.toUpperCase()}
         userAvatar={resolveUrl(user?.avatar)}
-        onBackPress={() => navigation.goBack()}
+        onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
       />
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={[styles.header, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8, marginHorizontal: 16, marginTop: 12, borderWidth: 1 }]}>

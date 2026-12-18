@@ -1,3 +1,4 @@
+import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import {
   StyleSheet,
@@ -725,7 +726,7 @@ export default function PendingRegistrationsScreen() {
     <CyberGlowBackground style={styles.container}>
       <GradientHeader
         title={t('registrations.title')}
-        onBackPress={() => navigation.goBack()}
+        onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
       />
 
       {loading ? (

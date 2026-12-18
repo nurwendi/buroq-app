@@ -1,3 +1,4 @@
+import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
@@ -407,7 +408,7 @@ export default function CustomerFormScreen() {
       <StatusBar barStyle="light-content" />
       <GradientHeader 
         title={mode === 'add' ? t('users.addTitle') : t('users.editTitle')} 
-        onBackPress={() => navigation.goBack()}
+        onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
       />
 
       <KeyboardAvoidingView 

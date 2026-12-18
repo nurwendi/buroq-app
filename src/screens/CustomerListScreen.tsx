@@ -1,3 +1,5 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import {
   StyleSheet,
@@ -62,6 +64,9 @@ function normalizeFilterParam(raw: any): FilterKey {
 }
 
 export default function CustomerListScreen({ navigation, route }: any) {
+  const insets = useSafeAreaInsets();
+  // Tombol tambah tidak menumpuk tombol Back/Home Android (di tab, dock sudah memberi jarak)
+  const fabBottomInset = React.useContext(BottomTabBarHeightContext) !== undefined ? 0 : insets.bottom;
   const { t } = useLanguage();
   const { colors, isDark } = useTheme();
   const { width: screenWidth } = useWindowDimensions();
@@ -566,7 +571,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
 
       {/* Floating Add Button with Neon Gradient */}
       <AnimatedPressable
-        style={styles.fabWrapper}
+        style={[styles.fabWrapper, { bottom: 24 + fabBottomInset }]}
         scaleTo={0.92}
         onPress={() => navigation.navigate('CustomerForm', { mode: 'add' })}
       >

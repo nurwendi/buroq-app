@@ -1,3 +1,4 @@
+import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
@@ -335,7 +336,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         subtitle={customer.name || customer.username}
         role={currentUser?.role?.toUpperCase()}
         userAvatar={resolveUrl(currentUser?.avatar)}
-        onBackPress={() => navigation.goBack()}
+        onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
         rightElement={
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <TouchableOpacity

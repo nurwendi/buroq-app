@@ -1,3 +1,4 @@
+import { goBackSafe } from '../utils/goBackSafe';
 import React, { useState, useCallback } from 'react';
 import {
   StyleSheet,
@@ -409,7 +410,7 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
       <GradientHeader
         title={filterTab === 'completed' && !username ? (t('billing.paidBills') || 'Tagihan Lunas') : t('billing.paymentHistory')}
         subtitle={name || username || t('billing.allTransactions')}
-        onBackPress={() => navigation.goBack()}
+        onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
       />
 
       <View style={styles.filterHeader}>

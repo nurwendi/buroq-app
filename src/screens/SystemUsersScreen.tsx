@@ -1,3 +1,4 @@
+import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
@@ -311,7 +312,7 @@ export default function SystemUsersScreen() {
         title={t('systemUsers.title')}
         role={currentUser?.role?.toUpperCase()}
         userAvatar={resolveUrl(currentUser?.avatar)}
-        onBackPress={() => navigation.goBack()}
+        onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
       />
 
       <View style={[styles.searchContainer, { backgroundColor: 'transparent' }]}>

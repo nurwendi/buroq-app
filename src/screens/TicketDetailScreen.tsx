@@ -1,3 +1,4 @@
+import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState, useEffect, useRef } from 'react';
 import {
   StyleSheet,
@@ -169,12 +170,12 @@ export default function TicketDetailScreen() {
   const FOOTER_HEIGHT = 64 + insets.bottom;
 
   return (
-    <CyberGlowBackground style={styles.container}>
+    <CyberGlowBackground bottomInset={false} style={styles.container}>
       <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
 
       <GradientHeader
         title={ticket ? ticket.ticketId : t('common.loading')}
-        onBackPress={() => navigation.goBack()}
+        onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
       />
 
       {loading && !ticket ? (

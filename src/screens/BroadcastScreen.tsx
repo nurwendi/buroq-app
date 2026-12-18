@@ -1,3 +1,4 @@
+import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState, useEffect } from 'react';
 import {
   View,
@@ -108,7 +109,7 @@ export default function BroadcastScreen({ embedded = false }: { embedded?: boole
           title={t('broadcast.title')}
           role={role.toUpperCase()}
           userAvatar={resolveUrl(user?.avatar)}
-          onBackPress={() => navigation.goBack()}
+          onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
         />
       )}
       <KeyboardAvoidingView 

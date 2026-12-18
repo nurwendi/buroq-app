@@ -1,3 +1,4 @@
+import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState } from 'react';
 import {
   View,
@@ -73,7 +74,7 @@ export default function ChangePasswordScreen() {
       <StatusBar barStyle="light-content" />
       <GradientHeader 
         title={t('auth.changePassword') || 'Ganti Password'} 
-        onBackPress={() => navigation.goBack()}
+        onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
       />
 
       <KeyboardAvoidingView

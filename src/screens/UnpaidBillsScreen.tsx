@@ -1,3 +1,4 @@
+import { goBackSafe } from '../utils/goBackSafe';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   View,
@@ -319,7 +320,7 @@ export default function UnpaidBillsScreen() {
       />
       <GradientHeader
         title={activeTab === 'postponed' ? (t('billing.postponedBills') || 'Tunda Bayar') : t('billing.unpaidBills')}
-        onBackPress={() => navigation.goBack()}
+        onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
         rightElement={
           <AnimatedPressable
             onPress={() =>

@@ -1,3 +1,4 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
@@ -28,6 +29,7 @@ import apiClient from '../api/client';
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 import { useAlert } from '../context/AlertContext';
 export default function PaymentGatewaySettingsScreen() {
+  const insets = useSafeAreaInsets(); // jarak aman dari status bar Android
   const { showAlert } = useAlert();
   const { isDark, colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -88,7 +90,7 @@ export default function PaymentGatewaySettingsScreen() {
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={[styles.header, { backgroundColor: isDark ? alpha(palette.neutral900, 0.8) : '#ffffff', borderBottomColor: GOLD_DIVIDER }]}>
+      <View style={[styles.header, { paddingTop: insets.top + 10 }, { backgroundColor: isDark ? alpha(palette.neutral900, 0.8) : '#ffffff', borderBottomColor: GOLD_DIVIDER }]}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral100 }]}>
           <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>

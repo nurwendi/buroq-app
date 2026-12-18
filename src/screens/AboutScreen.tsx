@@ -1,3 +1,4 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Image, Platform, Linking, ActivityIndicator } from 'react-native';
 import TouchableOpacity from '../components/TouchableScale';
@@ -24,6 +25,7 @@ const APP = {
 type ServerInfo = { version: string; versionCode: number; downloadUrl?: string; releaseNotes?: string; notes?: string[] };
 
 export default function AboutScreen() {
+  const insets = useSafeAreaInsets(); // jarak aman dari status bar Android
   const navigation = useNavigation<any>();
   const { isDark, colors } = useTheme();
   const { t } = useLanguage();
@@ -49,7 +51,7 @@ export default function AboutScreen() {
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={[styles.header, card]}>
+      <View style={[styles.header, { paddingTop: insets.top + 10 }, card]}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, card]} accessibilityLabel="Kembali">
           <ArrowLeft size={22} color={colors.text} />
         </TouchableOpacity>

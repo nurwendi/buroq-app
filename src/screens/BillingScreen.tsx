@@ -1,3 +1,4 @@
+import { goBackSafe } from '../utils/goBackSafe';
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, StatusBar } from 'react-native';
 import { FileText, CreditCard, Clock, PauseCircle, Banknote, ChevronRight } from 'lucide-react-native';
@@ -19,7 +20,7 @@ export default function BillingScreen() {
       <StatusBar barStyle={colors.statusBar} translucent backgroundColor="transparent" />
       <GradientHeader
         title={t('billing.title')}
-        onBackPress={() => navigation.goBack()}
+        onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
       />
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.grid}>
