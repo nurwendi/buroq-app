@@ -20,7 +20,9 @@ export interface ReceiptData {
   agentFullName?: string;
   agentPhone?: string;
   period?: string;
+  periods?: string[]; // beberapa bulan yang dibayar -> dicetak satu per baris
   status?: string;
+  unpaid?: { period: string; amount: number }[] | null; // tagihan yang MASIH belum lunas setelah pembayaran ini
 }
 
 const ID_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -175,17 +177,30 @@ const _printReceipt = async (data: ReceiptData) => {
     : (data.username || data.customerName || 'Unknown');
 
   const when = formatReceiptDateTime(data.date);
-  const period = formatPeriod(data.period);
+  // Periode: bulan pertama di baris "Periode", bulan berikutnya di bawahnya (rata dengan nilai)
+  const periodList = (data.periods && data.periods.length ? data.periods : (data.period ? String(data.period).split(/\s*,\s*/) : []))
+    .map((p) => formatPeriod(p)).filter(Boolean);
+  const periodLines = periodList.length
+    ? periodList.map((p, i) => `<L>${i === 0 ? 'Periode   : ' : '            '}${p}\n`).join('')
+    : '';
+  // Status: LUNAS bila tidak ada tunggakan lagi; selain itu tampilkan daftar yang belum dibayar
+  const unpaid = Array.isArray(data.unpaid) ? data.unpaid : null;
+  const rp = (n: number) => `Rp ${(Number(n) || 0).toLocaleString('id-ID')}`;
+  const statusBlock = unpaid === null
+    ? (data.status ? `<L>Status    : ${data.status.toUpperCase() === 'PAID' ? 'LUNAS' : 'BELUM BAYAR'}\n` : '')
+    : unpaid.length === 0
+      ? `<C><B>STATUS: LUNAS</B>\n<C>Tidak ada tagihan tersisa\n`
+      : `<L>Belum dibayar:\n${unpaid.map((u) => `<L>  ${formatPeriod(u.period)}  ${rp(u.amount)}\n`).join('')}<L>Total sisa: ${rp(unpaid.reduce((t, u) => t + (Number(u.amount) || 0), 0))}\n`;
   const payload = `<C>STRUK PEMBAYARAN
 <C>${data.invoiceNumber}
 <C>${divider}
 <L>Pelanggan : ${displayCustomer}
 ${data.customerId ? `<L>ID Pel.   : ${data.customerId}\n` : ''}<L>Tanggal   : ${when.date}
 ${when.time ? `<L>Waktu     : ${when.time}\n` : ''}<L>Metode    : ${data.paymentMethod}
-${period ? `<L>Periode   : ${period}\n` : ''}${data.status ? `<L>Status    : ${data.status.toUpperCase() === 'PAID' ? 'LUNAS' : 'BELUM BAYAR'}\n` : ''}<C>${divider}
+${periodLines}<C>${divider}
 <C><B>Rp ${(Number(data.amount) || 0).toLocaleString('id-ID')}</B>
 <C>${divider}
-${data.agentFullName ? `<L>Petugas   : ${data.agentFullName}\n` : ''}${data.agentPhone ? `<L>No HP     : ${data.agentPhone}\n` : ''}<C>${divider}
+${statusBlock ? `${statusBlock}<C>${divider}\n` : ''}${data.agentFullName ? `<L>Petugas   : ${data.agentFullName}\n` : ''}${data.agentPhone ? `<L>No HP     : ${data.agentPhone}\n` : ''}<C>${divider}
 <C>Terima kasih telah berlangganan
 <C>Buroq Sarana Informatika
 <C>ASN-140390

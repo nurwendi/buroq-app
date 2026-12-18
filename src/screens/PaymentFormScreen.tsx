@@ -45,6 +45,17 @@ import GradientHeader from '../components/GradientHeader';
 import { resolveUrl } from '../utils/url';
 
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
+
+/** Tagihan yang masih belum lunas (untuk dicetak di struk). null jika gagal diambil. */
+async function fetchUnpaid(username: string) {
+  try {
+    const r = await apiClient.get(`/api/billing/summary?username=${encodeURIComponent(username)}`);
+    return (r.data?.outstandingInvoices || []).map((i: any) => ({ period: i.period, amount: Number(i.amount) || 0 }));
+  } catch {
+    return null;
+  }
+}
+
 export default function PaymentFormScreen() {
   const { isDark, colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -318,8 +329,9 @@ export default function PaymentFormScreen() {
         paymentMethod: lastPayment.method === 'cash' ? t('billing.cash') : t('billing.transfer'),
         agentFullName: enrichedPayment?.agentFullName || user?.fullName || user?.name || user?.username,
         agentPhone: enrichedPayment?.agentFullName ? '' : user?.phone,
-        // Periode diambil dari tagihan yang benar-benar tercatat lunas
-        period: allPaid.map((p: any) => `${months[p.month]} ${p.year}`).join(', ')
+        // Periode diambil dari tagihan yang benar-benar tercatat lunas (satu baris per bulan)
+        periods: allPaid.map((p: any) => `${months[p.month]} ${p.year}`),
+        unpaid: await fetchUnpaid(selectedCustomer.username),
       });
       showAlert({ title: t('common.success'), message: t('billing.printingReceipt'), type: 'success' });
     } catch (e: any) {

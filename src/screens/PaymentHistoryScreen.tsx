@@ -27,6 +27,17 @@ import { palette, alpha, GOLD_BORDER } from '../theme/palette';
 
 type HistoryFilter = 'completed' | 'all' | 'pending' | 'postponed';
 
+
+/** Tagihan yang masih belum lunas (untuk dicetak di struk). null jika gagal diambil. */
+async function fetchUnpaid(username: string) {
+  try {
+    const r = await apiClient.get(`/api/billing/summary?username=${encodeURIComponent(username)}`);
+    return (r.data?.outstandingInvoices || []).map((i: any) => ({ period: i.period, amount: Number(i.amount) || 0 }));
+  } catch {
+    return null;
+  }
+}
+
 export default function PaymentHistoryScreen({ route, navigation }: any) {
   const { showAlert } = useAlert();
   const { username, name, initialFilter } = route.params || {};
@@ -79,6 +90,7 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
         amount: item.amount,
         customerId: item.customerId || undefined,
         period: item.month !== undefined && item.year ? `${(item.month ?? 0) + 1}/${item.year}` : undefined,
+        unpaid: item.username ? await fetchUnpaid(item.username) : null,
         date: item.date || item.createdAt,
         status: ['completed', 'paid'].includes(String(item.status)) ? 'PAID' : 'UNPAID',
         paymentMethod: String(item.method || 'cash').toLowerCase() === 'cash' ? 'Tunai' : String(item.method).toLowerCase() === 'transfer' ? 'Transfer' : String(item.method || 'Tunai'),
