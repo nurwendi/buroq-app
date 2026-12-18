@@ -131,7 +131,7 @@ export default function MapScreen({ navigation }: any) {
             <p><strong>Status:</strong> <span class="px-2 py-0.5 rounded text-xs font-bold ${badgeClass}">${statusText}</span></p>
             <p><strong>Redaman:</strong> ${safeRx} dBm</p>
             <p><strong>Alamat:</strong> ${safeAddr}</p>
-            <a href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}" style="display:inline-block;margin-top:8px;padding:6px 10px;background:#2563eb;color:#fff;border-radius:6px;text-decoration:none;font-weight:bold;font-size:11px;">Buka Google Maps</a>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}" style="display:inline-block;margin-top:8px;padding:6px 10px;background:#8a6a1f;color:#fff;border-radius:6px;text-decoration:none;font-weight:bold;font-size:11px;">Buka Google Maps</a>
           </div>
         </div>
       `;
@@ -194,22 +194,22 @@ export default function MapScreen({ navigation }: any) {
     <CyberGlowBackground style={styles.container}>
       <View style={[styles.header, { backgroundColor: isDark ? 'rgba(0, 0, 0, 0.85)' : '#ffffff', borderBottomColor: GOLD_DIVIDER }]}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <ArrowLeft size={24} color={isDark ? "#ffffff" : "#0f172a"} />
+          <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
         <Text style={[styles.headerTitle, { color: colors.text }, { color: colors.text }]}>{t('dashboard.customerMap') || 'Peta Pelanggan'}</Text>
-        <TouchableOpacity onPress={fetchData} style={[styles.refreshButton, { backgroundColor: isDark ? 'rgba(59, 130, 246, 0.18)' : '#eff6ff' }]}>
-          <RefreshCw size={20} color="#3b82f6" />
+        <TouchableOpacity onPress={fetchData} style={[styles.refreshButton, { backgroundColor: colors.goldSoft }]}>
+          <RefreshCw size={20} color={colors.gold} />
         </TouchableOpacity>
       </View>
 
-      <View style={{ paddingVertical: 8, paddingHorizontal: 12, backgroundColor: isDark ? 'rgba(16, 20, 38, 0.7)' : '#f8fafc', borderBottomWidth: 1, borderBottomColor: GOLD_DIVIDER }}>
+      <View style={{ paddingVertical: 8, paddingHorizontal: 12, backgroundColor: isDark ? '#000000' : colors.background, borderBottomWidth: 1, borderBottomColor: GOLD_DIVIDER }}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
           {[
-            { key: 'all', label: `Semua (${counts.all})`, color: '#3b82f6' },
-            { key: 'online', label: `Online (${counts.online})`, color: '#10b981' },
-            { key: 'offline', label: `Offline (${counts.offline})`, color: '#ef4444' },
-            { key: 'isolir', label: `Isolir (${counts.isolir})`, color: '#f97316' },
-            { key: 'weak_signal', label: `Redaman Buruk (${counts.weak_signal})`, color: colors.gold },
+            { key: 'all', label: `Semua (${counts.all})`, color: palette.brand600 },
+            { key: 'online', label: `Online (${counts.online})`, color: palette.success600 },
+            { key: 'offline', label: `Offline (${counts.offline})`, color: palette.danger600 },
+            { key: 'isolir', label: `Isolir (${counts.isolir})`, color: palette.warning600 },
+            { key: 'weak_signal', label: `Redaman Buruk (${counts.weak_signal})`, color: palette.brand800 },
           ].map((item) => {
             const active = statusFilter === item.key;
             return (
@@ -220,12 +220,12 @@ export default function MapScreen({ navigation }: any) {
                   paddingHorizontal: 12,
                   paddingVertical: 6,
                   borderRadius: 8,
-                  backgroundColor: active ? item.color : (isDark ? 'rgba(255,255,255,0.08)' : '#ffffff'),
+                  backgroundColor: active ? item.color : colors.card,
                   borderWidth: 1,
                   borderColor: active ? item.color : (GOLD_BORDER),
                 }}
               >
-                <Text style={{ fontSize: 12, fontWeight: '700', color: active ? '#ffffff' : (isDark ? palette.neutral200 : palette.brand900) }}>
+                <Text style={{ fontSize: 12, fontWeight: '700', color: active ? colors.textOnPrimary : colors.text }}>
                   {item.label}
                 </Text>
               </TouchableOpacity>
@@ -234,7 +234,7 @@ export default function MapScreen({ navigation }: any) {
         </ScrollView>
       </View>
 
-      <View style={[styles.content, { backgroundColor: isDark ? palette.neutral900 : palette.neutral50 }]}>
+      <View style={[styles.content, { backgroundColor: colors.background }]}>
         {loading ? (
           <View style={styles.centerContainer}>
             <ActivityIndicator size="large" color={colors.gold} />

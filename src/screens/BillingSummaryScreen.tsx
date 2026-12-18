@@ -19,6 +19,7 @@ import { useAlert } from '../context/AlertContext';
 import { palette, alpha, TEXT_ON_PRIMARY } from '../theme/palette';
 import { BORDER_RADIUS, FONT_SIZE } from '../constants/theme';
 
+import ScreenBackground from '../components/ScreenBackground';
 /**
  * Ringkasan Tagihan per pelanggan (semua periode).
  * File ini IDENTIK di aplikasi admin & aplikasi pelanggan.
@@ -149,7 +150,7 @@ export default function BillingSummaryScreen({ route, navigation }: any) {
   const hasDebt = (summary?.totalOutstanding || 0) > 0;
 
   return (
-    <View style={styles.container}>
+    <ScreenBackground style={styles.container}>
       <StatusBar barStyle={colors.statusBar} />
       <GradientHeader title="Ringkasan Tagihan" subtitle={subtitle} onBackPress={route?.params?.tab ? undefined : () => navigation.goBack()} />
 
@@ -284,7 +285,7 @@ export default function BillingSummaryScreen({ route, navigation }: any) {
           ) : null}
         </ScrollView>
       )}
-    </View>
+    </ScreenBackground>
   );
 }
 

@@ -151,7 +151,7 @@ export default function FinancialReportScreen() {
               .card { background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; }
               .card-label { font-size: 10px; font-weight: bold; color: #64748b; text-transform: uppercase; margin-bottom: 4px; }
               .card-value { font-size: 18px; font-weight: bold; color: #0f172a; }
-              .section-title { font-size: 16px; font-weight: bold; margin-bottom: 12px; border-left: 4px solid #3b82f6; padding-left: 10px; }
+              .section-title { font-size: 16px; font-weight: bold; margin-bottom: 12px; border-left: 4px solid #8a6a1f; padding-left: 10px; }
               table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
               th { text-align: left; font-size: 12px; color: #64748b; text-transform: uppercase; border-bottom: 2px solid #e2e8f0; padding: 10px 5px; }
               td { padding: 10px 5px; font-size: 12px; border-bottom: 1px solid #f1f5f9; }
