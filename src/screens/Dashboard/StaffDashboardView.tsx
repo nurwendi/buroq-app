@@ -143,7 +143,7 @@ export default function StaffDashboardView() {
 
         <View style={styles.navTitleBox}>
           <Text style={[styles.navSubtitle, { color: colors.gold }]}>
-            STAFF / TEKNISI
+            TEKNISI
           </Text>
           <Text style={[styles.navTitle, { color: colors.text }]} numberOfLines={1}>
             {user?.fullName || user?.username}
