@@ -1,3 +1,5 @@
+import RevenueChartCard from '../../components/RevenueChartCard';
+import AppDownloadBanner from '../../components/AppDownloadBanner';
 import React, { useState, useEffect } from 'react';
 import { 
   StyleSheet, 
@@ -92,6 +94,7 @@ export default function StaffDashboardView() {
         netRevenue:      billingData.netRevenue      ?? dashData.netRevenue      ?? 0,
         staffCommission: billingData.staffCommission ?? dashData.staffCommission ?? 0,
         totalUnpaid:     billingData.totalUnpaid     ?? dashData.totalUnpaid     ?? 0,
+        revenueChart: billingData.monthlyRevenue || [],
         recentTransactions: billingData.recentTransactions || dashData.recentTransactions || [],
         pendingRegistrationsCount: dashData.pendingRegistrationsCount ?? 0,
         pendingPaymentsCount:      billingData.pendingCount ?? dashData.pendingPaymentsCount ?? 0,
@@ -289,6 +292,11 @@ export default function StaffDashboardView() {
               </View>
             )}
           </View>
+          {/* Grafik pendapatan bulanan */}
+          <View style={styles.cardSpacing}>
+            <RevenueChartCard data={(stats as any).revenueChart || []} />
+          </View>
+
 {/* Recent Invoices */}
           <GlassCard style={styles.cardSpacing}>
             <View style={styles.sectionHeaderBetween}>
@@ -337,6 +345,11 @@ export default function StaffDashboardView() {
               <Text style={[styles.noData, { color: colors.textSecondary }]}>{t('dashboard.noRecentTransactions') || 'Belum ada transaksi'}</Text>
             )}
           </GlassCard>
+
+          {/* Banner unduh aplikasi Android */}
+          <View style={styles.cardSpacing}>
+            <AppDownloadBanner />
+          </View>
 
           {/* Settings & Logout */}
           <View style={{ gap: 10, marginTop: 4 }}>
