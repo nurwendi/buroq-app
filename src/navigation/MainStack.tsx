@@ -3,7 +3,6 @@ import { Linking, Animated, AppState } from 'react-native';
 import apiClient from '../api/client';
 import TouchableScale from '../components/TouchableScale';
 import ScreenErrorBoundary from '../components/ScreenErrorBoundary';
-import { withSwipeTabs } from '../components/SwipeTabs';
 import { useNavigation } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -92,10 +91,10 @@ const Tab = createBottomTabNavigator();
 
 // Layar tab yang bisa di-swipe kiri/kanan untuk pindah tab.
 // Daftar pelanggan tidak dibungkus: di sana geser kiri/kanan sudah dipakai untuk pindah filter.
-const DashboardTabScreen = withSwipeTabs(DashboardScreen);
-const MenuTabScreen = withSwipeTabs(MenuScreen);
-const ChatTabScreen = withSwipeTabs(ChatScreen);
-const SettingsTabScreen = withSwipeTabs(SettingsScreen);
+const DashboardTabScreen = DashboardScreen;
+const MenuTabScreen = MenuScreen;
+const ChatTabScreen = ChatScreen;
+const SettingsTabScreen = SettingsScreen;
 
 function MainTabs() {
   const { isDark, colors } = useTheme();
@@ -260,7 +259,8 @@ export default function MainStack() {
         headerShown: false,
         // Layar yang tidak terlihat dibekukan: thread JS lebih lega, animasi tetap mulus
         freezeOnBlur: true,
-        gestureEnabled: true,
+        // Geser kiri/kanan dimatikan (bentrok dengan scroll di beberapa halaman); kembali lewat tombol/back
+        gestureEnabled: false,
         contentStyle: { backgroundColor: colors.background },
         // Transisi native (thread UI): geser dari kanan, halus walau halaman berat
         animation: 'ios_from_right',
