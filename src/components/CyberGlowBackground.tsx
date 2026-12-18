@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, StyleProp, ViewStyle } from 'react-native';
+import { StyleSheet, View, StyleProp, ViewStyle, ImageBackground } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../context/ThemeContext';
 import { palette, alpha } from '../theme/palette';
@@ -14,8 +14,25 @@ interface CyberGlowBackgroundProps {
  * Gaya "Biru Profesional": latar netral bersih + pita gradasi warna utama yang sangat halus di atas.
  * Ringan: tanpa blur/orb besar sehingga hemat GPU di HP kelas menengah.
  */
+// Latar mode gelap: luar angkasa bergaris emas/perak di atas hitam pekat (statis, hemat baterai AMOLED)
+const DARK_BG = require('../../assets/bg_space_lines.png');
+
 export default function CyberGlowBackground({ children, style }: CyberGlowBackgroundProps) {
   const { isDark, colors } = useTheme();
+
+  if (isDark) {
+    return (
+      <ImageBackground
+        source={DARK_BG}
+        resizeMode="cover"
+        style={[styles.container, { backgroundColor: '#000000' }, style]}
+        imageStyle={styles.image}
+        fadeDuration={0}
+      >
+        {children}
+      </ImageBackground>
+    );
+  }
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }, style]}>
@@ -39,6 +56,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     position: 'relative',
+  },
+  image: {
+    // Gambar menempel di belakang seluruh layar, tidak ikut tergulung
+    width: '100%',
+    height: '100%',
   },
   topBand: {
     position: 'absolute',
