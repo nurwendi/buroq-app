@@ -16,16 +16,18 @@ interface CyberGlowBackgroundProps {
  */
 // Latar mode gelap: luar angkasa bergaris emas/perak di atas hitam pekat (statis, hemat baterai AMOLED)
 const DARK_BG = require('../../assets/bg_space_lines.png');
+const LIGHT_BG = require('../../assets/bg_space_lines_light.png');
 
 export default function CyberGlowBackground({ children, style }: CyberGlowBackgroundProps) {
   const { isDark, colors } = useTheme();
 
-  if (isDark) {
+  // Corak luar angkasa garis: emas/perak di atas hitam (gelap) atau emas tua/abu di atas gading (terang)
+  if (true) {
     return (
       <ImageBackground
-        source={DARK_BG}
+        source={isDark ? DARK_BG : LIGHT_BG}
         resizeMode="cover"
-        style={[styles.container, { backgroundColor: '#000000' }, style]}
+        style={[styles.container, { backgroundColor: isDark ? '#000000' : colors.background }, style]}
         imageStyle={styles.image}
         fadeDuration={0}
       >
