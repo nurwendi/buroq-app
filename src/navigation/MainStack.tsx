@@ -131,6 +131,8 @@ function MainTabs() {
       screenLayout={({ children, route }: any) => <ScreenErrorBoundary name={route?.name}>{children}</ScreenErrorBoundary>}
       screenOptions={{
         headerShown: false,
+        // Layar yang tidak terlihat dibekukan: thread JS lebih lega, animasi tetap mulus
+        freezeOnBlur: true,
         tabBarHideOnKeyboard: true, // keyboard chat tidak tertutup dock
         // Tanpa efek ripple kotak Android; diganti animasi tekan halus
         tabBarButton: (props: any) => <DockButton {...props} />,
@@ -256,6 +258,8 @@ export default function MainStack() {
       screenLayout={({ children, route }: any) => <ScreenErrorBoundary name={route?.name}>{children}</ScreenErrorBoundary>}
       screenOptions={{
         headerShown: false,
+        // Layar yang tidak terlihat dibekukan: thread JS lebih lega, animasi tetap mulus
+        freezeOnBlur: true,
         gestureEnabled: true,
         contentStyle: { backgroundColor: colors.background },
         // Transisi native (thread UI): geser dari kanan, halus walau halaman berat
