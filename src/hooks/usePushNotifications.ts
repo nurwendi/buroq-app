@@ -4,16 +4,15 @@ import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import { navigateFromNotification } from '../navigation/navigationRef';
 import apiClient from '../api/client';
-import { handleChatAction, setupChatNotifications } from '../utils/ChatNotifications';
+import { handleChatAction, setupChatNotifications, isRawChatPush, showChatFromForegroundPush } from '../utils/ChatNotifications';
 
 import { palette, alpha } from '../theme/palette';
 Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldPlaySound: true,
-    shouldSetBadge: false,
-    shouldShowBanner: true,
-    shouldShowList: true,
-  }),
+  // Push chat mentah disembunyikan; aplikasi menampilkan versinya sendiri yang punya tombol Balas
+  handleNotification: async (n) => {
+    const show = !isRawChatPush(n);
+    return { shouldPlaySound: show, shouldSetBadge: false, shouldShowBanner: show, shouldShowList: show };
+  },
 });
 
 export interface PushNotificationState {
@@ -110,6 +109,10 @@ export const usePushNotifications = (): PushNotificationState => {
 
     notificationListener.current =
       Notifications.addNotificationReceivedListener((notif) => {
+        if (isRawChatPush(notif)) {
+          showChatFromForegroundPush(notif).catch(() => {});
+          return;
+        }
         setNotification(notif);
       });
 

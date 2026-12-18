@@ -20,6 +20,23 @@ const CHAT_TASK = 'BUROQ_CHAT_PUSH_TASK';
 
 const handledReplies = new Set<string>();
 
+/** Ruang chat yang sedang dibuka di layar (notifikasi untuk ruang ini tidak ditampilkan). */
+let activeRoomId: string | null = null;
+export function setActiveChatRoom(roomId: string | null) {
+  activeRoomId = roomId;
+}
+
+/** Push chat mentah dari server (belum punya tombol Balas) saat aplikasi terbuka: tampilkan versi dengan tombol Balas. */
+export function isRawChatPush(notification: any) {
+  const c = notification?.request?.content;
+  return c?.data?.type === 'chat' && !c?.categoryIdentifier;
+}
+export async function showChatFromForegroundPush(notification: any) {
+  const d = notification?.request?.content?.data || {};
+  if (!d.roomId || String(d.roomId) === activeRoomId) return;
+  await showChatNotification({ roomId: String(d.roomId), title: d.chatTitle ?? d.title, message: d.chatText ?? d.message });
+}
+
 function extractData(taskData: any): Record<string, any> | null {
   try {
     const raw = taskData?.data ?? taskData?.notification?.data ?? taskData;
@@ -106,7 +123,11 @@ TaskManager.defineTask(CHAT_TASK, async ({ data }: any) => {
   const payload = extractData(data);
   if (!payload || payload.type !== 'chat' || !payload.roomId) return;
   if (AppState.currentState === 'active') return; // aplikasi terbuka: layar chat yang menampilkan
-  await showChatNotification({ roomId: String(payload.roomId), title: payload.title, message: payload.message });
+  await showChatNotification({
+    roomId: String(payload.roomId),
+    title: payload.chatTitle ?? payload.title,
+    message: payload.chatText ?? payload.message,
+  });
 });
 
 export async function setupChatNotifications() {

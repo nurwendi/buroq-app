@@ -46,6 +46,7 @@ import {
   ChevronDown,
 } from 'lucide-react-native';
 import apiClient from '../api/client';
+import { setActiveChatRoom } from '../utils/ChatNotifications';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import TicketScreen from './TicketScreen';
@@ -188,6 +189,11 @@ export default function ChatScreen() {
   const [rooms, setRooms] = useState<ChatRoom[]>([]);
   const [teamMembers, setTeamMembers] = useState<ChatUser[]>([]);
   const [selectedRoom, setSelectedRoom] = useState<ChatRoom | null>(null);
+  // Ruang yang sedang dibuka tidak dimunculkan sebagai notifikasi
+  useEffect(() => {
+    setActiveChatRoom(selectedRoom?.id ?? null);
+    return () => setActiveChatRoom(null);
+  }, [selectedRoom?.id]);
   // Ruang chat dibuka -> hapus notifikasinya dari bilah notifikasi
   useEffect(() => {
     if (selectedRoom?.id) Notifications.dismissNotificationAsync(`chat-${selectedRoom.id}`).catch(() => {});
