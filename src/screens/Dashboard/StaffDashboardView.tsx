@@ -1,5 +1,4 @@
 import RevenueChartCard from '../../components/RevenueChartCard';
-import AppDownloadBanner from '../../components/AppDownloadBanner';
 import React, { useState, useEffect } from 'react';
 import { 
   StyleSheet, 
@@ -345,11 +344,6 @@ export default function StaffDashboardView() {
               <Text style={[styles.noData, { color: colors.textSecondary }]}>{t('dashboard.noRecentTransactions') || 'Belum ada transaksi'}</Text>
             )}
           </GlassCard>
-
-          {/* Banner unduh aplikasi Android */}
-          <View style={styles.cardSpacing}>
-            <AppDownloadBanner />
-          </View>
 
           {/* Settings & Logout */}
           <View style={{ gap: 10, marginTop: 4 }}>
