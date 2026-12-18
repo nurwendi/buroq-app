@@ -511,7 +511,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
                       <RefreshControl
                         refreshing={refreshing}
                         onRefresh={onRefresh}
-                        tintColor={palette.brand500}
+                        tintColor={colors.gold}
                       />
                     }
                     ListEmptyComponent={

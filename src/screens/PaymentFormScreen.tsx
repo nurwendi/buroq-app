@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -47,6 +47,7 @@ import { resolveUrl } from '../utils/url';
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
 export default function PaymentFormScreen() {
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
   const { t } = useLanguage();
@@ -745,7 +746,7 @@ export default function PaymentFormScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.surface,
@@ -774,7 +775,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: '800',
-    color: COLORS.slate[900],
+    color: colors.text,
   },
   headerBtn: {
     width: 44,
@@ -795,7 +796,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 16,
     fontWeight: '700',
-    color: COLORS.slate[900],
+    color: colors.text,
     marginBottom: 16,
   },
   selectedCustomerCard: {
@@ -828,7 +829,7 @@ const styles = StyleSheet.create({
   },
   customerUser: {
     fontSize: 13,
-    color: COLORS.primary,
+    color: colors.gold,
     marginTop: 2,
     fontWeight: '500',
   },
@@ -836,7 +837,7 @@ const styles = StyleSheet.create({
     padding: 8,
   },
   changeText: {
-    color: COLORS.primary,
+    color: colors.gold,
     fontWeight: '700',
     fontSize: 14,
   },
@@ -861,7 +862,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 16,
     fontSize: 15,
-    color: COLORS.slate[900],
+    color: colors.text,
   },
   resultsList: {
     backgroundColor: COLORS.white,
@@ -891,11 +892,11 @@ const styles = StyleSheet.create({
   resultName: {
     fontSize: 15,
     fontWeight: '700',
-    color: COLORS.slate[900],
+    color: colors.text,
   },
   resultUser: {
     fontSize: 13,
-    color: COLORS.slate[500],
+    color: colors.textSecondary,
     marginTop: 2,
   },
   formCard: {
@@ -916,7 +917,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.slate[600],
+    color: colors.textSecondary,
     marginBottom: 10,
   },
   inputWrapper: {
@@ -939,7 +940,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 16,
     fontSize: 16,
-    color: COLORS.slate[900],
+    color: colors.text,
     fontWeight: '500',
   },
   methodToggle: {
@@ -966,11 +967,11 @@ const styles = StyleSheet.create({
   },
   methodText: {
     fontSize: 14,
-    color: COLORS.slate[500],
+    color: colors.textSecondary,
     fontWeight: '600',
   },
   methodTextActive: {
-    color: COLORS.primary,
+    color: colors.gold,
     fontWeight: '700',
   },
   periodRow: {
@@ -997,7 +998,7 @@ const styles = StyleSheet.create({
   },
   chipText: {
     fontSize: 13,
-    color: COLORS.slate[500],
+    color: colors.textSecondary,
     fontWeight: '600',
   },
   chipTextActive: {
@@ -1046,12 +1047,12 @@ const styles = StyleSheet.create({
   successTitle: {
     fontSize: 24,
     fontWeight: '800',
-    color: COLORS.slate[900],
+    color: colors.text,
     marginTop: 24,
   },
   successSub: {
     fontSize: 15,
-    color: COLORS.slate[500],
+    color: colors.textSecondary,
     marginTop: 8,
     marginBottom: 32,
   },
@@ -1067,14 +1068,14 @@ const styles = StyleSheet.create({
   },
   previewLabel: {
     fontSize: 13,
-    color: COLORS.slate[500],
+    color: colors.textSecondary,
     marginBottom: 4,
     fontWeight: '500',
   },
   previewValue: {
     fontSize: 15,
     fontWeight: '700',
-    color: COLORS.slate[900],
+    color: colors.text,
     marginBottom: 16,
   },
   previewDivider: {
@@ -1121,7 +1122,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   doneBtnText: {
-    color: COLORS.slate[600],
+    color: colors.textSecondary,
     fontSize: 16,
     fontWeight: '700',
   },
@@ -1129,7 +1130,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 16,
     fontSize: 16,
-    color: COLORS.slate[900],
+    color: colors.text,
     fontWeight: '600',
   },
   modalOverlay: {
@@ -1160,7 +1161,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 18,
     fontWeight: '800',
-    color: COLORS.slate[900],
+    color: colors.text,
   },
   selectionList: {
     padding: 12,
@@ -1179,10 +1180,10 @@ const styles = StyleSheet.create({
   selectionText: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.slate[700],
+    color: colors.textSecondary,
   },
   selectionTextActive: {
-    color: COLORS.primary,
+    color: colors.gold,
     fontWeight: '700',
   },
 });

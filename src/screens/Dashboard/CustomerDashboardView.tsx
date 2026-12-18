@@ -270,7 +270,7 @@ export default function CustomerDashboardView() {
         </AnimatedPressable>
 
         <View style={styles.navTitleBox}>
-          <Text style={[styles.navSubtitle, { color: isDark ? palette.brand600 : colors.primary }]}>
+          <Text style={[styles.navSubtitle, { color: colors.gold }]}>
             {t('dashboard.welcome') || 'SELAMAT DATANG'}
           </Text>
           <Text style={[styles.navTitle, { color: colors.text }]} numberOfLines={1}>
@@ -295,7 +295,7 @@ export default function CustomerDashboardView() {
       <ScrollView
         style={styles.fullScrollView}
         contentContainerStyle={{ paddingBottom: 60 }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={palette.brand500} />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.gold} />}
         showsVerticalScrollIndicator={false}
       >
         {/* CENTERPIECE: Circular Hero Connection Meter */}
@@ -417,7 +417,7 @@ export default function CustomerDashboardView() {
           {/* Customer Profile & Quota Info */}
           <GlassCard style={styles.cardSpacing}>
             <View style={styles.cardHeaderRow}>
-              <LayoutDashboard size={18} color={isDark ? palette.brand600 : colors.primary} />
+              <LayoutDashboard size={18} color={colors.gold} />
               <Text style={[styles.cardTitle, { color: colors.text }]}>
                 {t('users.customerInfo') || 'INFORMASI PELANGGAN'}
               </Text>
@@ -556,7 +556,7 @@ export default function CustomerDashboardView() {
               </>
             ) : (
               <View style={{ paddingVertical: 16, alignItems: 'center' }}>
-                <Wifi size={28} color={isDark ? palette.brand600 : palette.brand600} style={{ marginBottom: 6, opacity: 0.6 }} />
+                <Wifi size={28} color={colors.gold} style={{ marginBottom: 6, opacity: 0.6 }} />
                 <Text style={{ fontSize: 13, color: colors.textSecondary, fontWeight: '600' }}>
                   {t('dashboard.routerNotFound') || 'Router tidak terdeteksi'}
                 </Text>
@@ -602,7 +602,7 @@ export default function CustomerDashboardView() {
               ))
             ) : (
               <View style={styles.emptyNotifBox}>
-                <Clock size={18} color={isDark ? palette.brand600 : palette.brand600} />
+                <Clock size={18} color={colors.gold} />
                 <Text style={[styles.emptyNotifText, { color: colors.textSecondary }]}>
                   {t('notifications.noNotifications') || 'Belum ada notifikasi terbaru.'}
                 </Text>

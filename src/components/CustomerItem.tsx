@@ -66,7 +66,7 @@ function CustomerItemComponent({ customer, onPress, index = 0 }: CustomerItemPro
                   style={styles.avatarImage} 
                 />
               ) : (
-                <User size={22} color={isDark ? palette.neutral200 : colors.textSecondary} />
+                <User size={22} color={colors.textSecondary} />
               )}
             </View>
             <View style={[styles.statusIndicator, { backgroundColor: isOnline ? palette.success500 : (isDark ? palette.brand600 : palette.brand600), borderColor: isDark ? palette.neutral900 : colors.card }]} />

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   View,
   Text,
@@ -27,6 +27,7 @@ export default function ChangePasswordScreen() {
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
     currentPassword: '',
@@ -91,7 +92,7 @@ export default function ChangePasswordScreen() {
             </View>
             <View style={styles.infoTextContainer}>
               <Text style={[styles.infoTitle, { color: colors.gold }, { color: colors.text }]}>{t('auth.secureAccount') || 'Amankan Akun'}</Text>
-              <Text style={[styles.infoText, { color: colors.gold }, { color: isDark ? palette.brand400 : palette.brand800 }]}>
+              <Text style={[styles.infoText, { color: colors.gold }, { color: colors.gold }]}>
                 {t('auth.passwordInstructions') || 'Gunakan password yang kuat dan unik untuk menjaga keamanan akun Anda.'}
               </Text>
             </View>
@@ -167,7 +168,7 @@ export default function ChangePasswordScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'transparent',
@@ -203,12 +204,12 @@ const styles = StyleSheet.create({
   infoTitle: {
     fontSize: 15,
     fontWeight: '800',
-    color: palette.brand800,
+    color: colors.gold,
     marginBottom: 2,
   },
   infoText: {
     fontSize: 13,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600',
     lineHeight: 18,
   },
@@ -237,7 +238,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand600,
+    color: colors.gold,
     marginBottom: 12,
     marginLeft: 4,
     textTransform: 'uppercase',
@@ -260,7 +261,7 @@ const styles = StyleSheet.create({
     height: 56,
     fontSize: 15,
     fontWeight: '700',
-    color: palette.neutral900,
+    color: colors.text,
   },
   divider: {
     height: 1.5,

@@ -76,7 +76,7 @@ export default function GradientHeader({
             <View style={styles.titleContainer}>
               <Text style={[styles.titleText, { color: colors.text }]} numberOfLines={1}>{title}</Text>
               {role ? (
-                <Text style={[styles.roleText, { color: isDark ? palette.brand600 : colors.primary }]}>{role}</Text>
+                <Text style={[styles.roleText, { color: colors.gold }]}>{role}</Text>
               ) : subtitle ? (
                 <Text style={[styles.subtitleText, { color: colors.textSecondary }]} numberOfLines={1}>{subtitle}</Text>
               ) : null}
@@ -97,7 +97,7 @@ export default function GradientHeader({
               ]}
               onPress={() => navigation.navigate('Notification')}
             >
-              <Bell size={19} color={isDark ? palette.neutral200 : colors.textSecondary} />
+              <Bell size={19} color={colors.textSecondary} />
             </AnimatedPressable>
           )}
         </View>

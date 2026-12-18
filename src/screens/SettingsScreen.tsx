@@ -145,7 +145,7 @@ export default function SettingsScreen() {
                 borderColor: isDark ? alpha(palette.brand500, 0.35) : alpha(palette.brand600, 0.25)
               }
             ]}>
-              <Text style={[styles.roleText, { color: isDark ? palette.brand300 : COLORS.primary }]}>
+              <Text style={[styles.roleText, { color: colors.gold }]}>
                 {user?.role?.toUpperCase() || (t('sidebar.users') || 'USER').toUpperCase()}
               </Text>
             </View>
@@ -169,7 +169,7 @@ export default function SettingsScreen() {
             activeOpacity={0.7}
           >
             <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.brand600, 0.15) : COLORS.primary + '10' }]}>
-              <User size={20} color={isDark ? palette.brand400 : COLORS.primary} />
+              <User size={20} color={colors.gold} />
             </View>
             <Text style={[styles.settingLabel, { color: colors.text }]}>{t('appSettings.editProfile') || 'Edit Profil'}</Text>
             <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />

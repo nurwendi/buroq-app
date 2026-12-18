@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -42,6 +42,7 @@ import { useAlert } from '../context/AlertContext';
 export default function TicketScreen({ embedded = false }: { embedded?: boolean } = {}) {
   const { showAlert } = useAlert();
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const navigation = useNavigation<any>();
   const { t, language } = useLanguage();
   const { user } = useAuth();
@@ -381,7 +382,7 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'transparent'
@@ -408,7 +409,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 8,
     fontSize: 14,
-    color: palette.neutral800
+    color: colors.text
   },
   filterScrollContainer: {
     height: 50,
@@ -433,7 +434,7 @@ const styles = StyleSheet.create({
   },
   filterChipText: {
     fontSize: 13,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600'
   },
   filterChipTextActive: {
@@ -447,7 +448,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 14,
-    color: palette.brand600,
+    color: colors.gold,
     textAlign: 'center'
   },
   ticketCard: {
@@ -479,7 +480,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
     fontFamily: Platform.OS === 'ios' ? 'Courier' : 'mono',
-    color: palette.brand600
+    color: colors.gold
   },
   statusBadge: {
     paddingHorizontal: 8,
@@ -493,12 +494,12 @@ const styles = StyleSheet.create({
   ticketTitle: {
     fontSize: 15,
     fontWeight: '700',
-    color: palette.neutral800,
+    color: colors.text,
     marginBottom: 4
   },
   ticketDesc: {
     fontSize: 13,
-    color: palette.brand600,
+    color: colors.gold,
     lineHeight: 18,
     marginBottom: 12
   },
@@ -512,16 +513,16 @@ const styles = StyleSheet.create({
   },
   ticketInfo: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600'
   },
   ticketDate: {
     fontSize: 12,
-    color: palette.brand600
+    color: colors.gold
   },
   customerName: {
     fontSize: 12,
-    color: COLORS.primary,
+    color: colors.gold,
     fontWeight: '700',
     marginTop: 6
   },
@@ -568,7 +569,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 18,
     fontWeight: '800',
-    color: palette.neutral800
+    color: colors.text
   },
   modalBody: {
     marginBottom: 20
@@ -576,7 +577,7 @@ const styles = StyleSheet.create({
   fieldLabel: {
     fontSize: 13,
     fontWeight: '700',
-    color: palette.brand700,
+    color: colors.gold,
     marginBottom: 8,
     marginTop: 12
   },
@@ -601,10 +602,10 @@ const styles = StyleSheet.create({
   catChipText: {
     fontSize: 13,
     fontWeight: '600',
-    color: palette.brand600
+    color: colors.gold
   },
   catChipTextActive: {
-    color: COLORS.primary
+    color: colors.gold
   },
   modalInput: {
     backgroundColor: palette.neutral50,
@@ -614,7 +615,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     height: 48,
     fontSize: 14,
-    color: palette.neutral800
+    color: colors.text
   },
   multilineInput: {
     height: 100,

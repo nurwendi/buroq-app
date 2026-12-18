@@ -163,7 +163,7 @@ export default function AdminDashboardView() {
         </AnimatedPressable>
 
         <View style={styles.navTitleBox}>
-          <Text style={[styles.navSubtitle, { color: isDark ? palette.brand600 : colors.primary }]}>
+          <Text style={[styles.navSubtitle, { color: colors.gold }]}>
             ADMINISTRATOR
           </Text>
           <Text style={[styles.navTitle, { color: colors.text }]} numberOfLines={1}>
@@ -188,7 +188,7 @@ export default function AdminDashboardView() {
       <ScrollView
         style={styles.fullScrollView}
         contentContainerStyle={{ paddingBottom: 60 }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={palette.brand500} />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.gold} />}
         showsVerticalScrollIndicator={false}
       >
         {/* Filter Pills Row */}

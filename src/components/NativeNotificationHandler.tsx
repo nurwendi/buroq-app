@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import {
   View,
   Text,
@@ -33,6 +33,7 @@ const { width } = Dimensions.get('window');
 export default function NativeNotificationHandler() {
   const insets = useSafeAreaInsets();
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const { user } = useAuth();
   const [notification, setNotification] = useState<any | null>(null);
   const translateY = useSharedValue(-200);
@@ -175,7 +176,7 @@ export default function NativeNotificationHandler() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     position: 'absolute',
     left: 10,
@@ -217,16 +218,16 @@ const styles = StyleSheet.create({
   appName: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand600,
+    color: colors.gold,
     letterSpacing: 0.5,
   },
   dot: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
   },
   timeText: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
   },
   body: {
     flexDirection: 'row',
@@ -247,12 +248,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 15,
     fontWeight: '700',
-    color: palette.neutral900,
+    color: colors.text,
     marginBottom: 2,
   },
   message: {
     fontSize: 13,
-    color: palette.brand700,
+    color: colors.gold,
     lineHeight: 18,
   }
 });

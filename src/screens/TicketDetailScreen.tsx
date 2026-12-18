@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useMemo, useState, useEffect, useRef } from 'react';
 import {
   StyleSheet,
   View,
@@ -32,6 +32,7 @@ const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 export default function TicketDetailScreen() {
   const { showAlert } = useAlert();
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
   const ticketId = route.params?.ticketId;
@@ -294,7 +295,7 @@ export default function TicketDetailScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'transparent',
@@ -319,7 +320,7 @@ const styles = StyleSheet.create({
   ticketTitle: {
     fontSize: 16,
     fontWeight: '800',
-    color: palette.neutral800,
+    color: colors.text,
     flex: 1,
     marginRight: 8,
   },
@@ -334,7 +335,7 @@ const styles = StyleSheet.create({
   },
   ticketDesc: {
     fontSize: 13,
-    color: palette.brand700,
+    color: colors.gold,
     lineHeight: 18,
     marginBottom: 10,
   },
@@ -371,7 +372,7 @@ const styles = StyleSheet.create({
   senderName: {
     fontSize: 12,
     fontWeight: '700',
-    color: palette.brand600,
+    color: colors.gold,
     marginBottom: 4,
   },
   messageBubble: {
@@ -397,7 +398,7 @@ const styles = StyleSheet.create({
     color: TEXT_ON_PRIMARY,
   },
   textOther: {
-    color: palette.neutral800,
+    color: colors.text,
   },
   messageTime: {
     fontSize: 12,
@@ -415,7 +416,7 @@ const styles = StyleSheet.create({
   },
   systemMessageText: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     textAlign: 'center',
     lineHeight: 16,
     fontWeight: '600',
@@ -451,7 +452,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 10,
     fontSize: 13,
-    color: palette.neutral800,
+    color: colors.text,
     maxHeight: 100,
   },
   sendBtn: {
@@ -476,6 +477,6 @@ const styles = StyleSheet.create({
   closedBannerText: {
     fontSize: 13,
     fontWeight: '700',
-    color: palette.brand600,
+    color: colors.gold,
   },
 });

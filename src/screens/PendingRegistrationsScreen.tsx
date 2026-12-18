@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import {
   StyleSheet,
   View,
@@ -99,6 +99,7 @@ interface ReviewFormData {
 
 export default function PendingRegistrationsScreen() {
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const { t, language } = useLanguage();
   const navigation = useNavigation<any>();
   const { showAlert } = useAlert();
@@ -738,10 +739,10 @@ export default function PendingRegistrationsScreen() {
 
 // ─── Styles ──────────────────────────────────────────────────────────────────
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: { flex: 1, backgroundColor: 'transparent' },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  loadingText: { marginTop: 12, fontSize: 14, color: COLORS.slate[500], fontWeight: '600' },
+  loadingText: { marginTop: 12, fontSize: 14, color: colors.textSecondary, fontWeight: '600' },
   listContent: { padding: 16, paddingBottom: 40 },
 
   // Card
@@ -766,27 +767,27 @@ const styles = StyleSheet.create({
   badgeEdit:     { backgroundColor: palette.warning100 },
   badgeDelete:   { backgroundColor: palette.neutral100 },
   typeText: { fontSize: 12, fontWeight: '800', letterSpacing: 0.5 },
-  dateText: { fontSize: 12, color: COLORS.slate[400], fontWeight: '600' },
+  dateText: { fontSize: 12, color: colors.textMuted, fontWeight: '600' },
 
   mainInfo:    { marginBottom: 10 },
-  titleText:   { fontSize: 17, fontWeight: '800', color: COLORS.slate[900], letterSpacing: -0.3 },
-  subtitleText:{ fontSize: 13, color: COLORS.slate[500], fontWeight: '600', marginTop: 1 },
-  agentText:   { fontSize: 12, color: COLORS.slate[400], marginTop: 3, fontWeight: '500' },
+  titleText:   { fontSize: 17, fontWeight: '800', color: colors.text, letterSpacing: -0.3 },
+  subtitleText:{ fontSize: 13, color: colors.textSecondary, fontWeight: '600', marginTop: 1 },
+  agentText:   { fontSize: 12, color: colors.textMuted, marginTop: 3, fontWeight: '500' },
 
   expandToggle: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 10 },
-  expandText:   { fontSize: 12, color: COLORS.slate[400], fontWeight: '700' },
+  expandText:   { fontSize: 12, color: colors.textMuted, fontWeight: '700' },
 
   detailsArea:  { backgroundColor: palette.neutral50, borderRadius: 6, padding: 14, marginBottom: 14 },
   detailRow:    { flexDirection: 'row', alignItems: 'center', marginBottom: 7, gap: 7 },
-  detailLabel:  { fontSize: 12, color: COLORS.slate[400], fontWeight: '600', width: 62 },
-  detailValue:  { fontSize: 12, color: COLORS.slate[700], fontWeight: '700', flex: 1 },
+  detailLabel:  { fontSize: 12, color: colors.textMuted, fontWeight: '600', width: 62 },
+  detailValue:  { fontSize: 12, color: colors.textSecondary, fontWeight: '700', flex: 1 },
 
   changesContainer: { gap: 7 },
-  changesHeader:    { fontSize: 12, fontWeight: '800', color: COLORS.slate[400], textTransform: 'uppercase', marginBottom: 3 },
+  changesHeader:    { fontSize: 12, fontWeight: '800', color: colors.textMuted, textTransform: 'uppercase', marginBottom: 3 },
   changeItem:       { flexDirection: 'row', alignItems: 'center', gap: 7 },
   changeDot:        { width: 6, height: 6, borderRadius: 3, backgroundColor: palette.warning500 },
-  changeKey:        { fontSize: 12, color: COLORS.slate[500], fontWeight: '600', width: 110 },
-  changeVal:        { fontSize: 12, color: COLORS.slate[800], fontWeight: '800', flex: 1 },
+  changeKey:        { fontSize: 12, color: colors.textSecondary, fontWeight: '600', width: 110 },
+  changeVal:        { fontSize: 12, color: colors.text, fontWeight: '800', flex: 1 },
 
   deleteWarnInline: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: palette.neutral100, padding: 10, borderRadius: 6 },
   deleteWarnText:   { fontSize: 12, color: palette.danger800, fontWeight: '600', flex: 1 },
@@ -803,8 +804,8 @@ const styles = StyleSheet.create({
 
   // Empty
   emptyContainer: { alignItems: 'center', justifyContent: 'center', paddingTop: 100 },
-  emptyTitle:     { fontSize: 22, fontWeight: '800', color: COLORS.slate[800], marginTop: 20, letterSpacing: -0.8 },
-  emptySubtitle:  { fontSize: 13, color: COLORS.slate[400], textAlign: 'center', marginTop: 8, paddingHorizontal: 40, lineHeight: 20, fontWeight: '500' },
+  emptyTitle:     { fontSize: 22, fontWeight: '800', color: colors.text, marginTop: 20, letterSpacing: -0.8 },
+  emptySubtitle:  { fontSize: 13, color: colors.textMuted, textAlign: 'center', marginTop: 8, paddingHorizontal: 40, lineHeight: 20, fontWeight: '500' },
 
   // ── Review Modal ──────────────────────────────────────────────────────────
 
@@ -821,7 +822,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20, paddingVertical: 16,
     borderBottomWidth: 1, borderBottomColor: GOLD_DIVIDER,
   },
-  modalTitle: { fontSize: 18, fontWeight: '800', color: COLORS.slate[900] },
+  modalTitle: { fontSize: 18, fontWeight: '800', color: colors.text },
 
   formSection: {
     marginHorizontal: 16, marginTop: 16,
@@ -829,16 +830,16 @@ const styles = StyleSheet.create({
     padding: 16, borderWidth: 1, borderColor: GOLD_BORDER,
   },
   formSectionHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 14 },
-  formSectionTitle:  { fontSize: 13, fontWeight: '800', color: COLORS.slate[600], textTransform: 'uppercase', letterSpacing: 0.5 },
+  formSectionTitle:  { fontSize: 13, fontWeight: '800', color: colors.textSecondary, textTransform: 'uppercase', letterSpacing: 0.5 },
 
   fieldRow:  { flexDirection: 'row', gap: 10, marginBottom: 10 },
   fieldHalf: { flex: 1 },
-  fieldLabel:{ fontSize: 12, fontWeight: '600', color: COLORS.slate[500], marginBottom: 4, textTransform: 'uppercase' },
+  fieldLabel:{ fontSize: 12, fontWeight: '600', color: colors.textSecondary, marginBottom: 4, textTransform: 'uppercase' },
 
   input: {
     backgroundColor: '#ffffff', borderWidth: 1, borderColor: GOLD_BORDER,
     borderRadius: 6, paddingHorizontal: 12, paddingVertical: 8,
-    fontSize: 14, color: COLORS.slate[900], fontWeight: '600',
+    fontSize: 14, color: colors.text, fontWeight: '600',
   },
   inputMultiline: { height: 60, textAlignVertical: 'top', paddingTop: 8 },
 
@@ -847,7 +848,7 @@ const styles = StyleSheet.create({
     borderRadius: 6, paddingHorizontal: 12, paddingVertical: 10,
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
   },
-  pickerButtonText: { fontSize: 13, fontWeight: '600', color: COLORS.slate[900], flex: 1 },
+  pickerButtonText: { fontSize: 13, fontWeight: '600', color: colors.text, flex: 1 },
   pickerDropdown: {
     backgroundColor: '#fff', borderWidth: 1, borderColor: GOLD_BORDER,
     borderRadius: 6, marginTop: 2, maxHeight: 180,
@@ -858,12 +859,12 @@ const styles = StyleSheet.create({
   },
   pickerItem:       { paddingHorizontal: 14, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: GOLD_DIVIDER },
   pickerItemActive: { backgroundColor: palette.neutral100 },
-  pickerItemText:   { fontSize: 13, fontWeight: '600', color: COLORS.slate[800] },
+  pickerItemText:   { fontSize: 13, fontWeight: '600', color: colors.text },
 
   serviceRow:        { flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 2 },
   serviceChip:       { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8, borderWidth: 1, borderColor: GOLD_BORDER, backgroundColor: '#fff' },
   serviceChipActive: { backgroundColor: COLORS.primary, borderColor: COLORS.primary },
-  serviceChipText:       { fontSize: 12, fontWeight: '700', color: COLORS.slate[600] },
+  serviceChipText:       { fontSize: 12, fontWeight: '700', color: colors.textSecondary },
   serviceChipTextActive: { color: TEXT_ON_PRIMARY },
 
   dropdownWrapper: { backgroundColor: '#fff', borderRadius: 6, borderWidth: 1, borderColor: GOLD_BORDER, overflow: 'hidden' },
@@ -871,8 +872,8 @@ const styles = StyleSheet.create({
   assignRowActive: { backgroundColor: palette.neutral100 },
   assignRadio:       { width: 16, height: 16, borderRadius: 8, borderWidth: 2, borderColor: GOLD_BORDER },
   assignRadioActive: { backgroundColor: COLORS.primary, borderColor: COLORS.primary },
-  assignLabel:     { fontSize: 13, fontWeight: '600', color: COLORS.slate[800] },
-  emptyAgents:     { fontSize: 12, color: COLORS.slate[400], padding: 12, textAlign: 'center' },
+  assignLabel:     { fontSize: 13, fontWeight: '600', color: colors.text },
+  emptyAgents:     { fontSize: 12, color: colors.textMuted, padding: 12, textAlign: 'center' },
 
   deleteWarningBox: {
     margin: 16, backgroundColor: palette.neutral100, borderRadius: 8,
@@ -891,7 +892,7 @@ const styles = StyleSheet.create({
     }),
   },
   btnCancel:      { paddingHorizontal: 16, height: 48, justifyContent: 'center', alignItems: 'center', borderRadius: 6 },
-  btnCancelText:  { fontSize: 14, fontWeight: '700', color: COLORS.slate[500] },
+  btnCancelText:  { fontSize: 14, fontWeight: '700', color: colors.textSecondary },
   btnReject:      { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 6, borderWidth: 1, borderColor: GOLD_BORDER, backgroundColor: '#fff' },
   btnRejectText:  { fontSize: 14, fontWeight: '800', color: palette.danger600 },
   btnApprove:     { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, height: 48, borderRadius: 6, backgroundColor: palette.brand600 },

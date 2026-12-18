@@ -103,7 +103,7 @@ export default function BillingScreen() {
           >
             <View style={styles.cardInner}>
               <View style={[styles.iconContainer, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral200 }]}>
-                <FileText size={28} color={isDark ? palette.brand500 : palette.brand600} />
+                <FileText size={28} color={colors.gold} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={[styles.cardTitle, { color: colors.text }]}>{t('financial.title') || 'Laporan Keuangan'}</Text>

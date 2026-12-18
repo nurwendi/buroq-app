@@ -71,7 +71,7 @@ export default function NeonPill({
         <Text
           style={[
             styles.inactiveText,
-            { color: isDark ? palette.neutral200 : colors.textSecondary },
+            { color: colors.textSecondary },
             labelStyle,
           ]}
         >

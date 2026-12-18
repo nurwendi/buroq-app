@@ -166,7 +166,7 @@ export default function LoginScreen() {
                   <User size={18} color={darkCard ? palette.brand500 : palette.brand600} />
                 </View>
                 <TextInput
-                  style={[styles.input, !darkCard && { color: palette.neutral900 }]}
+                  style={[styles.input, !darkCard && { color: colors.text }]}
                   placeholder={t('login.usernamePlaceholder')}
                   placeholderTextColor={darkCard ? "rgba(255, 255, 255, 0.45)" : palette.brand400}
                   value={username}
@@ -181,7 +181,7 @@ export default function LoginScreen() {
                   <Lock size={18} color={darkCard ? palette.brand600 : palette.brand600} />
                 </View>
                 <TextInput
-                  style={[styles.input, !darkCard && { color: palette.neutral900 }]}
+                  style={[styles.input, !darkCard && { color: colors.text }]}
                   placeholder={t('login.passwordPlaceholder')}
                   placeholderTextColor={darkCard ? "rgba(255, 255, 255, 0.45)" : palette.brand400}
                   value={password}
@@ -238,7 +238,7 @@ export default function LoginScreen() {
                   style={[styles.serverBox, !darkCard && { backgroundColor: palette.neutral50, borderColor: GOLD_BORDER }]}
                 >
                   <TextInput
-                    style={[styles.serverInput, !darkCard && { color: palette.neutral900 }]}
+                    style={[styles.serverInput, !darkCard && { color: colors.text }]}
                     placeholder={t('login.serverUrlPlaceholder')}
                     placeholderTextColor={darkCard ? "rgba(255, 255, 255, 0.4)" : palette.brand400}
                     value={serverUrl}

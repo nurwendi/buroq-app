@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -48,6 +48,7 @@ import { COLORS } from '../constants/theme';
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../theme/palette';
 const InputField = ({ label, icon: Icon, value, onChangeText, placeholder, secureTextEntry = false, keyboardType = 'default', rightIcon: RightIcon, onRightIconPress, editable = true, multiline = false }: any) => {
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   return (
     <View style={styles.inputGroup}>
       <Text style={[styles.label, { color: colors.textMuted }, { color: colors.textSecondary }]}>{label}</Text>
@@ -86,6 +87,7 @@ const InputField = ({ label, icon: Icon, value, onChangeText, placeholder, secur
 
 const SectionHeader = ({ title, icon: Icon }: any) => {
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   return (
     <View style={styles.sectionHeader}>
       <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER }]}>
@@ -98,6 +100,7 @@ const SectionHeader = ({ title, icon: Icon }: any) => {
 
 export default function CustomerFormScreen() {
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
   const { user } = useAuth();
@@ -689,7 +692,7 @@ export default function CustomerFormScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'transparent',
@@ -702,7 +705,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 12,
-    color: COLORS.slate[500],
+    color: colors.textSecondary,
     fontWeight: '700',
   },
   scrollContent: {
@@ -759,7 +762,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 12,
     fontWeight: '800',
-    color: COLORS.slate[400],
+    color: colors.textMuted,
     marginBottom: 10,
     marginLeft: 4,
     textTransform: 'uppercase',
@@ -802,11 +805,11 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 16,
     fontSize: 15,
-    color: COLORS.slate[900],
+    color: colors.text,
     fontWeight: '700',
   },
   inputDisabled: {
-    color: COLORS.slate[400],
+    color: colors.textMuted,
   },
   row: {
     flexDirection: 'row',
@@ -837,7 +840,7 @@ const styles = StyleSheet.create({
   },
   chipText: {
     fontSize: 13,
-    color: COLORS.slate[600],
+    color: colors.textSecondary,
     fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: 0.3,
@@ -891,7 +894,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 18,
     fontWeight: '800',
-    color: COLORS.slate[900],
+    color: colors.text,
     letterSpacing: -0.5,
   },
   closeButton: {
@@ -901,7 +904,7 @@ const styles = StyleSheet.create({
   closeButtonText: {
     fontSize: 14,
     fontWeight: '800',
-    color: COLORS.primary,
+    color: colors.gold,
   },
   searchContainer: {
     flexDirection: 'row',
@@ -918,7 +921,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 15,
     fontWeight: '600',
-    color: COLORS.slate[900],
+    color: colors.text,
   },
   pickerItem: {
     flexDirection: 'row',
@@ -945,15 +948,15 @@ const styles = StyleSheet.create({
   pickerItemText: {
     fontSize: 16,
     fontWeight: '700',
-    color: COLORS.slate[700],
+    color: colors.textSecondary,
   },
   pickerItemTextActive: {
-    color: COLORS.primary,
+    color: colors.gold,
     fontWeight: '800',
   },
   pickerItemSubtext: {
     fontSize: 12,
-    color: COLORS.slate[400],
+    color: colors.textMuted,
     fontWeight: '600',
     marginTop: 2,
   },
@@ -964,7 +967,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     marginTop: 12,
-    color: COLORS.slate[300],
+    color: colors.textMuted,
     fontSize: 14,
     fontWeight: '700',
   },

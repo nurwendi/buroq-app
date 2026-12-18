@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { View, Text, StyleSheet, Dimensions, Platform } from 'react-native';
 import TouchableOpacity from './TouchableScale';
 import { Modal } from 'react-native';
@@ -39,6 +39,7 @@ export default function AppLauncherModal({ visible, onClose }: Props) {
   const navigation = useNavigation<any>();
   const insets = useSafeAreaInsets();
   const { colors, isDark } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const { t } = useLanguage();
   const role = String(user?.role || 'customer').toLowerCase();
 
@@ -123,7 +124,7 @@ export default function AppLauncherModal({ visible, onClose }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',
@@ -159,7 +160,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
     letterSpacing: 2,
     textTransform: 'uppercase',
   },
@@ -186,7 +187,7 @@ const styles = StyleSheet.create({
   },
   closeText: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600',
   },
   gridContainer: {
@@ -217,7 +218,7 @@ const styles = StyleSheet.create({
   },
   itemText: {
     fontSize: 13, // Slightly larger
-    color: palette.brand700,
+    color: colors.gold,
     fontWeight: '600',
     textAlign: 'center',
   }

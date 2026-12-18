@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -30,6 +30,7 @@ import { useAlert } from '../context/AlertContext';
 export default function PaymentGatewaySettingsScreen() {
   const { showAlert } = useAlert();
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const { t } = useLanguage();
   const navigation = useNavigation<any>();
   const [loading, setLoading] = useState(true);
@@ -207,7 +208,7 @@ export default function PaymentGatewaySettingsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'transparent',
@@ -237,7 +238,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: palette.neutral800,
+    color: colors.text,
   },
   content: {
     padding: 20,
@@ -286,7 +287,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 13,
     fontWeight: '800',
-    color: palette.brand600,
+    color: colors.gold,
     textTransform: 'uppercase',
     letterSpacing: 1,
     marginBottom: 12,
@@ -305,12 +306,12 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 13,
     fontWeight: '700',
-    color: palette.brand700,
+    color: colors.gold,
     marginBottom: 8,
   },
   subLabel: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     marginTop: -4,
   },
   selectBox: {
@@ -324,7 +325,7 @@ const styles = StyleSheet.create({
   },
   selectText: {
     fontSize: 14,
-    color: palette.neutral800,
+    color: colors.text,
     fontWeight: '600',
   },
   switchRow: {
@@ -344,7 +345,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     paddingHorizontal: 16,
     fontSize: 14,
-    color: palette.neutral800,
+    color: colors.text,
     borderWidth: 1,
     borderColor: GOLD_BORDER,
     fontWeight: '600',
@@ -366,12 +367,12 @@ const styles = StyleSheet.create({
     height: '100%',
     paddingHorizontal: 12,
     fontSize: 14,
-    color: palette.neutral800,
+    color: colors.text,
     fontWeight: '600',
   },
   noteText: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     textAlign: 'center',
     lineHeight: 18,
     marginBottom: 32,

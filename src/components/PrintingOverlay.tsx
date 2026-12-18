@@ -10,7 +10,7 @@ import { palette } from '../theme/palette';
  * lalu tanda centang saat selesai. Dipasang sekali di App.
  */
 export default function PrintingOverlay() {
-  const { isDark } = useTheme();
+  const { isDark, colors } = useTheme();
   const [phase, setPhase] = useState<PrintingPhase>('idle');
   const [label, setLabel] = useState('');
   const paper = useRef(new Animated.Value(0)).current;
@@ -69,11 +69,11 @@ export default function PrintingOverlay() {
               <Animated.View style={[styles.led, { backgroundColor: phase === 'done' ? palette.success500 : gold, opacity: phase === 'done' ? 1 : ledOpacity }]} />
             </View>
           </View>
-          <Text style={[styles.title, { color: isDark ? '#f3eee2' : palette.neutral900 }]}>
+          <Text style={[styles.title, { color: colors.text }]}>
             {phase === 'done' ? 'Selesai dicetak' : `${label || 'Mencetak'}…`}
           </Text>
           {phase === 'printing' && (
-            <Text style={[styles.sub, { color: isDark ? palette.neutral400 : palette.neutral600 }]}>Jangan matikan printer</Text>
+            <Text style={[styles.sub, { color: colors.textSecondary }]}>Jangan matikan printer</Text>
           )}
         </View>
       </View>

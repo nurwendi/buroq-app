@@ -182,7 +182,7 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
     if (isClosedStatus(status)) {
       return {
         label: status === 'merged' ? 'DIGABUNG' : 'DIBATALKAN',
-        color: palette.neutral500,
+        color: colors.textSecondary,
         bg: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral200,
         Icon: Clock,
       };
@@ -434,7 +434,7 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
             <RefreshControl
               refreshing={refreshing}
               onRefresh={onRefresh}
-              tintColor={palette.brand500}
+              tintColor={colors.gold}
             />
           }
           ListEmptyComponent={

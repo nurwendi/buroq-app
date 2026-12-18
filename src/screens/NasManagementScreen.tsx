@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -36,6 +36,7 @@ import { useAlert } from '../context/AlertContext';
 export default function NasManagementScreen() {
   const { showAlert } = useAlert();
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
   const { user } = useAuth();
@@ -255,7 +256,7 @@ export default function NasManagementScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.white,
@@ -320,12 +321,12 @@ const styles = StyleSheet.create({
   nasName: {
     fontSize: 16,
     fontWeight: '800',
-    color: COLORS.slate[900],
+    color: colors.text,
     letterSpacing: -0.3,
   },
   nasShortname: {
     fontSize: 12,
-    color: COLORS.slate[400],
+    color: colors.textMuted,
     fontWeight: '700',
     marginTop: 2,
     textTransform: 'uppercase',
@@ -365,13 +366,13 @@ const styles = StyleSheet.create({
   secretText: {
     fontSize: 12,
     fontWeight: '800',
-    color: COLORS.slate[600],
+    color: colors.textSecondary,
     letterSpacing: 0.5,
   },
   nasDescription: {
     flex: 1,
     fontSize: 12,
-    color: COLORS.slate[400],
+    color: colors.textMuted,
     fontWeight: '600',
   },
   emptyContainer: {
@@ -382,7 +383,7 @@ const styles = StyleSheet.create({
   emptyText: {
     marginTop: 20,
     fontSize: 15,
-    color: COLORS.slate[400],
+    color: colors.textMuted,
     fontWeight: '700',
   },
   modalOverlay: {
@@ -418,7 +419,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 22,
     fontWeight: '800',
-    color: COLORS.slate[900],
+    color: colors.text,
     letterSpacing: -0.5,
   },
   formContent: {
@@ -430,7 +431,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 12,
     fontWeight: '800',
-    color: COLORS.slate[400],
+    color: colors.textMuted,
     marginBottom: 10,
     marginLeft: 4,
     textTransform: 'uppercase',
@@ -442,7 +443,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     height: 56,
     fontSize: 15,
-    color: COLORS.slate[900],
+    color: colors.text,
     fontWeight: '700',
     borderWidth: 1.5,
     borderColor: GOLD_BORDER,

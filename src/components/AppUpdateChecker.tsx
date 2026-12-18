@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useMemo, useEffect, useState } from 'react';
 import {
   Modal,
   View,
@@ -29,6 +29,7 @@ interface UpdateInfo {
 
 export const AppUpdateChecker: React.FC<{ appId?: string }> = ({ appId = 'manager' }) => {
   const { colors, isDark } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const { t } = useLanguage();
   const [updateInfo, setUpdateInfo] = useState<UpdateInfo | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
@@ -108,7 +109,7 @@ export const AppUpdateChecker: React.FC<{ appId?: string }> = ({ appId = 'manage
               style={styles.closeBtn}
               onPress={() => setModalVisible(false)}
             >
-              <X size={20} color={palette.neutral500} />
+              <X size={20} color={colors.textSecondary} />
             </TouchableOpacity>
           )}
 
@@ -153,7 +154,7 @@ export const AppUpdateChecker: React.FC<{ appId?: string }> = ({ appId = 'manage
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.65)',
@@ -193,20 +194,20 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
     marginBottom: 6,
     textAlign: 'center',
   },
   subtitle: {
     fontSize: 13,
-    color: palette.neutral600,
+    color: colors.textSecondary,
     textAlign: 'center',
     marginBottom: 16,
     lineHeight: 18,
   },
   boldVersion: {
     fontWeight: '700',
-    color: palette.brand700,
+    color: colors.gold,
   },
   notesBox: {
     backgroundColor: palette.neutral50,
@@ -220,12 +221,12 @@ const styles = StyleSheet.create({
   notesLabel: {
     fontSize: 12,
     fontWeight: '700',
-    color: palette.neutral700,
+    color: colors.textSecondary,
     marginBottom: 4,
   },
   notesText: {
     fontSize: 12,
-    color: palette.neutral500,
+    color: colors.textSecondary,
     lineHeight: 17,
   },
   updateButton: {
@@ -254,7 +255,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   laterButtonText: {
-    color: palette.neutral400,
+    color: colors.textMuted,
     fontSize: 13,
     fontWeight: '600',
   },

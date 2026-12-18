@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -59,6 +59,7 @@ export default function FinancialReportScreen() {
   const { t, language } = useLanguage();
   const { user } = useAuth();
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [printing, setPrinting] = useState(false);
@@ -581,7 +582,7 @@ export default function FinancialReportScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
   },
@@ -593,7 +594,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     fontSize: 14,
-    color: COLORS.slate[500],
+    color: colors.textSecondary,
     fontWeight: '600',
   },
   filterBar: {
@@ -631,7 +632,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 14,
     fontWeight: '800',
-    color: COLORS.slate[700],
+    color: colors.textSecondary,
   },
   modalOverlay: {
     flex: 1,
@@ -655,7 +656,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 18,
     fontWeight: '800',
-    color: COLORS.slate[900],
+    color: colors.text,
     marginBottom: 16,
     textAlign: 'center',
   },
@@ -674,10 +675,10 @@ const styles = StyleSheet.create({
   modalOptionText: {
     fontSize: 15,
     fontWeight: '700',
-    color: COLORS.slate[600],
+    color: colors.textSecondary,
   },
   modalOptionActiveText: {
-    color: COLORS.primary,
+    color: colors.gold,
     fontWeight: '800',
   },
   bodyActionsGrid: {
@@ -718,12 +719,12 @@ const styles = StyleSheet.create({
   bodyActionTitle: {
     fontSize: 15,
     fontWeight: '800',
-    color: COLORS.slate[800],
+    color: colors.text,
     marginBottom: 2,
   },
   bodyActionSubtitle: {
     fontSize: 12,
-    color: COLORS.slate[400],
+    color: colors.textMuted,
     fontWeight: '600',
   },
   listContent: {
@@ -776,7 +777,7 @@ const styles = StyleSheet.create({
   },
   cardLabel: {
     fontSize: 12,
-    color: COLORS.slate[500],
+    color: colors.textSecondary,
     fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
@@ -801,7 +802,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 16,
     fontWeight: '800',
-    color: COLORS.slate[900],
+    color: colors.text,
     letterSpacing: -0.3,
   },
   glassCard: {
@@ -821,7 +822,7 @@ const styles = StyleSheet.create({
   tableHeadText: {
     fontSize: 12,
     fontWeight: '800',
-    color: COLORS.slate[400],
+    color: colors.textMuted,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
@@ -835,11 +836,11 @@ const styles = StyleSheet.create({
   tableCellName: {
     fontSize: 14,
     fontWeight: '800',
-    color: COLORS.slate[800],
+    color: colors.text,
   },
   tableCellText: {
     fontSize: 13,
-    color: COLORS.slate[600],
+    color: colors.textSecondary,
     fontWeight: '600',
   },
   tableCellProfit: {
@@ -902,12 +903,12 @@ const styles = StyleSheet.create({
   customerName: {
     fontSize: 15,
     fontWeight: '800',
-    color: COLORS.slate[900],
+    color: colors.text,
     letterSpacing: -0.3,
   },
   customerUser: {
     fontSize: 12,
-    color: COLORS.slate[500],
+    color: colors.textSecondary,
     fontWeight: '600',
     marginTop: 2,
   },
@@ -917,12 +918,12 @@ const styles = StyleSheet.create({
   paymentAmount: {
     fontSize: 16,
     fontWeight: '800',
-    color: COLORS.primary,
+    color: colors.gold,
     letterSpacing: -0.5,
   },
   paymentDate: {
     fontSize: 12,
-    color: COLORS.slate[400],
+    color: colors.textMuted,
     fontWeight: '700',
     marginTop: 4,
   },
@@ -940,7 +941,7 @@ const styles = StyleSheet.create({
   },
   footerText: {
     fontSize: 12,
-    color: COLORS.slate[400],
+    color: colors.textMuted,
     fontWeight: '700',
   },
   emptyContainer: {
@@ -950,7 +951,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 14,
-    color: COLORS.slate[400],
+    color: colors.textMuted,
     fontWeight: '600',
     textAlign: 'center',
   }

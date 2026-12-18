@@ -197,7 +197,7 @@ export default function BillingSummaryScreen({ route, navigation }: any) {
                 </View>
               ) : (
                 summary.outstandingInvoices.map((inv, idx) => {
-                  const info = STATUS_INFO[inv.status] || { label: inv.status.toUpperCase(), color: palette.neutral500 };
+                  const info = STATUS_INFO[inv.status] || { label: inv.status.toUpperCase(), color: colors.textSecondary };
                   return (
                     <View key={inv.id} style={styles.invoiceCard}>
                       <View style={styles.invoiceHeader}>

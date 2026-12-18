@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -47,6 +47,7 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 export default function SystemUsersScreen() {
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const { user: currentUser } = useAuth();
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
@@ -281,7 +282,7 @@ export default function SystemUsersScreen() {
           <View style={styles.roleCapabilities}>
             {(item.isTechnician || item.isAgent || ['technician', 'staff', 'agent'].includes(item.role)) && (
               <View style={[styles.capabilityBadge, { backgroundColor: isDark ? alpha(palette.brand600, 0.22) : palette.brand100 }]}>
-                <Text style={{ fontSize: 12, color: isDark ? palette.brand300 : palette.brand900, fontWeight: '700' }}>
+                <Text style={{ fontSize: 12, color: colors.gold, fontWeight: '700' }}>
                   KOMISI TEKNISI ({item.technicianRate ?? item.agentRate ?? 0}%)
                 </Text>
               </View>
@@ -527,7 +528,7 @@ export default function SystemUsersScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.white,
@@ -554,7 +555,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 12,
     fontSize: 15,
-    color: COLORS.slate[900],
+    color: colors.text,
     fontWeight: '600',
   },
   floatingAddBtn: {
@@ -620,18 +621,18 @@ const styles = StyleSheet.create({
   userName: {
     fontSize: 16,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
     letterSpacing: -0.3,
   },
   userUsername: {
     fontSize: 13,
-    color: palette.brand600,
+    color: colors.gold,
     marginTop: 2,
     fontWeight: '600',
   },
   ownerText: {
     fontSize: 12,
-    color: COLORS.primary,
+    color: colors.gold,
     marginTop: 4,
     fontWeight: '700',
   },
@@ -661,7 +662,7 @@ const styles = StyleSheet.create({
   },
   contactText: {
     fontSize: 12,
-    color: COLORS.slate[500],
+    color: colors.textSecondary,
     fontWeight: '600',
   },
   roleCapabilities: {
@@ -683,7 +684,7 @@ const styles = StyleSheet.create({
   emptyText: {
     marginTop: 20,
     fontSize: 16,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '700',
   },
   actions: {
@@ -721,7 +722,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 22,
     fontWeight: '800',
-    color: COLORS.slate[900],
+    color: colors.text,
     letterSpacing: -0.5,
   },
   modalBody: {
@@ -730,7 +731,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 12,
     fontWeight: '800',
-    color: COLORS.slate[400],
+    color: colors.textMuted,
     marginBottom: 8,
     marginTop: 20,
     textTransform: 'uppercase',
@@ -743,7 +744,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     height: 56,
     fontSize: 15,
-    color: COLORS.slate[900],
+    color: colors.text,
     fontWeight: '600',
     borderWidth: 1.2,
     borderColor: GOLD_BORDER,
@@ -791,7 +792,7 @@ const styles = StyleSheet.create({
   },
   roleOptionText: {
     fontSize: 14,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '700',
   },
   roleOptionTextActive: {
@@ -799,7 +800,7 @@ const styles = StyleSheet.create({
   },
   roleHint: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     marginTop: 8,
     fontStyle: 'italic',
     marginLeft: 4,
@@ -813,7 +814,7 @@ const styles = StyleSheet.create({
   businessRoleTitle: {
     fontSize: 15,
     fontWeight: '800',
-    color: COLORS.slate[900],
+    color: colors.text,
     marginBottom: 16,
   },
   businessRoleOption: {
@@ -825,7 +826,7 @@ const styles = StyleSheet.create({
   businessRoleLabel: {
     fontSize: 14,
     fontWeight: '700',
-    color: COLORS.slate[700],
+    color: colors.textSecondary,
     marginLeft: 12,
   },
   customCheckbox: {
@@ -848,7 +849,7 @@ const styles = StyleSheet.create({
   labelSmall: {
     fontSize: 12,
     fontWeight: '800',
-    color: COLORS.slate[400],
+    color: colors.textMuted,
     marginBottom: 6,
     textTransform: 'uppercase',
   },
@@ -858,7 +859,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     height: 48,
     fontSize: 14,
-    color: COLORS.slate[900],
+    color: colors.text,
     fontWeight: '700',
     borderWidth: 1.2,
     borderColor: GOLD_BORDER,
@@ -877,7 +878,7 @@ const styles = StyleSheet.create({
   },
   dropdownTriggerText: {
     fontSize: 15,
-    color: COLORS.slate[900],
+    color: colors.text,
     fontWeight: '600',
   },
   roleModalOverlay: {
@@ -901,7 +902,7 @@ const styles = StyleSheet.create({
   roleModalTitle: {
     fontSize: 18,
     fontWeight: '800',
-    color: COLORS.slate[900],
+    color: colors.text,
     marginBottom: 20,
     textAlign: 'center',
   },
@@ -920,10 +921,10 @@ const styles = StyleSheet.create({
   roleSelectText: {
     fontSize: 15,
     fontWeight: '600',
-    color: COLORS.slate[600],
+    color: colors.textSecondary,
   },
   roleSelectTextActive: {
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '800',
   },
 });

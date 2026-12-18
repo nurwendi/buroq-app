@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { View, Text, StyleSheet, Dimensions, ActivityIndicator } from 'react-native';
 import TouchableOpacity from './TouchableScale';
 import { PieChart } from 'react-native-gifted-charts';
@@ -17,6 +17,7 @@ interface PppoePieChartProps {
 
 export default function PppoePieChart({ active, offline, total, loading = false, onPress }: PppoePieChartProps) {
   const { colors, isDark } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const { t } = useLanguage();
   // Ensure we have numbers
   const activeNum = Math.max(0, Number(active) || 0);
@@ -30,7 +31,7 @@ export default function PppoePieChart({ active, offline, total, loading = false,
     : [
         {
           value: activeNum,
-          color: isDark ? palette.brand300 : palette.brand500, // online = emas
+          color: colors.gold, // online = emas
           text: 'Online',
           focused: true,
         },
@@ -107,7 +108,7 @@ export default function PppoePieChart({ active, offline, total, loading = false,
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     backgroundColor: '#ffffff',
     borderRadius: 6,
@@ -133,12 +134,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 14,
     fontWeight: '800',
-    color: palette.neutral800,
+    color: colors.text,
     letterSpacing: 0.5,
   },
   subtitle: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     marginTop: 2,
   },
   iconContainer: {
@@ -164,12 +165,12 @@ const styles = StyleSheet.create({
   centerValue: {
     fontSize: 32,
     fontWeight: '800',
-    color: palette.neutral800,
+    color: colors.text,
   },
   centerText: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand600,
+    color: colors.gold,
     letterSpacing: 1.5,
     marginTop: -2,
   },
@@ -201,7 +202,7 @@ const styles = StyleSheet.create({
   legendLabel: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand600,
+    color: colors.gold,
     letterSpacing: 0.5,
   },
   legendValueRow: {
@@ -213,11 +214,11 @@ const styles = StyleSheet.create({
   legendValue: {
     fontSize: 20,
     fontWeight: '800',
-    color: palette.neutral800,
+    color: colors.text,
   },
   legendUnit: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600',
   },
 });

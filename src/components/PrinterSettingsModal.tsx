@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -52,6 +52,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
   const { t } = useLanguage();
   const { showAlert } = useAlert();
   const { colors, isDark } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const [loading, setLoading] = useState(false);
   const [devices, setDevices] = useState<any[]>([]);
   const [config, setConfig] = useState<PrinterConfig | null>(null);
@@ -470,7 +471,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
 
                 <View style={[styles.infoBox, { backgroundColor: isDark ? alpha(palette.brand600, 0.16) : palette.neutral100 }]}>
                   <Info size={16} color={colors.gold} />
-                  <Text style={[styles.infoText, { color: colors.gold }, { color: isDark ? palette.brand200 : palette.brand900 }]}>
+                  <Text style={[styles.infoText, { color: colors.gold }, { color: colors.gold }]}>
                     Aplikasi mendukung protokol standar internasional ESC/POS yang kompatibel dengan printer thermal Bluetooth mini 58mm (Goojprt, EPPOS, VSC, Panda, Kassen, Iware, ZJiang) dan printer kasir meja 80mm (Epson, Star, Xprinter, Bixolon).
                   </Text>
                 </View>
@@ -497,7 +498,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',
@@ -532,11 +533,11 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 17,
     fontWeight: '700',
-    color: palette.neutral900,
+    color: colors.text,
   },
   headerSub: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     marginTop: 1,
   },
   closeBtn: {
@@ -568,10 +569,10 @@ const styles = StyleSheet.create({
   tabText: {
     fontSize: 12,
     fontWeight: '600',
-    color: palette.brand600,
+    color: colors.gold,
   },
   tabTextActive: {
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '700',
   },
   statusCard: {
@@ -592,18 +593,18 @@ const styles = StyleSheet.create({
   statusLabel: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand600,
+    color: colors.gold,
     letterSpacing: 0.5,
   },
   statusName: {
     fontSize: 14,
     fontWeight: '700',
-    color: palette.neutral800,
+    color: colors.text,
     marginTop: 2,
   },
   statusMeta: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     marginTop: 2,
   },
   statusBadge: {
@@ -634,7 +635,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 13,
     fontWeight: '700',
-    color: palette.brand900,
+    color: colors.gold,
   },
   refreshBtn: {
     flexDirection: 'row',
@@ -647,7 +648,7 @@ const styles = StyleSheet.create({
   },
   refreshBtnText: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600',
   },
   centerBox: {
@@ -658,17 +659,17 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontSize: 13,
   },
   noDataText: {
-    color: palette.neutral800,
+    color: colors.text,
     fontSize: 15,
     fontWeight: '700',
     marginTop: 12,
   },
   hintText: {
-    color: palette.brand600,
+    color: colors.gold,
     fontSize: 12,
     textAlign: 'left',
     marginTop: 8,
@@ -703,17 +704,17 @@ const styles = StyleSheet.create({
   deviceName: {
     fontSize: 14,
     fontWeight: '700',
-    color: palette.neutral800,
+    color: colors.text,
   },
   deviceMac: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     marginTop: 2,
     fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace',
   },
   deviceMatch: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     marginTop: 2,
     fontWeight: '500',
   },
@@ -748,7 +749,7 @@ const styles = StyleSheet.create({
   filterChipText: {
     fontSize: 12,
     fontWeight: '600',
-    color: palette.brand600,
+    color: colors.gold,
   },
   filterChipTextActive: {
     color: TEXT_ON_PRIMARY,
@@ -770,18 +771,18 @@ const styles = StyleSheet.create({
   profileBrand: {
     fontSize: 12,
     fontWeight: '700',
-    color: palette.brand600,
+    color: colors.gold,
     textTransform: 'uppercase',
   },
   profileName: {
     fontSize: 13,
     fontWeight: '700',
-    color: palette.neutral800,
+    color: colors.text,
     marginTop: 2,
   },
   profileDesc: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     marginTop: 2,
   },
   profileCheck: {
@@ -804,7 +805,7 @@ const styles = StyleSheet.create({
   tagText: {
     fontSize: 12,
     fontWeight: '700',
-    color: palette.neutral800,
+    color: colors.text,
   },
   settingCard: {
     backgroundColor: '#fff',
@@ -822,11 +823,11 @@ const styles = StyleSheet.create({
   settingLabel: {
     fontSize: 13,
     fontWeight: '700',
-    color: palette.neutral800,
+    color: colors.text,
   },
   settingSub: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     marginTop: 2,
     marginRight: 10,
   },
@@ -846,7 +847,7 @@ const styles = StyleSheet.create({
   infoText: {
     flex: 1,
     fontSize: 12,
-    color: palette.brand900,
+    color: colors.gold,
     lineHeight: 16,
   },
   footer: {

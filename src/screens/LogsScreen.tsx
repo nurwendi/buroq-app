@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -23,6 +23,7 @@ import { TextInput, StatusBar, Platform } from 'react-native';
 import { palette, alpha, GOLD_BORDER } from '../theme/palette';
 export default function LogsScreen() {
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const navigation = useNavigation();
   const { t, language } = useLanguage();
   const { user } = useAuth();
@@ -143,7 +144,7 @@ export default function LogsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'transparent',
@@ -168,7 +169,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 12,
     fontSize: 15,
-    color: palette.neutral900,
+    color: colors.text,
     fontWeight: '600',
   },
   refreshBtn: {
@@ -230,7 +231,7 @@ const styles = StyleSheet.create({
   username: {
     fontSize: 14,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
   },
   timeWrapper: {
     flexDirection: 'row',
@@ -239,19 +240,19 @@ const styles = StyleSheet.create({
   },
   timeText: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '700',
   },
   message: {
     fontSize: 13,
-    color: palette.brand600,
+    color: colors.gold,
     marginBottom: 10,
     lineHeight: 18,
     fontWeight: '500',
   },
   dateText: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
@@ -264,13 +265,13 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 18,
     fontWeight: '800',
-    color: palette.neutral800,
+    color: colors.text,
     marginTop: 20,
     letterSpacing: -0.5,
   },
   emptyText: {
     fontSize: 14,
-    color: palette.brand600,
+    color: colors.gold,
     textAlign: 'center',
     paddingHorizontal: 40,
     marginTop: 10,

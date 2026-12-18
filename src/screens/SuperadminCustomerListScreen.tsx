@@ -397,7 +397,7 @@ export default function SuperadminCustomerListScreen({ navigation }: any) {
                       <RefreshControl
                         refreshing={refreshing}
                         onRefresh={onRefresh}
-                        tintColor={palette.brand500}
+                        tintColor={colors.gold}
                       />
                     }
                     contentContainerStyle={styles.listPadding}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -24,6 +24,7 @@ import { CONFIG } from '../api/config';
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 export default function ServerSettingsScreen() {
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const { t } = useLanguage();
   const navigation = useNavigation<any>();
   const { showAlert } = useAlert();
@@ -154,7 +155,7 @@ export default function ServerSettingsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'transparent',
@@ -184,7 +185,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: palette.neutral800,
+    color: colors.text,
   },
   resetButton: {
     padding: 8,
@@ -214,7 +215,7 @@ const styles = StyleSheet.create({
   infoText: {
     flex: 1,
     fontSize: 13,
-    color: palette.brand800,
+    color: colors.gold,
     lineHeight: 18,
   },
   formGroup: {
@@ -223,7 +224,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: palette.brand600,
+    color: colors.gold,
     marginBottom: 8,
     marginLeft: 4,
   },
@@ -235,12 +236,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     height: 56,
     fontSize: 15,
-    color: palette.neutral800,
+    color: colors.text,
     fontWeight: '500',
   },
   hint: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     marginTop: 8,
     marginLeft: 4,
     lineHeight: 16,

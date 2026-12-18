@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -45,6 +45,7 @@ import { useAlert } from '../context/AlertContext';
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 export default function PppoeProfilesScreen() {
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const { user } = useAuth();
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
@@ -445,7 +446,7 @@ export default function PppoeProfilesScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'transparent',
@@ -474,7 +475,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
   },
   addButton: {
     width: 44,
@@ -508,7 +509,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 12,
     fontSize: 15,
-    color: palette.neutral900,
+    color: colors.text,
     fontWeight: '500',
   },
   center: {
@@ -559,12 +560,12 @@ const styles = StyleSheet.create({
   profileName: {
     fontSize: 16,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
     letterSpacing: -0.3,
   },
   priceText: {
     fontSize: 14,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '700',
     marginTop: 2,
   },
@@ -615,13 +616,13 @@ const styles = StyleSheet.create({
   },
   speedLabel: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600',
     textTransform: 'uppercase',
   },
   speedValue: {
     fontSize: 13,
-    color: palette.neutral800,
+    color: colors.text,
     fontWeight: '700',
   },
   speedDivider: {
@@ -640,13 +641,13 @@ const styles = StyleSheet.create({
   },
   poolLabel: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600',
     width: 50,
   },
   poolValue: {
     fontSize: 12,
-    color: palette.brand700,
+    color: colors.gold,
     fontWeight: '500',
   },
   emptyContainer: {
@@ -656,7 +657,7 @@ const styles = StyleSheet.create({
   emptyText: {
     marginTop: 16,
     fontSize: 16,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600',
   },
   modalOverlay: {
@@ -691,7 +692,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 22,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
     letterSpacing: -0.5,
   },
   modalBody: {
@@ -700,7 +701,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '700',
-    color: palette.brand900,
+    color: colors.gold,
     marginBottom: 8,
     marginTop: 20,
   },
@@ -710,7 +711,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     height: 56,
     fontSize: 15,
-    color: palette.neutral900,
+    color: colors.text,
     borderWidth: 1,
     borderColor: alpha(palette.brand400, 0.15),
     fontWeight: '500',

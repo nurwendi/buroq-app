@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   View,
   Text,
@@ -28,6 +28,7 @@ import { getAppVersion } from '../utils/appInfo';
 export default function ProfileScreen() {
   const { user, logout } = useAuth();
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
   const { showAlert } = useAlert();
@@ -139,7 +140,7 @@ export default function ProfileScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.white,
@@ -190,7 +191,7 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 24,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
     letterSpacing: -1,
     marginBottom: 10,
   },
@@ -208,7 +209,7 @@ const styles = StyleSheet.create({
   roleText: {
     fontSize: 12,
     fontWeight: '800',
-    color: COLORS.primary,
+    color: colors.gold,
     textTransform: 'uppercase',
     letterSpacing: 1.2,
   },
@@ -219,7 +220,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand600,
+    color: colors.gold,
     marginBottom: 16,
     marginLeft: 4,
     textTransform: 'uppercase',
@@ -263,7 +264,7 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '700',
     textTransform: 'uppercase',
     letterSpacing: 0.8,
@@ -272,7 +273,7 @@ const styles = StyleSheet.create({
   infoValue: {
     fontSize: 16,
     fontWeight: '700',
-    color: palette.neutral800,
+    color: colors.text,
   },
   divider: {
     height: 1,
@@ -311,7 +312,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     fontWeight: '800',
-    color: palette.neutral800,
+    color: colors.text,
   },
   logoutBtn: {
     marginHorizontal: 24,

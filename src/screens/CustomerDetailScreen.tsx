@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -63,6 +63,7 @@ import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../t
 
 export default function CustomerDetailScreen({ route, navigation }: any) {
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const { customer } = route.params;
   const { t } = useLanguage();
   const { user: currentUser } = useAuth();
@@ -345,7 +346,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                 style={[styles.iconButton, { borderColor: isDark ? alpha(palette.danger500, 0.4) : GOLD_BORDER, backgroundColor: isDark ? alpha(palette.danger500, 0.18) : palette.neutral100 }]}
                 onPress={handleDeleteCustomer}
               >
-                <Trash2 size={22} color={isDark ? palette.danger400 : palette.danger500} />
+                <Trash2 size={22} color={colors.dangerText} />
               </TouchableOpacity>
             )}
           </View>
@@ -962,7 +963,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
             <View style={styles.modalBody}>
               <View style={[styles.infoBox, { backgroundColor: isDark ? alpha(palette.warning500, 0.1) : palette.neutral50, borderColor: isDark ? alpha(palette.warning500, 0.2) : palette.warning100, borderWidth: 1 }]}>
                 <Info size={16} color={palette.warning600} />
-                <Text style={[styles.infoText, { color: colors.gold }, { color: isDark ? palette.warning100 : palette.warning800 }]}>
+                <Text style={[styles.infoText, { color: colors.gold }, { color: colors.warningText }]}>
                   {t('users.resetPasswordDesc') || 'Ganti atau reset password login aplikasi pelanggan ini.'}
                 </Text>
               </View>
@@ -1091,7 +1092,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'transparent',
@@ -1150,7 +1151,7 @@ const styles = StyleSheet.create({
   avatarText: {
     fontSize: 28,
     fontWeight: '800',
-    color: palette.brand600,
+    color: colors.gold,
   },
   profileInfo: {
     flex: 1,
@@ -1158,7 +1159,7 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 20,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
     letterSpacing: -0.5,
     marginBottom: 6,
   },
@@ -1175,7 +1176,7 @@ const styles = StyleSheet.create({
   idText: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand600,
+    color: colors.gold,
     textTransform: 'uppercase',
     letterSpacing: 0.8,
   },
@@ -1186,7 +1187,7 @@ const styles = StyleSheet.create({
   },
   address: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600',
     flexShrink: 1,
   },
@@ -1265,7 +1266,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 14,
     fontWeight: '800',
-    color: palette.brand600,
+    color: colors.gold,
     marginBottom: 16,
     marginLeft: 8,
     textTransform: 'uppercase',
@@ -1322,7 +1323,7 @@ const styles = StyleSheet.create({
   },
   uptimeText: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '700',
   },
   connectionActions: {
@@ -1337,7 +1338,7 @@ const styles = StyleSheet.create({
   ipText: {
     flex: 1,
     fontSize: 14,
-    color: palette.neutral900,
+    color: colors.text,
     fontWeight: '800',
     fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace',
   },
@@ -1371,7 +1372,7 @@ const styles = StyleSheet.create({
   openRouterText: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand600,
+    color: colors.gold,
   },
   billingCardContent: {
     flex: 1,
@@ -1431,13 +1432,13 @@ const styles = StyleSheet.create({
   },
   billingDetailLabel: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '700',
     textTransform: 'uppercase',
   },
   billingDetailValue: {
     fontSize: 14,
-    color: palette.neutral900,
+    color: colors.text,
     fontWeight: '800',
   },
   infoSection: {
@@ -1468,7 +1469,7 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: 0.8,
@@ -1477,7 +1478,7 @@ const styles = StyleSheet.create({
   infoValue: {
     fontSize: 15,
     fontWeight: '800',
-    color: palette.neutral800,
+    color: colors.text,
   },
   divider: {
     height: 1,
@@ -1498,7 +1499,7 @@ const styles = StyleSheet.create({
   mapButtonText: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand600,
+    color: colors.gold,
   },
   menuItem: {
     flexDirection: 'row',
@@ -1537,7 +1538,7 @@ const styles = StyleSheet.create({
   menuLabel: {
     fontSize: 16,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
   },
   acsContainer: {
     backgroundColor: '#ffffff',
@@ -1560,7 +1561,7 @@ const styles = StyleSheet.create({
   acsModel: {
     fontSize: 16,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
     letterSpacing: -0.3,
   },
   acsMetrics: {
@@ -1583,13 +1584,13 @@ const styles = StyleSheet.create({
   acsMetricLabel: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand600,
+    color: colors.gold,
     textTransform: 'uppercase',
   },
   acsMetricValue: {
     fontSize: 13,
     fontWeight: '800',
-    color: palette.neutral800,
+    color: colors.text,
   },
   acsActions: {
     flexDirection: 'row',
@@ -1610,7 +1611,7 @@ const styles = StyleSheet.create({
   acsActionText: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand600,
+    color: colors.gold,
   },
   acsRebootBtn: {
     backgroundColor: palette.neutral100,
@@ -1631,7 +1632,7 @@ const styles = StyleSheet.create({
   emptyAcsText: {
     marginTop: 12,
     fontSize: 14,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600',
     textAlign: 'center',
   },
@@ -1644,7 +1645,7 @@ const styles = StyleSheet.create({
   refreshAcsText: {
     fontSize: 13,
     fontWeight: '800',
-    color: palette.brand600,
+    color: colors.gold,
   },
   usageBox: {
     backgroundColor: palette.neutral900,
@@ -1707,12 +1708,12 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 22,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
     letterSpacing: -0.5,
   },
   modalSubtitle: {
     fontSize: 13,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600',
     marginTop: 4,
   },
@@ -1735,14 +1736,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 14,
     fontSize: 16,
-    color: palette.neutral900,
+    color: colors.text,
     fontWeight: '600',
     marginBottom: 24,
   },
   inputLabel: {
     fontSize: 13,
     fontWeight: '800',
-    color: palette.brand700,
+    color: colors.gold,
     marginBottom: 10,
     marginLeft: 4,
     textTransform: 'uppercase',
@@ -1761,7 +1762,7 @@ const styles = StyleSheet.create({
   infoText: {
     flex: 1,
     fontSize: 13,
-    color: palette.brand700,
+    color: colors.gold,
     fontWeight: '600',
     lineHeight: 20,
   },

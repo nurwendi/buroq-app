@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -39,6 +39,7 @@ import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../t
 import { resolveNotificationTarget } from '../navigation/navigationRef';
 export default function NotificationScreen() {
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
   const { t } = useLanguage();
@@ -223,7 +224,7 @@ export default function NotificationScreen() {
           contentContainerStyle={styles.emptyContainer}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
         >
-          <Bell size={64} color={isDark ? palette.brand900 : palette.neutral300} />
+          <Bell size={64} color={colors.gold} />
           <Text style={[styles.emptyTitle, { color: colors.text }, { color: colors.text }]}>{t('notifications.noNotifications')}</Text>
           <Text style={[styles.emptySubtitle, { color: colors.gold }, { color: colors.gold }]}>
             {searchTerm ? t('notifications.noSearchFound') : t('notifications.noNewNews')}
@@ -343,7 +344,7 @@ export default function NotificationScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'transparent',
@@ -376,7 +377,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 12,
     fontSize: 15,
-    color: palette.neutral900,
+    color: colors.text,
     fontWeight: '600',
   },
   tabContainer: {
@@ -402,11 +403,11 @@ const styles = StyleSheet.create({
   tabText: {
     fontSize: 12,
     fontWeight: '700',
-    color: palette.brand600,
+    color: colors.gold,
     letterSpacing: 0.2,
   },
   activeTabText: {
-    color: palette.brand600,
+    color: colors.gold,
   },
   centered: {
     flex: 1,
@@ -415,7 +416,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600',
   },
   emptyContainer: {
@@ -428,13 +429,13 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 18,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
     marginTop: 20,
     letterSpacing: -0.5,
   },
   emptySubtitle: {
     fontSize: 14,
-    color: palette.brand600,
+    color: colors.gold,
     marginTop: 8,
     textAlign: 'center',
     paddingHorizontal: 40,
@@ -497,13 +498,13 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontSize: 15,
     fontWeight: '700',
-    color: palette.brand700,
+    color: colors.gold,
     flex: 1,
     marginRight: 10,
     letterSpacing: -0.2,
   },
   unreadText: {
-    color: palette.neutral900,
+    color: colors.text,
     fontWeight: '800',
   },
   expandedCard: {
@@ -529,13 +530,13 @@ const styles = StyleSheet.create({
   },
   timeText: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     marginLeft: 4,
     fontWeight: '600',
   },
   message: {
     fontSize: 14,
-    color: palette.brand600,
+    color: colors.gold,
     lineHeight: 22,
     marginBottom: 20,
     fontWeight: '500',
@@ -564,7 +565,7 @@ const styles = StyleSheet.create({
   initialsMiniText: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand600,
+    color: colors.gold,
   },
   avatarMini: {
     width: 24,
@@ -575,7 +576,7 @@ const styles = StyleSheet.create({
   },
   senderName: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '700',
   },
   markReadBtn: {
@@ -591,7 +592,7 @@ const styles = StyleSheet.create({
   },
   readIndicator: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '700',
   }
 });

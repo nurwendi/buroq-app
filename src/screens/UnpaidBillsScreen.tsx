@@ -202,7 +202,7 @@ export default function UnpaidBillsScreen() {
               <Text style={[styles.invoiceLabel, { color: colors.textSecondary }]}>
                 {t('billing.invoice')}:{' '}
               </Text>
-              <Text style={[styles.invoice, { color: isDark ? palette.neutral300 : colors.text }]} numberOfLines={1}>
+              <Text style={[styles.invoice, { color: colors.textSecondary }]} numberOfLines={1}>
                 {item.invoiceNumber}
               </Text>
             </View>
@@ -402,7 +402,7 @@ export default function UnpaidBillsScreen() {
             <RefreshControl
               refreshing={refreshing}
               onRefresh={onRefresh}
-              tintColor={palette.brand500}
+              tintColor={colors.gold}
             />
           }
           ListEmptyComponent={

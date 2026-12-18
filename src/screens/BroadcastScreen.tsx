@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -30,6 +30,7 @@ type NotificationType = 'info' | 'success' | 'alert' | 'error';
 
 export default function BroadcastScreen({ embedded = false }: { embedded?: boolean } = {}) {
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const navigation = useNavigation<any>();
   const { user } = useAuth();
   const { t } = useLanguage();
@@ -227,7 +228,7 @@ export default function BroadcastScreen({ embedded = false }: { embedded?: boole
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.white,
@@ -242,7 +243,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 12,
     fontWeight: '800',
-    color: COLORS.slate[400],
+    color: colors.textMuted,
     marginBottom: 12,
     textTransform: 'uppercase',
     letterSpacing: 1.5,
@@ -282,15 +283,15 @@ const styles = StyleSheet.create({
   },
   targetLabel: {
     fontSize: 13,
-    color: COLORS.slate[500],
+    color: colors.textSecondary,
     fontWeight: '700',
   },
   targetLabelActive: {
-    color: COLORS.primary,
+    color: colors.gold,
   },
   hintText: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     marginTop: 8,
     marginLeft: 8,
     fontWeight: '500',
@@ -321,7 +322,7 @@ const styles = StyleSheet.create({
   typeLabel: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand600,
+    color: colors.gold,
     letterSpacing: 0.5,
   },
   input: {
@@ -331,7 +332,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     borderWidth: 1.2,
     borderColor: GOLD_BORDER,
-    color: palette.neutral900,
+    color: colors.text,
     fontWeight: '500',
   },
   textArea: {
@@ -377,7 +378,7 @@ const styles = StyleSheet.create({
   },
   infoText: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     flex: 1,
     lineHeight: 18,
     fontWeight: '500',

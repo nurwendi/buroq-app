@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -34,6 +34,7 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import { palette, alpha, GOLD_BORDER } from '../theme/palette';
 const InputField = ({ label, value, onChangeText, placeholder, keyboardType = 'default', secureTextEntry = false, multiline = false }: any) => {
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   return (
     <View style={styles.inputGroup}>
       <Text style={[styles.label, { color: colors.textMuted }, { color: colors.textSecondary }]}>{label}</Text>
@@ -57,6 +58,7 @@ const InputField = ({ label, value, onChangeText, placeholder, keyboardType = 'd
 
 export default function SystemSettingsScreen() {
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const navigation = useNavigation();
   const { t } = useLanguage();
   const { user } = useAuth();
@@ -287,7 +289,7 @@ export default function SystemSettingsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.white,
@@ -360,7 +362,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 12,
     fontWeight: '800',
-    color: COLORS.slate[400],
+    color: colors.textMuted,
     marginBottom: 10,
     marginLeft: 4,
     textTransform: 'uppercase',
@@ -372,7 +374,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     height: 56,
     fontSize: 15,
-    color: COLORS.slate[900],
+    color: colors.text,
     fontWeight: '700',
     borderWidth: 1.5,
     borderColor: GOLD_BORDER,
@@ -384,7 +386,7 @@ const styles = StyleSheet.create({
   },
   helperText: {
     fontSize: 12,
-    color: COLORS.slate[400],
+    color: colors.textMuted,
     fontStyle: 'italic',
     marginTop: -10,
     marginBottom: 20,

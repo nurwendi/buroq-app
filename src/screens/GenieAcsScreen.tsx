@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -39,6 +39,7 @@ import { alertButtons } from '../utils/alertButtons';
 export default function GenieAcsScreen({ navigation }: any) {
   const { showAlert } = useAlert();
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const { t } = useLanguage();
   const [devices, setDevices] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -347,7 +348,7 @@ export default function GenieAcsScreen({ navigation }: any) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'transparent',
@@ -376,7 +377,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 20,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
   },
   refreshButton: {
     width: 44,
@@ -405,7 +406,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 12,
     fontSize: 15,
-    color: palette.neutral900,
+    color: colors.text,
     fontWeight: '500',
   },
   listContent: {
@@ -457,12 +458,12 @@ const styles = StyleSheet.create({
   modelName: {
     fontSize: 16,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
     letterSpacing: -0.3,
   },
   manufacturer: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600',
     textTransform: 'uppercase',
     marginTop: 2,
@@ -497,7 +498,7 @@ const styles = StyleSheet.create({
     color: palette.success700,
   },
   offlineText: {
-    color: palette.brand600,
+    color: colors.gold,
   },
   metadataGrid: {
     flexDirection: 'row',
@@ -517,14 +518,14 @@ const styles = StyleSheet.create({
   },
   metadataLabel: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '700',
     textTransform: 'uppercase',
   },
   metadataValue: {
     fontSize: 13,
     fontWeight: '700',
-    color: palette.brand900,
+    color: colors.gold,
   },
   metadataDivider: {
     width: 1,
@@ -541,12 +542,12 @@ const styles = StyleSheet.create({
   },
   snLabel: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600',
   },
   snValue: {
     fontSize: 12,
-    color: palette.brand700,
+    color: colors.gold,
     fontWeight: '700',
   },
   metricsContainer: {
@@ -574,11 +575,11 @@ const styles = StyleSheet.create({
   metricMainText: {
     fontSize: 14,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
   },
   metricSubText: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600',
     marginTop: 2,
   },
@@ -603,7 +604,7 @@ const styles = StyleSheet.create({
   wifiButtonText: {
     fontSize: 14,
     fontWeight: '700',
-    color: palette.brand600,
+    color: colors.gold,
   },
   rebootButton: {
     width: 48,
@@ -622,7 +623,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 16,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600',
   },
   modalOverlay: {
@@ -657,7 +658,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 22,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
     letterSpacing: -0.5,
   },
   snBadge: {
@@ -671,11 +672,11 @@ const styles = StyleSheet.create({
   snBadgeText: {
     fontSize: 12,
     fontWeight: '700',
-    color: palette.brand700,
+    color: colors.gold,
   },
   modalSubtitle: {
     fontSize: 14,
-    color: palette.brand600,
+    color: colors.gold,
     lineHeight: 20,
     marginBottom: 32,
     fontWeight: '500',
@@ -686,7 +687,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '700',
-    color: palette.brand900,
+    color: colors.gold,
     marginBottom: 8,
   },
   input: {
@@ -695,7 +696,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     height: 56,
     fontSize: 15,
-    color: palette.neutral900,
+    color: colors.text,
     borderWidth: 1,
     borderColor: GOLD_BORDER,
     fontWeight: '500',
@@ -717,7 +718,7 @@ const styles = StyleSheet.create({
   cancelButtonText: {
     fontSize: 15,
     fontWeight: '700',
-    color: palette.brand700,
+    color: colors.gold,
   },
   saveButton: {
     flex: 2,

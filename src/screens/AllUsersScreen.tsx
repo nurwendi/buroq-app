@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -49,6 +49,7 @@ import { Image } from 'react-native';
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 export default function AllUsersScreen() {
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const { user: currentUser } = useAuth();
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
@@ -480,7 +481,7 @@ export default function AllUsersScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'transparent',
@@ -509,7 +510,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
   },
   addButton: {
     width: 44,
@@ -543,7 +544,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 12,
     fontSize: 15,
-    color: palette.neutral900,
+    color: colors.text,
     fontWeight: '500',
   },
   center: {
@@ -603,19 +604,19 @@ const styles = StyleSheet.create({
   userName: {
     fontSize: 16,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
     letterSpacing: -0.3,
     maxWidth: '65%',
   },
   userUsername: {
     fontSize: 13,
-    color: palette.brand600,
+    color: colors.gold,
     marginTop: 2,
     fontWeight: '500',
   },
   ownerText: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     marginTop: 4,
     fontWeight: '700',
   },
@@ -642,13 +643,13 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     fontSize: 12,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600',
     width: 50,
   },
   infoValue: {
     fontSize: 12,
-    color: palette.brand700,
+    color: colors.gold,
     fontWeight: '600',
   },
   cardFooter: {
@@ -674,7 +675,7 @@ const styles = StyleSheet.create({
   actionBtnText: {
     fontSize: 13,
     fontWeight: '700',
-    color: palette.brand700,
+    color: colors.gold,
   },
   deleteBtn: {
     backgroundColor: palette.neutral100,
@@ -689,7 +690,7 @@ const styles = StyleSheet.create({
   emptyText: {
     marginTop: 16,
     fontSize: 16,
-    color: palette.brand600,
+    color: colors.gold,
     fontWeight: '600',
   },
   modalOverlay: {
@@ -724,7 +725,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 22,
     fontWeight: '800',
-    color: palette.neutral900,
+    color: colors.text,
     letterSpacing: -0.5,
   },
   modalBody: {
@@ -737,7 +738,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '700',
-    color: palette.brand900,
+    color: colors.gold,
     marginBottom: 8,
     marginTop: 20,
   },
@@ -747,7 +748,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     height: 56,
     fontSize: 15,
-    color: palette.neutral900,
+    color: colors.text,
     borderWidth: 1,
     borderColor: GOLD_BORDER,
     fontWeight: '500',
@@ -775,7 +776,7 @@ const styles = StyleSheet.create({
   roleChipText: {
     fontSize: 12,
     fontWeight: '800',
-    color: palette.brand600,
+    color: colors.gold,
   },
   roleChipTextActive: {
     color: TEXT_ON_PRIMARY,

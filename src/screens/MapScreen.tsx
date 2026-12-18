@@ -26,6 +26,7 @@ const escapeHtml = (value: any): string =>
 
 export default function MapScreen({ navigation }: any) {
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const { t } = useLanguage();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -269,7 +270,7 @@ export default function MapScreen({ navigation }: any) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'transparent',
@@ -291,7 +292,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 18,
     fontWeight: '700',
-    color: palette.neutral900,
+    color: colors.text,
   },
   refreshButton: {
     padding: 8,
@@ -314,7 +315,7 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 12,
     fontSize: 14,
-    color: palette.brand600,
+    color: colors.gold,
   },
   errorText: {
     marginTop: 12,
