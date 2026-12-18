@@ -1,3 +1,4 @@
+import { onLiveEvent } from '../utils/liveEvents';
 import React, { useEffect, useRef, useState } from 'react';
 import { Linking, Animated, AppState } from 'react-native';
 import apiClient from '../api/client';
@@ -118,9 +119,11 @@ function MainTabs() {
       }
     };
     fetchUnreadChats();
-    const timer = setInterval(fetchUnreadChats, 20000);
+    const off = onLiveEvent('chat', () => { fetchUnreadChats(); });
+    const timer = setInterval(fetchUnreadChats, 120000); // cadangan; pembaruan utama lewat saluran langsung
     return () => {
       mounted = false;
+      off();
       clearInterval(timer);
     };
   }, [isCustomer]);

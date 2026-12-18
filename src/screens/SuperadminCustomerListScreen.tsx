@@ -339,6 +339,7 @@ export default function SuperadminCustomerListScreen({ navigation }: any) {
           ref={pagerRef as any}
           horizontal
           pagingEnabled
+          scrollEnabled={false} // geser kiri/kanan dimatikan; pindah tab lewat tombol filter
           bounces={false}
           directionalLockEnabled
           showsHorizontalScrollIndicator={false}

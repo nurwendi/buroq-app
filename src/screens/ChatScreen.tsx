@@ -1,3 +1,4 @@
+import { onLiveEvent } from '../utils/liveEvents';
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import * as Notifications from 'expo-notifications';
 import {
@@ -359,8 +360,13 @@ export default function ChatScreen() {
       if (selectedRoom?.id) {
         fetchMessages(selectedRoom.id, false);
       }
-    }, selectedRoom?.id ? 4000 : 12000); // ruang terbuka: cepat; hanya daftar: lebih hemat baterai
-    return () => clearInterval(interval);
+    }, selectedRoom?.id ? 30000 : 60000); // cadangan; pesan baru datang lewat saluran langsung
+    // Pesan baru: server memberi tahu lewat saluran langsung (tanpa polling tiap 4 detik)
+    const off = onLiveEvent('chat', () => {
+      fetchRooms();
+      if (selectedRoom?.id) fetchMessages(selectedRoom.id, false);
+    });
+    return () => { off(); clearInterval(interval); };
   }, [selectedRoom?.id, fetchRooms, fetchMessages]);
 
   const handleSend = async () => {

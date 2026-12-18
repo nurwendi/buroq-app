@@ -1,3 +1,4 @@
+import { onLiveEvent } from '../utils/liveEvents';
 import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import {
   View,
@@ -99,9 +100,11 @@ export default function NativeNotificationHandler() {
     };
 
     checkNotifications();
-    const interval = setInterval(checkNotifications, 20000);
-    
-    return () => clearInterval(interval);
+    // Notifikasi baru datang lewat saluran langsung; polling hanya cadangan (jarang)
+    const off = onLiveEvent('notifications', () => { checkNotifications(); });
+    const interval = setInterval(checkNotifications, 120000);
+
+    return () => { off(); clearInterval(interval); };
   }, [showNotification, user]);
 
   const animatedStyle = useAnimatedStyle(() => {

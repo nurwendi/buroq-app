@@ -1,3 +1,4 @@
+import { startLiveEvents, stopLiveEvents } from '../utils/liveEvents';
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CONFIG } from '../api/config';
@@ -115,6 +116,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   // Perbarui sebagian data pengguna (mis. foto profil) di memori & penyimpanan HP
+  // Saluran pembaruan langsung (pengganti polling) hanya saat sudah login
+  useEffect(() => {
+    if (user?.id) startLiveEvents(); else stopLiveEvents();
+  }, [user?.id]);
+
   const updateUser = async (patch: any) => {
     const next = { ...(user || {}), ...patch };
     setUser(next);

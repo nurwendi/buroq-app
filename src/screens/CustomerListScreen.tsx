@@ -246,6 +246,11 @@ export default function CustomerListScreen({ navigation, route }: any) {
     return () => task.cancel();
   }, [fetchCustomers]);
 
+  // Daftar ditampilkan per halaman (50 pelanggan), sisanya dimuat saat di-scroll ke bawah
+  const PAGE_SIZE = 50;
+  const [pageLimit, setPageLimit] = useState(PAGE_SIZE);
+  useEffect(() => { setPageLimit(PAGE_SIZE); }, [filterType, debouncedSearch, sortBy]);
+
   const listsByFilter = useMemo(() => {
     const q = debouncedSearch.trim().toLowerCase();
     const all: Customer[] = [];
@@ -447,6 +452,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
           ref={pagerRef as any}
           horizontal
           pagingEnabled
+          scrollEnabled={false} // geser kiri/kanan dimatikan; pindah tab lewat tombol filter
           bounces={false}
            directionalLockEnabled
           showsHorizontalScrollIndicator={false}
@@ -469,12 +475,14 @@ export default function CustomerListScreen({ navigation, route }: any) {
         >
           {FILTER_TABS.map((tab) => {
             const pageData = listsByFilter[tab];
-            const isReady = visitedTabs[tab] || tab === filterType;
+            const isReady = tab === filterType; // hanya tab aktif yang dirender (hemat memori & CPU)
             return (
               <View key={tab} style={{ width: screenWidth, flex: 1 }}>
                 {isReady ? (
                   <FlatList
-                    data={pageData}
+                    data={pageData.length > pageLimit ? pageData.slice(0, pageLimit) : pageData}
+                    onEndReachedThreshold={0.6}
+                    onEndReached={() => { if (pageData.length > pageLimit) setPageLimit((n) => n + PAGE_SIZE); }}
                     keyExtractor={keyExtractor}
                     renderItem={renderCustomerItem}
                     initialNumToRender={10}
