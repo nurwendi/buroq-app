@@ -673,8 +673,12 @@ export default function ChatScreen() {
         : `${selectedRoom.memberCount} ${t('chat.members')} • ${t('chat.groupSubtitle')}`
       : selectedRoom.otherUser?.username || '';
 
-    const canModerate =
-      user?.role?.toLowerCase() === 'admin' || user?.role?.toLowerCase() === 'superadmin';
+    // Grup besar: superadmin; grup kecil (milik satu admin): admin pemilik; chat pribadi: tidak ada moderator
+    const roleLc = user?.role?.toLowerCase();
+    const roomOwnerId = (selectedRoom as any)?.ownerId || null;
+    const canModerate = !!selectedRoom?.isGroup && (
+      roomOwnerId ? roleLc === 'admin' && user?.id === roomOwnerId : roleLc === 'superadmin'
+    );
 
     return (
       <KeyboardAvoidingView
