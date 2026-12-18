@@ -189,7 +189,7 @@ const _printReceipt = async (data: ReceiptData) => {
   const statusBlock = unpaid === null
     ? (data.status ? `<L>Status    : ${data.status.toUpperCase() === 'PAID' ? 'LUNAS' : 'BELUM BAYAR'}\n` : '')
     : unpaid.length === 0
-      ? `<C><B>STATUS: LUNAS</B>\n<C>Tidak ada tagihan tersisa\n`
+      ? `<C><B>STATUS: LUNAS</B>\n`
       : `<L>Belum dibayar:\n${unpaid.map((u) => `<L>  ${formatPeriod(u.period)}  ${rp(u.amount)}\n`).join('')}<L>Total sisa: ${rp(unpaid.reduce((t, u) => t + (Number(u.amount) || 0), 0))}\n`;
   const payload = `<C>STRUK PEMBAYARAN
 <C>${data.invoiceNumber}
