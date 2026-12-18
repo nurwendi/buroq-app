@@ -177,7 +177,7 @@ export default function MapScreen({ navigation }: any) {
         <div id="map"></div>
         <script>
           var map = L.map('map').setView([${centerLat}, ${centerLng}], 13);
-          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+          var osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});var sat=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Citra © Esri'}),L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19})]);osm.addTo(map);L.control.layers({'Peta':osm,'Satelit':sat},null,{position:'topright'}).addTo(map);
           var markersGroup = L.markerClusterGroup();
           ${markers.join('\n')}
           map.addLayer(markersGroup);

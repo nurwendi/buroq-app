@@ -811,17 +811,13 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                   <TouchableOpacity 
                     style={[styles.mapButton, isDark && { backgroundColor: alpha(palette.brand600, 0.18), borderColor: alpha(palette.brand500, 0.35) }]}
                     onPress={() => {
+                      // Buka aplikasi Google Maps langsung ke navigasi menuju rumah pelanggan
                       const coords = coordinates.replace(/\s/g, '');
-                      const label = customer.name || customer.username;
-                      const url = Platform.select({
-                        ios: `maps:0,0?q=${label}@${coords}`,
-                        android: `geo:0,0?q=${coords}(${label})`
-                      });
-                      if (url) Linking.openURL(url);
+                      Linking.openURL(`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(coords)}`).catch(() => {});
                     }}
                   >
                     <Globe size={18} color={colors.gold} />
-                    <Text style={[styles.mapButtonText, { color: colors.gold }, isDark && { color: colors.gold }]}>{t('users.open')}</Text>
+                    <Text style={[styles.mapButtonText, { color: colors.gold }]}>Navigasi</Text>
                   </TouchableOpacity>
                 </View>
                 <View style={{ marginTop: 12 }}>

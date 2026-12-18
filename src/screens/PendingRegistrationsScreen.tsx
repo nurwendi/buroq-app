@@ -13,6 +13,7 @@ import {
   Modal,
   TextInput,
   KeyboardAvoidingView,
+  Linking,
 } from 'react-native';
 import TouchableOpacity from '../components/TouchableScale';
 import {
@@ -33,6 +34,7 @@ import {
   Info,
   AlertTriangle,
   ChevronRight,
+  Navigation,
 } from 'lucide-react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import apiClient from '../api/client';
@@ -477,6 +479,15 @@ export default function PendingRegistrationsScreen() {
                       placeholder="-6.1234, 106.1234"
                       placeholderTextColor={palette.neutral500}
                     />
+                    {/^\s*-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?\s*$/.test(reviewForm.coordinates || '') && (
+                      <TouchableOpacity
+                        onPress={() => Linking.openURL(`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent((reviewForm.coordinates || '').replace(/\s/g, ''))}`).catch(() => {})}
+                        style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', marginTop: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 6, borderWidth: 1, borderColor: GOLD_BORDER }}
+                      >
+                        <Navigation size={16} color={colors.gold} />
+                        <Text style={{ color: colors.gold, fontWeight: '700' }}>Buka di Google Maps</Text>
+                      </TouchableOpacity>
+                    )}
 
                     <Text style={[styles.fieldLabel, { color: colors.textSecondary }, { color: colors.textSecondary }]}>{t('users.comment')}</Text>
                     <TextInput
