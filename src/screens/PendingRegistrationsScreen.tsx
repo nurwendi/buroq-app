@@ -46,6 +46,7 @@ import CyberGlowBackground from '../components/CyberGlowBackground';
 import GradientHeader from '../components/GradientHeader';
 
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
+import ActivationShareModal, { ActivationInfo } from '../components/ActivationShareModal';
 // ─── Interfaces ───────────────────────────────────────────────────────────────
 
 interface Registration {
@@ -100,6 +101,7 @@ interface ReviewFormData {
 // ─── Component ───────────────────────────────────────────────────────────────
 
 export default function PendingRegistrationsScreen() {
+  const [activationShare, setActivationShare] = useState<ActivationInfo | null>(null);
   const { isDark, colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const { t, language } = useLanguage();
@@ -276,7 +278,13 @@ export default function PendingRegistrationsScreen() {
 
           const res = await apiClient.post('/api/registrations', body);
 
-          if (res.data.success) {
+          if (res.data.success && res.data.activationCode) {
+            // Pendaftaran disetujui: tampilkan kode aktivasi dengan pilihan kirim WhatsApp / salin
+            setShowReviewModal(false);
+            setSelectedReg(null);
+            fetchRegistrations();
+            setActivationShare({ name: res.data.name, customerId: res.data.customerId, code: res.data.activationCode, phone: res.data.phone, expiresText: res.data.expiresText });
+          } else if (res.data.success) {
             showAlert({ 
               title: t('common.success'), 
               message: res.data.message || t('registrations.actionSuccess'), 
@@ -744,6 +752,7 @@ export default function PendingRegistrationsScreen() {
       )}
 
       {renderReviewModal()}
+      <ActivationShareModal data={activationShare} onClose={() => setActivationShare(null)} />
     </CyberGlowBackground>
   );
 }

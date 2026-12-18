@@ -61,7 +61,9 @@ import { StatusBar } from 'react-native';
 
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
 
+import ActivationShareModal, { ActivationInfo } from '../components/ActivationShareModal';
 export default function CustomerDetailScreen({ route, navigation }: any) {
+  const [activationShare, setActivationShare] = useState<ActivationInfo | null>(null);
   const { isDark, colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const { customer } = route.params;
@@ -255,11 +257,16 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         resetToDefault: resetToDefault
       });
 
-      showAlert({
-        title: t('common.success'),
-        message: res.data?.message || t('users.resetPasswordSuccess'),
-        type: 'success'
-      });
+      if (res.data?.activationCode) {
+        // Kode aktivasi baru: tampilkan dengan pilihan kirim WhatsApp / salin
+        setActivationShare({ name: res.data.name, customerId: res.data.customerId, code: res.data.activationCode, phone: res.data.phone ?? customer.phone, expiresText: res.data.expiresText });
+      } else {
+        showAlert({
+          title: t('common.success'),
+          message: res.data?.message || t('users.resetPasswordSuccess'),
+          type: 'success'
+        });
+      }
       setResetModalVisible(false);
       setNewPasswordInput('');
     } catch (e: any) {
@@ -1084,6 +1091,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
           </View>
         </KeyboardAvoidingView>
       </Modal>
+      <ActivationShareModal data={activationShare} onClose={() => setActivationShare(null)} />
     </CyberGlowBackground>
   );
 }
