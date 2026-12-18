@@ -10,9 +10,10 @@ import {
   Alert,
   Platform,
   StatusBar,
+  TextInput,
 } from 'react-native';
 import TouchableOpacity from '../components/TouchableScale';
-import { User, Shield, LogOut, ChevronRight, Phone, Mail, MapPin, Camera } from 'lucide-react-native';
+import { User, Shield, LogOut, ChevronRight, Phone, Mail, MapPin, Camera, IdCard, Pencil, Check, X } from 'lucide-react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { useAuth } from '../context/AuthContext';
 import { useNavigation } from '@react-navigation/native';
@@ -30,6 +31,37 @@ import { getAppVersion } from '../utils/appInfo';
 export default function ProfileScreen() {
   const { user, logout, updateUser } = useAuth();
   const [uploading, setUploading] = useState(false);
+  // Ubah nama, no HP, email langsung di halaman ini (username tidak bisa diganti)
+  const [editing, setEditing] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState({ fullName: '', phone: '', email: '' });
+  const startEdit = () => {
+    setForm({ fullName: user?.fullName || '', phone: user?.phone || '', email: user?.email || '' });
+    setEditing(true);
+  };
+  const saveProfile = async () => {
+    const fullName = form.fullName.trim();
+    const email = form.email.trim();
+    if (fullName.length < 2) {
+      showAlert({ title: 'Periksa data', message: 'Nama minimal 2 karakter.', type: 'warning' });
+      return;
+    }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showAlert({ title: 'Periksa data', message: 'Format email tidak valid.', type: 'warning' });
+      return;
+    }
+    setSaving(true);
+    try {
+      const r = await apiClient.put('/api/profile', { fullName, phone: form.phone.trim(), email });
+      await updateUser({ fullName: r.data?.fullName ?? fullName, phone: r.data?.phone ?? form.phone.trim(), email: r.data?.email ?? email });
+      setEditing(false);
+      showAlert({ title: 'Berhasil', message: 'Profil diperbarui.', type: 'success' });
+    } catch (e: any) {
+      showAlert({ title: 'Gagal', message: e?.response?.data?.error || 'Profil gagal disimpan.', type: 'error' });
+    } finally {
+      setSaving(false);
+    }
+  };
 
   // Ganti foto profil (admin, staf, teknisi, dll.)
   const pickPhoto = async () => {
@@ -129,6 +161,21 @@ export default function ProfileScreen() {
               <View style={styles.infoText}>
                 <Text style={[styles.infoLabel, { color: colors.gold }, { color: colors.gold }]}>{t('profile.username')}</Text>
                 <Text style={[styles.infoValue, { color: colors.text }, { color: colors.text }]}>{user?.username || '-'}</Text>
+                {editing && <Text style={{ color: colors.textMuted, fontSize: 11, marginTop: 2 }}>Username tidak bisa diubah</Text>}
+              </View>
+            </View>
+            <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral50 }]} />
+            <View style={styles.infoRow}>
+              <View style={[styles.infoIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+                <IdCard size={18} color={colors.gold} />
+              </View>
+              <View style={styles.infoText}>
+                <Text style={[styles.infoLabel, { color: colors.gold }]}>Nama lengkap</Text>
+                {editing ? (
+                  <TextInput value={form.fullName} onChangeText={(v) => setForm((f) => ({ ...f, fullName: v }))} placeholder="Nama lengkap" placeholderTextColor={colors.textMuted} style={[styles.input, { color: colors.text, borderColor: GOLD_BORDER }]} />
+                ) : (
+                  <Text style={[styles.infoValue, { color: colors.text }]}>{user?.fullName || '-'}</Text>
+                )}
               </View>
             </View>
             <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral50 }]} />
@@ -138,7 +185,11 @@ export default function ProfileScreen() {
               </View>
               <View style={styles.infoText}>
                 <Text style={[styles.infoLabel, { color: colors.gold }, { color: colors.gold }]}>{t('profile.phoneNumber')}</Text>
-                <Text style={[styles.infoValue, { color: colors.text }, { color: colors.text }]}>{user?.phone || '-'}</Text>
+                {editing ? (
+                  <TextInput value={form.phone} onChangeText={(v) => setForm((f) => ({ ...f, phone: v }))} placeholder="08xxxxxxxxxx" keyboardType="phone-pad" placeholderTextColor={colors.textMuted} style={[styles.input, { color: colors.text, borderColor: GOLD_BORDER }]} />
+                ) : (
+                  <Text style={[styles.infoValue, { color: colors.text }, { color: colors.text }]}>{user?.phone || '-'}</Text>
+                )}
               </View>
             </View>
             <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral50 }]} />
@@ -148,10 +199,26 @@ export default function ProfileScreen() {
               </View>
               <View style={styles.infoText}>
                 <Text style={[styles.infoLabel, { color: colors.gold }, { color: colors.gold }]}>{t('profile.email')}</Text>
-                <Text style={[styles.infoValue, { color: colors.text }, { color: colors.text }]}>{user?.email || '-'}</Text>
+                {editing ? (
+                  <TextInput value={form.email} onChangeText={(v) => setForm((f) => ({ ...f, email: v }))} placeholder="nama@email.com" keyboardType="email-address" autoCapitalize="none" placeholderTextColor={colors.textMuted} style={[styles.input, { color: colors.text, borderColor: GOLD_BORDER }]} />
+                ) : (
+                  <Text style={[styles.infoValue, { color: colors.text }, { color: colors.text }]}>{user?.email || '-'}</Text>
+                )}
               </View>
             </View>
           </View>
+          {editing ? (
+            <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
+              <TouchableOpacity onPress={() => setEditing(false)} disabled={saving} style={[styles.editBtn, { borderColor: GOLD_BORDER, flex: 1 }]}>
+                <X size={16} color={colors.textSecondary} />
+                <Text style={{ color: colors.textSecondary, fontWeight: '700' }}>Batal</Text>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={saveProfile} disabled={saving} style={[styles.editBtn, { backgroundColor: colors.primary, borderColor: colors.primary, flex: 1 }]}>
+                {saving ? <ActivityIndicator color={colors.textOnPrimary} size="small" /> : <Check size={16} color={colors.textOnPrimary} />}
+                <Text style={{ color: colors.textOnPrimary, fontWeight: '700' }}>Simpan</Text>
+              </TouchableOpacity>
+            </View>
+          ) : null}
         </View>
 
         {user?.role !== 'customer' && (
@@ -159,10 +226,11 @@ export default function ProfileScreen() {
             <Text style={[styles.sectionTitle, { color: colors.gold }, { color: colors.gold }]}>{t('profile.settings')}</Text>
             <TouchableOpacity 
               style={[styles.menuItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}
-              onPress={() => navigation.navigate('Settings')}
+              onPress={startEdit}
+              disabled={editing}
             >
               <View style={[styles.menuIcon, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral100 }]}>
-                <User size={20} color={colors.gold} />
+                <Pencil size={20} color={colors.gold} />
               </View>
               <Text style={[styles.menuLabel, { color: colors.text }, { color: colors.text }]}>{t('profile.editProfile')}</Text>
               <ChevronRight size={20} color={palette.neutral300} />
@@ -182,6 +250,8 @@ export default function ProfileScreen() {
 }
 
 const createStyles = (colors: any) => StyleSheet.create({
+  input: { borderWidth: 1, borderRadius: 6, paddingHorizontal: 10, paddingVertical: 8, fontSize: 15, marginTop: 4 },
+  editBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 12, borderRadius: 8, borderWidth: 1 },
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.white,
