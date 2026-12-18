@@ -234,7 +234,7 @@ export default function CustomerDashboardView() {
     return (
       <CyberGlowBackground>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={palette.brand500} />
+          <ActivityIndicator size="large" color={colors.gold} />
           <Text style={{ marginTop: 14, color: isDark ? palette.neutral300 : palette.brand600, fontWeight: '700' }}>
             {t('common.loading') || 'Memuat...'}
           </Text>
@@ -426,7 +426,7 @@ export default function CustomerDashboardView() {
             <View style={styles.infoGrid}>
               <View style={styles.infoRow}>
                 <View style={[styles.infoIconBox, { backgroundColor: alpha(palette.brand500, 0.15) }]}>
-                  <UserIcon size={16} color={palette.brand500} />
+                  <UserIcon size={16} color={colors.gold} />
                 </View>
                 <View style={styles.infoTextContainer}>
                   <Text style={[styles.infoLabel, { color: colors.textSecondary }]}>{t('users.id') || 'ID Pelanggan'}</Text>
@@ -438,7 +438,7 @@ export default function CustomerDashboardView() {
 
               <View style={styles.infoRow}>
                 <View style={[styles.infoIconBox, { backgroundColor: alpha(palette.brand600, 0.15) }]}>
-                  <Zap size={16} color={palette.brand600} />
+                  <Zap size={16} color={colors.gold} />
                 </View>
                 <View style={styles.infoTextContainer}>
                   <Text style={[styles.infoLabel, { color: colors.textSecondary }]}>{t('users.servicePackage') || 'Paket Layanan'}</Text>
@@ -490,7 +490,7 @@ export default function CustomerDashboardView() {
 
             {loadingDevice ? (
               <View style={{ paddingVertical: 18, alignItems: 'center' }}>
-                <ActivityIndicator color={palette.brand500} size="small" />
+                <ActivityIndicator color={colors.gold} size="small" />
                 <Text style={{ marginTop: 8, fontSize: 13, color: colors.textSecondary }}>
                   {t('dashboard.searchingRouter') || 'Mencari router...'}
                 </Text>
@@ -618,7 +618,7 @@ export default function CustomerDashboardView() {
             >
               <GlassCard style={styles.supportCardCenter}>
                 <View style={[styles.supportIconCircle, { backgroundColor: alpha(palette.brand500, 0.15) }]}>
-                  <Phone size={22} color={palette.brand500} />
+                  <Phone size={22} color={colors.gold} />
                 </View>
                 <Text style={[styles.supportTitle, { color: colors.text }]}>{t('dashboard.csPhone')}</Text>
               </GlassCard>
@@ -630,7 +630,7 @@ export default function CustomerDashboardView() {
             >
               <GlassCard style={styles.supportCardCenter}>
                 <View style={[styles.supportIconCircle, { backgroundColor: alpha(palette.brand500, 0.15) }]}>
-                  <HelpCircle size={22} color={palette.brand500} />
+                  <HelpCircle size={22} color={colors.gold} />
                 </View>
                 <Text style={[styles.supportTitle, { color: colors.text }]}>{t('dashboard.csTicket')}</Text>
               </GlassCard>

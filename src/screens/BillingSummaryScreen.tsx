@@ -155,7 +155,7 @@ export default function BillingSummaryScreen({ route, navigation }: any) {
 
       {loading ? (
         <View style={styles.center}>
-          <ActivityIndicator size="large" color={colors.primary} />
+          <ActivityIndicator size="large" color={colors.gold} />
         </View>
       ) : (
         <ScrollView
@@ -185,7 +185,7 @@ export default function BillingSummaryScreen({ route, navigation }: any) {
 
               <View style={styles.statsRow}>
                 <StatBox styles={styles} icon={<Clock size={18} color={palette.warning600} />} label="Belum Bayar" count={summary.unpaidCount} amount={summary.unpaidAmount} />
-                <StatBox styles={styles} icon={<PauseCircle size={18} color={palette.brand600} />} label="Ditunda" count={summary.postponedCount} amount={summary.postponedAmount} />
+                <StatBox styles={styles} icon={<PauseCircle size={18} color={colors.gold} />} label="Ditunda" count={summary.postponedCount} amount={summary.postponedAmount} />
                 <StatBox styles={styles} icon={<CheckCircle2 size={18} color={palette.success600} />} label="Lunas" count={summary.paidCount} amount={summary.paidAmount} />
               </View>
 
@@ -222,7 +222,7 @@ export default function BillingSummaryScreen({ route, navigation }: any) {
                             {payingId === inv.id ? (
                               <ActivityIndicator size="small" color="#ffffff" />
                             ) : (
-                              <Text style={[styles.payBtnText, idx > 0 && { color: colors.primary }]}>Bayar</Text>
+                              <Text style={[styles.payBtnText, idx > 0 && { color: colors.gold }]}>Bayar</Text>
                             )}
                           </TouchableOpacity>
                         ) : (

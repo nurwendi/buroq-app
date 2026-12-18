@@ -49,8 +49,8 @@ export default function PppoePieChart({ active, offline, total, loading = false,
     >
       <View style={styles.header}>
         <View style={styles.headerLeft}>
-          <Text style={[styles.title, { color: colors.text }]}>{t('users.title').toUpperCase()}</Text>
-          <Text style={[styles.subtitle, { color: colors.textSecondary }]}>{t('dashboard.realtimeConnStatus')}</Text>
+          <Text style={[styles.title, { color: colors.text }, { color: colors.text }]}>{t('users.title').toUpperCase()}</Text>
+          <Text style={[styles.subtitle, { color: colors.gold }, { color: colors.textSecondary }]}>{t('dashboard.realtimeConnStatus')}</Text>
         </View>
         <View style={[styles.iconContainer, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral100 }]}>
           <Users size={18} color={colors.gold} />
@@ -59,7 +59,7 @@ export default function PppoePieChart({ active, offline, total, loading = false,
 
       <View style={styles.chartContainer}>
         {loading ? (
-          <ActivityIndicator size="large" color={palette.brand600} />
+          <ActivityIndicator size="large" color={colors.gold} />
         ) : (
           <View style={styles.chartWrapper}>
             <PieChart
@@ -70,8 +70,8 @@ export default function PppoePieChart({ active, offline, total, loading = false,
               innerCircleColor={colors.card}
               centerLabelComponent={() => (
                 <View style={styles.centerLabel}>
-                  <Text style={[styles.centerValue, { color: colors.text }]}>{totalNum}</Text>
-                  <Text style={[styles.centerText, { color: colors.textSecondary }]}>{t('dashboard.total').toUpperCase()}</Text>
+                  <Text style={[styles.centerValue, { color: colors.text }, { color: colors.text }]}>{totalNum}</Text>
+                  <Text style={[styles.centerText, { color: colors.gold }, { color: colors.textSecondary }]}>{t('dashboard.total').toUpperCase()}</Text>
                 </View>
               )}
               backgroundColor="transparent"
@@ -84,10 +84,10 @@ export default function PppoePieChart({ active, offline, total, loading = false,
         <View style={[styles.legendItem, { backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : palette.neutral50, borderColor: colors.border }]}>
           <View style={[styles.statusDot, { backgroundColor: isDark ? palette.brand300 : palette.brand500 }]} />
           <View style={styles.legendInfo}>
-            <Text style={styles.legendLabel}>{t('users.online').toUpperCase()}</Text>
+            <Text style={[styles.legendLabel, { color: colors.gold }, { color: colors.gold }]}>{t('users.online').toUpperCase()}</Text>
             <View style={styles.legendValueRow}>
-              <Text style={[styles.legendValue, { color: colors.text }]}>{activeNum}</Text>
-              <Text style={[styles.legendUnit, { color: colors.textSecondary }]}>{t('sidebar.users')}</Text>
+              <Text style={[styles.legendValue, { color: colors.text }, { color: colors.text }]}>{activeNum}</Text>
+              <Text style={[styles.legendUnit, { color: colors.gold }, { color: colors.textSecondary }]}>{t('sidebar.users')}</Text>
             </View>
           </View>
         </View>
@@ -95,10 +95,10 @@ export default function PppoePieChart({ active, offline, total, loading = false,
         <View style={[styles.legendItem, { backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : palette.neutral50, borderColor: colors.border }]}>
           <View style={[styles.statusDot, { backgroundColor: isDark ? palette.neutral700 : palette.neutral300 }]} />
           <View style={styles.legendInfo}>
-            <Text style={styles.legendLabel}>{t('users.offline').toUpperCase()}</Text>
+            <Text style={[styles.legendLabel, { color: colors.gold }, { color: colors.gold }]}>{t('users.offline').toUpperCase()}</Text>
             <View style={styles.legendValueRow}>
-              <Text style={[styles.legendValue, { color: colors.text }]}>{offlineNum}</Text>
-              <Text style={[styles.legendUnit, { color: colors.textSecondary }]}>{t('sidebar.users')}</Text>
+              <Text style={[styles.legendValue, { color: colors.text }, { color: colors.text }]}>{offlineNum}</Text>
+              <Text style={[styles.legendUnit, { color: colors.gold }, { color: colors.textSecondary }]}>{t('sidebar.users')}</Text>
             </View>
           </View>
         </View>

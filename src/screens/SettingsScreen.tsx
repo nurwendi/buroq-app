@@ -57,8 +57,8 @@ export default function SettingsScreen() {
   const WIDGET_THEMES: { mode: WidgetThemeMode; label: string; desc: string; icon: any; color: string }[] = [
     { mode: 'system', label: 'Ikuti sistem', desc: 'Terang atau gelap mengikuti pengaturan HP', icon: Smartphone, color: palette.accent500 },
     { mode: 'light', label: 'Terang', desc: 'Latar putih, teks gelap', icon: Sun, color: palette.warning500 },
-    { mode: 'dark', label: 'Gelap', desc: 'Latar gelap, teks terang', icon: Moon, color: palette.brand600 },
-    { mode: 'transparent', label: 'Transparan', desc: 'Menyatu dengan wallpaper', icon: Droplets, color: palette.brand600 },
+    { mode: 'dark', label: 'Gelap', desc: 'Latar gelap, teks terang', icon: Moon, color: colors.gold },
+    { mode: 'transparent', label: 'Transparan', desc: 'Menyatu dengan wallpaper', icon: Droplets, color: colors.gold },
   ];
 
   const handleBackup = async () => {
@@ -97,7 +97,7 @@ export default function SettingsScreen() {
   const getThemeIcon = (mode: ThemeMode) => {
     switch (mode) {
       case 'dark':
-        return <Moon size={20} color={palette.brand500} />;
+        return <Moon size={20} color={colors.gold} />;
       case 'light':
         return <Sun size={20} color={palette.warning500} />;
       case 'system':
@@ -251,7 +251,7 @@ export default function SettingsScreen() {
             activeOpacity={0.7}
           >
             <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.brand500, 0.15) : palette.neutral100 }]}>
-              <Languages size={20} color={palette.brand500} />
+              <Languages size={20} color={colors.gold} />
             </View>
             <Text style={[styles.settingLabel, { color: colors.text }]}>{t('appSettings.language') || 'Bahasa'}</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -271,7 +271,7 @@ export default function SettingsScreen() {
                 activeOpacity={0.7}
               >
                 <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.brand600, 0.15) : palette.neutral100 }]}>
-                  <SettingsIcon size={20} color={palette.brand600} />
+                  <SettingsIcon size={20} color={colors.gold} />
                 </View>
                 <Text style={[styles.settingLabel, { color: colors.text }]}>{t('appSettings.serverSettings') || 'Pengaturan Server'}</Text>
                 <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />
@@ -332,7 +332,7 @@ export default function SettingsScreen() {
                 activeOpacity={0.7}
               >
                 <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.brand500, 0.15) : COLORS.primary + '10' }]}>
-                  <Cog size={20} color={palette.brand500} />
+                  <Cog size={20} color={colors.gold} />
                 </View>
                 <Text style={[styles.settingLabel, { color: colors.text }]}>{t('appSettings.systemSettings') || 'Pengaturan Sistem'}</Text>
                 <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />
@@ -360,7 +360,7 @@ export default function SettingsScreen() {
                 activeOpacity={0.7}
               >
                 <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.brand500, 0.15) : palette.neutral100 }]}>
-                  <Server size={20} color={palette.brand500} />
+                  <Server size={20} color={colors.gold} />
                 </View>
                 <Text style={[styles.settingLabel, { color: colors.text }]}>{t('appSettings.nasManagement') || 'Manajemen Router NAS'}</Text>
                 <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />
@@ -374,7 +374,7 @@ export default function SettingsScreen() {
                 activeOpacity={0.7}
               >
                 <View style={[styles.settingIcon, { backgroundColor: isDark ? alpha(palette.brand500, 0.15) : palette.neutral100 }]}>
-                  <CreditCard size={20} color={palette.brand500} />
+                  <CreditCard size={20} color={colors.gold} />
                 </View>
                 <Text style={[styles.settingLabel, { color: colors.text }]}>{t('appSettings.paymentGateway') || 'Payment Gateway'}</Text>
                 <ChevronRight size={20} color={isDark ? palette.brand600 : COLORS.slate[300]} />
@@ -451,7 +451,7 @@ export default function SettingsScreen() {
             </View>
 
             {([
-              { mode: 'dark' as ThemeMode, label: t('appSettings.themeDark'), desc: t('appSettings.themeDarkDesc'), icon: Moon, color: palette.brand600 },
+              { mode: 'dark' as ThemeMode, label: t('appSettings.themeDark'), desc: t('appSettings.themeDarkDesc'), icon: Moon, color: colors.gold },
               { mode: 'light' as ThemeMode, label: t('appSettings.themeLight'), desc: t('appSettings.themeLightDesc'), icon: Sun, color: palette.warning500 },
               { mode: 'system' as ThemeMode, label: t('appSettings.themeSystem'), desc: t('appSettings.themeSystemDesc'), icon: Smartphone, color: palette.accent500 }
             ]).map((item) => {

@@ -116,7 +116,7 @@ export default function BroadcastScreen({ embedded = false }: { embedded?: boole
       >
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           <View style={styles.section}>
-            <Text style={[styles.label, { color: colors.text }]}>{t('broadcast.targetRecipient')}</Text>
+            <Text style={[styles.label, { color: colors.textMuted }, { color: colors.text }]}>{t('broadcast.targetRecipient')}</Text>
             <View style={styles.targetGrid}>
               {getTargetOptions().map((opt) => (
                 <TouchableOpacity 
@@ -129,18 +129,18 @@ export default function BroadcastScreen({ embedded = false }: { embedded?: boole
                   onPress={() => setTargetType(opt.id as TargetType)}
                 >
                   <opt.icon size={20} color={targetType === opt.id ? COLORS.primary : COLORS.slate[400]} />
-                  <Text style={[styles.targetLabel, { color: isDark ? palette.neutral300 : COLORS.slate[500] }, targetType === opt.id && (isDark ? { color: palette.brand600, fontWeight: '800' } : styles.targetLabelActive)]}>{opt.label}</Text>
+                  <Text style={[styles.targetLabel, { color: colors.textSecondary }, { color: isDark ? palette.neutral300 : COLORS.slate[500] }, targetType === opt.id && (isDark ? { color: colors.gold, fontWeight: '800' } : styles.targetLabelActive)]}>{opt.label}</Text>
                 </TouchableOpacity>
               ))}
             </View>
-            <Text style={[styles.hintText, { color: isDark ? palette.brand400 : COLORS.slate[400] }]}>{getTargetOptions().find(o => o.id === targetType)?.desc}</Text>
+            <Text style={[styles.hintText, { color: colors.gold }, { color: isDark ? palette.brand400 : COLORS.slate[400] }]}>{getTargetOptions().find(o => o.id === targetType)?.desc}</Text>
           </View>
 
           {targetType === 'specific' && (
             <View style={styles.section}>
-              <Text style={[styles.label, { color: colors.text }]}>{t('broadcast.targetUsername')}</Text>
+              <Text style={[styles.label, { color: colors.textMuted }, { color: colors.text }]}>{t('broadcast.targetUsername')}</Text>
               <TextInput
-                style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                style={[styles.input, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 placeholder={t('broadcast.usernamePlaceholder')}
                 placeholderTextColor={palette.neutral500}
                 value={targetUsername}
@@ -151,10 +151,10 @@ export default function BroadcastScreen({ embedded = false }: { embedded?: boole
           )}
 
           <View style={styles.section}>
-            <Text style={[styles.label, { color: colors.text }]}>{t('broadcast.notifType')}</Text>
+            <Text style={[styles.label, { color: colors.textMuted }, { color: colors.text }]}>{t('broadcast.notifType')}</Text>
             <View style={styles.typeGrid}>
               {[
-                { id: 'info', color: COLORS.primary, icon: Info },
+                { id: 'info', color: colors.gold, icon: Info },
                 { id: 'success', color: COLORS.success, icon: CheckCircle },
                 { id: 'alert', color: COLORS.warning, icon: AlertTriangle },
                 { id: 'error', color: COLORS.error, icon: AlertCircle },
@@ -169,7 +169,7 @@ export default function BroadcastScreen({ embedded = false }: { embedded?: boole
                   onPress={() => setNotifType(t.id as NotificationType)}
                 >
                   <View style={[styles.typeDot, { backgroundColor: t.color }]} />
-                  <Text style={[styles.typeLabel, { color: isDark ? palette.brand400 : COLORS.slate[500] }, notifType === t.id && { color: t.color, fontWeight: '800' }]}>
+                  <Text style={[styles.typeLabel, { color: colors.gold }, { color: isDark ? palette.brand400 : COLORS.slate[500] }, notifType === t.id && { color: t.color, fontWeight: '800' }]}>
                     {t.id.toUpperCase()}
                   </Text>
                 </TouchableOpacity>
@@ -178,9 +178,9 @@ export default function BroadcastScreen({ embedded = false }: { embedded?: boole
           </View>
 
           <View style={styles.section}>
-            <Text style={[styles.label, { color: colors.text }]}>{t('broadcast.notifTitle')}</Text>
+            <Text style={[styles.label, { color: colors.textMuted }, { color: colors.text }]}>{t('broadcast.notifTitle')}</Text>
             <TextInput
-              style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+              style={[styles.input, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
               placeholder={t('broadcast.notifTitlePlaceholder')}
               placeholderTextColor={palette.neutral500}
               value={title}
@@ -189,9 +189,9 @@ export default function BroadcastScreen({ embedded = false }: { embedded?: boole
           </View>
 
           <View style={styles.section}>
-            <Text style={[styles.label, { color: colors.text }]}>{t('broadcast.messageContent')}</Text>
+            <Text style={[styles.label, { color: colors.textMuted }, { color: colors.text }]}>{t('broadcast.messageContent')}</Text>
             <TextInput
-              style={[styles.input, styles.textArea, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+              style={[styles.input, { color: colors.text }, styles.textArea, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
               placeholder={t('broadcast.messagePlaceholder')}
               placeholderTextColor={palette.neutral500}
               value={message}

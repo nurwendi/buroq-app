@@ -273,7 +273,7 @@ export default function StaffDashboardView() {
                       title={t('dashboard.pendingPayments') || 'Tagihan'}
                       value={stats?.pendingPaymentsCount || 0}
                       icon={CreditCard}
-                      color={palette.brand500}
+                      color={colors.gold}
                       subtitle={t('dashboard.invoicesWaiting') || 'Menunggu Bayar'}
                       onPress={() => navigation.navigate('UnpaidBills')}
                     />
@@ -379,7 +379,7 @@ export default function StaffDashboardView() {
 
       {loadingStats && !refreshing && (
         <View style={styles.loadingOverlay}>
-          <ActivityIndicator size="large" color={palette.brand500} />
+          <ActivityIndicator size="large" color={colors.gold} />
           <Text style={[styles.loadingText, { color: colors.text }]}>{t('common.loading')}</Text>
         </View>
       )}

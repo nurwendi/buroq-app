@@ -80,7 +80,7 @@ export default function PaymentGatewaySettingsScreen() {
   if (loading) {
     return (
       <View style={[styles.center, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
-        <ActivityIndicator size="large" color={palette.brand600} />
+        <ActivityIndicator size="large" color={colors.gold} />
       </View>
     );
   }
@@ -91,7 +91,7 @@ export default function PaymentGatewaySettingsScreen() {
         <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral100 }]}>
           <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: colors.text }]}>{t('paymentGateway.title')}</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }, { color: colors.text }]}>{t('paymentGateway.title')}</Text>
         <View style={{ width: 40 }} />
       </View>
 
@@ -109,12 +109,12 @@ export default function PaymentGatewaySettingsScreen() {
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{t('paymentGateway.providerMode')}</Text>
+          <Text style={[styles.sectionTitle, { color: colors.gold }, { color: colors.gold }]}>{t('paymentGateway.providerMode')}</Text>
           <View style={[styles.card, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
             <View style={styles.inputGroup}>
-              <Text style={[styles.label, { color: colors.text }]}>{t('paymentGateway.provider')}</Text>
+              <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('paymentGateway.provider')}</Text>
               <View style={[styles.selectBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
-                <Text style={[styles.selectText, { color: colors.text }]}>Midtrans (Official)</Text>
+                <Text style={[styles.selectText, { color: colors.text }, { color: colors.text }]}>Midtrans (Official)</Text>
               </View>
             </View>
 
@@ -122,8 +122,8 @@ export default function PaymentGatewaySettingsScreen() {
 
             <View style={styles.switchRow}>
               <View>
-                <Text style={[styles.label, { color: colors.text }]}>{t('paymentGateway.sandboxMode')}</Text>
-                <Text style={styles.subLabel}>{t('paymentGateway.sandboxDesc')}</Text>
+                <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('paymentGateway.sandboxMode')}</Text>
+                <Text style={[styles.subLabel, { color: colors.gold }, { color: colors.gold }]}>{t('paymentGateway.sandboxDesc')}</Text>
               </View>
               <Switch 
                 value={config.isSandbox}
@@ -135,12 +135,12 @@ export default function PaymentGatewaySettingsScreen() {
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{t('paymentGateway.apiCredentials')}</Text>
+          <Text style={[styles.sectionTitle, { color: colors.gold }, { color: colors.gold }]}>{t('paymentGateway.apiCredentials')}</Text>
           <View style={[styles.card, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
             <View style={styles.inputGroup}>
-              <Text style={[styles.label, { color: colors.text }]}>Merchant ID</Text>
+              <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>Merchant ID</Text>
               <TextInput 
-                style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                style={[styles.input, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 value={config.merchantId}
                 onChangeText={(text) => setConfig({...config, merchantId: text})}
                 placeholder="G12345678"
@@ -151,11 +151,11 @@ export default function PaymentGatewaySettingsScreen() {
             <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 }]} />
 
             <View style={styles.inputGroup}>
-              <Text style={[styles.label, { color: colors.text }]}>Client Key</Text>
+              <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>Client Key</Text>
               <View style={[styles.inputWithIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
-                <Lock size={18} color={palette.brand500} style={styles.inputIcon} />
+                <Lock size={18} color={colors.gold} style={styles.inputIcon} />
                 <TextInput 
-                  style={[styles.flexInput, { color: colors.text }]}
+                  style={[styles.flexInput, { color: colors.text }, { color: colors.text }]}
                   value={config.clientKey}
                   onChangeText={(text) => setConfig({...config, clientKey: text})}
                   placeholder="SB-Mid-client-..."
@@ -168,11 +168,11 @@ export default function PaymentGatewaySettingsScreen() {
             <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100 }]} />
 
             <View style={styles.inputGroup}>
-              <Text style={[styles.label, { color: colors.text }]}>Server Key</Text>
+              <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>Server Key</Text>
               <View style={[styles.inputWithIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
-                <ShieldCheck size={18} color={palette.brand500} style={styles.inputIcon} />
+                <ShieldCheck size={18} color={colors.gold} style={styles.inputIcon} />
                 <TextInput 
-                  style={[styles.flexInput, { color: colors.text }]}
+                  style={[styles.flexInput, { color: colors.text }, { color: colors.text }]}
                   value={config.serverKey}
                   onChangeText={(text) => setConfig({...config, serverKey: text})}
                   placeholder="SB-Mid-server-..."
@@ -184,7 +184,7 @@ export default function PaymentGatewaySettingsScreen() {
           </View>
         </View>
 
-        <Text style={styles.noteText}>
+        <Text style={[styles.noteText, { color: colors.gold }, { color: colors.gold }]}>
           {t('paymentGateway.note')}
         </Text>
 

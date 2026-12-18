@@ -92,7 +92,7 @@ export default function ServerSettingsScreen() {
   if (loading) {
     return (
       <View style={[styles.center, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
-        <ActivityIndicator size="large" color={palette.brand600} />
+        <ActivityIndicator size="large" color={colors.gold} />
       </View>
     );
   }
@@ -103,7 +103,7 @@ export default function ServerSettingsScreen() {
         <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral100 }]}>
           <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: colors.text }]}>{t('serverSettings.title')}</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }, { color: colors.text }]}>{t('serverSettings.title')}</Text>
         <TouchableOpacity onPress={handleReset} style={styles.resetButton}>
           <RefreshCw size={20} color={colors.textSecondary} />
         </TouchableOpacity>
@@ -114,15 +114,15 @@ export default function ServerSettingsScreen() {
           <View style={[styles.iconCircle, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#ffffff' }]}>
             <Globe size={24} color={colors.gold} />
           </View>
-          <Text style={[styles.infoText, isDark && { color: palette.brand200 }]}>
+          <Text style={[styles.infoText, { color: colors.gold }, isDark && { color: colors.gold }]}>
             {t('serverSettings.info')}
           </Text>
         </View>
 
         <View style={styles.formGroup}>
-          <Text style={[styles.label, { color: colors.text }]}>{t('serverSettings.baseUrlLabel')}</Text>
+          <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('serverSettings.baseUrlLabel')}</Text>
           <TextInput
-            style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+            style={[styles.input, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
             value={baseUrl}
             onChangeText={setBaseUrl}
             placeholder="https://api.example.com"
@@ -130,7 +130,7 @@ export default function ServerSettingsScreen() {
             autoCapitalize="none"
             autoCorrect={false}
           />
-          <Text style={styles.hint}>
+          <Text style={[styles.hint, { color: colors.gold }, { color: colors.gold }]}>
             {t('serverSettings.hint')}
           </Text>
         </View>

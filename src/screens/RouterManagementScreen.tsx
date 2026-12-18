@@ -85,13 +85,13 @@ export default function RouterManagementScreen({ navigation }: any) {
         {isOnline && (
           <View style={[styles.metaRow, { borderTopColor: GOLD_DIVIDER }]}>
             <View style={styles.metaItem}>
-              <Cpu size={14} color={palette.brand500} />
+              <Cpu size={14} color={colors.gold} />
               <Text style={[styles.metaText, { color: isDark ? palette.neutral300 : palette.brand700 }]}>
                 CPU: {item.cpuLoad ?? item.cpu ?? '-'}%
               </Text>
             </View>
             <View style={styles.metaItem}>
-              <Clock size={14} color={palette.brand500} />
+              <Clock size={14} color={colors.gold} />
               <Text style={[styles.metaText, { color: isDark ? palette.neutral300 : palette.brand700 }]}>
                 {item.uptime || '-'}
               </Text>
@@ -111,13 +111,13 @@ export default function RouterManagementScreen({ navigation }: any) {
           </TouchableOpacity>
           <Text style={[styles.headerTitle, { color: colors.text }]}>{t('routers.managementTitle')}</Text>
           <TouchableOpacity onPress={fetchRouters} style={styles.refreshBtn}>
-            <RefreshCw size={18} color={palette.brand500} />
+            <RefreshCw size={18} color={colors.gold} />
           </TouchableOpacity>
         </View>
 
         {loading ? (
           <View style={styles.center}>
-            <ActivityIndicator size="large" color={palette.brand500} />
+            <ActivityIndicator size="large" color={colors.gold} />
           </View>
         ) : (
           <FlatList

@@ -100,11 +100,11 @@ export default function NasManagementScreen() {
     <View style={[styles.nasCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.75) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
       <View style={styles.nasHeader}>
         <View style={[styles.nasIconContainer, { backgroundColor: isDark ? alpha(palette.brand500, 0.16) : COLORS.primaryLight, borderColor: isDark ? alpha(palette.brand500, 0.3) : palette.brand100 }]}>
-          <Server size={20} color={colors.primary} />
+          <Server size={20} color={colors.gold} />
         </View>
         <View style={styles.nasInfo}>
-          <Text style={[styles.nasName, { color: colors.text }]}>{item.nasname}</Text>
-          <Text style={[styles.nasShortname, { color: colors.textSecondary }]}>{item.shortname || '-'}</Text>
+          <Text style={[styles.nasName, { color: colors.text }, { color: colors.text }]}>{item.nasname}</Text>
+          <Text style={[styles.nasShortname, { color: colors.textMuted }, { color: colors.textSecondary }]}>{item.shortname || '-'}</Text>
         </View>
         <View style={styles.nasActions}>
           <TouchableOpacity 
@@ -117,10 +117,10 @@ export default function NasManagementScreen() {
       </View>
       <View style={[styles.nasFooter, { borderTopColor: GOLD_DIVIDER }]}>
         <View style={[styles.secretBadge, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER }]}>
-          <Shield size={12} color={colors.primary} style={{ marginRight: 4 }} />
-          <Text style={[styles.secretText, { color: colors.textSecondary }]}>{item.secret}</Text>
+          <Shield size={12} color={colors.gold} style={{ marginRight: 4 }} />
+          <Text style={[styles.secretText, { color: colors.textSecondary }, { color: colors.textSecondary }]}>{item.secret}</Text>
         </View>
-        <Text style={[styles.nasDescription, { color: colors.textSecondary }]} numberOfLines={1}>{item.description || t('nas.noDesc')}</Text>
+        <Text style={[styles.nasDescription, { color: colors.textMuted }, { color: colors.textSecondary }]} numberOfLines={1}>{item.description || t('nas.noDesc')}</Text>
       </View>
     </View>
   );
@@ -158,7 +158,7 @@ export default function NasManagementScreen() {
           ListEmptyComponent={
             <View style={styles.emptyContainer}>
               <Server size={48} color={COLORS.slate[300]} />
-              <Text style={styles.emptyText}>{t('nas.emptyList')}</Text>
+              <Text style={[styles.emptyText, { color: colors.textMuted }, { color: colors.textMuted }]}>{t('nas.emptyList')}</Text>
             </View>
           }
         />
@@ -176,7 +176,7 @@ export default function NasManagementScreen() {
             style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : GOLD_BORDER, borderWidth: 1 }]}
           >
             <View style={styles.modalTopHeader}>
-              <Text style={[styles.modalTitle, { color: colors.text }]}>
+              <Text style={[styles.modalTitle, { color: colors.text }, { color: colors.text }]}>
                 {form.id ? t('nas.editTitle') : t('nas.addTitle')}
               </Text>
               <TouchableOpacity onPress={() => setModalVisible(false)}>
@@ -186,9 +186,9 @@ export default function NasManagementScreen() {
             
             <ScrollView style={styles.formContent} showsVerticalScrollIndicator={false}>
               <View style={styles.inputGroup}>
-                <Text style={[styles.label, { color: colors.textSecondary }]}>{t('nas.ipAddress')}</Text>
+                <Text style={[styles.label, { color: colors.textMuted }, { color: colors.textSecondary }]}>{t('nas.ipAddress')}</Text>
                 <TextInput
-                  style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER, color: colors.text }]}
+                  style={[styles.input, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER, color: colors.text }]}
                   value={form.nasname}
                   onChangeText={(text) => setForm({ ...form, nasname: text })}
                   placeholder="192.168.88.1"
@@ -197,9 +197,9 @@ export default function NasManagementScreen() {
               </View>
 
               <View style={styles.inputGroup}>
-                <Text style={[styles.label, { color: colors.textSecondary }]}>{t('nas.secret')}</Text>
+                <Text style={[styles.label, { color: colors.textMuted }, { color: colors.textSecondary }]}>{t('nas.secret')}</Text>
                 <TextInput
-                  style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER, color: colors.text }]}
+                  style={[styles.input, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER, color: colors.text }]}
                   value={form.secret}
                   onChangeText={(text) => setForm({ ...form, secret: text })}
                   placeholder="radius-secret"
@@ -208,9 +208,9 @@ export default function NasManagementScreen() {
               </View>
 
               <View style={styles.inputGroup}>
-                <Text style={[styles.label, { color: colors.textSecondary }]}>{t('nas.shortname')}</Text>
+                <Text style={[styles.label, { color: colors.textMuted }, { color: colors.textSecondary }]}>{t('nas.shortname')}</Text>
                 <TextInput
-                  style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER, color: colors.text }]}
+                  style={[styles.input, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER, color: colors.text }]}
                   value={form.shortname}
                   onChangeText={(text) => setForm({ ...form, shortname: text })}
                   placeholder="mikrotik-pusat"
@@ -219,9 +219,9 @@ export default function NasManagementScreen() {
               </View>
 
               <View style={styles.inputGroup}>
-                <Text style={[styles.label, { color: colors.textSecondary }]}>{t('nas.description')}</Text>
+                <Text style={[styles.label, { color: colors.textMuted }, { color: colors.textSecondary }]}>{t('nas.description')}</Text>
                 <TextInput
-                  style={[styles.input, styles.textArea, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER, color: colors.text }]}
+                  style={[styles.input, { color: colors.text }, styles.textArea, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER, color: colors.text }]}
                   value={form.description}
                   onChangeText={(text) => setForm({ ...form, description: text })}
                   placeholder="Keterangan router..."

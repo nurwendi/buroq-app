@@ -36,7 +36,7 @@ const InputField = ({ label, value, onChangeText, placeholder, keyboardType = 'd
   const { isDark, colors } = useTheme();
   return (
     <View style={styles.inputGroup}>
-      <Text style={[styles.label, { color: colors.textSecondary }]}>{label}</Text>
+      <Text style={[styles.label, { color: colors.textMuted }, { color: colors.textSecondary }]}>{label}</Text>
       <TextInput
         style={[
           styles.input,
@@ -110,7 +110,7 @@ export default function SystemSettingsScreen() {
   if (loading) {
     return (
       <CyberGlowBackground style={[styles.loadingContainer, { backgroundColor: 'transparent' }]}>
-        <ActivityIndicator size="large" color={colors.primary} />
+        <ActivityIndicator size="large" color={colors.gold} />
       </CyberGlowBackground>
     );
   }
@@ -152,7 +152,7 @@ export default function SystemSettingsScreen() {
             <>
               <View style={styles.sectionHeader}>
                 <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER }]}>
-                  <Building size={18} color={colors.primary} />
+                  <Building size={18} color={colors.gold} />
                 </View>
                 <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{t('systemSettings.companyInfo')}</Text>
               </View>
@@ -187,7 +187,7 @@ export default function SystemSettingsScreen() {
           {/* Billing Automation Section */}
           <View style={styles.sectionHeader}>
             <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER }]}>
-              <Calendar size={18} color={colors.primary} />
+              <Calendar size={18} color={colors.gold} />
             </View>
             <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{t('systemSettings.billingAutomation')}</Text>
           </View>
@@ -200,7 +200,7 @@ export default function SystemSettingsScreen() {
               placeholder="10"
               keyboardType="numeric"
             />
-            <Text style={[styles.helperText, { color: colors.textSecondary }]}>{t('systemSettings.autoDropDateHelp')}</Text>
+            <Text style={[styles.helperText, { color: colors.textMuted }, { color: colors.textSecondary }]}>{t('systemSettings.autoDropDateHelp')}</Text>
 
             <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : COLORS.slate[100] }]} />
 
@@ -216,7 +216,7 @@ export default function SystemSettingsScreen() {
           {/* SMTP Configuration Section */}
           <View style={styles.sectionHeader}>
             <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER }]}>
-              <Mail size={18} color={colors.primary} />
+              <Mail size={18} color={colors.gold} />
             </View>
             <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{t('systemSettings.smtpConfig')}</Text>
           </View>
@@ -240,7 +240,7 @@ export default function SystemSettingsScreen() {
                 />
               </View>
               <View style={{ flex: 1, marginLeft: 8 }}>
-                <Text style={[styles.label, { color: colors.textSecondary }]}>{t('systemSettings.smtpSecure')}</Text>
+                <Text style={[styles.label, { color: colors.textMuted }, { color: colors.textSecondary }]}>{t('systemSettings.smtpSecure')}</Text>
                 <View style={styles.switchWrapper}>
                   <Switch
                     value={settings.email?.secure}

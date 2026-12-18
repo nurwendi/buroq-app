@@ -310,7 +310,7 @@ export default function AdminDashboardView() {
                       title={t('dashboard.pendingPayments') || 'Tagihan Pending'}
                       value={stats?.pendingPaymentsCount || 0}
                       icon={CreditCard}
-                      color={palette.brand500}
+                      color={colors.gold}
                       subtitle={t('dashboard.invoicesWaiting') || 'Menunggu Bayar'}
                       onPress={() => navigation.navigate('UnpaidBills')}
                     />
@@ -370,7 +370,7 @@ export default function AdminDashboardView() {
                         <View>
                           <View style={styles.barLabelRow}>
                             <Text style={[styles.barLabel, { color: colors.textSecondary }]}>RAM ({formatMB(router.memoryUsed)})</Text>
-                            <Text style={[styles.barValue, { color: palette.brand600 }]}>{memPct}%</Text>
+                            <Text style={[styles.barValue, { color: colors.gold }]}>{memPct}%</Text>
                           </View>
                           <View style={[styles.barTrack, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : palette.neutral200 }]}>
                             <View style={[styles.barFill, { width: `${memPct}%`, backgroundColor: palette.brand500 }]} />
@@ -480,7 +480,7 @@ export default function AdminDashboardView() {
 
       {loadingStats && !refreshing && (
         <View style={styles.loadingOverlay}>
-          <ActivityIndicator size="large" color={palette.brand500} />
+          <ActivityIndicator size="large" color={colors.gold} />
           <Text style={[styles.loadingText, { color: colors.text }]}>{t('common.loading')}</Text>
         </View>
       )}

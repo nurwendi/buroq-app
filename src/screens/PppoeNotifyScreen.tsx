@@ -209,10 +209,10 @@ export default function PppoeNotifyScreen() {
         )}
         {!!extractedUser && (
           <View style={[styles.userLinkRow, { borderTopColor: GOLD_DIVIDER }]}>
-            <Text style={{ fontSize: 12, fontWeight: '700', color: colors.primary }}>
+            <Text style={{ fontSize: 12, fontWeight: '700', color: colors.gold }}>
               {t('monitor.viewCustomerDetail')} ({extractedUser})
             </Text>
-            <ChevronRight size={14} color={colors.primary} />
+            <ChevronRight size={14} color={colors.gold} />
           </View>
         )}
       </AnimatedPressable>
@@ -234,7 +234,7 @@ export default function PppoeNotifyScreen() {
             style={styles.refreshBtn}
           >
             <Animated.View style={{ transform: [{ rotate: spinInterpolate }] }}>
-              <RefreshCw size={18} color={palette.brand500} />
+              <RefreshCw size={18} color={colors.gold} />
             </Animated.View>
           </AnimatedPressable>
         }
@@ -250,7 +250,7 @@ export default function PppoeNotifyScreen() {
               },
             ]}
           >
-            <Search size={16} color={palette.brand500} />
+            <Search size={16} color={colors.gold} />
             <TextInput
               value={search}
               onChangeText={setSearch}
@@ -260,14 +260,14 @@ export default function PppoeNotifyScreen() {
             />
             {search.length > 0 && (
               <AnimatedPressable onPress={() => setSearch('')} style={{ padding: 4 }}>
-                <X size={15} color={palette.brand500} />
+                <X size={15} color={colors.gold} />
               </AnimatedPressable>
             )}
           </View>
 
           <View style={styles.filterRow}>
             {[
-              { key: 'all', label: t('monitor.all'), color: palette.brand600 },
+              { key: 'all', label: t('monitor.all'), color: colors.gold },
               { key: 'up', label: t('monitor.connected'), color: palette.success500 },
               { key: 'down', label: t('monitor.disconnected'), color: palette.danger500 },
             ].map((f) => {

@@ -112,11 +112,11 @@ export default function AboutScreen() {
         </Text>
         <View style={[styles.card, card]}>
           {loading ? (
-            <ActivityIndicator color={palette.brand500} />
+            <ActivityIndicator color={colors.gold} />
           ) : notes.length ? (
             notes.map((n, i) => (
               <View key={i} style={styles.noteRow}>
-                <Sparkles size={14} color={palette.brand500} style={{ marginTop: 3 }} />
+                <Sparkles size={14} color={colors.gold} style={{ marginTop: 3 }} />
                 <Text style={[styles.noteText, { color: colors.text }]}>{n.replace(/\.$/, '')}</Text>
               </View>
             ))

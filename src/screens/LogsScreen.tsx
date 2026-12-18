@@ -73,16 +73,16 @@ export default function LogsScreen() {
         </View>
         <View style={styles.logDetails}>
           <View style={styles.logHeader}>
-            <Text style={[styles.username, { color: colors.text }]}>{item.username || t('common.system')}</Text>
+            <Text style={[styles.username, { color: colors.text }, { color: colors.text }]}>{item.username || t('common.system')}</Text>
             <View style={styles.timeWrapper}>
-              <Clock size={10} color={palette.brand500} />
-              <Text style={styles.timeText}>
+              <Clock size={10} color={colors.gold} />
+              <Text style={[styles.timeText, { color: colors.gold }, { color: colors.gold }]}>
                 {new Date(item.time).toLocaleTimeString(language === 'id' ? 'id-ID' : 'en-US', { hour: '2-digit', minute: '2-digit', hour12: language === 'en' })}
               </Text>
             </View>
           </View>
-          <Text style={[styles.message, { color: colors.textSecondary }]}>{item.message}</Text>
-          <Text style={styles.dateText}>
+          <Text style={[styles.message, { color: colors.gold }, { color: colors.textSecondary }]}>{item.message}</Text>
+          <Text style={[styles.dateText, { color: colors.gold }, { color: colors.gold }]}>
             {new Date(item.time).toLocaleDateString(language === 'id' ? 'id-ID' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' })}
           </Text>
         </View>
@@ -103,9 +103,9 @@ export default function LogsScreen() {
 
       <View style={styles.searchContainer}>
         <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
-          <Search size={20} color={palette.brand500} />
+          <Search size={20} color={colors.gold} />
           <TextInput
-            style={[styles.searchInput, { color: colors.text }]}
+            style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}
             placeholder={t('systemUsers.searchPlaceholder')}
             value={searchTerm}
             onChangeText={setSearchTerm}
@@ -119,7 +119,7 @@ export default function LogsScreen() {
 
       {loading ? (
         <View style={styles.center}>
-          <ActivityIndicator size="large" color={palette.brand600} />
+          <ActivityIndicator size="large" color={colors.gold} />
         </View>
       ) : (
         <FlatList
@@ -133,8 +133,8 @@ export default function LogsScreen() {
           ListEmptyComponent={
             <View style={styles.emptyState}>
               <ClipboardList size={48} color={palette.neutral300} />
-              <Text style={[styles.emptyTitle, { color: colors.text }]}>{t('logs.noLogs')}</Text>
-              <Text style={styles.emptyText}>{t('logs.noLogsDesc')}</Text>
+              <Text style={[styles.emptyTitle, { color: colors.text }, { color: colors.text }]}>{t('logs.noLogs')}</Text>
+              <Text style={[styles.emptyText, { color: colors.gold }, { color: colors.gold }]}>{t('logs.noLogsDesc')}</Text>
             </View>
           }
         />

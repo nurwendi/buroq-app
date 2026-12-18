@@ -323,7 +323,7 @@ export default function PendingRegistrationsScreen() {
           <View style={[styles.modalContainer, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.35) : GOLD_BORDER, borderWidth: 1 }]}>
             {/* Header */}
             <View style={[styles.modalHeader, { borderBottomColor: GOLD_DIVIDER }]}>
-              <Text style={[styles.modalTitle, { color: colors.text }]}>
+              <Text style={[styles.modalTitle, { color: colors.text }, { color: colors.text }]}>
                 {isDelete ? t('registrations.reviewDelete') :
                  isEdit   ? t('registrations.reviewEdit') :
                             t('registrations.reviewRegister')}
@@ -349,24 +349,24 @@ export default function PendingRegistrationsScreen() {
                   {/* ── PPPoE Account ── */}
                   <View style={[styles.formSection, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
                     <View style={styles.formSectionHeader}>
-                      <Shield size={16} color={colors.primary} />
-                      <Text style={[styles.formSectionTitle, { color: colors.text }]}>{t('registrations.pppoeAccount')}</Text>
+                      <Shield size={16} color={colors.gold} />
+                      <Text style={[styles.formSectionTitle, { color: colors.textSecondary }, { color: colors.text }]}>{t('registrations.pppoeAccount')}</Text>
                     </View>
 
                     <View style={styles.fieldRow}>
                       <View style={styles.fieldHalf}>
-                        <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>Username</Text>
+                        <Text style={[styles.fieldLabel, { color: colors.textSecondary }, { color: colors.textSecondary }]}>Username</Text>
                         <TextInput
-                          style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
+                          style={[styles.input, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
                           value={reviewForm.username}
                           onChangeText={v => setReviewForm(f => ({ ...f, username: v }))}
                           autoCapitalize="none"
                         />
                       </View>
                       <View style={styles.fieldHalf}>
-                        <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>Password</Text>
+                        <Text style={[styles.fieldLabel, { color: colors.textSecondary }, { color: colors.textSecondary }]}>Password</Text>
                         <TextInput
-                          style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
+                          style={[styles.input, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
                           value={reviewForm.password}
                           onChangeText={v => setReviewForm(f => ({ ...f, password: v }))}
                           autoCapitalize="none"
@@ -376,12 +376,12 @@ export default function PendingRegistrationsScreen() {
 
                     <View style={styles.fieldRow}>
                       <View style={styles.fieldHalf}>
-                        <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('registrations.profilePackage')}</Text>
+                        <Text style={[styles.fieldLabel, { color: colors.textSecondary }, { color: colors.textSecondary }]}>{t('registrations.profilePackage')}</Text>
                         <TouchableOpacity
                           style={[styles.pickerButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER }]}
                           onPress={() => setShowProfilePicker(!showProfilePicker)}
                         >
-                          <Text style={[styles.pickerButtonText, { color: colors.text }, !reviewForm.profile && { color: colors.textSecondary }]}>
+                          <Text style={[styles.pickerButtonText, { color: colors.text }, { color: colors.text }, !reviewForm.profile && { color: colors.textSecondary }]}>
                             {reviewForm.profile || t('registrations.selectProfile')}
                           </Text>
                           <ChevronDown size={16} color={colors.textSecondary} />
@@ -401,7 +401,7 @@ export default function PendingRegistrationsScreen() {
                                   setShowProfilePicker(false);
                                 }}
                               >
-                                <Text style={[styles.pickerItemText, { color: colors.text }, reviewForm.profile === p.name && { color: colors.primary, fontWeight: '800' }]}>
+                                <Text style={[styles.pickerItemText, { color: colors.text }, { color: colors.text }, reviewForm.profile === p.name && { color: colors.gold, fontWeight: '800' }]}>
                                   {p.name}
                                 </Text>
                               </TouchableOpacity>
@@ -410,7 +410,7 @@ export default function PendingRegistrationsScreen() {
                         )}
                       </View>
                       <View style={styles.fieldHalf}>
-                        <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>Service</Text>
+                        <Text style={[styles.fieldLabel, { color: colors.textSecondary }, { color: colors.textSecondary }]}>Service</Text>
                         <View style={styles.serviceRow}>
                           {['pppoe', 'any', 'hotspot', 'l2tp'].map(s => (
                             <TouchableOpacity
@@ -422,7 +422,7 @@ export default function PendingRegistrationsScreen() {
                               ]}
                               onPress={() => setReviewForm(f => ({ ...f, service: s }))}
                             >
-                              <Text style={[styles.serviceChipText, { color: colors.textSecondary }, reviewForm.service === s && styles.serviceChipTextActive]}>
+                              <Text style={[styles.serviceChipText, { color: colors.textSecondary }, { color: colors.textSecondary }, reviewForm.service === s && styles.serviceChipTextActive]}>
                                 {s}
                               </Text>
                             </TouchableOpacity>
@@ -435,23 +435,23 @@ export default function PendingRegistrationsScreen() {
                   {/* ── Customer Info ── */}
                   <View style={[styles.formSection, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
                     <View style={styles.formSectionHeader}>
-                      <User size={16} color={colors.primary} />
-                      <Text style={[styles.formSectionTitle, { color: colors.text }]}>{t('registrations.customerInfo')}</Text>
+                      <User size={16} color={colors.gold} />
+                      <Text style={[styles.formSectionTitle, { color: colors.textSecondary }, { color: colors.text }]}>{t('registrations.customerInfo')}</Text>
                     </View>
 
                     <View style={styles.fieldRow}>
                       <View style={styles.fieldHalf}>
-                        <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('users.fullName')}</Text>
+                        <Text style={[styles.fieldLabel, { color: colors.textSecondary }, { color: colors.textSecondary }]}>{t('users.fullName')}</Text>
                         <TextInput
-                          style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
+                          style={[styles.input, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
                           value={reviewForm.name}
                           onChangeText={v => setReviewForm(f => ({ ...f, name: v }))}
                         />
                       </View>
                       <View style={styles.fieldHalf}>
-                        <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('users.phone')}</Text>
+                        <Text style={[styles.fieldLabel, { color: colors.textSecondary }, { color: colors.textSecondary }]}>{t('users.phone')}</Text>
                         <TextInput
-                          style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
+                          style={[styles.input, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
                           value={reviewForm.phone}
                           onChangeText={v => setReviewForm(f => ({ ...f, phone: v }))}
                           keyboardType="phone-pad"
@@ -459,27 +459,27 @@ export default function PendingRegistrationsScreen() {
                       </View>
                     </View>
 
-                    <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('users.address')}</Text>
+                    <Text style={[styles.fieldLabel, { color: colors.textSecondary }, { color: colors.textSecondary }]}>{t('users.address')}</Text>
                     <TextInput
-                      style={[styles.input, styles.inputMultiline, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
+                      style={[styles.input, { color: colors.text }, styles.inputMultiline, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
                       value={reviewForm.address}
                       onChangeText={v => setReviewForm(f => ({ ...f, address: v }))}
                       multiline
                       numberOfLines={2}
                     />
 
-                    <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('users.coordinates')}</Text>
+                    <Text style={[styles.fieldLabel, { color: colors.textSecondary }, { color: colors.textSecondary }]}>{t('users.coordinates')}</Text>
                     <TextInput
-                      style={[styles.input, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
+                      style={[styles.input, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
                       value={reviewForm.coordinates}
                       onChangeText={v => setReviewForm(f => ({ ...f, coordinates: v }))}
                       placeholder="-6.1234, 106.1234"
                       placeholderTextColor={palette.neutral500}
                     />
 
-                    <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>{t('users.comment')}</Text>
+                    <Text style={[styles.fieldLabel, { color: colors.textSecondary }, { color: colors.textSecondary }]}>{t('users.comment')}</Text>
                     <TextInput
-                      style={[styles.input, styles.inputMultiline, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
+                      style={[styles.input, { color: colors.text }, styles.inputMultiline, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : '#ffffff', borderColor: GOLD_BORDER, color: colors.text }]}
                       value={reviewForm.comment}
                       onChangeText={v => setReviewForm(f => ({ ...f, comment: v }))}
                       multiline
@@ -490,11 +490,11 @@ export default function PendingRegistrationsScreen() {
                   {/* ── Registration Info ── */}
                   <View style={[styles.formSection, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
                     <View style={styles.formSectionHeader}>
-                      <Layers size={16} color={colors.primary} />
-                      <Text style={[styles.formSectionTitle, { color: colors.text }]}>{t('registrations.registrationInfo')}</Text>
+                      <Layers size={16} color={colors.gold} />
+                      <Text style={[styles.formSectionTitle, { color: colors.textSecondary }, { color: colors.text }]}>{t('registrations.registrationInfo')}</Text>
                     </View>
 
-                    <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>Teknisi penanggung jawab</Text>
+                    <Text style={[styles.fieldLabel, { color: colors.textSecondary }, { color: colors.textSecondary }]}>Teknisi penanggung jawab</Text>
                     <View style={[styles.dropdownWrapper, { backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : '#ffffff', borderColor: GOLD_BORDER }]}>
                       {systemUsers.filter(u => u.isTechnician || u.isAgent || ['technician', 'staff', 'agent'].includes(u.role || '')).map(u => (
                         <TouchableOpacity
@@ -507,11 +507,11 @@ export default function PendingRegistrationsScreen() {
                           onPress={() => setReviewForm(f => { const id = f.technicianId === u.id ? '' : u.id; return { ...f, technicianId: id, agentId: id }; })}
                         >
                           <View style={[styles.assignRadio, { borderColor: isDark ? palette.brand600 : GOLD_BORDER }, reviewForm.technicianId === u.id && [styles.assignRadioActive, { backgroundColor: colors.primary, borderColor: colors.primary }]]} />
-                          <Text style={[styles.assignLabel, { color: colors.text }]}>{u.fullName || u.username}</Text>
+                          <Text style={[styles.assignLabel, { color: colors.text }, { color: colors.text }]}>{u.fullName || u.username}</Text>
                         </TouchableOpacity>
                       ))}
                       {systemUsers.filter(u => u.isTechnician || u.isAgent || ['technician', 'staff', 'agent'].includes(u.role || '')).length === 0 && (
-                        <Text style={[styles.emptyAgents, { color: colors.textSecondary }]}>{t('registrations.noTechs')}</Text>
+                        <Text style={[styles.emptyAgents, { color: colors.textMuted }, { color: colors.textSecondary }]}>{t('registrations.noTechs')}</Text>
                       )}
                     </View>
                   </View>
@@ -526,7 +526,7 @@ export default function PendingRegistrationsScreen() {
                 onPress={() => setShowReviewModal(false)}
                 disabled={submitting}
               >
-                <Text style={[styles.btnCancelText, { color: colors.textSecondary }]}>{t('common.cancel')}</Text>
+                <Text style={[styles.btnCancelText, { color: colors.textSecondary }, { color: colors.textSecondary }]}>{t('common.cancel')}</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -592,17 +592,17 @@ export default function PendingRegistrationsScreen() {
               {item.type === 'register' ? t('registrations.badgeRegister') : isEdit ? t('registrations.badgeEdit') : t('registrations.badgeDelete')}
             </Text>
           </View>
-          <Text style={[styles.dateText, { color: colors.textSecondary }]}>{formatDate(item.createdAt)}</Text>
+          <Text style={[styles.dateText, { color: colors.textMuted }, { color: colors.textSecondary }]}>{formatDate(item.createdAt)}</Text>
         </View>
 
         {/* Main Info */}
         <View style={styles.mainInfo}>
-          <Text style={[styles.titleText, { color: colors.text }]}>{displayName || displayUser}</Text>
+          <Text style={[styles.titleText, { color: colors.text }, { color: colors.text }]}>{displayName || displayUser}</Text>
           {displayName && displayUser && displayName !== displayUser && (
-            <Text style={[styles.subtitleText, { color: colors.textSecondary }]}>{displayUser}</Text>
+            <Text style={[styles.subtitleText, { color: colors.textSecondary }, { color: colors.textSecondary }]}>{displayUser}</Text>
           )}
           {(item.technicianId || item.agentId) && (
-            <Text style={[styles.agentText, { color: colors.textSecondary }]}>Teknisi: {getAgentName(item.technicianId || item.agentId)}</Text>
+            <Text style={[styles.agentText, { color: colors.textMuted }, { color: colors.textSecondary }]}>Teknisi: {getAgentName(item.technicianId || item.agentId)}</Text>
           )}
         </View>
 
@@ -611,7 +611,7 @@ export default function PendingRegistrationsScreen() {
           style={styles.expandToggle}
           onPress={() => setExpandedId(isExpanded ? null : item.id)}
         >
-          <Text style={[styles.expandText, { color: colors.textSecondary }]}>{isExpanded ? t('registrations.hideDetail') : t('registrations.showDetail')}</Text>
+          <Text style={[styles.expandText, { color: colors.textMuted }, { color: colors.textSecondary }]}>{isExpanded ? t('registrations.hideDetail') : t('registrations.showDetail')}</Text>
           {isExpanded ? <ChevronUp size={16} color={colors.textSecondary} /> : <ChevronDown size={16} color={colors.textSecondary} />}
         </TouchableOpacity>
 
@@ -620,14 +620,14 @@ export default function PendingRegistrationsScreen() {
           <View style={[styles.detailsArea, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: GOLD_BORDER, borderWidth: 1 }]}>
             {item.type === 'register' && (
               <>
-                {item.profile && <View style={styles.detailRow}><Layers size={13} color={colors.textSecondary} /><Text style={[styles.detailLabel, { color: colors.textSecondary }]}>Profile:</Text><Text style={[styles.detailValue, { color: colors.text }]}>{item.profile}</Text></View>}
-                {item.address && <View style={styles.detailRow}><MapPin size={13} color={colors.textSecondary} /><Text style={[styles.detailLabel, { color: colors.textSecondary }]}>Alamat:</Text><Text style={[styles.detailValue, { color: colors.text }]}>{item.address}</Text></View>}
-                {item.phone && <View style={styles.detailRow}><Phone size={13} color={colors.textSecondary} /><Text style={[styles.detailLabel, { color: colors.textSecondary }]}>No. HP:</Text><Text style={[styles.detailValue, { color: colors.text }]}>{item.phone}</Text></View>}
+                {item.profile && <View style={styles.detailRow}><Layers size={13} color={colors.textSecondary} /><Text style={[styles.detailLabel, { color: colors.textMuted }, { color: colors.textSecondary }]}>Profile:</Text><Text style={[styles.detailValue, { color: colors.textSecondary }, { color: colors.text }]}>{item.profile}</Text></View>}
+                {item.address && <View style={styles.detailRow}><MapPin size={13} color={colors.textSecondary} /><Text style={[styles.detailLabel, { color: colors.textMuted }, { color: colors.textSecondary }]}>Alamat:</Text><Text style={[styles.detailValue, { color: colors.textSecondary }, { color: colors.text }]}>{item.address}</Text></View>}
+                {item.phone && <View style={styles.detailRow}><Phone size={13} color={colors.textSecondary} /><Text style={[styles.detailLabel, { color: colors.textMuted }, { color: colors.textSecondary }]}>No. HP:</Text><Text style={[styles.detailValue, { color: colors.textSecondary }, { color: colors.text }]}>{item.phone}</Text></View>}
               </>
             )}
             {isEdit && Object.keys(parsedNewValues).length > 0 && (
               <View style={styles.changesContainer}>
-                <Text style={[styles.changesHeader, { color: colors.textSecondary }]}>Perubahan Data:</Text>
+                <Text style={[styles.changesHeader, { color: colors.textMuted }, { color: colors.textSecondary }]}>Perubahan Data:</Text>
                 {Object.entries(parsedNewValues).map(([key, val]) => {
                   if (!val) return null;
                   const labelMap: Record<string, string> = {
@@ -637,8 +637,8 @@ export default function PendingRegistrationsScreen() {
                   return (
                     <View key={key} style={styles.changeItem}>
                       <View style={styles.changeDot} />
-                      <Text style={[styles.changeKey, { color: colors.textSecondary }]}>{labelMap[key] || key}:</Text>
-                      <Text style={[styles.changeVal, { color: colors.text }]}>{String(val)}</Text>
+                      <Text style={[styles.changeKey, { color: colors.textSecondary }, { color: colors.textSecondary }]}>{labelMap[key] || key}:</Text>
+                      <Text style={[styles.changeVal, { color: colors.text }, { color: colors.text }]}>{String(val)}</Text>
                     </View>
                   );
                 })}
@@ -711,7 +711,7 @@ export default function PendingRegistrationsScreen() {
       {loading ? (
         <View style={styles.center}>
           <ActivityIndicator size="large" color={COLORS.primary} />
-          <Text style={styles.loadingText}>{t('common.loading')}</Text>
+          <Text style={[styles.loadingText, { color: colors.textSecondary }, { color: colors.textSecondary }]}>{t('common.loading')}</Text>
         </View>
       ) : (
         <FlatList
@@ -725,7 +725,7 @@ export default function PendingRegistrationsScreen() {
           ListEmptyComponent={
             <View style={styles.emptyContainer}>
               <Clock size={64} color={colors.textSecondary} />
-              <Text style={[styles.emptySubtitle, { color: colors.textSecondary }]}>{t('registrations.empty')}</Text>
+              <Text style={[styles.emptySubtitle, { color: colors.textMuted }, { color: colors.textSecondary }]}>{t('registrations.empty')}</Text>
             </View>
           }
         />

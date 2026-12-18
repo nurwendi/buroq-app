@@ -555,7 +555,7 @@ export default function CustomerListScreen({ navigation, route }: any) {
                   />
                 ) : (
                   <View style={styles.center}>
-                    <ActivityIndicator size="small" color={palette.brand500} />
+                    <ActivityIndicator size="small" color={colors.gold} />
                   </View>
                 )}
               </View>

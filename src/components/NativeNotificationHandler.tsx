@@ -118,7 +118,7 @@ export default function NativeNotificationHandler() {
       case 'success': return <CheckCircle size={20} color={palette.success500} />;
       case 'error': return <AlertTriangle size={20} color={palette.danger500} />;
       case 'alert': return <AlertTriangle size={20} color={palette.warning500} />;
-      default: return <Bell size={20} color={palette.brand500} />;
+      default: return <Bell size={20} color={colors.gold} />;
     }
   };
 
@@ -148,12 +148,12 @@ export default function NativeNotificationHandler() {
             <View style={styles.appIconContainer}>
                <Megaphone size={12} color="#ffffff" />
             </View>
-            <Text style={[styles.appName, { color: colors.textSecondary }]}>BUROQ MANAGER</Text>
-            <Text style={styles.dot}>•</Text>
-            <Text style={styles.timeText}>sekarang</Text>
+            <Text style={[styles.appName, { color: colors.gold }, { color: colors.textSecondary }]}>BUROQ MANAGER</Text>
+            <Text style={[styles.dot, { color: colors.gold }, { color: colors.gold }]}>•</Text>
+            <Text style={[styles.timeText, { color: colors.gold }, { color: colors.gold }]}>sekarang</Text>
           </View>
           <TouchableOpacity onPress={hideNotification}>
-            <X size={16} color={palette.brand500} />
+            <X size={16} color={colors.gold} />
           </TouchableOpacity>
         </View>
 
@@ -162,10 +162,10 @@ export default function NativeNotificationHandler() {
             {getIcon()}
           </View>
           <View style={styles.textContainer}>
-            <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>
+            <Text style={[styles.title, { color: colors.text }, { color: colors.text }]} numberOfLines={1}>
               {notification.notification?.title || 'Pesan Baru'}
             </Text>
-            <Text style={[styles.message, { color: colors.textSecondary }]} numberOfLines={2}>
+            <Text style={[styles.message, { color: colors.gold }, { color: colors.textSecondary }]} numberOfLines={2}>
               {notification.notification?.message}
             </Text>
           </View>

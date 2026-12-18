@@ -178,9 +178,9 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
         {/* Search & Filter Bar */}
         <View style={styles.searchBarContainer}>
           <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
-            <Search size={18} color={palette.brand500} />
+            <Search size={18} color={colors.gold} />
             <TextInput
-              style={[styles.searchInput, { color: colors.text }]}
+              style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}
               placeholder={t('tickets.searchPlaceholder')}
               value={searchTerm}
               onChangeText={setSearchTerm}
@@ -208,7 +208,7 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
                 ]}
                 onPress={() => setStatusFilter(f.id)}
               >
-                <Text style={[styles.filterChipText, { color: colors.textSecondary }, statusFilter === f.id && styles.filterChipTextActive]}>
+                <Text style={[styles.filterChipText, { color: colors.gold }, { color: colors.textSecondary }, statusFilter === f.id && styles.filterChipTextActive]}>
                   {f.label}
                 </Text>
               </TouchableOpacity>
@@ -224,7 +224,7 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
         ) : filteredTickets.length === 0 ? (
           <View style={styles.centerContainer}>
             <HelpCircle size={48} color={palette.neutral300} style={{ marginBottom: 12 }} />
-            <Text style={styles.emptyText}>{t('tickets.empty')}</Text>
+            <Text style={[styles.emptyText, { color: colors.gold }, { color: colors.gold }]}>{t('tickets.empty')}</Text>
           </View>
         ) : (
           <FlatList
@@ -240,25 +240,25 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
                   onPress={() => navigation.navigate('TicketDetail', { ticketId: item.id })}
                 >
                   <View style={styles.ticketHeader}>
-                    <Text style={styles.ticketId}>{item.ticketId}</Text>
+                    <Text style={[styles.ticketId, { color: colors.gold }, { color: colors.gold }]}>{item.ticketId}</Text>
                     <View style={[styles.statusBadge, { backgroundColor: badge.bg }]}>
                       <Text style={[styles.statusText, { color: badge.text }]}>{badge.label}</Text>
                     </View>
                   </View>
 
-                  <Text style={[styles.ticketTitle, { color: colors.text }]} numberOfLines={1}>{item.title}</Text>
-                  <Text style={[styles.ticketDesc, { color: isDark ? palette.neutral300 : palette.brand600 }]} numberOfLines={2}>{item.description}</Text>
+                  <Text style={[styles.ticketTitle, { color: colors.text }, { color: colors.text }]} numberOfLines={1}>{item.title}</Text>
+                  <Text style={[styles.ticketDesc, { color: colors.gold }, { color: isDark ? palette.neutral300 : palette.brand600 }]} numberOfLines={2}>{item.description}</Text>
 
                   <View style={[styles.ticketFooter, { borderTopColor: GOLD_DIVIDER }]}>
-                    <Text style={styles.ticketInfo}>
+                    <Text style={[styles.ticketInfo, { color: colors.gold }, { color: colors.gold }]}>
                       {getCategoryLabel(item.category)} • {t('tickets.priority')}: {item.priority}
                     </Text>
-                    <Text style={styles.ticketDate}>
+                    <Text style={[styles.ticketDate, { color: colors.gold }, { color: colors.gold }]}>
                       {formatDate(item.createdAt)}
                     </Text>
                   </View>
                   {item.customer && user?.role !== 'customer' && (
-                    <Text style={styles.customerName}>
+                    <Text style={[styles.customerName, { color: colors.gold }, { color: colors.gold }]}>
                       {t('tickets.customerPrefix')}: {item.customer.name || item.customer.username}
                     </Text>
                   )}
@@ -299,12 +299,12 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
           />
           <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.3) : GOLD_BORDER, borderWidth: isDark ? 1 : 0 }]}>
             <View style={styles.modalHeader}>
-              <Text style={[styles.modalTitle, { color: colors.text }]}>{t('tickets.createTitle')}</Text>
+              <Text style={[styles.modalTitle, { color: colors.text }, { color: colors.text }]}>{t('tickets.createTitle')}</Text>
               <TouchableOpacity onPress={() => {
                 Keyboard.dismiss();
                 setCreateModalVisible(false);
               }}>
-                <X size={20} color={palette.brand600} />
+                <X size={20} color={colors.gold} />
               </TouchableOpacity>
             </View>
 
@@ -313,7 +313,7 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
               keyboardShouldPersistTaps="handled"
               showsVerticalScrollIndicator={false}
             >
-              <Text style={[styles.fieldLabel, { color: colors.text }]}>{t('tickets.categoryLabel')}</Text>
+              <Text style={[styles.fieldLabel, { color: colors.gold }, { color: colors.text }]}>{t('tickets.categoryLabel')}</Text>
               <View style={styles.categoryRow}>
                 {[
                   { id: 'teknis', label: t('tickets.catTech') },
@@ -332,7 +332,7 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
                     <Text style={[
       styles.catChipText,
       { color: isDark ? palette.neutral300 : palette.brand600 },
-      newTicket.category === cat.id && (isDark ? { color: palette.brand600, fontWeight: '800' } : styles.catChipTextActive)
+      newTicket.category === cat.id && (isDark ? { color: colors.gold, fontWeight: '800' } : styles.catChipTextActive)
     ]}>
                       {cat.label}
                     </Text>
@@ -340,9 +340,9 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
                 ))}
               </View>
 
-              <Text style={[styles.fieldLabel, { color: colors.text }]}>{t('tickets.subjectLabel')}</Text>
+              <Text style={[styles.fieldLabel, { color: colors.gold }, { color: colors.text }]}>{t('tickets.subjectLabel')}</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 placeholder={t('tickets.subjectPlaceholder')}
                 value={newTicket.title}
                 onChangeText={text => setNewTicket({ ...newTicket, title: text })}
@@ -350,9 +350,9 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
                 returnKeyType="next"
               />
 
-              <Text style={[styles.fieldLabel, { color: colors.text }]}>{t('tickets.descLabel')}</Text>
+              <Text style={[styles.fieldLabel, { color: colors.gold }, { color: colors.text }]}>{t('tickets.descLabel')}</Text>
               <TextInput
-                style={[styles.modalInput, styles.multilineInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                style={[styles.modalInput, { color: colors.text }, styles.multilineInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 placeholder={t('tickets.descPlaceholder')}
                 value={newTicket.description}
                 onChangeText={text => setNewTicket({ ...newTicket, description: text })}

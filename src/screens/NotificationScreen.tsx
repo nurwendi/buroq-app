@@ -129,7 +129,7 @@ export default function NotificationScreen() {
       case 'success': return <CheckCircle size={20} color={palette.success500} />;
       case 'error': return <XCircle size={20} color={palette.danger500} />;
       case 'alert': return <AlertTriangle size={20} color={palette.warning500} />;
-      default: return <Info size={20} color={palette.brand500} />;
+      default: return <Info size={20} color={colors.gold} />;
     }
   };
 
@@ -188,9 +188,9 @@ export default function NotificationScreen() {
 
       <View style={[styles.filtersWrapper, { backgroundColor: isDark ? alpha(palette.neutral900, 0.6) : '#ffffff', borderBottomColor: GOLD_DIVIDER }]}>
         <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral100 }]}>
-          <Search size={18} color={palette.brand500} />
+          <Search size={18} color={colors.gold} />
           <TextInput
-            style={[styles.searchInput, { color: colors.text }]}
+            style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}
             placeholder={t('notifications.searchPlaceholder')}
             value={searchTerm}
             onChangeText={setSearchTerm}
@@ -205,7 +205,7 @@ export default function NotificationScreen() {
               onPress={() => setActiveFilter(f)}
               style={[styles.tab, activeFilter === f && [styles.activeTab, { backgroundColor: isDark ? alpha(palette.brand500, 0.2) : '#ffffff' }]]}
             >
-              <Text style={[styles.tabText, { color: colors.textSecondary }, activeFilter === f && { color: colors.primary }]}>
+              <Text style={[styles.tabText, { color: colors.gold }, { color: colors.textSecondary }, activeFilter === f && { color: colors.gold }]}>
                 {f === 'all' ? t('notifications.all') : f === 'unread' ? t('notifications.unread') : t('notifications.read')}
               </Text>
             </TouchableOpacity>
@@ -215,8 +215,8 @@ export default function NotificationScreen() {
 
       {loading ? (
         <View style={styles.centered}>
-          <ActivityIndicator size="large" color={palette.brand600} />
-          <Text style={styles.loadingText}>{t('notifications.loading')}</Text>
+          <ActivityIndicator size="large" color={colors.gold} />
+          <Text style={[styles.loadingText, { color: colors.gold }, { color: colors.gold }]}>{t('notifications.loading')}</Text>
         </View>
       ) : filteredNotifications.length === 0 ? (
         <ScrollView 
@@ -224,8 +224,8 @@ export default function NotificationScreen() {
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
         >
           <Bell size={64} color={isDark ? palette.brand900 : palette.neutral300} />
-          <Text style={[styles.emptyTitle, { color: colors.text }]}>{t('notifications.noNotifications')}</Text>
-          <Text style={styles.emptySubtitle}>
+          <Text style={[styles.emptyTitle, { color: colors.text }, { color: colors.text }]}>{t('notifications.noNotifications')}</Text>
+          <Text style={[styles.emptySubtitle, { color: colors.gold }, { color: colors.gold }]}>
             {searchTerm ? t('notifications.noSearchFound') : t('notifications.noNewNews')}
           </Text>
         </ScrollView>
@@ -262,7 +262,7 @@ export default function NotificationScreen() {
                   </View>
                   <View style={styles.cardInfo}>
                     <View style={styles.cardHeaderMain}>
-                      <Text style={[styles.cardTitle, { color: colors.textSecondary }, !n.isRead && [styles.unreadText, { color: colors.text }]]} numberOfLines={1}>
+                      <Text style={[styles.cardTitle, { color: colors.gold }, { color: colors.textSecondary }, !n.isRead && [styles.unreadText, { color: colors.text }, { color: colors.text }]]} numberOfLines={1}>
                         {n.notification?.title || t('notifications.system')}
                       </Text>
                       <View style={[styles.typeBadge, { backgroundColor: badge.bg }]}>
@@ -272,13 +272,13 @@ export default function NotificationScreen() {
                       </View>
                     </View>
                     <View style={styles.timeRow}>
-                      <Clock size={12} color={palette.brand500} />
-                      <Text style={styles.timeText}>{new Date(n.notification?.createdAt).toLocaleString('id-ID')}</Text>
+                      <Clock size={12} color={colors.gold} />
+                      <Text style={[styles.timeText, { color: colors.gold }, { color: colors.gold }]}>{new Date(n.notification?.createdAt).toLocaleString('id-ID')}</Text>
                     </View>
                   </View>
                 </View>
 
-                <Text style={[styles.message, { color: isDark ? palette.neutral300 : palette.brand600 }]} numberOfLines={isExpanded ? undefined : 3}>
+                <Text style={[styles.message, { color: colors.gold }, { color: isDark ? palette.neutral300 : palette.brand600 }]} numberOfLines={isExpanded ? undefined : 3}>
                   {n.notification?.message}
                 </Text>
 
@@ -303,10 +303,10 @@ export default function NotificationScreen() {
                       navigation.navigate(target?.screen || 'PendingRegistrations', target?.params);
                     }}
                   >
-                    <Text style={{ fontSize: 12, fontWeight: '800', color: colors.primary }}>
+                    <Text style={{ fontSize: 12, fontWeight: '800', color: colors.gold }}>
                       {n.notification?.ticketId ? t('notifications.openTicket') : t('notifications.openApproval')}
                     </Text>
-                    <ChevronRight size={14} color={colors.primary} />
+                    <ChevronRight size={14} color={colors.gold} />
                   </TouchableOpacity>
                 )}
 
@@ -316,12 +316,12 @@ export default function NotificationScreen() {
                       <View style={[styles.avatarMini, { backgroundColor: isDark ? palette.brand900 : palette.neutral200 }]} />
                     ) : (
                       <View style={[styles.initialsMini, { backgroundColor: isDark ? alpha(palette.brand500, 0.2) : palette.neutral100 }]}>
-                        <Text style={[styles.initialsMiniText, { color: colors.gold }]}>
+                        <Text style={[styles.initialsMiniText, { color: colors.gold }, { color: colors.gold }]}>
                           {(n.notification?.sender?.fullName || 'S')[0]}
                         </Text>
                       </View>
                     )}
-                    <Text style={styles.senderName}>
+                    <Text style={[styles.senderName, { color: colors.gold }, { color: colors.gold }]}>
                       {n.notification?.sender?.fullName || t('notifications.system')}
                     </Text>
                   </View>
@@ -331,7 +331,7 @@ export default function NotificationScreen() {
                       <Text style={styles.markReadText}>{t('notifications.markAsRead')}</Text>
                     </TouchableOpacity>
                   ) : (
-                    <Text style={styles.readIndicator}>{isExpanded ? t('common.close') : t('notifications.readMore')}</Text>
+                    <Text style={[styles.readIndicator, { color: colors.gold }, { color: colors.gold }]}>{isExpanded ? t('common.close') : t('notifications.readMore')}</Text>
                   )}
                 </View>
               </TouchableOpacity>

@@ -195,7 +195,7 @@ export default function MapScreen({ navigation }: any) {
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
           <ArrowLeft size={24} color={isDark ? "#ffffff" : "#0f172a"} />
         </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: colors.text }]}>{t('dashboard.customerMap') || 'Peta Pelanggan'}</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }, { color: colors.text }]}>{t('dashboard.customerMap') || 'Peta Pelanggan'}</Text>
         <TouchableOpacity onPress={fetchData} style={[styles.refreshButton, { backgroundColor: isDark ? 'rgba(59, 130, 246, 0.18)' : '#eff6ff' }]}>
           <RefreshCw size={20} color="#3b82f6" />
         </TouchableOpacity>
@@ -208,7 +208,7 @@ export default function MapScreen({ navigation }: any) {
             { key: 'online', label: `Online (${counts.online})`, color: '#10b981' },
             { key: 'offline', label: `Offline (${counts.offline})`, color: '#ef4444' },
             { key: 'isolir', label: `Isolir (${counts.isolir})`, color: '#f97316' },
-            { key: 'weak_signal', label: `Redaman Buruk (${counts.weak_signal})`, color: palette.brand600 },
+            { key: 'weak_signal', label: `Redaman Buruk (${counts.weak_signal})`, color: colors.gold },
           ].map((item) => {
             const active = statusFilter === item.key;
             return (
@@ -236,8 +236,8 @@ export default function MapScreen({ navigation }: any) {
       <View style={[styles.content, { backgroundColor: isDark ? palette.neutral900 : palette.neutral50 }]}>
         {loading ? (
           <View style={styles.centerContainer}>
-            <ActivityIndicator size="large" color={palette.brand500} />
-            <Text style={styles.loadingText}>Memuat peta...</Text>
+            <ActivityIndicator size="large" color={colors.gold} />
+            <Text style={[styles.loadingText, { color: colors.gold }, { color: colors.gold }]}>Memuat peta...</Text>
           </View>
         ) : error ? (
           <View style={styles.centerContainer}>

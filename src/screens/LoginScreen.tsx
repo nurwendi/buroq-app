@@ -227,7 +227,7 @@ export default function LoginScreen() {
                 style={styles.settingsToggle}
               >
                 <Settings size={15} color={darkCard ? "rgba(255, 255, 255, 0.6)" : palette.brand600} />
-                <Text style={[styles.settingsText, !darkCard && { color: palette.brand600 }]}>
+                <Text style={[styles.settingsText, !darkCard && { color: colors.gold }]}>
                   {showServerSetting ? t('login.closeServerSettings') : t('login.serverSettings')}
                 </Text>
               </AnimatedPressable>

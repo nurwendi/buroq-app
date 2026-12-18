@@ -351,7 +351,7 @@ export default function SuperadminCustomerListScreen({ navigation }: any) {
 
       {loading ? (
         <View style={styles.loadingWrapper}>
-          <ActivityIndicator size="large" color={palette.brand500} />
+          <ActivityIndicator size="large" color={colors.gold} />
         </View>
       ) : (
         <Animated.ScrollView
@@ -405,7 +405,7 @@ export default function SuperadminCustomerListScreen({ navigation }: any) {
                   />
                 ) : (
                   <View style={styles.loadingWrapper}>
-                    <ActivityIndicator size="small" color={palette.brand500} />
+                    <ActivityIndicator size="small" color={colors.gold} />
                   </View>
                 )}
               </View>

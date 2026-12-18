@@ -36,9 +36,9 @@ export default function MenuScreen({ navigation }: any) {
     {
       title: 'Pelanggan',
       items: [
-        { label: t('menu.addCustomer'), icon: UserPlus, color: palette.brand600, screen: 'CustomerForm', params: { mode: 'add' }, roles: STAFF },
+        { label: t('menu.addCustomer'), icon: UserPlus, color: colors.gold, screen: 'CustomerForm', params: { mode: 'add' }, roles: STAFF },
         { label: t('menu.pendingRegistrations'), icon: Clock, color: palette.warning500, screen: 'PendingRegistrations', roles: ['admin', 'manager', 'staff', 'technician'] },
-        { label: t('menu.customerMap'), icon: MapPin, color: palette.brand600, screen: 'MapScreen', roles: ['superadmin', ...STAFF] },
+        { label: t('menu.customerMap'), icon: MapPin, color: colors.gold, screen: 'MapScreen', roles: ['superadmin', ...STAFF] },
         { label: t('menu.allCustomersSa'), icon: Shield, color: palette.warning600, screen: 'SuperadminCustomerList', roles: ['superadmin'] },
       ],
     },
@@ -46,17 +46,17 @@ export default function MenuScreen({ navigation }: any) {
       title: 'Keuangan & Komunikasi',
       items: [
         { label: 'Billing', hint: 'Bayar, tunggakan, laporan', icon: CreditCard, color: palette.success500, screen: 'BillingTab', roles: ['admin', 'manager', 'partner', 'staff', 'editor', 'agent', 'technician'] },
-        { label: 'Komunikasi', hint: isCustomer ? 'Tiket keluhan' : 'Chat, tiket, broadcast', icon: MessageSquare, color: palette.brand600, screen: isCustomer ? 'Ticket' : 'Communication' },
+        { label: 'Komunikasi', hint: isCustomer ? 'Tiket keluhan' : 'Chat, tiket, broadcast', icon: MessageSquare, color: colors.gold, screen: isCustomer ? 'Ticket' : 'Communication' },
       ],
     },
     {
       title: 'Jaringan & Sistem',
       items: [
         { label: t('monitor.title') || 'Monitor PPPoE', icon: Activity, color: palette.success500, screen: 'PppoeNotify', roles: ['superadmin', ...STAFF, 'editor', 'partner'] },
-        { label: t('menu.pppoeProfiles'), icon: Network, color: palette.brand600, screen: 'PppoeProfiles', roles: ['admin', 'manager'] },
+        { label: t('menu.pppoeProfiles'), icon: Network, color: colors.gold, screen: 'PppoeProfiles', roles: ['admin', 'manager'] },
         { label: t('menu.routerManagement'), icon: Server, color: palette.accent500, screen: 'RouterManagement', roles: ['admin', 'manager'] },
         { label: t('menu.buroqAcs'), icon: Router, color: palette.success500, screen: 'GenieACS', roles: ['superadmin'] },
-        { label: t('menu.systemUsers'), icon: Users, color: palette.brand600, screen: 'SystemUsers', roles: ['admin'] },
+        { label: t('menu.systemUsers'), icon: Users, color: colors.gold, screen: 'SystemUsers', roles: ['admin'] },
       ],
     },
   ]

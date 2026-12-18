@@ -219,8 +219,8 @@ export default function PppoeProfilesScreen() {
           <Gauge size={22} color={colors.gold} />
         </View>
         <View style={styles.nameContainer}>
-          <Text style={[styles.profileName, { color: colors.text }]}>{item.name}</Text>
-          <Text style={[styles.priceText, isDark && { color: palette.brand600 }]}>
+          <Text style={[styles.profileName, { color: colors.text }, { color: colors.text }]}>{item.name}</Text>
+          <Text style={[styles.priceText, { color: colors.gold }, isDark && { color: colors.gold }]}>
             Rp {parseInt(item.price || 0).toLocaleString('id-ID')}
           </Text>
         </View>
@@ -241,32 +241,32 @@ export default function PppoeProfilesScreen() {
                <ArrowDownCircle size={14} color={palette.success500} />
             </View>
             <View>
-               <Text style={[styles.speedLabel, { color: colors.textSecondary }]}>Download</Text>
-               <Text style={[styles.speedValue, { color: colors.text }]}>{item.speedDown} Kbps</Text>
+               <Text style={[styles.speedLabel, { color: colors.gold }, { color: colors.textSecondary }]}>Download</Text>
+               <Text style={[styles.speedValue, { color: colors.text }, { color: colors.text }]}>{item.speedDown} Kbps</Text>
             </View>
           </View>
           <View style={[styles.speedDivider, { backgroundColor: colors.border }]} />
           <View style={styles.speedItem}>
             <View style={[styles.miniIcon, { backgroundColor: isDark ? alpha(palette.brand500, 0.18) : palette.neutral100 }]}>
-               <ArrowUpCircle size={14} color={palette.brand500} />
+               <ArrowUpCircle size={14} color={colors.gold} />
             </View>
             <View>
-               <Text style={[styles.speedLabel, { color: colors.textSecondary }]}>Upload</Text>
-               <Text style={[styles.speedValue, { color: colors.text }]}>{item.speedUp} Kbps</Text>
+               <Text style={[styles.speedLabel, { color: colors.gold }, { color: colors.textSecondary }]}>Upload</Text>
+               <Text style={[styles.speedValue, { color: colors.text }, { color: colors.text }]}>{item.speedUp} Kbps</Text>
             </View>
           </View>
         </View>
         
         <View style={styles.poolSection}>
           <View style={styles.poolEntry}>
-            <MapPin size={12} color={palette.brand500} />
-            <Text style={styles.poolLabel}>Local:</Text>
-            <Text style={[styles.poolValue, { color: colors.textSecondary }]}>{item.localAddress || '-'}</Text>
+            <MapPin size={12} color={colors.gold} />
+            <Text style={[styles.poolLabel, { color: colors.gold }, { color: colors.gold }]}>Local:</Text>
+            <Text style={[styles.poolValue, { color: colors.gold }, { color: colors.textSecondary }]}>{item.localAddress || '-'}</Text>
           </View>
           <View style={styles.poolEntry}>
-            <MapPin size={12} color={palette.brand500} />
-            <Text style={styles.poolLabel}>Remote:</Text>
-            <Text style={[styles.poolValue, { color: colors.textSecondary }]}>{item.remoteAddress || '-'}</Text>
+            <MapPin size={12} color={colors.gold} />
+            <Text style={[styles.poolLabel, { color: colors.gold }, { color: colors.gold }]}>Remote:</Text>
+            <Text style={[styles.poolValue, { color: colors.gold }, { color: colors.textSecondary }]}>{item.remoteAddress || '-'}</Text>
           </View>
         </View>
       </View>
@@ -300,7 +300,7 @@ export default function PppoeProfilesScreen() {
         <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { borderColor: colors.border, backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : 'transparent' }]}>
           <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
-        <Text style={[styles.title, { color: colors.text, flex: 1, marginHorizontal: 12 }]} numberOfLines={1}>{t('pppoe.title')}</Text>
+        <Text style={[styles.title, { color: colors.text }, { color: colors.text, flex: 1, marginHorizontal: 12 }]} numberOfLines={1}>{t('pppoe.title')}</Text>
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <TouchableOpacity onPress={handleApplyNotify} style={[styles.addButton, { backgroundColor: palette.warning500, shadowColor: palette.warning500 }]}>
             <Bell size={20} color="#ffffff" />
@@ -313,9 +313,9 @@ export default function PppoeProfilesScreen() {
 
       <View style={[styles.searchContainer, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
         <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
-          <Search size={18} color={palette.brand500} />
+          <Search size={18} color={colors.gold} />
           <TextInput
-            style={[styles.searchInput, { color: colors.text }]}
+            style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}
             placeholder={t('pppoe.searchPlaceholder')}
             value={searchTerm}
             onChangeText={setSearchTerm}
@@ -326,7 +326,7 @@ export default function PppoeProfilesScreen() {
 
       {loading ? (
         <View style={styles.center}>
-          <ActivityIndicator size="large" color={palette.brand500} />
+          <ActivityIndicator size="large" color={colors.gold} />
         </View>
       ) : (
         <FlatList
@@ -338,7 +338,7 @@ export default function PppoeProfilesScreen() {
           ListEmptyComponent={
             <View style={styles.emptyContainer}>
               <Gauge size={64} color={palette.neutral300} />
-              <Text style={styles.emptyText}>{t('pppoe.noProfiles')}</Text>
+              <Text style={[styles.emptyText, { color: colors.gold }, { color: colors.gold }]}>{t('pppoe.noProfiles')}</Text>
             </View>
           }
         />
@@ -352,18 +352,18 @@ export default function PppoeProfilesScreen() {
           <TouchableOpacity style={{ flex: 1 }} activeOpacity={1} onPress={() => { Keyboard.dismiss(); setModalVisible(false); }} />
           <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : GOLD_BORDER, borderWidth: 1 }]}>
             <View style={styles.modalHeader}>
-              <Text style={[styles.modalTitle, { color: colors.text }]}>
+              <Text style={[styles.modalTitle, { color: colors.text }, { color: colors.text }]}>
                 {editingProfile ? t('pppoe.editProfileModal') || 'Edit Profile' : t('pppoe.addProfileModal') || 'Tambah Profile'}
               </Text>
               <TouchableOpacity onPress={() => { Keyboard.dismiss(); setModalVisible(false); }}>
-                <CloseIcon size={24} color={palette.brand600} />
+                <CloseIcon size={24} color={colors.gold} />
               </TouchableOpacity>
             </View>
 
             <ScrollView style={styles.modalBody} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-              <Text style={[styles.label, { color: colors.text }]}>{t('pppoe.name')}</Text>
+              <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('pppoe.name')}</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 value={formData.name}
                 onChangeText={(text) => setFormData({...formData, name: text.replace(/\s+/g, '_')})}
                 placeholder="Contoh: Paket_5Mbps"
@@ -371,18 +371,18 @@ export default function PppoeProfilesScreen() {
 
               <View style={styles.gridRow}>
                 <View style={styles.gridCol}>
-                  <Text style={[styles.label, { color: colors.text }]}>{t('pppoe.localAddress')}</Text>
+                  <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('pppoe.localAddress')}</Text>
                   <TextInput
-                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                    style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                     value={formData.localAddress}
                     onChangeText={(text) => setFormData({...formData, localAddress: text})}
                     placeholder="Pool/IP"
                   />
                 </View>
                 <View style={styles.gridCol}>
-                  <Text style={[styles.label, { color: colors.text }]}>{t('pppoe.remoteAddress')}</Text>
+                  <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('pppoe.remoteAddress')}</Text>
                   <TextInput
-                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                    style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                     value={formData.remoteAddress}
                     onChangeText={(text) => setFormData({...formData, remoteAddress: text})}
                     placeholder="Pool/IP"
@@ -392,18 +392,18 @@ export default function PppoeProfilesScreen() {
 
               <View style={styles.gridRow}>
                 <View style={styles.gridCol}>
-                  <Text style={[styles.label, { color: colors.text }]}>{t('pppoe.download')}</Text>
+                  <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('pppoe.download')}</Text>
                   <TextInput
-                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                    style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                     value={formData.speedDown}
                     onChangeText={(text) => setFormData({...formData, speedDown: text})}
                     keyboardType="numeric"
                   />
                 </View>
                 <View style={styles.gridCol}>
-                  <Text style={[styles.label, { color: colors.text }]}>{t('pppoe.upload')}</Text>
+                  <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('pppoe.upload')}</Text>
                   <TextInput
-                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                    style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                     value={formData.speedUp}
                     onChangeText={(text) => setFormData({...formData, speedUp: text})}
                     keyboardType="numeric"
@@ -411,9 +411,9 @@ export default function PppoeProfilesScreen() {
                 </View>
               </View>
 
-              <Text style={[styles.label, { color: colors.text }]}>{t('pppoe.price')}</Text>
+              <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('pppoe.price')}</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 value={formData.price}
                 onChangeText={(text) => setFormData({...formData, price: text})}
                 keyboardType="numeric"

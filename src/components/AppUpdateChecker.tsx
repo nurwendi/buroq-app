@@ -99,7 +99,7 @@ export const AppUpdateChecker: React.FC<{ appId?: string }> = ({ appId = 'manage
         <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1 }]}>
           {/* Header Icon */}
           <View style={[styles.iconCircle, { backgroundColor: colors.subtle }]}>
-            <Sparkles size={32} color={palette.brand700} />
+            <Sparkles size={32} color={colors.gold} />
           </View>
 
           {/* Close button jika bukan force update */}
@@ -112,15 +112,15 @@ export const AppUpdateChecker: React.FC<{ appId?: string }> = ({ appId = 'manage
             </TouchableOpacity>
           )}
 
-          <Text style={[styles.title, { color: colors.text }]}>{t('updater.title')}</Text>
-          <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-            {t('updater.subtitlePrefix')}<Text style={styles.boldVersion}>v{updateInfo.version}</Text>{t('updater.subtitleMid')}{updateInfo.appName}.
+          <Text style={[styles.title, { color: colors.text }, { color: colors.text }]}>{t('updater.title')}</Text>
+          <Text style={[styles.subtitle, { color: colors.textSecondary }, { color: colors.textSecondary }]}>
+            {t('updater.subtitlePrefix')}<Text style={[styles.boldVersion, { color: colors.gold }, { color: colors.gold }]}>v{updateInfo.version}</Text>{t('updater.subtitleMid')}{updateInfo.appName}.
           </Text>
 
           {/* Release Notes */}
           <View style={[styles.notesBox, { backgroundColor: colors.subtle, borderColor: colors.border }]}>
-            <Text style={[styles.notesLabel, { color: colors.text }]}>{t('updater.whatsNew')}</Text>
-            <Text style={[styles.notesText, { color: colors.textSecondary }]}>{updateInfo.releaseNotes}</Text>
+            <Text style={[styles.notesLabel, { color: colors.textSecondary }, { color: colors.text }]}>{t('updater.whatsNew')}</Text>
+            <Text style={[styles.notesText, { color: colors.textSecondary }, { color: colors.textSecondary }]}>{updateInfo.releaseNotes}</Text>
           </View>
 
           {/* Action Button */}
@@ -144,7 +144,7 @@ export const AppUpdateChecker: React.FC<{ appId?: string }> = ({ appId = 'manage
               style={styles.laterButton}
               onPress={() => setModalVisible(false)}
             >
-              <Text style={[styles.laterButtonText, { color: colors.textSecondary }]}>{t('updater.later')}</Text>
+              <Text style={[styles.laterButtonText, { color: colors.textMuted }, { color: colors.textSecondary }]}>{t('updater.later')}</Text>
             </TouchableOpacity>
           )}
         </View>

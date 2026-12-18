@@ -144,12 +144,12 @@ export const DARK_COLORS: typeof LIGHT_COLORS = {
  * Mode terang = identik dengan palette. Mode gelap = skala netral dibalik ke navy, dan warna latar muda
  * (*50/*100) menjadi versi transparan agar tetap lembut di latar gelap. Warna utama/status tidak berubah.
  */
-export type ThemePalette = typeof palette & { surface: string; bg: string };
+export type ThemePalette = typeof palette & { surface: string; bg: string; gold: string; text: string; textSecondary: string };
 
-const LIGHT_TP: ThemePalette = { ...palette, surface: '#ffffff', bg: LIGHT_COLORS.background };
+const LIGHT_TP: ThemePalette = { ...palette, surface: '#ffffff', bg: LIGHT_COLORS.background, gold: LIGHT_COLORS.gold, text: LIGHT_COLORS.text, textSecondary: LIGHT_COLORS.textSecondary };
 
 const DARK_TP: ThemePalette = (() => {
-  const t: any = { ...palette, surface: DARK_COLORS.card, bg: DARK_COLORS.background };
+  const t: any = { ...palette, surface: DARK_COLORS.card, bg: DARK_COLORS.background, gold: DARK_COLORS.gold, text: DARK_COLORS.text, textSecondary: DARK_COLORS.textSecondary };
   const inv: Record<number, string> = {
     50: '#000000', 100: '#0a0a0a', 200: '#1a1610', 300: '#2a2414', 400: palette.neutral500,
     500: palette.neutral400, 600: palette.neutral300, 700: palette.neutral200, 800: palette.neutral100,

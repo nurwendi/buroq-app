@@ -70,43 +70,43 @@ export default function ProfileScreen() {
               </View>
             )}
           </View>
-          <Text style={[styles.name, { color: colors.text }]}>{user?.fullName || user?.username}</Text>
+          <Text style={[styles.name, { color: colors.text }, { color: colors.text }]}>{user?.fullName || user?.username}</Text>
           <View style={[styles.roleBadge, isDark && { backgroundColor: alpha(palette.brand500, 0.16), borderColor: alpha(palette.brand500, 0.35) }]}>
-            <Shield size={14} color={colors.primary} />
-            <Text style={[styles.roleText, { color: colors.primary }]}>{user?.role?.toUpperCase() || t('sidebar.users').toUpperCase()}</Text>
+            <Shield size={14} color={colors.gold} />
+            <Text style={[styles.roleText, { color: colors.gold }, { color: colors.gold }]}>{user?.role?.toUpperCase() || t('sidebar.users').toUpperCase()}</Text>
           </View>
         </View>
 
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: colors.gold }]}>{t('profile.accountInfo')}</Text>
+          <Text style={[styles.sectionTitle, { color: colors.gold }, { color: colors.gold }]}>{t('profile.accountInfo')}</Text>
           <View style={[styles.infoCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
             <View style={styles.infoRow}>
               <View style={[styles.infoIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
-                <User size={18} color={palette.brand600} />
+                <User size={18} color={colors.gold} />
               </View>
               <View style={styles.infoText}>
-                <Text style={[styles.infoLabel, { color: colors.gold }]}>{t('profile.username')}</Text>
-                <Text style={[styles.infoValue, { color: colors.text }]}>{user?.username || '-'}</Text>
+                <Text style={[styles.infoLabel, { color: colors.gold }, { color: colors.gold }]}>{t('profile.username')}</Text>
+                <Text style={[styles.infoValue, { color: colors.text }, { color: colors.text }]}>{user?.username || '-'}</Text>
               </View>
             </View>
             <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral50 }]} />
             <View style={styles.infoRow}>
               <View style={[styles.infoIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
-                <Phone size={18} color={palette.brand600} />
+                <Phone size={18} color={colors.gold} />
               </View>
               <View style={styles.infoText}>
-                <Text style={styles.infoLabel}>{t('profile.phoneNumber')}</Text>
-                <Text style={[styles.infoValue, { color: colors.text }]}>{user?.phone || '-'}</Text>
+                <Text style={[styles.infoLabel, { color: colors.gold }, { color: colors.gold }]}>{t('profile.phoneNumber')}</Text>
+                <Text style={[styles.infoValue, { color: colors.text }, { color: colors.text }]}>{user?.phone || '-'}</Text>
               </View>
             </View>
             <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral50 }]} />
             <View style={styles.infoRow}>
               <View style={[styles.infoIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
-                <Mail size={18} color={palette.brand600} />
+                <Mail size={18} color={colors.gold} />
               </View>
               <View style={styles.infoText}>
-                <Text style={styles.infoLabel}>{t('profile.email')}</Text>
-                <Text style={[styles.infoValue, { color: colors.text }]}>{user?.email || '-'}</Text>
+                <Text style={[styles.infoLabel, { color: colors.gold }, { color: colors.gold }]}>{t('profile.email')}</Text>
+                <Text style={[styles.infoValue, { color: colors.text }, { color: colors.text }]}>{user?.email || '-'}</Text>
               </View>
             </View>
           </View>
@@ -114,7 +114,7 @@ export default function ProfileScreen() {
 
         {user?.role !== 'customer' && (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>{t('profile.settings')}</Text>
+            <Text style={[styles.sectionTitle, { color: colors.gold }, { color: colors.gold }]}>{t('profile.settings')}</Text>
             <TouchableOpacity 
               style={[styles.menuItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}
               onPress={() => navigation.navigate('Settings')}
@@ -122,7 +122,7 @@ export default function ProfileScreen() {
               <View style={[styles.menuIcon, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral100 }]}>
                 <User size={20} color={colors.gold} />
               </View>
-              <Text style={[styles.menuLabel, { color: colors.text }]}>{t('profile.editProfile')}</Text>
+              <Text style={[styles.menuLabel, { color: colors.text }, { color: colors.text }]}>{t('profile.editProfile')}</Text>
               <ChevronRight size={20} color={palette.neutral300} />
             </TouchableOpacity>
           </View>
@@ -133,7 +133,7 @@ export default function ProfileScreen() {
           <Text style={styles.logoutText}>{t('common.logout')}</Text>
         </TouchableOpacity>
 
-        <Text style={[styles.version, { color: colors.textSecondary }]}>{t('appSettings.version')} {getAppVersion().label}</Text>
+        <Text style={[styles.version, { color: colors.textMuted }, { color: colors.textSecondary }]}>{t('appSettings.version')} {getAppVersion().label}</Text>
       </ScrollView>
     </CyberGlowBackground>
   );

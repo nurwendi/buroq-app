@@ -274,7 +274,7 @@ export default function FinancialReportScreen() {
       <View style={[styles.iconBox, { backgroundColor: isPrimary ? 'rgba(255,255,255,0.2)' : color + '15' }]}>
         <Icon size={18} color={isPrimary ? '#ffffff' : color} />
       </View>
-      <Text style={[styles.cardLabel, { color: isDark ? palette.brand400 : COLORS.slate[500] }, isPrimary && { color: 'rgba(255,255,255,0.9)' }]}>{title}</Text>
+      <Text style={[styles.cardLabel, { color: colors.textSecondary }, { color: isDark ? palette.brand400 : COLORS.slate[500] }, isPrimary && { color: 'rgba(255,255,255,0.9)' }]}>{title}</Text>
       <Text style={[styles.cardValue, isPrimary ? { color: colors.textOnPrimary } : { color: isDark ? '#ffffff' : color }]}>{formatCurrency(amount)}</Text>
     </View>
   );
@@ -338,8 +338,8 @@ export default function FinancialReportScreen() {
             <Download size={22} color={COLORS.primary} />
           </View>
           <View style={styles.bodyActionTextContainer}>
-             <Text style={[styles.bodyActionTitle, { color: colors.text }]}>{t('financial.downloadPdf') || 'Download PDF'}</Text>
-             <Text style={[styles.bodyActionSubtitle, { color: isDark ? palette.brand400 : COLORS.slate[400] }]}>{t('financial.saveSharePdf') || 'Simpan & Bagikan Laporan'}</Text>
+             <Text style={[styles.bodyActionTitle, { color: colors.text }, { color: colors.text }]}>{t('financial.downloadPdf') || 'Download PDF'}</Text>
+             <Text style={[styles.bodyActionSubtitle, { color: colors.textMuted }, { color: isDark ? palette.brand400 : COLORS.slate[400] }]}>{t('financial.saveSharePdf') || 'Simpan & Bagikan Laporan'}</Text>
           </View>
           <ChevronRight size={18} color={COLORS.slate[300]} />
         </TouchableOpacity>
@@ -353,8 +353,8 @@ export default function FinancialReportScreen() {
             {printing ? <ActivityIndicator size="small" color={COLORS.success} /> : <Printer size={22} color={COLORS.success} />}
           </View>
           <View style={styles.bodyActionTextContainer}>
-             <Text style={[styles.bodyActionTitle, { color: colors.text }]}>{t('financial.printThermal') || 'Cetak Thermal'}</Text>
-             <Text style={[styles.bodyActionSubtitle, { color: isDark ? palette.brand400 : COLORS.slate[400] }]}>{t('financial.printViaBluetooth') || 'Cetak struk via Bluetooth'}</Text>
+             <Text style={[styles.bodyActionTitle, { color: colors.text }, { color: colors.text }]}>{t('financial.printThermal') || 'Cetak Thermal'}</Text>
+             <Text style={[styles.bodyActionSubtitle, { color: colors.textMuted }, { color: isDark ? palette.brand400 : COLORS.slate[400] }]}>{t('financial.printViaBluetooth') || 'Cetak struk via Bluetooth'}</Text>
           </View>
           <ChevronRight size={18} color={COLORS.slate[300]} />
         </TouchableOpacity>
@@ -364,22 +364,22 @@ export default function FinancialReportScreen() {
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Users size={18} color={colors.text} />
-            <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('financial.staffPerformance') || 'Performa Staff'}</Text>
+            <Text style={[styles.sectionTitle, { color: colors.text }, { color: colors.text }]}>{t('financial.staffPerformance') || 'Performa Staff'}</Text>
           </View>
           <View style={[styles.glassCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : 'rgba(255, 255, 255, 0.9)', borderColor: GOLD_BORDER }]}>
             <View style={[styles.tableHeader, { borderBottomColor: GOLD_DIVIDER }]}>
-              <Text style={[styles.tableHeadText, { flex: 1.8 }]}>{t('financial.staff') || 'Staff'}</Text>
-              <Text style={[styles.tableHeadText, { flex: 0.6, textAlign: 'center' }]}>Trx</Text>
-              <Text style={[styles.tableHeadText, { flex: 1.2, textAlign: 'right' }]}>{t('financial.gross') || 'Gross'}</Text>
-              <Text style={[styles.tableHeadText, { flex: 1.2, textAlign: 'right' }]}>{t('financial.commission') || 'Comm'}</Text>
-              <Text style={[styles.tableHeadText, { flex: 1.2, textAlign: 'right' }]}>Net</Text>
+              <Text style={[styles.tableHeadText, { color: colors.textMuted }, { flex: 1.8 }]}>{t('financial.staff') || 'Staff'}</Text>
+              <Text style={[styles.tableHeadText, { color: colors.textMuted }, { flex: 0.6, textAlign: 'center' }]}>Trx</Text>
+              <Text style={[styles.tableHeadText, { color: colors.textMuted }, { flex: 1.2, textAlign: 'right' }]}>{t('financial.gross') || 'Gross'}</Text>
+              <Text style={[styles.tableHeadText, { color: colors.textMuted }, { flex: 1.2, textAlign: 'right' }]}>{t('financial.commission') || 'Comm'}</Text>
+              <Text style={[styles.tableHeadText, { color: colors.textMuted }, { flex: 1.2, textAlign: 'right' }]}>Net</Text>
             </View>
             {(data?.staffBreakdown || []).map((s: any, i: number) => (
               <View key={i} style={[styles.tableRow, i === (data?.staffBreakdown?.length || 0) - 1 && { borderBottomWidth: 0 }]}>
-                <Text style={[styles.tableCellName, { flex: 1.8, fontSize: 12, color: colors.text }]} numberOfLines={1}>{s.name || s.username}</Text>
-                <Text style={[styles.tableCellText, { flex: 0.6, textAlign: 'center', fontSize: 12, color: isDark ? palette.neutral300 : COLORS.slate[600] }]}>{s.count || 0}</Text>
-                <Text style={[styles.tableCellText, { flex: 1.2, textAlign: 'right', fontSize: 12, color: isDark ? palette.neutral300 : COLORS.slate[600] }]}>{((s.revenue || 0)/1000).toFixed(0)}k</Text>
-                <Text style={[styles.tableCellText, { flex: 1.2, textAlign: 'right', fontSize: 12, color: COLORS.error }]}>-{((s.commission || 0)/1000).toFixed(0)}k</Text>
+                <Text style={[styles.tableCellName, { color: colors.text }, { flex: 1.8, fontSize: 12, color: colors.text }]} numberOfLines={1}>{s.name || s.username}</Text>
+                <Text style={[styles.tableCellText, { color: colors.textSecondary }, { flex: 0.6, textAlign: 'center', fontSize: 12, color: isDark ? palette.neutral300 : COLORS.slate[600] }]}>{s.count || 0}</Text>
+                <Text style={[styles.tableCellText, { color: colors.textSecondary }, { flex: 1.2, textAlign: 'right', fontSize: 12, color: isDark ? palette.neutral300 : COLORS.slate[600] }]}>{((s.revenue || 0)/1000).toFixed(0)}k</Text>
+                <Text style={[styles.tableCellText, { color: colors.textSecondary }, { flex: 1.2, textAlign: 'right', fontSize: 12, color: COLORS.error }]}>-{((s.commission || 0)/1000).toFixed(0)}k</Text>
                 <Text style={[styles.tableCellProfit, { flex: 1.2, textAlign: 'right', fontSize: 12 }]}>
                   {(( (s.revenue || 0) - (s.commission || 0) )/1000).toFixed(0)}k
                 </Text>
@@ -391,7 +391,7 @@ export default function FinancialReportScreen() {
 
       <View style={styles.sectionHeader}>
         <FileText size={18} color={colors.text} />
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('financial.allPayments') || 'Detail Pembayaran'}</Text>
+        <Text style={[styles.sectionTitle, { color: colors.text }, { color: colors.text }]}>{t('financial.allPayments') || 'Detail Pembayaran'}</Text>
       </View>
     </View>
   );
@@ -404,17 +404,17 @@ export default function FinancialReportScreen() {
             {item.status === 'completed' ? <CheckCircle2 size={16} color={COLORS.success} /> : <Clock size={16} color={item.status === 'postponed' ? palette.warning500 : COLORS.error} />}
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={[styles.customerName, { color: colors.text }]} numberOfLines={1}>{item.customerName}</Text>
-            <Text style={[styles.customerUser, { color: isDark ? palette.brand400 : COLORS.slate[500] }]}>
+            <Text style={[styles.customerName, { color: colors.text }, { color: colors.text }]} numberOfLines={1}>{item.customerName}</Text>
+            <Text style={[styles.customerUser, { color: colors.textSecondary }, { color: isDark ? palette.brand400 : COLORS.slate[500] }]}>
               {item.invoiceNumber ? `${item.invoiceNumber} • ` : ''}{item.username}{item.status === 'postponed' ? ' • DITUNDA' : ''}
             </Text>
           </View>
         </View>
         <View style={styles.paymentRight}>
-          <Text style={[styles.paymentAmount, item.status !== 'completed' && { color: COLORS.error }]}>
+          <Text style={[styles.paymentAmount, { color: colors.gold }, item.status !== 'completed' && { color: COLORS.error }]}>
             {formatCurrency(item.amount)}
           </Text>
-          <Text style={styles.paymentDate}>
+          <Text style={[styles.paymentDate, { color: colors.textMuted }, { color: colors.textMuted }]}>
             {new Date(item.date).toLocaleDateString(language === 'id' ? 'id-ID' : 'en-US', { day: '2-digit', month: 'short' })}
           </Text>
         </View>
@@ -422,11 +422,11 @@ export default function FinancialReportScreen() {
       <View style={[styles.paymentFooter, { borderTopColor: isDark ? GOLD_DIVIDER : 'rgba(0,0,0,0.03)' }]}>
         <View style={styles.footerItem}>
           <Users size={12} color={COLORS.slate[400]} />
-          <Text style={styles.footerText}>{item.agentName || '-'}</Text>
+          <Text style={[styles.footerText, { color: colors.textMuted }, { color: colors.textMuted }]}>{item.agentName || '-'}</Text>
         </View>
         <View style={styles.footerItem}>
           <PieChart size={12} color={COLORS.slate[400]} />
-          <Text style={styles.footerText}>{item.method || 'Cash'}</Text>
+          <Text style={[styles.footerText, { color: colors.textMuted }, { color: colors.textMuted }]}>{item.method || 'Cash'}</Text>
         </View>
       </View>
     </View>
@@ -462,7 +462,7 @@ export default function FinancialReportScreen() {
              <View style={styles.dropdownIconBox}>
                 <Calendar size={16} color={COLORS.primary} />
              </View>
-             <Text style={[styles.dropdownText, { color: colors.text }]}>{selectedYear}</Text>
+             <Text style={[styles.dropdownText, { color: colors.textSecondary }, { color: colors.text }]}>{selectedYear}</Text>
              <ChevronDown size={18} color={COLORS.slate[400]} />
            </TouchableOpacity>
 
@@ -473,7 +473,7 @@ export default function FinancialReportScreen() {
              <View style={styles.dropdownIconBox}>
                 <CalendarIcon size={16} color={COLORS.primary} />
              </View>
-             <Text style={[styles.dropdownText, { color: colors.text }]}>{months[selectedMonth]}</Text>
+             <Text style={[styles.dropdownText, { color: colors.textSecondary }, { color: colors.text }]}>{months[selectedMonth]}</Text>
              <ChevronDown size={18} color={COLORS.slate[400]} />
            </TouchableOpacity>
         </View>
@@ -484,7 +484,7 @@ export default function FinancialReportScreen() {
         <TouchableWithoutFeedback onPress={() => setMonthModalVisible(false)}>
           <View style={[styles.modalOverlay, { backgroundColor: isDark ? 'rgba(0,0,0,0.75)' : 'rgba(0,0,0,0.45)' }]}>
             <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.3) : GOLD_BORDER, borderWidth: isDark ? 1 : 0 }]}>
-              <Text style={[styles.modalTitle, { color: colors.text }]}>{t('financial.selectMonth') || 'Pilih Bulan'}</Text>
+              <Text style={[styles.modalTitle, { color: colors.text }, { color: colors.text }]}>{t('financial.selectMonth') || 'Pilih Bulan'}</Text>
               <ScrollView style={{ maxHeight: 400 }}>
                 {months.map((m, i) => (
                   <TouchableOpacity 
@@ -502,7 +502,7 @@ export default function FinancialReportScreen() {
                     <Text style={[
       styles.modalOptionText,
       { color: isDark ? '#ffffff' : COLORS.slate[700] },
-      selectedMonth === i && (isDark ? { color: palette.brand600, fontWeight: '800' } : styles.modalOptionActiveText)
+      selectedMonth === i && (isDark ? { color: colors.gold, fontWeight: '800' } : styles.modalOptionActiveText)
     ]}>{m}</Text>
                     {selectedMonth === i && <CheckCircle2 size={18} color={COLORS.primary} />}
                   </TouchableOpacity>
@@ -517,7 +517,7 @@ export default function FinancialReportScreen() {
         <TouchableWithoutFeedback onPress={() => setYearModalVisible(false)}>
           <View style={[styles.modalOverlay, { backgroundColor: isDark ? 'rgba(0,0,0,0.75)' : 'rgba(0,0,0,0.45)' }]}>
             <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.3) : GOLD_BORDER, borderWidth: isDark ? 1 : 0 }]}>
-              <Text style={[styles.modalTitle, { color: colors.text }]}>{t('financial.selectYear') || 'Pilih Tahun'}</Text>
+              <Text style={[styles.modalTitle, { color: colors.text }, { color: colors.text }]}>{t('financial.selectYear') || 'Pilih Tahun'}</Text>
               <ScrollView>
                 {years.map(y => (
                   <TouchableOpacity 
@@ -535,7 +535,7 @@ export default function FinancialReportScreen() {
                     <Text style={[
       styles.modalOptionText,
       { color: isDark ? '#ffffff' : COLORS.slate[700] },
-      selectedYear === y && (isDark ? { color: palette.brand600, fontWeight: '800' } : styles.modalOptionActiveText)
+      selectedYear === y && (isDark ? { color: colors.gold, fontWeight: '800' } : styles.modalOptionActiveText)
     ]}>{y}</Text>
                     {selectedYear === y && <CheckCircle2 size={18} color={COLORS.primary} />}
                   </TouchableOpacity>
@@ -549,7 +549,7 @@ export default function FinancialReportScreen() {
       {loading && !refreshing ? (
         <View style={styles.center}>
           <ActivityIndicator size="large" color={COLORS.primary} />
-          <Text style={styles.loadingText}>Memuat data...</Text>
+          <Text style={[styles.loadingText, { color: colors.textSecondary }, { color: colors.textSecondary }]}>Memuat data...</Text>
         </View>
       ) : (
         <FlatList
@@ -572,7 +572,7 @@ export default function FinancialReportScreen() {
           ListEmptyComponent={
             <View style={styles.emptyContainer}>
               <PieChart size={64} color={colors.textSecondary} />
-              <Text style={styles.emptyText}>{t('financial.noData') || 'Tidak ada data untuk periode ini'}</Text>
+              <Text style={[styles.emptyText, { color: colors.textMuted }, { color: colors.textMuted }]}>{t('financial.noData') || 'Tidak ada data untuk periode ini'}</Text>
             </View>
           }
         />

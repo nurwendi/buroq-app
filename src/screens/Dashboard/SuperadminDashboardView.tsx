@@ -319,7 +319,7 @@ export default function SuperadminDashboardView() {
                 title={t('dashboard.allCustomers') || 'Semua Pelanggan'} 
                 value={stats?.totalCustomers || 0} 
                 icon={Users} 
-                color={palette.brand500} 
+                color={colors.gold} 
                 onPress={() => navigation.navigate('SuperadminCustomerList')}
               />
             </View>
@@ -354,7 +354,7 @@ export default function SuperadminDashboardView() {
               >
                 <View style={styles.listRow}>
                   <View style={[styles.menuListIconWrapper, { backgroundColor: alpha(palette.brand500, 0.15) }]}>
-                    <Users size={20} color={palette.brand500} />
+                    <Users size={20} color={colors.gold} />
                   </View>
                   <View style={{ flex: 1, marginLeft: 12 }}>
                     <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('sidebar.users') || 'Pelanggan'}</Text>
@@ -402,7 +402,7 @@ export default function SuperadminDashboardView() {
               >
                 <View style={styles.listRow}>
                   <View style={[styles.menuListIconWrapper, { backgroundColor: alpha(palette.brand500, 0.15) }]}>
-                    <Megaphone size={20} color={palette.brand500} />
+                    <Megaphone size={20} color={colors.gold} />
                   </View>
                   <View style={{ flex: 1, marginLeft: 12 }}>
                     <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('sidebar.broadcast') || 'Broadcast Pesan'}</Text>
@@ -494,7 +494,7 @@ export default function SuperadminDashboardView() {
 
       {loading && !refreshing && (
         <View style={styles.loadingOverlay}>
-          <ActivityIndicator size="large" color={palette.brand500} />
+          <ActivityIndicator size="large" color={colors.gold} />
           <Text style={[styles.loadingText, { color: colors.text }]}>{t('common.loading')}</Text>
         </View>
       )}

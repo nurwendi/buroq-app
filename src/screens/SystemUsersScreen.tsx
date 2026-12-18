@@ -252,10 +252,10 @@ export default function SystemUsersScreen() {
           <User size={24} color={getRoleColor(item.role)} />
         </View>
         <View style={styles.userInfo}>
-          <Text style={[styles.userName, { color: colors.text }]}>{item.fullName || item.username}</Text>
-          <Text style={styles.userUsername}>{item.username}</Text>
+          <Text style={[styles.userName, { color: colors.text }, { color: colors.text }]}>{item.fullName || item.username}</Text>
+          <Text style={[styles.userUsername, { color: colors.gold }, { color: colors.gold }]}>{item.username}</Text>
           {item.ownerName && (
-            <Text style={styles.ownerText}>{t('systemUsers.roles.admin')}: {item.ownerName}</Text>
+            <Text style={[styles.ownerText, { color: colors.gold }, { color: colors.gold }]}>{t('systemUsers.roles.admin')}: {item.ownerName}</Text>
           )}
         </View>
         <View style={[styles.roleBadge, { backgroundColor: getRoleColor(item.role) + '15' }]}>
@@ -270,12 +270,12 @@ export default function SystemUsersScreen() {
           {item.phone && (
             <View style={styles.contactItem}>
               <Phone size={14} color={colors.textSecondary} />
-              <Text style={[styles.contactText, { color: colors.textSecondary }]}>{item.phone}</Text>
+              <Text style={[styles.contactText, { color: colors.textSecondary }, { color: colors.textSecondary }]}>{item.phone}</Text>
             </View>
           )}
           {item.address && (
             <View style={styles.contactItem}>
-              <Text style={[styles.contactText, { marginLeft: 20, color: colors.textSecondary }]}>{item.address}</Text>
+              <Text style={[styles.contactText, { color: colors.textSecondary }, { marginLeft: 20, color: colors.textSecondary }]}>{item.address}</Text>
             </View>
           )}
           <View style={styles.roleCapabilities}>
@@ -292,7 +292,7 @@ export default function SystemUsersScreen() {
         {(currentUser?.role === 'superadmin' || currentUser?.role === 'admin') && item.role !== 'superadmin' && (
           <View style={styles.actions}>
             <TouchableOpacity onPress={() => handleOpenModal(item)} style={[styles.actionBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER }]}>
-              <Edit size={18} color={colors.primary} />
+              <Edit size={18} color={colors.gold} />
             </TouchableOpacity>
             <TouchableOpacity onPress={() => handleDelete(item.id)} style={[styles.actionBtn, { backgroundColor: isDark ? alpha(palette.danger500, 0.12) : COLORS.slate[50], borderColor: isDark ? alpha(palette.danger500, 0.3) : GOLD_BORDER }]}>
               <Trash2 size={18} color={palette.danger500} />
@@ -315,9 +315,9 @@ export default function SystemUsersScreen() {
 
       <View style={[styles.searchContainer, { backgroundColor: 'transparent' }]}>
         <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : COLORS.slate[50], borderColor: GOLD_BORDER }]}>
-          <Search size={20} color={palette.brand500} />
+          <Search size={20} color={colors.gold} />
           <TextInput
-            style={[styles.searchInput, { color: colors.text }]}
+            style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}
             placeholder={t('systemUsers.searchPlaceholder')}
             value={searchQuery}
             onChangeText={setSearchQuery}
@@ -333,7 +333,7 @@ export default function SystemUsersScreen() {
 
       {loading ? (
         <View style={styles.center}>
-          <ActivityIndicator size="large" color={palette.brand600} />
+          <ActivityIndicator size="large" color={colors.gold} />
         </View>
       ) : (
         <FlatList
@@ -349,7 +349,7 @@ export default function SystemUsersScreen() {
           ListEmptyComponent={
             <View style={styles.emptyContainer}>
               <Users size={64} color={palette.neutral300} />
-              <Text style={styles.emptyText}>{t('users.noUsersFound')}</Text>
+              <Text style={[styles.emptyText, { color: colors.gold }, { color: colors.gold }]}>{t('users.noUsersFound')}</Text>
             </View>
           }
         />
@@ -363,49 +363,49 @@ export default function SystemUsersScreen() {
           <TouchableOpacity style={{ flex: 1 }} activeOpacity={1} onPress={() => { Keyboard.dismiss(); setModalVisible(false); }} />
           <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : GOLD_BORDER, borderWidth: 1 }]}>
             <View style={styles.modalHeader}>
-              <Text style={[styles.modalTitle, { color: colors.text }]}>
+              <Text style={[styles.modalTitle, { color: colors.text }, { color: colors.text }]}>
                 {editingUser ? t('users.editUserModal') : t('users.addUserModal')}
               </Text>
               <TouchableOpacity onPress={() => { Keyboard.dismiss(); setModalVisible(false); }}>
-                <CloseIcon size={24} color={palette.brand600} />
+                <CloseIcon size={24} color={colors.gold} />
               </TouchableOpacity>
             </View>
 
             <ScrollView style={styles.modalBody} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-              <Text style={[styles.label, { color: colors.text }]}>{t('users.username')}</Text>
+              <Text style={[styles.label, { color: colors.textMuted }, { color: colors.text }]}>{t('users.username')}</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 value={formData.username}
                 onChangeText={(text) => setFormData({...formData, username: text})}
                 autoCapitalize="none"
               />
 
-              <Text style={[styles.label, { color: colors.text }]}>{editingUser ? t('users.passwordHint') : t('users.password')}</Text>
+              <Text style={[styles.label, { color: colors.textMuted }, { color: colors.text }]}>{editingUser ? t('users.passwordHint') : t('users.password')}</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 value={formData.password}
                 onChangeText={(text) => setFormData({...formData, password: text})}
                 secureTextEntry
               />
 
-              <Text style={[styles.label, { color: colors.text }]}>{t('users.fullName')}</Text>
+              <Text style={[styles.label, { color: colors.textMuted }, { color: colors.text }]}>{t('users.fullName')}</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 value={formData.fullName}
                 onChangeText={(text) => setFormData({...formData, fullName: text})}
               />
 
-              <Text style={[styles.label, { color: colors.text }]}>{t('users.phone')}</Text>
+              <Text style={[styles.label, { color: colors.textMuted }, { color: colors.text }]}>{t('users.phone')}</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 value={formData.phone}
                 onChangeText={(text) => setFormData({...formData, phone: text})}
                 keyboardType="phone-pad"
               />
 
-              <Text style={[styles.label, { color: colors.text }]}>{t('users.address')}</Text>
+              <Text style={[styles.label, { color: colors.textMuted }, { color: colors.text }]}>{t('users.address')}</Text>
               <TextInput
-                style={[styles.modalInput, { height: 80, textAlignVertical: 'top', paddingTop: 12, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                style={[styles.modalInput, { color: colors.text }, { height: 80, textAlignVertical: 'top', paddingTop: 12, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 value={formData.address}
                 onChangeText={(text) => setFormData({...formData, address: text})}
                 multiline
@@ -413,18 +413,18 @@ export default function SystemUsersScreen() {
 
               <View style={styles.row}>
                 <View style={{ flex: 1, marginRight: 8 }}>
-                  <Text style={[styles.label, { color: colors.text }]}>{t('users.prefix')}</Text>
+                  <Text style={[styles.label, { color: colors.textMuted }, { color: colors.text }]}>{t('users.prefix')}</Text>
                   <TextInput
-                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                    style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                     value={formData.prefix}
                     onChangeText={(text) => setFormData({...formData, prefix: text})}
                     placeholder="BUROQ-..."
                   />
                 </View>
                 <View style={{ flex: 1, marginLeft: 8 }}>
-                  <Text style={[styles.label, { color: colors.text }]}>{t('users.agentId')}</Text>
+                  <Text style={[styles.label, { color: colors.textMuted }, { color: colors.text }]}>{t('users.agentId')}</Text>
                   <TextInput
-                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                    style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                     value={formData.agentNumber}
                     onChangeText={(text) => setFormData({...formData, agentNumber: text})}
                     placeholder="Otomatis (01001)"
@@ -433,38 +433,38 @@ export default function SystemUsersScreen() {
                 </View>
               </View>
 
-              <Text style={[styles.label, { color: colors.text }]}>{t('users.poolRadius')}</Text>
+              <Text style={[styles.label, { color: colors.textMuted }, { color: colors.text }]}>{t('users.poolRadius')}</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 value={formData.radiusPool}
                 placeholder="P-Radius-..."
                 onChangeText={(text) => setFormData({...formData, radiusPool: text})}
               />
 
-              <Text style={[styles.label, { color: colors.text }]}>{t('systemUsers.systemRole')}</Text>
+              <Text style={[styles.label, { color: colors.textMuted }, { color: colors.text }]}>{t('systemUsers.systemRole')}</Text>
               <TouchableOpacity
                 style={[styles.dropdownTrigger, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER }]}
                 onPress={() => setRoleModalVisible(true)}
               >
-                <Text style={[styles.dropdownTriggerText, { color: colors.text }]}>
+                <Text style={[styles.dropdownTriggerText, { color: colors.text }, { color: colors.text }]}>
                   {roleLabel(formData.role)}
                 </Text>
                 <ChevronDown size={20} color={colors.textSecondary} />
               </TouchableOpacity>
-              <Text style={[styles.roleHint, { color: colors.textSecondary }]}>{ROLE_INFO[formData.role]?.hint || t('systemUsers.adminHint')}</Text>
+              <Text style={[styles.roleHint, { color: colors.gold }, { color: colors.textSecondary }]}>{ROLE_INFO[formData.role]?.hint || t('systemUsers.adminHint')}</Text>
 
               {formData.role === 'technician' && (
                 <View style={[styles.businessRoleContainer, { borderTopColor: GOLD_DIVIDER }]}>
-                  <Text style={[styles.businessRoleTitle, { color: colors.text }]}>Komisi per pembayaran (%)</Text>
+                  <Text style={[styles.businessRoleTitle, { color: colors.text }, { color: colors.text }]}>Komisi per pembayaran (%)</Text>
                   <TextInput
-                    style={[styles.modalInputSmall, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER, color: colors.text }]}
+                    style={[styles.modalInputSmall, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER, color: colors.text }]}
                     value={formData.technicianRate}
                     onChangeText={(text) => setFormData({ ...formData, technicianRate: text, agentRate: text })}
                     keyboardType="numeric"
                     placeholder="0"
                     placeholderTextColor={palette.neutral500}
                   />
-                  <Text style={[styles.roleHint, { color: colors.textSecondary }]}>Dihitung dari setiap tagihan pelanggan yang ditangani teknisi ini. Isi 0 jika tanpa komisi.</Text>
+                  <Text style={[styles.roleHint, { color: colors.gold }, { color: colors.textSecondary }]}>Dihitung dari setiap tagihan pelanggan yang ditangani teknisi ini. Isi 0 jika tanpa komisi.</Text>
                 </View>
               )}
 
@@ -496,7 +496,7 @@ export default function SystemUsersScreen() {
         <TouchableWithoutFeedback onPress={() => setRoleModalVisible(false)}>
           <View style={styles.roleModalOverlay}>
             <View style={[styles.roleSelectionBox, { backgroundColor: isDark ? palette.neutral900 : COLORS.white, borderWidth: 1, borderColor: isDark ? alpha(palette.brand500, 0.4) : GOLD_BORDER }]}>
-              <Text style={[styles.roleModalTitle, { color: colors.text }]}>{t('systemUsers.selectRole') || 'Select System Role'}</Text>
+              <Text style={[styles.roleModalTitle, { color: colors.text }, { color: colors.text }]}>{t('systemUsers.selectRole') || 'Select System Role'}</Text>
               {['admin', 'technician', 'manager', 'editor'].filter(r => {
                 if (currentUser?.role === 'superadmin') return true;
                 if (currentUser?.role === 'admin') return r !== 'admin' && r !== 'superadmin';
@@ -511,12 +511,12 @@ export default function SystemUsersScreen() {
                    }}
                 >
                   <View style={{ flex: 1, paddingRight: 8 }}>
-                    <Text style={[styles.roleSelectText, { color: colors.textSecondary }, formData.role === r && { color: colors.primary, fontWeight: '800' }]}>
+                    <Text style={[styles.roleSelectText, { color: colors.textSecondary }, { color: colors.textSecondary }, formData.role === r && { color: colors.gold, fontWeight: '800' }]}>
                       {roleLabel(r)}
                     </Text>
                     <Text style={{ fontSize: 12, marginTop: 2, color: colors.textSecondary }}>{ROLE_INFO[r]?.hint}</Text>
                   </View>
-                  {formData.role === r && <CheckCircle2 size={18} color={colors.primary} />}
+                  {formData.role === r && <CheckCircle2 size={18} color={colors.gold} />}
                 </TouchableOpacity>
               ))}
             </View>

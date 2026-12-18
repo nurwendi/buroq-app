@@ -186,14 +186,14 @@ export default function TicketDetailScreen() {
           {ticket && (
             <View style={[styles.ticketInfoCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderBottomColor: GOLD_DIVIDER }]}>
               <View style={styles.ticketHeaderRow}>
-                <Text style={[styles.ticketTitle, { color: colors.text }]}>{ticket.title}</Text>
+                <Text style={[styles.ticketTitle, { color: colors.text }, { color: colors.text }]}>{ticket.title}</Text>
                 <View style={[styles.statusBadge, { backgroundColor: ticket.status === 'closed' ? (isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100) : (isDark ? alpha(palette.brand600, 0.2) : palette.neutral100) }]}>
                   <Text style={[styles.statusText, { color: ticket.status === 'closed' ? colors.textSecondary : (isDark ? palette.brand400 : palette.brand600) }]}>
                     {getStatusLabel(ticket.status)}
                   </Text>
                 </View>
               </View>
-              <Text style={[styles.ticketDesc, { color: colors.textSecondary }]}>
+              <Text style={[styles.ticketDesc, { color: colors.gold }, { color: colors.textSecondary }]}>
                 <Text style={{ fontWeight: '700', color: colors.text }}>{t('tickets.descPrefix')}</Text>
                 {ticket.description}
               </Text>
@@ -227,20 +227,20 @@ export default function TicketDetailScreen() {
               if (isSystem) {
                 return (
                   <View style={[styles.systemMessageContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral100, borderColor: GOLD_BORDER, borderWidth: 1 }]}>
-                    <Text style={[styles.systemMessageText, { color: colors.textSecondary }]}>{item.message}</Text>
+                    <Text style={[styles.systemMessageText, { color: colors.gold }, { color: colors.textSecondary }]}>{item.message}</Text>
                   </View>
                 );
               }
 
               return (
                 <View style={[styles.messageWrapper, isMe ? styles.messageMe : styles.messageOther]}>
-                  <Text style={[styles.senderName, { color: colors.textSecondary }]}>{item.senderName}</Text>
+                  <Text style={[styles.senderName, { color: colors.gold }, { color: colors.textSecondary }]}>{item.senderName}</Text>
                   <View style={[styles.messageBubble, isMe ? [styles.bubbleMe, { backgroundColor: colors.primary }] : [styles.bubbleOther, { backgroundColor: isDark ? alpha(palette.neutral900, 0.85) : '#ffffff', borderColor: GOLD_BORDER }]]}>
-                    <Text style={[styles.messageText, isMe ? styles.textMe : [styles.textOther, { color: colors.text }]]}>
+                    <Text style={[styles.messageText, isMe ? styles.textMe : [styles.textOther, { color: colors.text }, { color: colors.text }]]}>
                       {item.message}
                     </Text>
                   </View>
-                  <Text style={[styles.messageTime, { color: colors.textSecondary }]}>{formatTime(item.createdAt)}</Text>
+                  <Text style={[styles.messageTime, { color: colors.textMuted }, { color: colors.textSecondary }]}>{formatTime(item.createdAt)}</Text>
                 </View>
               );
             }}
@@ -260,7 +260,7 @@ export default function TicketDetailScreen() {
             >
               <TextInput
                 ref={inputRef}
-                style={[styles.textInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                style={[styles.textInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 placeholder={t('tickets.replyPlaceholder')}
                 value={replyText}
                 onChangeText={setReplyText}
@@ -285,7 +285,7 @@ export default function TicketDetailScreen() {
             </View>
           ) : (
             <View style={[styles.closedBanner, { bottom: insets.bottom, backgroundColor: isDark ? palette.neutral900 : palette.neutral100, borderTopColor: GOLD_DIVIDER }]}>
-              <Text style={[styles.closedBannerText, { color: colors.textSecondary }]}>{t('tickets.conversationClosed')}</Text>
+              <Text style={[styles.closedBannerText, { color: colors.gold }, { color: colors.textSecondary }]}>{t('tickets.conversationClosed')}</Text>
             </View>
           )}
         </View>

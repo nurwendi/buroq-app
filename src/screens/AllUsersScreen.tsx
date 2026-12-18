@@ -239,36 +239,36 @@ export default function AllUsersScreen() {
         </View>
         <View style={styles.userInfo}>
           <View style={styles.nameRow}>
-            <Text style={[styles.userName, { color: colors.text }]} numberOfLines={1}>{item.fullName || item.username}</Text>
+            <Text style={[styles.userName, { color: colors.text }, { color: colors.text }]} numberOfLines={1}>{item.fullName || item.username}</Text>
             <View style={[styles.roleBadge, { backgroundColor: getRoleColor(item.role) + '15' }]}>
               <Text style={[styles.roleText, { color: getRoleColor(item.role) }]}>
                 {roleDisplayLabel(item.role)}
               </Text>
             </View>
           </View>
-          <Text style={styles.userUsername}>{item.username}</Text>
+          <Text style={[styles.userUsername, { color: colors.gold }, { color: colors.gold }]}>{item.username}</Text>
           {item.ownerName && (
-            <Text style={styles.ownerText}>Admin: {item.ownerName}</Text>
+            <Text style={[styles.ownerText, { color: colors.gold }, { color: colors.gold }]}>Admin: {item.ownerName}</Text>
           )}
         </View>
       </View>
 
       <View style={[styles.cardInfoGrid, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : palette.neutral50, borderColor: GOLD_BORDER, borderWidth: 1 }]}>
         <View style={styles.infoRow}>
-          <Shield size={14} color={palette.brand500} />
-          <Text style={styles.infoLabel}>{t('users.prefix')}:</Text>
-          <Text style={[styles.infoValue, { color: colors.text }]}>{item.prefix || '-'}</Text>
+          <Shield size={14} color={colors.gold} />
+          <Text style={[styles.infoLabel, { color: colors.gold }, { color: colors.gold }]}>{t('users.prefix')}:</Text>
+          <Text style={[styles.infoValue, { color: colors.gold }, { color: colors.text }]}>{item.prefix || '-'}</Text>
         </View>
         <View style={styles.infoRow}>
-          <Phone size={14} color={palette.brand500} />
-          <Text style={styles.infoLabel}>{t('users.phone')}:</Text>
-          <Text style={[styles.infoValue, { color: colors.text }]}>{item.phone || '-'}</Text>
+          <Phone size={14} color={colors.gold} />
+          <Text style={[styles.infoLabel, { color: colors.gold }, { color: colors.gold }]}>{t('users.phone')}:</Text>
+          <Text style={[styles.infoValue, { color: colors.gold }, { color: colors.text }]}>{item.phone || '-'}</Text>
         </View>
         {item.agentNumber && (
           <View style={styles.infoRow}>
-            <Hash size={14} color={palette.brand500} />
-            <Text style={styles.infoLabel}>{t('users.agentId')}:</Text>
-            <Text style={[styles.infoValue, { color: colors.text }]}>{item.agentNumber}</Text>
+            <Hash size={14} color={colors.gold} />
+            <Text style={[styles.infoLabel, { color: colors.gold }, { color: colors.gold }]}>{t('users.agentId')}:</Text>
+            <Text style={[styles.infoValue, { color: colors.gold }, { color: colors.text }]}>{item.agentNumber}</Text>
           </View>
         )}
       </View>
@@ -277,7 +277,7 @@ export default function AllUsersScreen() {
         <View style={[styles.cardFooter, { borderTopColor: GOLD_DIVIDER }]}>
           <TouchableOpacity onPress={() => handleOpenModal(item)} style={[styles.actionBtn, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
             <Edit size={16} color={colors.textSecondary} />
-            <Text style={[styles.actionBtnText, { color: colors.text }]}>{t('common.edit') || 'Edit'}</Text>
+            <Text style={[styles.actionBtnText, { color: colors.gold }, { color: colors.text }]}>{t('common.edit') || 'Edit'}</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => handleDelete(item.id)} style={[styles.actionBtn, styles.deleteBtn, isDark && { backgroundColor: alpha(palette.danger500, 0.14), borderColor: alpha(palette.danger500, 0.35) }]}>
             <Trash2 size={16} color={palette.danger500} />
@@ -293,7 +293,7 @@ export default function AllUsersScreen() {
         <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
           <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
-        <Text style={[styles.title, { color: colors.text }]}>{t('users.allSystemUsers')}</Text>
+        <Text style={[styles.title, { color: colors.text }, { color: colors.text }]}>{t('users.allSystemUsers')}</Text>
         {(currentUser?.role === 'superadmin' || currentUser?.role === 'admin') ? (
           <TouchableOpacity onPress={() => handleOpenModal()} style={styles.addButton}>
             <Plus size={24} color="#ffffff" />
@@ -305,9 +305,9 @@ export default function AllUsersScreen() {
 
       <View style={[styles.searchContainer, { backgroundColor: isDark ? alpha(palette.neutral900, 0.5) : '#ffffff', borderBottomColor: GOLD_DIVIDER }]}>
         <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
-          <Search size={20} color={palette.brand500} />
+          <Search size={20} color={colors.gold} />
           <TextInput
-            style={[styles.searchInput, { color: colors.text }]}
+            style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}
             placeholder={t('users.searchUsersPlaceholder')}
             value={searchQuery}
             onChangeText={setSearchQuery}
@@ -318,7 +318,7 @@ export default function AllUsersScreen() {
 
       {loading ? (
         <View style={styles.center}>
-          <ActivityIndicator size="large" color={palette.brand600} />
+          <ActivityIndicator size="large" color={colors.gold} />
         </View>
       ) : (
         <FlatList
@@ -330,7 +330,7 @@ export default function AllUsersScreen() {
           ListEmptyComponent={
             <View style={styles.emptyContainer}>
               <Users size={64} color={palette.neutral300} />
-              <Text style={styles.emptyText}>{t('users.noUsersFound')}</Text>
+              <Text style={[styles.emptyText, { color: colors.gold }, { color: colors.gold }]}>{t('users.noUsersFound')}</Text>
             </View>
           }
           initialNumToRender={15}
@@ -348,52 +348,52 @@ export default function AllUsersScreen() {
           <TouchableOpacity style={{ flex: 1 }} activeOpacity={1} onPress={() => { Keyboard.dismiss(); setModalVisible(false); }} />
           <View style={[styles.modalContent, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : GOLD_BORDER, borderWidth: 1 }]}>
             <View style={styles.modalHeader}>
-              <Text style={[styles.modalTitle, { color: colors.text }]}>
+              <Text style={[styles.modalTitle, { color: colors.text }, { color: colors.text }]}>
                 {editingUser ? t('users.editUserModal') : t('users.addUserModal')}
               </Text>
               <TouchableOpacity onPress={() => { Keyboard.dismiss(); setModalVisible(false); }}>
-                <CloseIcon size={24} color={palette.brand600} />
+                <CloseIcon size={24} color={colors.gold} />
               </TouchableOpacity>
             </View>
 
             <ScrollView style={styles.modalBody} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-              <Text style={[styles.label, { color: colors.text }]}>{t('users.username')}</Text>
+              <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('users.username')}</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 value={formData.username}
                 onChangeText={(text) => setFormData({...formData, username: text})}
                 autoCapitalize="none"
               />
 
-              <Text style={[styles.label, { color: colors.text }]}>{editingUser ? t('users.passwordHint') : t('users.password')}</Text>
+              <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{editingUser ? t('users.passwordHint') : t('users.password')}</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 value={formData.password}
                 onChangeText={(text) => setFormData({...formData, password: text})}
                 secureTextEntry
               />
 
-              <Text style={[styles.label, { color: colors.text }]}>{t('users.fullName')}</Text>
+              <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('users.fullName')}</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 value={formData.fullName}
                 onChangeText={(text) => setFormData({...formData, fullName: text})}
               />
 
               <View style={styles.row}>
                 <View style={{ flex: 1, marginRight: 8 }}>
-                  <Text style={[styles.label, { color: colors.text }]}>{t('users.phone')}</Text>
+                  <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('users.phone')}</Text>
                   <TextInput
-                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                    style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                     value={formData.phone}
                     onChangeText={(text) => setFormData({...formData, phone: text})}
                     keyboardType="phone-pad"
                   />
                 </View>
                 <View style={{ flex: 1, marginLeft: 8 }}>
-                  <Text style={[styles.label, { color: colors.text }]}>{t('users.prefix')}</Text>
+                  <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('users.prefix')}</Text>
                   <TextInput
-                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                    style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                     value={formData.prefix}
                     onChangeText={(text) => setFormData({...formData, prefix: text})}
                     placeholder="BUROQ-..."
@@ -403,9 +403,9 @@ export default function AllUsersScreen() {
 
               <View style={styles.row}>
                 <View style={{ flex: 1, marginRight: 8 }}>
-                  <Text style={[styles.label, { color: colors.text }]}>{t('users.agentId')}</Text>
+                  <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('users.agentId')}</Text>
                   <TextInput
-                    style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                    style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                     value={formData.agentNumber}
                     onChangeText={(text) => setFormData({...formData, agentNumber: text})}
                     placeholder="Otomatis (01001)"
@@ -414,9 +414,9 @@ export default function AllUsersScreen() {
                 </View>
                 {formData.role === 'technician' ? (
                   <View style={{ flex: 1, marginLeft: 8 }}>
-                    <Text style={[styles.label, { color: colors.text }]}>{t('users.technicianRate')}</Text>
+                    <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('users.technicianRate')}</Text>
                     <TextInput
-                      style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                      style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                       value={formData.technicianRate}
                       onChangeText={(text) => setFormData({...formData, technicianRate: text, agentRate: text})}
                       keyboardType="numeric"
@@ -427,15 +427,15 @@ export default function AllUsersScreen() {
                 )}
               </View>
 
-              <Text style={[styles.label, { color: colors.text }]}>{t('users.poolRadius')}</Text>
+              <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('users.poolRadius')}</Text>
               <TextInput
-                style={[styles.modalInput, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
+                style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                 value={formData.radiusPool}
                 placeholder="P-Radius-..."
                 onChangeText={(text) => setFormData({...formData, radiusPool: text})}
               />
 
-              <Text style={[styles.label, { color: colors.text }]}>{t('users.role')}</Text>
+              <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('users.role')}</Text>
               <View style={styles.roleGrid}>
                 {roles.map((r) => (
                   <TouchableOpacity 
@@ -447,7 +447,7 @@ export default function AllUsersScreen() {
                     ]}
                     onPress={() => setFormData({...formData, role: r})}
                   >
-                    <Text style={[styles.roleChipText, { color: colors.textSecondary }, formData.role === r && styles.roleChipTextActive]}>
+                    <Text style={[styles.roleChipText, { color: colors.gold }, { color: colors.textSecondary }, formData.role === r && styles.roleChipTextActive]}>
                       {roleDisplayLabel(r)}
                     </Text>
                   </TouchableOpacity>

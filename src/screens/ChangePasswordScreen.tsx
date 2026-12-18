@@ -87,11 +87,11 @@ export default function ChangePasswordScreen() {
         >
           <View style={[styles.infoCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : palette.neutral100, borderColor: isDark ? alpha(palette.brand500, 0.3) : palette.brand200 }]}>
             <View style={[styles.iconCircle, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
-              <ShieldCheck size={24} color={palette.brand600} />
+              <ShieldCheck size={24} color={colors.gold} />
             </View>
             <View style={styles.infoTextContainer}>
-              <Text style={[styles.infoTitle, { color: colors.text }]}>{t('auth.secureAccount') || 'Amankan Akun'}</Text>
-              <Text style={[styles.infoText, { color: isDark ? palette.brand400 : palette.brand800 }]}>
+              <Text style={[styles.infoTitle, { color: colors.gold }, { color: colors.text }]}>{t('auth.secureAccount') || 'Amankan Akun'}</Text>
+              <Text style={[styles.infoText, { color: colors.gold }, { color: isDark ? palette.brand400 : palette.brand800 }]}>
                 {t('auth.passwordInstructions') || 'Gunakan password yang kuat dan unik untuk menjaga keamanan akun Anda.'}
               </Text>
             </View>
@@ -99,11 +99,11 @@ export default function ChangePasswordScreen() {
 
           <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
             <View style={styles.formGroup}>
-              <Text style={[styles.label, { color: colors.text }]}>{t('auth.currentPassword') || 'Password Saat Ini'}</Text>
+              <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('auth.currentPassword') || 'Password Saat Ini'}</Text>
               <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
-                <Key size={20} color={palette.brand500} style={styles.inputIcon} />
+                <Key size={20} color={colors.gold} style={styles.inputIcon} />
                 <TextInput
-                  style={[styles.input, { color: colors.text }]}
+                  style={[styles.input, { color: colors.text }, { color: colors.text }]}
                   value={form.currentPassword}
                   onChangeText={(text) => setForm({ ...form, currentPassword: text })}
                   secureTextEntry
@@ -116,11 +116,11 @@ export default function ChangePasswordScreen() {
             <View style={[styles.divider, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]} />
 
             <View style={styles.formGroup}>
-              <Text style={[styles.label, { color: colors.text }]}>{t('auth.newPassword') || 'Password Baru'}</Text>
+              <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('auth.newPassword') || 'Password Baru'}</Text>
               <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
-                <Lock size={20} color={palette.brand500} style={styles.inputIcon} />
+                <Lock size={20} color={colors.gold} style={styles.inputIcon} />
                 <TextInput
-                  style={[styles.input, { color: colors.text }]}
+                  style={[styles.input, { color: colors.text }, { color: colors.text }]}
                   value={form.newPassword}
                   onChangeText={(text) => setForm({ ...form, newPassword: text })}
                   secureTextEntry
@@ -133,11 +133,11 @@ export default function ChangePasswordScreen() {
             <View style={[styles.divider, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]} />
 
             <View style={styles.formGroup}>
-              <Text style={[styles.label, { color: colors.text }]}>{t('auth.confirmNewPassword') || 'Konfirmasi Password Baru'}</Text>
+              <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('auth.confirmNewPassword') || 'Konfirmasi Password Baru'}</Text>
               <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
-                <Lock size={20} color={palette.brand500} style={styles.inputIcon} />
+                <Lock size={20} color={colors.gold} style={styles.inputIcon} />
                 <TextInput
-                  style={[styles.input, { color: colors.text }]}
+                  style={[styles.input, { color: colors.text }, { color: colors.text }]}
                   value={form.confirmPassword}
                   onChangeText={(text) => setForm({ ...form, confirmPassword: text })}
                   secureTextEntry

@@ -50,7 +50,7 @@ const InputField = ({ label, icon: Icon, value, onChangeText, placeholder, secur
   const { isDark, colors } = useTheme();
   return (
     <View style={styles.inputGroup}>
-      <Text style={[styles.label, { color: colors.textSecondary }]}>{label}</Text>
+      <Text style={[styles.label, { color: colors.textMuted }, { color: colors.textSecondary }]}>{label}</Text>
       <View style={[
         styles.inputWrapper,
         { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER },
@@ -61,7 +61,7 @@ const InputField = ({ label, icon: Icon, value, onChangeText, placeholder, secur
           <Icon size={20} color={editable ? colors.textSecondary : COLORS.slate[400]} />
         </View>
         <TextInput 
-          style={[styles.input, { color: colors.text }, !editable && styles.inputDisabled, multiline && { height: 100, paddingTop: 16, textAlignVertical: 'top' }]}
+          style={[styles.input, { color: colors.text }, { color: colors.text }, !editable && styles.inputDisabled, multiline && { height: 100, paddingTop: 16, textAlignVertical: 'top' }]}
           value={value}
           onChangeText={onChangeText}
           placeholder={placeholder}
@@ -76,7 +76,7 @@ const InputField = ({ label, icon: Icon, value, onChangeText, placeholder, secur
             style={[styles.rightIconBox, { borderLeftColor: GOLD_BORDER }]} 
             onPress={onRightIconPress}
           >
-            <RightIcon size={20} color={colors.primary} />
+            <RightIcon size={20} color={colors.gold} />
           </TouchableOpacity>
         )}
       </View>
@@ -89,7 +89,7 @@ const SectionHeader = ({ title, icon: Icon }: any) => {
   return (
     <View style={styles.sectionHeader}>
       <View style={[styles.sectionIcon, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER }]}>
-        <Icon size={18} color={colors.primary} />
+        <Icon size={18} color={colors.gold} />
       </View>
       <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{title}</Text>
     </View>
@@ -385,8 +385,8 @@ export default function CustomerFormScreen() {
   if (fetchingData) {
     return (
       <CyberGlowBackground style={[styles.loadingContainer, { backgroundColor: 'transparent' }]}>
-        <ActivityIndicator size="large" color={colors.primary} />
-        <Text style={[styles.loadingText, { color: colors.textSecondary }]}>{t('users.loadingForm')}</Text>
+        <ActivityIndicator size="large" color={colors.gold} />
+        <Text style={[styles.loadingText, { color: colors.textSecondary }, { color: colors.textSecondary }]}>{t('users.loadingForm')}</Text>
       </CyberGlowBackground>
     );
   }
@@ -437,7 +437,7 @@ export default function CustomerFormScreen() {
             />
 
             <View style={styles.inputGroup}>
-              <Text style={[styles.label, { color: colors.textSecondary }]}>{t('users.profile')}</Text>
+              <Text style={[styles.label, { color: colors.textMuted }, { color: colors.textSecondary }]}>{t('users.profile')}</Text>
               <TouchableOpacity 
                 style={[styles.inputWrapper, { paddingRight: 12, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER }]}
                 onPress={() => setShowProfilePicker(true)}
@@ -553,7 +553,7 @@ export default function CustomerFormScreen() {
                         setFormData({ ...formData, routerIds: [r.id] });
                       }}
                    >
-                      <Text style={[styles.chipText, { color: colors.textSecondary }, active && styles.chipTextActive]}>{r.name}</Text>
+                      <Text style={[styles.chipText, { color: colors.textSecondary }, { color: colors.textSecondary }, active && styles.chipTextActive]}>{r.name}</Text>
                       {active && <Check size={14} color="#ffffff" style={{ marginLeft: 4 }} />}
                    </TouchableOpacity>
                  )})}
@@ -565,7 +565,7 @@ export default function CustomerFormScreen() {
             <SectionHeader title={t('users.assignment')} icon={Users} />
 
             <View style={styles.inputGroupSpecial}>
-              <Text style={[styles.label, { color: colors.textSecondary }]}>Teknisi penanggung jawab</Text>
+              <Text style={[styles.label, { color: colors.textMuted }, { color: colors.textSecondary }]}>Teknisi penanggung jawab</Text>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll}>
                   <TouchableOpacity 
                       style={[
@@ -575,7 +575,7 @@ export default function CustomerFormScreen() {
                       ]}
                       onPress={() => setFormData({ ...formData, technicianId: '', agentId: '' })}
                    >
-                      <Text style={[styles.chipText, { color: colors.textSecondary }, !(formData.technicianId || formData.agentId) && styles.chipTextActive]}>{t('users.noTechnician')}</Text>
+                      <Text style={[styles.chipText, { color: colors.textSecondary }, { color: colors.textSecondary }, !(formData.technicianId || formData.agentId) && styles.chipTextActive]}>{t('users.noTechnician')}</Text>
                   </TouchableOpacity>
                   {technicians.map((t) => (
                    <TouchableOpacity 
@@ -587,7 +587,7 @@ export default function CustomerFormScreen() {
                       ]}
                       onPress={() => setFormData({ ...formData, technicianId: t.id, agentId: t.id })}
                    >
-                      <Text style={[styles.chipText, { color: colors.textSecondary }, (formData.technicianId || formData.agentId) === t.id && styles.chipTextActive]}>{t.fullName || t.username}</Text>
+                      <Text style={[styles.chipText, { color: colors.textSecondary }, { color: colors.textSecondary }, (formData.technicianId || formData.agentId) === t.id && styles.chipTextActive]}>{t.fullName || t.username}</Text>
                    </TouchableOpacity>
                  ))}
               </ScrollView>
@@ -619,16 +619,16 @@ export default function CustomerFormScreen() {
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContainer, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.4) : GOLD_BORDER, borderWidth: 1 }]}>
             <View style={styles.modalHeader}>
-              <Text style={[styles.modalTitle, { color: colors.text }]}>{t('users.selectProfile')}</Text>
+              <Text style={[styles.modalTitle, { color: colors.text }, { color: colors.text }]}>{t('users.selectProfile')}</Text>
               <TouchableOpacity onPress={() => setShowProfilePicker(false)} style={styles.closeButton}>
-                <Text style={styles.closeButtonText}>{t('common.close')}</Text>
+                <Text style={[styles.closeButtonText, { color: colors.gold }, { color: colors.gold }]}>{t('common.close')}</Text>
               </TouchableOpacity>
             </View>
 
             <View style={[styles.searchContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
               <Search size={18} color={COLORS.slate[400]} style={{ marginRight: 8 }} />
               <TextInput
-                style={[styles.searchInput, { color: colors.text }]}
+                style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}
                 placeholder={t('common.search')}
                 value={profileSearch}
                 onChangeText={setProfileSearch}
@@ -661,12 +661,12 @@ export default function CustomerFormScreen() {
                       <Text style={[
       styles.pickerItemText,
       { color: colors.text },
-      formData.profile === item.name && (isDark ? { color: palette.brand600, fontWeight: '800' } : styles.pickerItemTextActive)
+      formData.profile === item.name && (isDark ? { color: colors.gold, fontWeight: '800' } : styles.pickerItemTextActive)
     ]}>
                         {item.name}
                       </Text>
                       {item.price > 0 && (
-                        <Text style={styles.pickerItemSubtext}>Rp {item.price.toLocaleString('id-ID')}</Text>
+                        <Text style={[styles.pickerItemSubtext, { color: colors.textMuted }, { color: colors.textMuted }]}>Rp {item.price.toLocaleString('id-ID')}</Text>
                       )}
                     </View>
                   </View>
@@ -678,7 +678,7 @@ export default function CustomerFormScreen() {
               ListEmptyComponent={
                 <View style={styles.emptyContainer}>
                   <Package size={48} color={colors.textSecondary} />
-                  <Text style={styles.emptyText}>{t('common.noData')}</Text>
+                  <Text style={[styles.emptyText, { color: colors.textMuted }, { color: colors.textMuted }]}>{t('common.noData')}</Text>
                 </View>
               }
             />

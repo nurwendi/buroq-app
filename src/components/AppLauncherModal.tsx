@@ -87,7 +87,7 @@ export default function AppLauncherModal({ visible, onClose }: Props) {
           >
             <BlurView intensity={90} tint={isDark ? "dark" : "light"} style={[styles.modalContent, { backgroundColor: isDark ? (Platform.OS === 'android' ? colors.card : alpha(palette.neutral900, 0.92)) : (Platform.OS === 'android' ? '#ffffff' : 'rgba(255, 255, 255, 0.85)'), borderColor: colors.border }, { paddingBottom: insets.bottom + 120 }]}>
             <View style={styles.header}>
-              <Text style={[styles.title, { color: colors.text }]}>{t('menu.applications')}</Text>
+              <Text style={[styles.title, { color: colors.text }, { color: colors.text }]}>{t('menu.applications')}</Text>
             </View>
 
             <View style={styles.gridContainer}>
@@ -100,9 +100,9 @@ export default function AppLauncherModal({ visible, onClose }: Props) {
                     onPress={() => handleNavigate(item.nav)}
                   >
                     <View style={[styles.iconContainer, { backgroundColor: colors.subtle, borderColor: colors.border }]}>
-                      <Icon size={32} color={palette.brand600} />
+                      <Icon size={32} color={colors.gold} />
                     </View>
-                    <Text style={[styles.itemText, { color: colors.text }]} numberOfLines={1}>{item.name}</Text>
+                    <Text style={[styles.itemText, { color: colors.gold }, { color: colors.text }]} numberOfLines={1}>{item.name}</Text>
                   </TouchableOpacity>
                 );
               })}
@@ -112,7 +112,7 @@ export default function AppLauncherModal({ visible, onClose }: Props) {
               <TouchableOpacity onPress={onClose} style={styles.bottomCloseButton}>
                 <X size={28} color="#ffffff" />
               </TouchableOpacity>
-              <Text style={styles.closeText}>{t('common.close')}</Text>
+              <Text style={[styles.closeText, { color: colors.gold }, { color: colors.gold }]}>{t('common.close')}</Text>
             </View>
 
             </BlurView>
