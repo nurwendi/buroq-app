@@ -1,5 +1,5 @@
 import React from 'react';
-import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import LoginScreen from '../screens/LoginScreen';
@@ -7,7 +7,7 @@ import MainStack from './MainStack';
 import { ActivityIndicator, View } from 'react-native';
 import NativeNotificationHandler from '../components/NativeNotificationHandler';
 
-const Stack = createStackNavigator();
+const Stack = createNativeStackNavigator();
 
 export default function Navigation() {
   const { user, loading } = useAuth();
@@ -26,8 +26,8 @@ export default function Navigation() {
     <Stack.Navigator 
       screenOptions={{ 
         headerShown: false,
-        cardStyle: { backgroundColor: colors.background },
-        ...TransitionPresets.FadeFromBottomAndroid,
+        contentStyle: { backgroundColor: colors.background },
+        animation: 'fade', // animasi native (berjalan di thread UI, tidak tersendat)
       }}
     >
       {user ? (

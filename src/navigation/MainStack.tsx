@@ -5,7 +5,7 @@ import TouchableScale from '../components/TouchableScale';
 import ScreenErrorBoundary from '../components/ScreenErrorBoundary';
 import { withSwipeTabs } from '../components/SwipeTabs';
 import { useNavigation } from '@react-navigation/native';
-import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Home, Users, LayoutGrid, MessageSquare, Settings, LucideIcon } from 'lucide-react-native';
@@ -233,7 +233,7 @@ function DockButton({ children, style, onPress, onLongPress, accessibilityState,
   );
 }
 
-const Stack = createStackNavigator();
+const Stack = createNativeStackNavigator();
 
 export default function MainStack() {
   const navigation = useNavigation<any>();
@@ -257,8 +257,10 @@ export default function MainStack() {
       screenOptions={{
         headerShown: false,
         gestureEnabled: true,
-        cardStyle: { backgroundColor: colors.background },
-        ...TransitionPresets.SlideFromRightIOS,
+        contentStyle: { backgroundColor: colors.background },
+        // Transisi native (thread UI): geser dari kanan, halus walau halaman berat
+        animation: 'ios_from_right',
+        animationDuration: 280,
       }}
     >
       <Stack.Screen name="Home" component={MainTabs} />

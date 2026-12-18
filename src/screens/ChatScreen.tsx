@@ -24,6 +24,7 @@ import TouchableOpacity from '../components/TouchableScale';
 import * as ImagePicker from 'expo-image-picker';
 import * as ImageManipulator from 'expo-image-manipulator';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Reanimated, { useAnimatedKeyboard, useAnimatedStyle } from 'react-native-reanimated';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import {
   ArrowLeft,
@@ -209,7 +210,6 @@ export default function ChatScreen() {
   const [loadingMessages, setLoadingMessages] = useState(false);
   const [sending, setSending] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
-  const [keyboardHeight, setKeyboardHeight] = useState(0);
   const [showScrollDown, setShowScrollDown] = useState(false);
 
   const flatListRef = useRef<FlatList>(null);
@@ -217,24 +217,16 @@ export default function ChatScreen() {
   const handledInitialRoomRef = useRef<string | null>(null);
   const lastMsgTimeRef = useRef<string | null>(null);
 
-  // Keyboard listener for edge-to-edge Android & iOS
-  useEffect(() => {
-    const showEvent = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
-    const hideEvent = Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide';
-
-    const showSub = Keyboard.addListener(showEvent, (e) => {
-      setKeyboardHeight(e.endCoordinates.height);
-      setTimeout(() => {
-        flatListRef.current?.scrollToEnd({ animated: true });
-      }, 120);
-    });
-    const hideSub = Keyboard.addListener(hideEvent, () => {
-      setKeyboardHeight(0);
-    });
-    return () => {
-      showSub.remove();
-      hideSub.remove();
-    };
+  // Keyboard mengikuti animasi keyboard asli frame-per-frame (halus, tidak loncat)
+  const keyboard = useAnimatedKeyboard();
+  const minBottom = Math.max(insets.bottom, 12);
+  const inputBarAnimStyle = useAnimatedStyle(() => ({
+    paddingBottom: Math.max(keyboard.height.value + 8, minBottom),
+  }));
+  const listData = useMemo(() => [...messages].reverse(), [messages]);
+  // Daftar pesan dibalik (inverted): pesan terbaru di bawah & langsung terlihat saat chat dibuka
+  const scrollToLatest = useCallback((animated = true) => {
+    flatListRef.current?.scrollToOffset({ offset: 0, animated });
   }, []);
 
   const handleExitScreen = useCallback(() => {
@@ -383,7 +375,7 @@ export default function ChatScreen() {
         createdAt: new Date().toISOString(),
       } as ChatMessage,
     ]);
-    setTimeout(() => flatListRef.current?.scrollToEnd({ animated: true }), 60);
+    setTimeout(() => scrollToLatest(true), 60);
     setSending(true);
     setInputText('');
     setReplyingTo(null);
@@ -395,7 +387,7 @@ export default function ChatScreen() {
       if (res.data?.message) {
         lastMsgTimeRef.current = res.data.message.createdAt;
         setMessages((prev) => prev.map((m) => (m.id === tempId ? res.data.message : m)));
-        setTimeout(() => flatListRef.current?.scrollToEnd({ animated: true }), 80);
+        setTimeout(() => scrollToLatest(true), 80);
       }
       fetchRooms();
     } catch (err) {
@@ -439,7 +431,7 @@ export default function ChatScreen() {
         if (msgRes.data?.message) {
           lastMsgTimeRef.current = msgRes.data.message.createdAt;
           setMessages((prev) => [...prev, msgRes.data.message]);
-          setTimeout(() => flatListRef.current?.scrollToEnd({ animated: true }), 100);
+          setTimeout(() => scrollToLatest(true), 100);
         }
         setInputText('');
         setReplyingTo(null);
@@ -683,7 +675,8 @@ export default function ChatScreen() {
     return (
       <KeyboardAvoidingView
         style={[styles.container, { backgroundColor: wa.chatCanvas }]}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={undefined}
+        enabled={false}
       >
         <StatusBar barStyle="light-content" backgroundColor={wa.headerBg} translucent />
 
@@ -747,16 +740,18 @@ export default function ChatScreen() {
           <View style={{ flex: 1 }}>
             <FlatList
               ref={flatListRef}
-              data={messages}
+              data={listData}
+              inverted={listData.length > 0}
+              initialNumToRender={20}
+              maxToRenderPerBatch={12}
+              windowSize={9}
               keyExtractor={(item) => item.id}
               contentContainerStyle={styles.messagesList}
               keyboardShouldPersistTaps="handled"
-              onContentSizeChange={() => flatListRef.current?.scrollToEnd({ animated: false })}
               onScroll={(ev) => {
-                const { contentOffset, contentSize, layoutMeasurement } = ev.nativeEvent;
-                const distFromBottom =
-                  contentSize.height - (contentOffset.y + layoutMeasurement.height);
-                setShowScrollDown(distFromBottom > 180);
+                // inverted: offset 0 = paling bawah (pesan terbaru)
+                const next = ev.nativeEvent.contentOffset.y > 180;
+                setShowScrollDown((cur) => (cur === next ? cur : next));
               }}
               scrollEventThrottle={32}
               ListEmptyComponent={
@@ -771,7 +766,7 @@ export default function ChatScreen() {
               }
               renderItem={({ item, index }) => {
                 const isMe = Boolean(user && item.senderId === user.id);
-                const prev = index > 0 ? messages[index - 1] : null;
+                const prev = index + 1 < listData.length ? listData[index + 1] : null; // pesan sebelumnya (lebih lama)
                 const showDateChip =
                   !prev ||
                   new Date(prev.createdAt).toDateString() !==
@@ -911,7 +906,7 @@ export default function ChatScreen() {
             {showScrollDown && (
               <TouchableOpacity
                 style={[styles.scrollDownFab, { backgroundColor: wa.otherBubble }]}
-                onPress={() => flatListRef.current?.scrollToEnd({ animated: true })}
+                onPress={() => scrollToLatest(true)}
                 activeOpacity={0.85}
               >
                 <ChevronDown size={20} color={wa.textSecondary} />
@@ -946,13 +941,11 @@ export default function ChatScreen() {
         )}
 
         {/* WhatsApp Floating Pill Input Bar */}
-        <View
+        <Reanimated.View
           style={[
             styles.waInputOuter,
-            {
-              backgroundColor: wa.inputRowBg,
-              paddingBottom: keyboardHeight > 0 ? keyboardHeight + Math.max(insets.bottom, 28) : Math.max(insets.bottom, 12),
-            },
+            { backgroundColor: wa.inputRowBg },
+            inputBarAnimStyle,
           ]}
         >
           <View style={[styles.waInputPill, { backgroundColor: wa.inputPillBg }]}>
@@ -1008,7 +1001,7 @@ export default function ChatScreen() {
               <Send size={19} color="#ffffff" style={{ marginLeft: 2 }} />
             )}
           </TouchableOpacity>
-        </View>
+        </Reanimated.View>
 
         {/* Long-Press Message Action Sheet Modal */}
         <Modal
