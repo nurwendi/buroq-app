@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Linking, Animated, AppState } from 'react-native';
 import apiClient from '../api/client';
 import TouchableScale from '../components/TouchableScale';
+import ScreenErrorBoundary from '../components/ScreenErrorBoundary';
 import { withSwipeTabs } from '../components/SwipeTabs';
 import { useNavigation } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
@@ -127,9 +128,9 @@ function MainTabs() {
 
   return (
     <Tab.Navigator
+      screenLayout={({ children, route }: any) => <ScreenErrorBoundary name={route?.name}>{children}</ScreenErrorBoundary>}
       screenOptions={{
         headerShown: false,
-        animation: 'shift',
         tabBarHideOnKeyboard: true, // keyboard chat tidak tertutup dock
         // Tanpa efek ripple kotak Android; diganti animasi tekan halus
         tabBarButton: (props: any) => <DockButton {...props} />,
@@ -252,6 +253,7 @@ export default function MainStack() {
 
   return (
     <Stack.Navigator
+      screenLayout={({ children, route }: any) => <ScreenErrorBoundary name={route?.name}>{children}</ScreenErrorBoundary>}
       screenOptions={{
         headerShown: false,
         gestureEnabled: true,

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Easing, StyleSheet, Text, AccessibilityInfo, useWindowDimensions } from 'react-native';
+import { Animated, Easing, StyleSheet, Text, AccessibilityInfo, useWindowDimensions, InteractionManager } from 'react-native';
 import Svg, { Circle, Ellipse, Path, G } from 'react-native-svg';
 
 const GOLD = '#c9a24a';
@@ -9,6 +9,7 @@ const SILVER = '#c9ccd3';
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 const AnimatedEllipse = Animated.createAnimatedComponent(Ellipse);
+const AnimatedG = Animated.createAnimatedComponent(G);
 
 // Logo Buroq (dua panah) dalam bentuk garis saja
 const CHEVRON_BIG = 'M58 12 H86 L116 64 L86 116 H58 L88 64 Z';
@@ -39,25 +40,30 @@ export default function LaunchAnimation({ title, subtitle }: { title: string; su
 
   useEffect(() => {
     let cancelled = false;
-    Animated.loop(Animated.timing(twinkle, { toValue: 1, duration: 900, easing: Easing.inOut(Easing.sin), useNativeDriver: false })).start();
-    AccessibilityInfo.isReduceMotionEnabled().catch(() => false).then((reduce) => {
+    const begin = (reduce: boolean) => {
       if (cancelled) return;
+      Animated.loop(Animated.timing(twinkle, { toValue: 1, duration: 1100, easing: Easing.inOut(Easing.sin), useNativeDriver: false })).start();
       if (reduce) {
         draw.setValue(1); logo.setValue(1); textIn.setValue(1);
-        Animated.timing(out, { toValue: 1, duration: 250, delay: 500, useNativeDriver: false }).start(() => setDone(true));
+        Animated.timing(out, { toValue: 1, duration: 250, delay: 500, useNativeDriver: true }).start(() => setDone(true));
         return;
       }
+      // Garis digambar (JS) berjalan bersamaan; teks & pudar keluar memakai native driver agar mulus
+      Animated.timing(draw, { toValue: 1, duration: 1200, easing: Easing.bezier(0.4, 0, 0.2, 1), useNativeDriver: false }).start();
+      Animated.timing(logo, { toValue: 1, duration: 950, delay: 380, easing: Easing.bezier(0.4, 0, 0.2, 1), useNativeDriver: false }).start();
       Animated.sequence([
-        Animated.parallel([
-          Animated.timing(draw, { toValue: 1, duration: 1100, easing: Easing.inOut(Easing.cubic), useNativeDriver: false }),
-          Animated.timing(logo, { toValue: 1, duration: 900, delay: 350, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
-          Animated.timing(textIn, { toValue: 1, duration: 500, delay: 800, easing: Easing.out(Easing.cubic), useNativeDriver: false }),
-        ]),
-        Animated.delay(350),
-        Animated.timing(out, { toValue: 1, duration: 400, easing: Easing.in(Easing.cubic), useNativeDriver: false }),
+        Animated.timing(textIn, { toValue: 1, duration: 520, delay: 820, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+        Animated.delay(420),
+        Animated.timing(out, { toValue: 1, duration: 420, easing: Easing.inOut(Easing.cubic), useNativeDriver: true }),
       ]).start(() => setDone(true));
+    };
+    // Tunggu frame pertama tergambar & tugas awal aplikasi selesai, supaya gerakan awal tidak tersendat
+    const task = InteractionManager.runAfterInteractions(() => {
+      requestAnimationFrame(() => {
+        AccessibilityInfo.isReduceMotionEnabled().catch(() => false).then((r) => begin(!!r));
+      });
     });
-    return () => { cancelled = true; };
+    return () => { cancelled = true; task.cancel?.(); };
   }, []);
 
   if (done) return null;
@@ -84,16 +90,12 @@ export default function LaunchAnimation({ title, subtitle }: { title: string; su
   return (
     <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.overlay, { opacity: overlayOpacity, transform: [{ scale: zoom }] }]}>
       <Svg width={W} height={H} style={StyleSheet.absoluteFill}>
-        {stars.map((s, i) => (
-          <AnimatedCircle
-            key={i}
-            cx={s.x}
-            cy={s.y}
-            r={s.rad}
-            fill={s.color}
-            opacity={twinkle.interpolate({ inputRange: [0, 0.5, 1], outputRange: s.phase > 0.5 ? [0.25, 1, 0.25] : [1, 0.3, 1] })}
-          />
-        ))}
+        <AnimatedG opacity={twinkle.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0.3, 1, 0.3] })}>
+          {stars.filter((s) => s.phase > 0.5).map((s, i) => <Circle key={i} cx={s.x} cy={s.y} r={s.rad} fill={s.color} />)}
+        </AnimatedG>
+        <AnimatedG opacity={twinkle.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 0.35, 1] })}>
+          {stars.filter((s) => s.phase <= 0.5).map((s, i) => <Circle key={i} cx={s.x} cy={s.y} r={s.rad} fill={s.color} />)}
+        </AnimatedG>
         {/* orbit putus-putus */}
         <AnimatedEllipse cx={W * 0.52} cy={H * 0.52} rx={W * 0.62} ry={H * 0.42} stroke={GOLD} strokeOpacity={0.22} strokeWidth={1}
           fill="none" strokeDasharray="4 8" opacity={draw} />
