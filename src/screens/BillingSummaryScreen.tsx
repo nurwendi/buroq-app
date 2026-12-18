@@ -151,7 +151,7 @@ export default function BillingSummaryScreen({ route, navigation }: any) {
   return (
     <View style={styles.container}>
       <StatusBar barStyle={colors.statusBar} />
-      <GradientHeader title="Ringkasan Tagihan" subtitle={subtitle} onBackPress={() => navigation.goBack()} />
+      <GradientHeader title="Ringkasan Tagihan" subtitle={subtitle} onBackPress={route?.params?.tab ? undefined : () => navigation.goBack()} />
 
       {loading ? (
         <View style={styles.center}>
