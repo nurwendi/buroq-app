@@ -29,8 +29,10 @@ import {
   CheckCircle2,
   ChevronDown,
   PauseCircle,
-  RotateCcw
+  RotateCcw,
+  Share2
 } from 'lucide-react-native';
+import { useReceiptShare } from '../components/ReceiptShareHost';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import apiClient from '../api/client';
 import { useLanguage } from '../context/LanguageContext';
@@ -308,17 +310,16 @@ export default function PaymentFormScreen() {
     }
   };
 
-  const handlePrint = async () => {
-    if (!lastPayment || !selectedCustomer) return;
-    
-    try {
-      setLoading(true);
+  const { shareReceipt, receiptHost } = useReceiptShare();
+
+  // Data struk yang sama untuk cetak thermal dan gambar yang dibagikan
+  const buildReceipt = async () => {
       // Fetch enriched payment data to get the customer's assigned agent name (even if Admin records payment)
       const res = await apiClient.get(`/api/billing/payments?username=${selectedCustomer.username}`);
       const enrichedPayment = Array.isArray(res.data) ? res.data.find((p: any) => p.invoiceNumber === lastPayment.invoiceNumber) : null;
       
       const allPaid: any[] = lastPayment._all || [lastPayment];
-      await printReceipt({
+      return {
         invoiceNumber: allPaid.map((p: any) => p.invoiceNumber).join(', '),
         customerName: selectedCustomer.name,
         username: selectedCustomer.username,
@@ -332,7 +333,27 @@ export default function PaymentFormScreen() {
         // Periode diambil dari tagihan yang benar-benar tercatat lunas (satu baris per bulan)
         periods: allPaid.map((p: any) => `${months[p.month]} ${p.year}`),
         unpaid: await fetchUnpaid(selectedCustomer.username),
-      });
+      };
+  };
+
+  const handleShare = async () => {
+    if (!lastPayment || !selectedCustomer) return;
+    try {
+      setLoading(true);
+      await shareReceipt(await buildReceipt());
+    } catch (e: any) {
+      showAlert({ title: t('common.error'), message: e?.message || 'Gagal membagikan struk', type: 'error' });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handlePrint = async () => {
+    if (!lastPayment || !selectedCustomer) return;
+
+    try {
+      setLoading(true);
+      await printReceipt(await buildReceipt());
       showAlert({ title: t('common.success'), message: t('billing.printingReceipt'), type: 'success' });
     } catch (e: any) {
       const errorMsg = e?.message || String(e);
@@ -652,6 +673,11 @@ export default function PaymentFormScreen() {
                       <Printer size={20} color={COLORS.white} />
                       <Text style={styles.printBtnText}>{t('billing.printReceipt')}</Text>
                    </TouchableOpacity>
+
+                   <TouchableOpacity style={[styles.printBtnAction, { backgroundColor: colors.primary, shadowColor: colors.primary }]} onPress={handleShare}>
+                      <Share2 size={20} color={COLORS.white} />
+                      <Text style={styles.printBtnText}>Bagikan struk</Text>
+                   </TouchableOpacity>
                    
                    <TouchableOpacity 
                      style={[styles.doneBtn, { borderColor: colors.border }]} 
@@ -755,6 +781,7 @@ export default function PaymentFormScreen() {
         </Modal>
 
       </KeyboardAvoidingView>
+      {receiptHost}
     </CyberGlowBackground>
   );
 }

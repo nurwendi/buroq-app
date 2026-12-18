@@ -10,7 +10,9 @@ import {
   ScrollView,
   TextInput,
 } from 'react-native';
-import { CreditCard, Printer, Clock, PauseCircle, Banknote, RotateCcw, Search } from 'lucide-react-native';
+import { CreditCard, Printer, Clock, PauseCircle, Banknote, RotateCcw, Search, Share2 } from 'lucide-react-native';
+import { useReceiptShare } from '../components/ReceiptShareHost';
+import type { ReceiptData } from '../utils/printer';
 import { useFocusEffect } from '@react-navigation/native';
 import apiClient from '../api/client';
 import { useLanguage } from '../context/LanguageContext';
@@ -81,9 +83,10 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
     await fetchPayments();
   };
 
-  const handlePrint = async (item: any) => {
-    try {
-      await printReceipt({
+  const { shareReceipt, receiptHost } = useReceiptShare();
+
+  // Data struk yang sama untuk cetak thermal dan gambar yang dibagikan
+  const buildReceipt = async (item: any): Promise<ReceiptData> => ({
         invoiceNumber: item.invoiceNumber,
         customerName: item.customerName || item.username,
         username: item.username,
@@ -96,7 +99,19 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
         paymentMethod: String(item.method || 'cash').toLowerCase() === 'cash' ? 'Tunai' : String(item.method).toLowerCase() === 'transfer' ? 'Transfer' : String(item.method || 'Tunai'),
         // Petugas: teknisi/agen yang menangani pelanggan (data dari server)
         agentFullName: (item.agentFullName && item.agentFullName !== '-') ? item.agentFullName : (item.technicianName && item.technicianName !== '-') ? item.technicianName : 'Petugas',
-      });
+  });
+
+  const handleShare = async (item: any) => {
+    try {
+      await shareReceipt(await buildReceipt(item));
+    } catch (error: any) {
+      showAlert({ title: t('common.error'), message: error?.message || 'Gagal membagikan struk', type: 'error' });
+    }
+  };
+
+  const handlePrint = async (item: any) => {
+    try {
+      await printReceipt(await buildReceipt(item));
       showAlert({
         title: t('common.success'),
         message: t('billing.printSuccess') || 'Struk berhasil dicetak',
@@ -288,21 +303,38 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
         ) : null}
 
         {paid ? (
-          <AnimatedPressable
-            style={[
-              styles.printButton,
-              {
-                backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
-                borderColor: isDark ? GOLD_BORDER : colors.border,
-              },
-            ]}
-            onPress={() => handlePrint(item)}
-          >
-            <Printer size={15} color={colors.text} />
-            <Text style={[styles.printButtonText, { color: colors.text }]}>
-              {t('billing.printReceipt') || 'Cetak Struk'}
-            </Text>
-          </AnimatedPressable>
+          <View style={styles.unpaidActionsRow}>
+            <AnimatedPressable
+              style={[
+                styles.printButton,
+                { flex: 1 },
+                {
+                  backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
+                  borderColor: isDark ? GOLD_BORDER : colors.border,
+                },
+              ]}
+              onPress={() => handlePrint(item)}
+            >
+              <Printer size={15} color={colors.text} />
+              <Text style={[styles.printButtonText, { color: colors.text }]}>
+                {t('billing.printReceipt') || 'Cetak Struk'}
+              </Text>
+            </AnimatedPressable>
+            <AnimatedPressable
+              style={[
+                styles.printButton,
+                { flex: 1 },
+                {
+                  backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)',
+                  borderColor: isDark ? GOLD_BORDER : colors.border,
+                },
+              ]}
+              onPress={() => handleShare(item)}
+            >
+              <Share2 size={15} color={colors.text} />
+              <Text style={[styles.printButtonText, { color: colors.text }]}>Bagikan</Text>
+            </AnimatedPressable>
+          </View>
         ) : !closed ? (
           <View style={styles.unpaidActionsRow}>
             <AnimatedPressable
@@ -467,6 +499,7 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
         visible={printerModalVisible}
         onClose={() => setPrinterModalVisible(false)}
       />
+      {receiptHost}
     </CyberGlowBackground>
   );
 }
