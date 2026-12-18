@@ -51,6 +51,7 @@ import AnimatedPressable from '../../components/AnimatedPressable';
 
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../../theme/palette';
 import { markAppReady } from '../../utils/appReady';
+import RegisterCustomerCard from '../../components/RegisterCustomerCard';
 export default function AdminDashboardView() {
   const { user, logout } = useAuth();
   const { isDark, colors } = useTheme();
@@ -236,6 +237,9 @@ export default function AdminDashboardView() {
 
         <View style={styles.bodyContent}>
           {!loadingStats && <GettingStartedCard totalCustomers={stats.totalCustomers} systemUserCount={(stats as any).systemUserCount} />}
+
+          {/* Pendaftaran pelanggan baru */}
+          <RegisterCustomerCard pendingCount={stats.pendingRegistrationsCount || 0} />
 
           {/* CENTERPIECE: Donut Chart Hero in Cyber-Aurora Glow Frame */}
           <GlassCard

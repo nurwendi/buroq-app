@@ -43,6 +43,7 @@ import AnimatedPressable from '../../components/AnimatedPressable';
 
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../../theme/palette';
 import { markAppReady } from '../../utils/appReady';
+import RegisterCustomerCard from '../../components/RegisterCustomerCard';
 export default function StaffDashboardView() {
   const { user, logout } = useAuth();
   const { isDark, colors } = useTheme();
@@ -210,6 +211,9 @@ export default function StaffDashboardView() {
         )}
 
         <View style={styles.bodyContent}>
+          {/* Pendaftaran pelanggan baru */}
+          <RegisterCustomerCard pendingCount={stats?.pendingRegistrationsCount || 0} />
+
           {/* Customer Status Donut Chart */}
           <GlassCard
             interactive
