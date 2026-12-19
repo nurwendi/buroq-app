@@ -247,31 +247,47 @@ export default function PaymentFormScreen() {
     });
   };
 
+  // Daftar pelanggan dimuat sekali; pencarian disaring di HP (cepat, tanpa memanggil server tiap ketik)
+  const [allCustomers, setAllCustomers] = useState<any[]>([]);
+  const [listLoading, setListLoading] = useState(true);
   useEffect(() => {
-    if (searchText.length > 2) {
-      searchCustomers();
-    } else {
-      setSearchResults([]);
-    }
-  }, [searchText]);
+    let alive = true;
+    (async () => {
+      try {
+        const response = await apiClient.get(`/api/customers?lite=true`);
+        if (alive) setAllCustomers(Object.values(response.data || {}).filter((c: any) => c && c.username));
+      } catch (e) {
+        console.error('Load customers failed', e);
+      } finally {
+        if (alive) setListLoading(false);
+      }
+    })();
+    return () => { alive = false; };
+  }, []);
 
-  const searchCustomers = async () => {
-    setSearching(true);
-    try {
-      const response = await apiClient.get(`/api/customers?lite=true`);
-      const all = Object.values(response.data);
-      const filtered = all.filter((c: any) => 
-        c.name?.toLowerCase().includes(searchText.toLowerCase()) || 
-        c.username?.toLowerCase().includes(searchText.toLowerCase()) ||
-        c.phone?.includes(searchText)
+  useEffect(() => {
+    const q = searchText.trim().toLowerCase();
+    if (q.length === 0) {
+      // Tanpa kata kunci: tampilkan pelanggan yang punya tunggakan (paling banyak bulan dulu)
+      setSearchResults(
+        allCustomers
+          .filter((c: any) => Number(c.unpaidCount || 0) > 0)
+          .sort((a: any, b: any) => Number(b.unpaidCount || 0) - Number(a.unpaidCount || 0))
+          .slice(0, 30)
       );
-      setSearchResults(filtered.slice(0, 10));
-    } catch (e) {
-      console.error('Search failed', e);
-    } finally {
-      setSearching(false);
+      return;
     }
-  };
+    setSearchResults(
+      allCustomers
+        .filter((c: any) =>
+          String(c.name || '').toLowerCase().includes(q) ||
+          String(c.username || '').toLowerCase().includes(q) ||
+          String(c.customerId || '').toLowerCase().includes(q) ||
+          String(c.phone || '').includes(q)
+        )
+        .slice(0, 30)
+    );
+  }, [searchText, allCustomers]);
 
   const handleSave = async () => {
     if (!selectedCustomer) {
@@ -426,8 +442,16 @@ export default function PaymentFormScreen() {
                     onChangeText={setSearchText}
                     placeholderTextColor={COLORS.slate[400]}
                   />
-                  {searching && <ActivityIndicator size="small" color={COLORS.primary} style={{ marginRight: 15 }} />}
+                  {(searching || listLoading) && <ActivityIndicator size="small" color={COLORS.primary} style={{ marginRight: 15 }} />}
                 </View>
+                <Text style={{ color: colors.textSecondary, fontSize: 12, marginTop: 10, marginBottom: 4 }}>
+                  {searchText.trim() ? `Hasil pencarian (${searchResults.length})` : 'Pelanggan dengan tunggakan'}
+                </Text>
+                {!listLoading && searchResults.length === 0 && (
+                  <Text style={{ color: colors.textSecondary, fontSize: 13, paddingVertical: 12 }}>
+                    {searchText.trim() ? 'Pelanggan tidak ditemukan.' : 'Tidak ada tunggakan. Cari nama, ID pelanggan, atau no HP di atas.'}
+                  </Text>
+                )}
                 {searchResults.length > 0 && (
                   <View style={[styles.resultsList, { backgroundColor: isDark ? palette.neutral900 : '#ffffff', borderColor: GOLD_BORDER }]}>
                     {searchResults.map((item: any) => (
@@ -442,7 +466,14 @@ export default function PaymentFormScreen() {
                       >
                         <View>
                            <Text style={[styles.resultName, { color: colors.text }, { color: colors.text }]}>{item.name}</Text>
-                           <Text style={[styles.resultUser, { color: colors.textSecondary }, { color: isDark ? palette.brand400 : COLORS.slate[500] }]}>{item.username}</Text>
+                           <Text style={[styles.resultUser, { color: colors.textSecondary }, { color: isDark ? palette.brand400 : COLORS.slate[500] }]}>{item.customerId || item.username}</Text>
+                           {Number(item.unpaidCount || 0) > 0 ? (
+                             <Text style={{ color: colors.warningText, fontSize: 12, fontWeight: '700', marginTop: 2 }}>
+                               Tunggakan {item.unpaidCount} bulan · Rp {Number(item.unpaidAmount || 0).toLocaleString('id-ID')}
+                             </Text>
+                           ) : (
+                             <Text style={{ color: colors.successText, fontSize: 12, fontWeight: '700', marginTop: 2 }}>Lunas</Text>
+                           )}
                         </View>
                         <ChevronRight size={18} color={COLORS.slate[400]} />
                       </TouchableOpacity>
