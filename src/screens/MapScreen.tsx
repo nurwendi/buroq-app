@@ -24,6 +24,21 @@ const escapeHtml = (value: any): string =>
     .replace(/\$/g, '&#36;')
     .replace(/\\/g, '&#92;');
 
+// Ikon sinyal (sama dengan peta web). kind: emerald | rose | orange | weak
+const SIGNAL_COLORS: Record<string, string> = { emerald: '#10b981', rose: '#f43f5e', orange: '#f97316', weak: '#a855f7' };
+function signalSvg(kind: string, size = 26) {
+  const op = kind === 'weak' ? ' opacity=".35"' : '';
+  const slash = kind === 'rose' ? '<path d="M3 3l18 18" stroke-width="2.6"/>' : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M8.5 16.5a5 5 0 0 1 7 0"${op}/><path d="M5 13a10 10 0 0 1 14 0"${op}/><path d="M1.5 9.5a15 15 0 0 1 21 0"${op}/><circle cx="12" cy="20" r="1.6" fill="#fff" stroke="none"/>${slash}</svg>`;
+}
+function signalMarkerHtml(kind: string) {
+  const color = SIGNAL_COLORS[kind] || SIGNAL_COLORS.emerald;
+  const pulse = kind === 'emerald' || kind === 'weak'
+    ? `<span style="position:absolute;inset:0;border-radius:50%;background:${color};opacity:.28;animation:ping 2.6s cubic-bezier(0,0,.2,1) infinite"></span>`
+    : '';
+  return `<div style="position:relative;width:52px;height:52px;display:flex;align-items:center;justify-content:center">${pulse}<span style="position:relative;width:46px;height:46px;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center">${signalSvg(kind)}</span></div>`;
+}
+
 export default function MapScreen({ navigation }: any) {
   const { isDark, colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -72,6 +87,18 @@ export default function MapScreen({ navigation }: any) {
 
   const mapHtml = useMemo(() => {
     const markers: string[] = [];
+    // Ringkasan berupa kalimat + legenda ikon sinyal (bukan sekadar angka)
+    const pct = counts.all ? Math.round((counts.online / counts.all) * 100) : 0;
+    const extra = [
+      counts.offline > 0 ? `${counts.offline} pelanggan offline perlu dicek` : 'Tidak ada pelanggan offline',
+      counts.isolir > 0 ? `${counts.isolir} terisolir` : '',
+      counts.weak_signal > 0 ? `${counts.weak_signal} redamannya buruk (di bawah -25 dBm)` : '',
+    ].filter(Boolean).join(', ');
+    const legend = ([['emerald', 'Online', counts.online], ['rose', 'Offline', counts.offline], ['orange', 'Terisolir', counts.isolir], ['weak', 'Redaman buruk', counts.weak_signal]] as [string, string, number][])
+      .map(([k, l, n]) => `<span><span class="dot" style="background:${SIGNAL_COLORS[k]}">${signalSvg(k, 14)}</span>${l} <b>${n}</b></span>`).join('');
+    const summaryHtml = counts.all > 0
+      ? `<div class="sum"><b class="t">${counts.all} pelanggan di peta · ${pct}% sedang online</b><p>${extra}.</p><div class="lg">${legend}</div></div>`
+      : '';
     let centerLat = -6.200000;
     let centerLng = 106.816666;
 
@@ -114,14 +141,9 @@ export default function MapScreen({ navigation }: any) {
       const safeAddr = escapeHtml(c.address || '-');
       const safeRx = escapeHtml(c.rx_power || '-');
 
-      const markerHtml = `
-        <div class="relative flex items-center justify-center w-10 h-10 -mt-8 -ml-5">
-          ${statusColor === 'emerald' ? '<div class="absolute w-8 h-8 bg-emerald-400 rounded-full animate-ping opacity-30"></div>' : ''}
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" class="text-white ${colorClass} filter drop-shadow">
-            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" stroke="currentColor" stroke-width="1.5"/>
-          </svg>
-        </div>
-      `;
+      // Penanda berupa ikon SINYAL besar (sama dengan web): hijau online, merah offline (dicoret), oranye isolir, ungu redaman buruk
+      const kind = statusColor === 'emerald' && isWeak ? 'weak' : statusColor;
+      const markerHtml = signalMarkerHtml(kind);
 
       const popupHtml = `
         <div class="popup-container">
@@ -140,9 +162,9 @@ export default function MapScreen({ navigation }: any) {
         var customIcon = L.divIcon({
           className: 'custom-leaflet-marker-wrapper',
           html: ${JSON.stringify(markerHtml)},
-          iconSize: [40, 40],
-          iconAnchor: [20, 40],
-          popupAnchor: [0, -40]
+          iconSize: [52, 52],
+          iconAnchor: [26, 26],
+          popupAnchor: [0, -26]
         });
         var marker = L.marker([${lat}, ${lng}], {icon: customIcon}).bindPopup(${JSON.stringify(popupHtml)});
         markersGroup.addLayer(marker);
@@ -166,7 +188,13 @@ export default function MapScreen({ navigation }: any) {
         <style>
           body { padding: 0; margin: 0; }
           #map { height: 100vh; width: 100vw; }
+          .sum { position: absolute; left: 10px; right: 10px; bottom: 12px; z-index: 600; background: ${isDark ? 'rgba(0,0,0,.88)' : 'rgba(255,253,248,.94)'}; color: ${isDark ? '#efe9dc' : '#1c1a16'}; border: 1px solid rgba(201,162,78,.35); border-radius: 16px; padding: 12px 14px; font-family: sans-serif; }
+          .sum b.t { font-size: 14px; } .sum p { margin: 4px 0 0; font-size: 12px; opacity: .8; }
+          .sum .lg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-top: 10px; font-size: 12px; }
+          .sum .lg span { display: flex; align-items: center; gap: 8px; }
+          .sum .dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; }
           .custom-leaflet-marker-wrapper { background: transparent; border: none; }
+          @keyframes ping { 75%, 100% { transform: scale(1.8); opacity: 0; } }
           .leaflet-popup-content { margin: 12px 16px !important; }
           .popup-container h3 { font-weight: bold; font-size: 14px; margin: 0 0 4px 0; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0; }
           .popup-content { font-size: 12px; margin-top: 8px; }
@@ -175,10 +203,14 @@ export default function MapScreen({ navigation }: any) {
       </head>
       <body>
         <div id="map"></div>
+        ${summaryHtml}
         <script>
           var map = L.map('map').setView([${centerLat}, ${centerLng}], 13);
-          var osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});var sat=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Citra © Esri'}),L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19})]);osm.addTo(map);L.control.layers({'Peta':osm,'Satelit':sat},null,{position:'topright'}).addTo(map);
-          var markersGroup = L.markerClusterGroup();
+          var osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});var sat=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Citra © Esri'}),L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19})]);sat.addTo(map);L.control.layers({'Peta':osm,'Satelit':sat},null,{position:'topright'}).addTo(map);
+          var markersGroup = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 35, iconCreateFunction: function (cl) {
+            var n = cl.getChildCount(); var sz = n < 10 ? 54 : n < 50 ? 62 : 70;
+            return L.divIcon({ className: 'custom-leaflet-marker-wrapper', iconSize: [sz, sz], html: '<div style="width:' + sz + 'px;height:' + sz + 'px;border-radius:50%;background:#b8892f;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.45);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center">' + ${JSON.stringify(signalSvg('emerald', 18))} + '<span style="font:700 13px/1 sans-serif;margin-top:1px">' + n + '</span></div>' });
+          } });
           ${markers.join('\n')}
           map.addLayer(markersGroup);
           if (markersGroup.getLayers().length > 0) {
@@ -188,7 +220,7 @@ export default function MapScreen({ navigation }: any) {
       </body>
       </html>
     `;
-  }, [rawCustomers, statusFilter]);
+  }, [rawCustomers, statusFilter, counts, isDark]);
 
   return (
     <CyberGlowBackground style={styles.container}>
