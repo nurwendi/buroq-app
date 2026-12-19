@@ -474,6 +474,11 @@ export default function CustomerFormScreen() {
                 </Text>
                 <ChevronDown size={20} color={colors.textSecondary} />
               </TouchableOpacity>
+              {mode === 'edit' && user?.role === 'technician' && (
+                <Text style={{ marginTop: 6, fontSize: 12, color: palette.warning600 }}>
+                  Perubahan username, password, atau paket dikirim ke admin untuk disetujui.
+                </Text>
+              )}
             </View>
 
             <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : COLORS.slate[100] }]} />
