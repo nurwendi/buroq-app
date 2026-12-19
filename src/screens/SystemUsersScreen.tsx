@@ -225,7 +225,7 @@ export default function SystemUsersScreen() {
 
   const ROLE_INFO: Record<string, { label: string; hint: string }> = {
     admin: { label: 'Admin (Pemilik)', hint: 'Pemilik usaha: akses penuh & kelola user.' },
-    technician: { label: 'Teknisi', hint: 'Pasang, tagih & tangani pelanggan miliknya. Mendapat komisi.' },
+    technician: { label: 'Teknisi', hint: 'Pasang, tagih & tangani pelanggan miliknya. Mendapat insentif.' },
     manager: { label: 'Manager', hint: 'Melihat semua data & laporan, tidak bisa menambah user.' },
     editor: { label: 'Editor', hint: 'Bisa mengubah data pelanggan & tagihan.' },
   };
@@ -285,7 +285,7 @@ export default function SystemUsersScreen() {
             {(item.isTechnician || item.isAgent || ['technician', 'staff', 'agent'].includes(item.role)) && (
               <View style={[styles.capabilityBadge, { backgroundColor: isDark ? alpha(palette.brand600, 0.22) : palette.brand100 }]}>
                 <Text style={{ fontSize: 12, color: colors.gold, fontWeight: '700' }}>
-                  KOMISI TEKNISI ({item.technicianRate ?? item.agentRate ?? 0}%)
+                  INSENTIF TEKNISI ({item.technicianRate ?? item.agentRate ?? 0}%)
                 </Text>
               </View>
             )}
@@ -448,7 +448,7 @@ export default function SystemUsersScreen() {
 
               {formData.role === 'technician' && (
                 <View style={[styles.businessRoleContainer, { borderTopColor: GOLD_DIVIDER }]}>
-                  <Text style={[styles.businessRoleTitle, { color: colors.text }, { color: colors.text }]}>Komisi per pembayaran (%)</Text>
+                  <Text style={[styles.businessRoleTitle, { color: colors.text }, { color: colors.text }]}>Insentif per pembayaran (%)</Text>
                   <TextInput
                     style={[styles.modalInputSmall, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER, color: colors.text }]}
                     value={formData.technicianRate}
@@ -457,7 +457,7 @@ export default function SystemUsersScreen() {
                     placeholder="0"
                     placeholderTextColor={palette.neutral500}
                   />
-                  <Text style={[styles.roleHint, { color: colors.gold }, { color: colors.textSecondary }]}>Dihitung dari setiap tagihan pelanggan yang ditangani teknisi ini. Isi 0 jika tanpa komisi.</Text>
+                  <Text style={[styles.roleHint, { color: colors.gold }, { color: colors.textSecondary }]}>Dihitung dari setiap tagihan pelanggan yang ditangani teknisi ini. Isi 0 jika tanpa insentif.</Text>
                 </View>
               )}
 
