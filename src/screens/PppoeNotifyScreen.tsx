@@ -177,7 +177,7 @@ export default function PppoeNotifyScreen() {
           {
             backgroundColor: isHighlighted
               ? (isDark ? alpha(palette.brand500, 0.18) : palette.neutral100)
-              : (isDark ? alpha(palette.neutral900, 0.72) : '#ffffff'),
+              : (colors.card),
             borderColor: isHighlighted
               ? palette.brand500
               : (isDark ? 'rgba(255,255,255,0.1)' : palette.neutral200),
@@ -297,7 +297,7 @@ export default function PppoeNotifyScreen() {
           style={[
             styles.searchBar,
             {
-              backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff',
+              backgroundColor: colors.card,
               borderColor: GOLD_BORDER,
             },
           ]}

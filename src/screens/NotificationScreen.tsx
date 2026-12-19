@@ -238,7 +238,7 @@ export default function NotificationScreen() {
                   {
                     backgroundColor: !n.isRead
                       ? (isDark ? alpha(palette.brand600, 0.14) : palette.neutral50)
-                      : (isDark ? alpha(palette.neutral900, 0.72) : '#ffffff'),
+                      : (colors.card),
                     borderColor: !n.isRead
                       ? (isDark ? alpha(palette.brand500, 0.4) : palette.brand100)
                       : (isDark ? 'rgba(255, 255, 255, 0.1)' : palette.neutral200),

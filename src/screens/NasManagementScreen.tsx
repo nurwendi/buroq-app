@@ -99,7 +99,7 @@ export default function NasManagementScreen() {
   };
 
   const renderNasItem = ({ item }: any) => (
-    <View style={[styles.nasCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.75) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
+    <View style={[styles.nasCard, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderRadius: 8 }]}>
       <View style={styles.nasHeader}>
         <View style={[styles.nasIconContainer, { backgroundColor: isDark ? alpha(palette.brand500, 0.16) : COLORS.primaryLight, borderColor: isDark ? alpha(palette.brand500, 0.3) : palette.brand100 }]}>
           <Server size={20} color={colors.gold} />

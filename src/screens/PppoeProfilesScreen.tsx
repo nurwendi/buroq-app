@@ -217,7 +217,7 @@ export default function PppoeProfilesScreen() {
   };
 
   const renderItem = ({ item }: { item: any }) => (
-    <View style={[styles.card, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+    <View style={[styles.card, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
       <View style={styles.cardHeader}>
         <View style={[styles.iconContainer, { backgroundColor: isDark ? alpha(palette.brand600, 0.18) : palette.neutral100 }]}>
           <Gauge size={22} color={colors.gold} />
@@ -300,7 +300,7 @@ export default function PppoeProfilesScreen() {
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={[styles.header, { paddingTop: insets.top + 10 }, { backgroundColor: isDark ? alpha(palette.neutral900, 0.8) : '#ffffff', borderBottomColor: GOLD_DIVIDER }]}>
+      <View style={[styles.header, { paddingTop: insets.top + 10 }, { backgroundColor: colors.card, borderBottomColor: GOLD_DIVIDER }]}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { borderColor: colors.border, backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : 'transparent' }]}>
           <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
@@ -435,7 +435,7 @@ export default function PppoeProfilesScreen() {
       </Modal>
       {/* Pencarian di bawah: naik mengikuti keyboard */}
       <BottomSearchDock>
-        <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+        <View style={[styles.searchBar, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
           <Search size={18} color={colors.gold} />
           <TextInput
             style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}

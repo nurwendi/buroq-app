@@ -229,7 +229,7 @@ export default function AllUsersScreen() {
   };
 
   const renderItem = ({ item }: { item: any }) => (
-    <View style={[styles.userCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
+    <View style={[styles.userCard, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderRadius: 8 }]}>
       <View style={styles.userHeader}>
         <View style={[styles.avatarContainer, { backgroundColor: getRoleColor(item.role) + '10' }]}>
           {item.avatar ? (
@@ -293,7 +293,7 @@ export default function AllUsersScreen() {
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={[styles.header, { paddingTop: insets.top + 10 }, { backgroundColor: isDark ? alpha(palette.neutral900, 0.8) : '#ffffff', borderBottomColor: GOLD_DIVIDER }]}>
+      <View style={[styles.header, { paddingTop: insets.top + 10 }, { backgroundColor: colors.card, borderBottomColor: GOLD_DIVIDER }]}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
           <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
@@ -470,7 +470,7 @@ export default function AllUsersScreen() {
       </Modal>
       {/* Pencarian di bawah: naik mengikuti keyboard */}
       <BottomSearchDock>
-        <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+        <View style={[styles.searchBar, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
           <Search size={20} color={colors.gold} />
           <TextInput
             style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}

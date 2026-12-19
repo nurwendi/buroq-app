@@ -46,7 +46,7 @@ function CustomerItemComponent({ customer, onPress, index = 0 }: CustomerItemPro
       style={[
         styles.container, 
         { 
-          backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : colors.card, 
+          backgroundColor: colors.card, 
           borderColor: customer.isIsolir 
             ? alpha(palette.danger500, 0.45) 
             : isDark 

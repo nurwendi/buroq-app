@@ -249,7 +249,7 @@ export default function SystemUsersScreen() {
 
 
   const renderItem = ({ item }: { item: any }) => (
-    <View style={[styles.userCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
+    <View style={[styles.userCard, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderRadius: 8 }]}>
       <View style={styles.userHeader}>
         <View style={[styles.avatarContainer, { backgroundColor: getRoleColor(item.role) + '20' }]}>
           <User size={24} color={getRoleColor(item.role)} />

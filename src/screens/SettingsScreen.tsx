@@ -123,7 +123,7 @@ export default function SettingsScreen() {
         <View style={[
           styles.profileCard, 
           { 
-            backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : colors.card,
+            backgroundColor: colors.card,
             borderColor: isDark ? alpha(palette.brand500, 0.3) : colors.border
           }
         ]}>
@@ -160,7 +160,7 @@ export default function SettingsScreen() {
         <View style={[
           styles.settingGroup, 
           { 
-            backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : colors.card,
+            backgroundColor: colors.card,
             borderColor: isDark ? GOLD_BORDER : colors.border
           }
         ]}>
@@ -198,7 +198,7 @@ export default function SettingsScreen() {
         <View style={[
           styles.settingGroup, 
           { 
-            backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : colors.card,
+            backgroundColor: colors.card,
             borderColor: isDark ? GOLD_BORDER : colors.border
           }
         ]}>
@@ -323,7 +323,7 @@ export default function SettingsScreen() {
             <View style={[
               styles.settingGroup, 
               { 
-                backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : colors.card,
+                backgroundColor: colors.card,
                 borderColor: isDark ? GOLD_BORDER : colors.border
               }
             ]}>

@@ -2,7 +2,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Image, Platform, Linking, ActivityIndicator } from 'react-native';
 import TouchableOpacity from '../components/TouchableScale';
-import { ArrowLeft, Heart, Sparkles, Download, CheckCircle2, Users, Receipt, MessageCircle } from 'lucide-react-native';
+import { ArrowLeft, Sparkles, Download, CheckCircle2, Users, Receipt, MessageCircle } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -41,7 +41,7 @@ export default function AboutScreen() {
       .finally(() => setLoading(false));
   }, []);
 
-  const card = { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER };
+  const card = { backgroundColor: colors.card, borderColor: colors.border }; // warna kartu global (hitam AMOLED / putih)
   const muted = colors.textSecondary;
   const hasUpdate = !!server && server.versionCode > app.buildNumber;
   const notes: string[] = server?.notes?.length
@@ -75,7 +75,7 @@ export default function AboutScreen() {
                 onPress={() => server.downloadUrl && Linking.openURL(server.downloadUrl)}
                 activeOpacity={0.85}
               >
-                <Download size={16} color="#fff" />
+                <Download size={16} color={TEXT_ON_PRIMARY} />
                 <Text style={styles.updateBtnText}>{t('about.updateNow')} v{server.version}</Text>
               </TouchableOpacity>
             ) : (
@@ -143,11 +143,6 @@ export default function AboutScreen() {
         </View>
 
         <View style={styles.footer}>
-          <View style={styles.madeWith}>
-            <Text style={[styles.madeWithText, { color: muted }]}>{t('about.madeWith')}</Text>
-            <Heart size={13} color={palette.danger500} fill={palette.danger500} />
-            <Text style={[styles.madeWithText, { color: muted }]}>{t('about.inIndonesia')}</Text>
-          </View>
           <Text style={[styles.copyright, { color: muted }]}>© {new Date().getFullYear()} PT. Buroq Sarana Informatika</Text>
         </View>
       </ScrollView>

@@ -186,7 +186,7 @@ export default function TicketDetailScreen() {
         <View style={{ flex: 1 }}>
           {/* Ticket Info Card */}
           {ticket && (
-            <View style={[styles.ticketInfoCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderBottomColor: GOLD_DIVIDER }]}>
+            <View style={[styles.ticketInfoCard, { backgroundColor: colors.card, borderBottomColor: GOLD_DIVIDER }]}>
               <View style={styles.ticketHeaderRow}>
                 <Text style={[styles.ticketTitle, { color: colors.text }, { color: colors.text }]}>{ticket.title}</Text>
                 <View style={[styles.statusBadge, { backgroundColor: ticket.status === 'closed' ? (isDark ? 'rgba(255,255,255,0.08)' : palette.neutral100) : (isDark ? alpha(palette.brand600, 0.2) : palette.neutral100) }]}>
@@ -237,7 +237,7 @@ export default function TicketDetailScreen() {
               return (
                 <View style={[styles.messageWrapper, isMe ? styles.messageMe : styles.messageOther]}>
                   <Text style={[styles.senderName, { color: colors.gold }, { color: colors.textSecondary }]}>{item.senderName}</Text>
-                  <View style={[styles.messageBubble, isMe ? [styles.bubbleMe, { backgroundColor: colors.primary }] : [styles.bubbleOther, { backgroundColor: isDark ? alpha(palette.neutral900, 0.85) : '#ffffff', borderColor: GOLD_BORDER }]]}>
+                  <View style={[styles.messageBubble, isMe ? [styles.bubbleMe, { backgroundColor: colors.primary }] : [styles.bubbleOther, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]]}>
                     <Text style={[styles.messageText, isMe ? styles.textMe : [styles.textOther, { color: colors.text }, { color: colors.text }]]}>
                       {item.message}
                     </Text>

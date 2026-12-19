@@ -123,8 +123,8 @@ export default function ProfileScreen() {
         onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
       />
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        <View style={[styles.header, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8, marginHorizontal: 16, marginTop: 12, borderWidth: 1 }]}>
-          <TouchableOpacity onPress={pickPhoto} disabled={uploading} accessibilityLabel="Ganti foto profil" style={[styles.avatarWrapper, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+        <View style={[styles.header, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderRadius: 8, marginHorizontal: 16, marginTop: 12, borderWidth: 1 }]}>
+          <TouchableOpacity onPress={pickPhoto} disabled={uploading} accessibilityLabel="Ganti foto profil" style={[styles.avatarWrapper, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
             {user?.photo || user?.avatar || user?.profilePicture ? (
               <Image 
                 source={{ uri: resolveUrl(user?.photo || user?.avatar || user?.profilePicture) }} 
@@ -154,9 +154,9 @@ export default function ProfileScreen() {
 
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, { color: colors.gold }, { color: colors.gold }]}>{t('profile.accountInfo')}</Text>
-          <View style={[styles.infoCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+          <View style={[styles.infoCard, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
             <View style={styles.infoRow}>
-              <View style={[styles.infoIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+              <View style={[styles.infoIcon, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
                 <User size={18} color={colors.gold} />
               </View>
               <View style={styles.infoText}>
@@ -167,7 +167,7 @@ export default function ProfileScreen() {
             </View>
             <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral50 }]} />
             <View style={styles.infoRow}>
-              <View style={[styles.infoIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+              <View style={[styles.infoIcon, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
                 <IdCard size={18} color={colors.gold} />
               </View>
               <View style={styles.infoText}>
@@ -181,7 +181,7 @@ export default function ProfileScreen() {
             </View>
             <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral50 }]} />
             <View style={styles.infoRow}>
-              <View style={[styles.infoIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+              <View style={[styles.infoIcon, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
                 <Phone size={18} color={colors.gold} />
               </View>
               <View style={styles.infoText}>
@@ -195,7 +195,7 @@ export default function ProfileScreen() {
             </View>
             <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral50 }]} />
             <View style={styles.infoRow}>
-              <View style={[styles.infoIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+              <View style={[styles.infoIcon, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
                 <Mail size={18} color={colors.gold} />
               </View>
               <View style={styles.infoText}>
@@ -226,7 +226,7 @@ export default function ProfileScreen() {
           <View style={styles.section}>
             <Text style={[styles.sectionTitle, { color: colors.gold }, { color: colors.gold }]}>{t('profile.settings')}</Text>
             <TouchableOpacity 
-              style={[styles.menuItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}
+              style={[styles.menuItem, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}
               onPress={startEdit}
               disabled={editing}
             >

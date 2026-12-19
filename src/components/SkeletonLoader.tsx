@@ -67,7 +67,7 @@ export function CustomerListSkeleton({ count = 5 }: { count?: number }) {
           style={[
             styles.card,
             {
-              backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : colors.card,
+              backgroundColor: colors.card,
               borderColor: isDark ? GOLD_BORDER : colors.border,
             },
           ]}

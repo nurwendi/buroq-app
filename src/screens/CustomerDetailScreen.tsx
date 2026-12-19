@@ -375,7 +375,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
           />
         }
       >
-        <View style={[styles.profileCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.3) : GOLD_BORDER, borderRadius: 8 }]}>
+        <View style={[styles.profileCard, { backgroundColor: colors.card, borderColor: isDark ? alpha(palette.brand500, 0.3) : GOLD_BORDER, borderRadius: 8 }]}>
           <View style={[styles.avatar, { backgroundColor: isDark ? alpha(palette.brand600, 0.2) : palette.neutral100, borderColor: GOLD_BORDER }]}>
             {customer.avatar ? (
               <Image 
@@ -433,7 +433,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
           <View style={styles.sectionTitleRow}>
             <Text style={[styles.sectionTitle, { color: colors.gold }, { color: colors.gold }]}>{t('users.connectionStatusMk')}</Text>
           </View>
-          <View style={[styles.statusBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
+          <View style={[styles.statusBox, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderRadius: 8 }]}>
             {loading ? (
               <ActivityIndicator color={colors.gold} />
             ) : (
@@ -476,7 +476,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, { color: colors.gold }, { color: colors.gold }]}>{t('billing.billingStatus')}</Text>
-          <View style={[styles.statusBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
+          <View style={[styles.statusBox, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderRadius: 8 }]}>
             {loading ? (
               <ActivityIndicator color={colors.gold} />
             ) : (() => {
@@ -692,11 +692,11 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
          <View style={styles.section}>
            <Text style={[styles.sectionTitle, { color: colors.gold }, { color: colors.gold }]}>{t('users.deviceInfoAcs')}</Text>
            {loadingAcs ? (
-            <View style={[styles.statusBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
+            <View style={[styles.statusBox, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderRadius: 8 }]}>
               <ActivityIndicator color={colors.gold} />
             </View>
           ) : acsDevice ? (
-            <View style={[styles.acsContainer, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
+            <View style={[styles.acsContainer, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderRadius: 8 }]}>
               <View style={styles.acsHeader}>
                 <View style={styles.acsModelRow}>
                   <Router size={20} color={palette.warning600} />
@@ -760,7 +760,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
               </View>
             </View>
           ) : (
-             <View style={[styles.emptyAcs, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+             <View style={[styles.emptyAcs, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
                <Info size={20} color={colors.gold} />
                <Text style={[styles.emptyAcsText, { color: colors.gold }, { color: colors.gold }]}>{t('users.noAcsDevice')}</Text>
                <TouchableOpacity onPress={fetchAcsDevice} style={styles.refreshAcs}>
@@ -770,7 +770,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
              </View>
           )}
         </View>
-        <View style={[styles.infoSection, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8, borderWidth: 1 }]}>
+        <View style={[styles.infoSection, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderRadius: 8, borderWidth: 1 }]}>
           <View style={styles.infoRow}>
              <View style={[styles.iconContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
                <Mail size={18} color={colors.gold} />
@@ -871,7 +871,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         </View>
 
         <TouchableOpacity
-           style={[styles.menuItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}
+           style={[styles.menuItem, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderRadius: 8 }]}
            onPress={() => navigation.navigate('PaymentHistory', { username: customer.username, name: customer.name })}
         >
           <View style={styles.menuLeft}>
@@ -884,7 +884,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
         </TouchableOpacity>
 
         <TouchableOpacity
-           style={[styles.menuItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8, marginTop: 10 }]}
+           style={[styles.menuItem, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderRadius: 8, marginTop: 10 }]}
            onPress={() => navigation.navigate('BillingSummary', { username: customer.username, name: customer.name })}
         >
           <View style={styles.menuLeft}>
@@ -898,7 +898,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
 
         {['superadmin', 'admin', 'manager', 'editor', 'staff', 'agent', 'technician'].includes(currentUser?.role || '') && (
           <TouchableOpacity
-             style={[styles.menuItem, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8, marginTop: 10 }]}
+             style={[styles.menuItem, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderRadius: 8, marginTop: 10 }]}
              onPress={() => {
                setNewPasswordInput('');
                setResetModalVisible(true);
@@ -959,7 +959,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                 <Text style={[styles.modalTitle, { color: colors.text }, { color: colors.text }]}>{t('users.resetPasswordTitle') || 'Reset Password Akun'}</Text>
                 <Text style={[styles.modalSubtitle, { color: colors.gold }, { color: colors.gold }]}>{customer.name || customer.username} ({customer.customerId || '-'})</Text>
               </View>
-              <TouchableOpacity onPress={() => { Keyboard.dismiss(); setResetModalVisible(false); }} style={[styles.modalCloseBtn, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+              <TouchableOpacity onPress={() => { Keyboard.dismiss(); setResetModalVisible(false); }} style={[styles.modalCloseBtn, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
                 <CloseIcon size={24} color={colors.gold} />
               </TouchableOpacity>
             </View>

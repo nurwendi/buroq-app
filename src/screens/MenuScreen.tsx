@@ -124,7 +124,7 @@ export default function MenuScreen({ navigation }: any) {
                       style={[
                         styles.card,
                         {
-                          backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff',
+                          backgroundColor: colors.card,
                           borderColor: isDark ? GOLD_BORDER : '#e8dcc0',
                         },
                       ]}

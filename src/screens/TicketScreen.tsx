@@ -194,7 +194,7 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
                 key={f.id}
                 style={[
                   styles.filterChip,
-                  { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER },
+                  { backgroundColor: colors.card, borderColor: GOLD_BORDER },
                   statusFilter === f.id && [styles.filterChipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
                 ]}
                 onPress={() => setStatusFilter(f.id)}
@@ -227,7 +227,7 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
               const badge = getStatusBadge(item.status);
               return (
                 <TouchableOpacity
-                  style={[styles.ticketCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}
+                  style={[styles.ticketCard, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderRadius: 8 }]}
                   onPress={() => navigation.navigate('TicketDetail', { ticketId: item.id })}
                 >
                   <View style={styles.ticketHeader}>
@@ -370,7 +370,7 @@ export default function TicketScreen({ embedded = false }: { embedded?: boolean 
       </Modal>
       {/* Pencarian di bawah: naik mengikuti keyboard */}
       <BottomSearchDock>
-        <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+        <View style={[styles.searchBar, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
           <Search size={18} color={colors.gold} />
           <TextInput
             style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}

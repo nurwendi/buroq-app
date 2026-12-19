@@ -335,7 +335,7 @@ export default function FinancialReportScreen() {
 
       {/* Body Action Buttons - Move here from absolute top */}
       <View style={styles.bodyActionsGrid}>
-        <TouchableOpacity style={[styles.bodyActionButton, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? GOLD_BORDER : 'rgba(0,0,0,0.03)' }]} onPress={handleDownloadPDF}>
+        <TouchableOpacity style={[styles.bodyActionButton, { backgroundColor: colors.card, borderColor: isDark ? GOLD_BORDER : 'rgba(0,0,0,0.03)' }]} onPress={handleDownloadPDF}>
           <View style={[styles.bodyActionIcon, { backgroundColor: COLORS.primary + '15' }]}>
             <Download size={22} color={COLORS.primary} />
           </View>
@@ -347,7 +347,7 @@ export default function FinancialReportScreen() {
         </TouchableOpacity>
 
         <TouchableOpacity 
-          style={[styles.bodyActionButton, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? GOLD_BORDER : 'rgba(0,0,0,0.03)' }, printing && { opacity: 0.7 }]} 
+          style={[styles.bodyActionButton, { backgroundColor: colors.card, borderColor: isDark ? GOLD_BORDER : 'rgba(0,0,0,0.03)' }, printing && { opacity: 0.7 }]} 
           onPress={handlePrint} 
           disabled={printing}
         >
@@ -458,7 +458,7 @@ export default function FinancialReportScreen() {
       <View style={[styles.filterBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.65) : 'rgba(255,255,255,0.8)', borderBottomColor: isDark ? GOLD_DIVIDER : 'rgba(0,0,0,0.05)' }]}>
         <View style={styles.dropdownContainer}>
            <TouchableOpacity 
-             style={[styles.dropdownButton, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? GOLD_BORDER : 'rgba(0,0,0,0.05)' }]} 
+             style={[styles.dropdownButton, { backgroundColor: colors.card, borderColor: isDark ? GOLD_BORDER : 'rgba(0,0,0,0.05)' }]} 
              onPress={() => setYearModalVisible(true)}
            >
              <View style={styles.dropdownIconBox}>
@@ -469,7 +469,7 @@ export default function FinancialReportScreen() {
            </TouchableOpacity>
 
            <TouchableOpacity 
-             style={[styles.dropdownButton, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: isDark ? GOLD_BORDER : 'rgba(0,0,0,0.05)' }]} 
+             style={[styles.dropdownButton, { backgroundColor: colors.card, borderColor: isDark ? GOLD_BORDER : 'rgba(0,0,0,0.05)' }]} 
              onPress={() => setMonthModalVisible(true)}
            >
              <View style={styles.dropdownIconBox}>

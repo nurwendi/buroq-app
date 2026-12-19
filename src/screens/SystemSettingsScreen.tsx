@@ -160,7 +160,7 @@ export default function SystemSettingsScreen() {
                 <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{t('systemSettings.companyInfo')}</Text>
               </View>
 
-              <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: GOLD_BORDER }]}>
+              <View style={[styles.formCard, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
                 <InputField 
                   label={t('systemSettings.companyName')}
                   value={settings.companyName}
@@ -195,7 +195,7 @@ export default function SystemSettingsScreen() {
             <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{t('systemSettings.billingAutomation')}</Text>
           </View>
 
-          <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: GOLD_BORDER }]}>
+          <View style={[styles.formCard, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
             <InputField 
               label={t('systemSettings.autoDropDate')}
               value={settings.autoDropDate ? String(settings.autoDropDate) : ''}
@@ -224,7 +224,7 @@ export default function SystemSettingsScreen() {
             <Text style={[styles.sectionTitle, { color: isDark ? palette.brand400 : COLORS.primaryDark }]}>{t('systemSettings.smtpConfig')}</Text>
           </View>
 
-          <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: GOLD_BORDER }]}>
+          <View style={[styles.formCard, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
             <InputField 
               label={t('systemSettings.smtpHost')}
               value={settings.email?.host}

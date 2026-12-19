@@ -125,7 +125,7 @@ export default function BroadcastScreen({ embedded = false }: { embedded?: boole
                   key={opt.id}
                   style={[
       styles.targetCard,
-      { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER },
+      { backgroundColor: colors.card, borderColor: GOLD_BORDER },
       targetType === opt.id && (isDark ? { backgroundColor: alpha(palette.brand500, 0.18), borderColor: palette.brand500 } : styles.targetCardActive)
     ]}
                   onPress={() => setTargetType(opt.id as TargetType)}
@@ -165,7 +165,7 @@ export default function BroadcastScreen({ embedded = false }: { embedded?: boole
                   key={t.id}
                   style={[
       styles.typeBtn,
-      { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER },
+      { backgroundColor: colors.card, borderColor: GOLD_BORDER },
       notifType === t.id && { borderColor: t.color, backgroundColor: isDark ? t.color + '25' : t.color + '15' }
     ]}
                   onPress={() => setNotifType(t.id as NotificationType)}

@@ -82,7 +82,7 @@ export default function PaymentGatewaySettingsScreen() {
 
   if (loading) {
     return (
-      <View style={[styles.center, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+      <View style={[styles.center, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
         <ActivityIndicator size="large" color={colors.gold} />
       </View>
     );
@@ -90,7 +90,7 @@ export default function PaymentGatewaySettingsScreen() {
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={[styles.header, { paddingTop: insets.top + 10 }, { backgroundColor: isDark ? alpha(palette.neutral900, 0.8) : '#ffffff', borderBottomColor: GOLD_DIVIDER }]}>
+      <View style={[styles.header, { paddingTop: insets.top + 10 }, { backgroundColor: colors.card, borderBottomColor: GOLD_DIVIDER }]}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral100 }]}>
           <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
@@ -113,10 +113,10 @@ export default function PaymentGatewaySettingsScreen() {
 
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, { color: colors.gold }, { color: colors.gold }]}>{t('paymentGateway.providerMode')}</Text>
-          <View style={[styles.card, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
+          <View style={[styles.card, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderRadius: 8 }]}>
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('paymentGateway.provider')}</Text>
-              <View style={[styles.selectBox, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+              <View style={[styles.selectBox, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
                 <Text style={[styles.selectText, { color: colors.text }, { color: colors.text }]}>Midtrans (Official)</Text>
               </View>
             </View>
@@ -139,7 +139,7 @@ export default function PaymentGatewaySettingsScreen() {
 
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, { color: colors.gold }, { color: colors.gold }]}>{t('paymentGateway.apiCredentials')}</Text>
-          <View style={[styles.card, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
+          <View style={[styles.card, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderRadius: 8 }]}>
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>Merchant ID</Text>
               <TextInput 
@@ -155,7 +155,7 @@ export default function PaymentGatewaySettingsScreen() {
 
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>Client Key</Text>
-              <View style={[styles.inputWithIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+              <View style={[styles.inputWithIcon, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
                 <Lock size={18} color={colors.gold} style={styles.inputIcon} />
                 <TextInput 
                   style={[styles.flexInput, { color: colors.text }, { color: colors.text }]}
@@ -172,7 +172,7 @@ export default function PaymentGatewaySettingsScreen() {
 
             <View style={styles.inputGroup}>
               <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>Server Key</Text>
-              <View style={[styles.inputWithIcon, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+              <View style={[styles.inputWithIcon, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
                 <ShieldCheck size={18} color={colors.gold} style={styles.inputIcon} />
                 <TextInput 
                   style={[styles.flexInput, { color: colors.text }, { color: colors.text }]}

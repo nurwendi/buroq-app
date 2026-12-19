@@ -66,7 +66,7 @@ export default function GettingStartedCard({ totalCustomers = 0, systemUserCount
     AsyncStorage.setItem(KEY, JSON.stringify(next)).catch(() => {});
   };
 
-  const cardBg = isDark ? alpha(palette.neutral900, 0.72) : colors.card;
+  const cardBg = colors.card;
   const border = isDark ? 'rgba(255,255,255,0.12)' : colors.border;
 
   return (

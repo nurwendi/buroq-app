@@ -228,18 +228,18 @@ export default function GenieAcsScreen({ navigation }: any) {
 
   return (
     <CyberGlowBackground style={styles.container}>
-      <View style={[styles.header, { paddingTop: insets.top + 10 }, { backgroundColor: isDark ? alpha(palette.neutral900, 0.8) : '#ffffff', borderBottomColor: GOLD_DIVIDER }]}>
+      <View style={[styles.header, { paddingTop: insets.top + 10 }, { backgroundColor: colors.card, borderBottomColor: GOLD_DIVIDER }]}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
           <ArrowLeft size={24} color={colors.text} />
         </TouchableOpacity>
         <Text style={[styles.headerTitle, { color: colors.text }, { color: colors.text }]}>{t('genieacs.title')}</Text>
-        <TouchableOpacity onPress={() => fetchDevices(search)} style={[styles.refreshButton, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+        <TouchableOpacity onPress={() => fetchDevices(search)} style={[styles.refreshButton, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
           <Hourglass size={20} color={colors.gold} />
         </TouchableOpacity>
       </View>
 
       <View style={[styles.searchSection, { backgroundColor: isDark ? alpha(palette.neutral900, 0.5) : '#ffffff', borderBottomColor: GOLD_DIVIDER }]}>
-        <View style={[styles.searchBar, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+        <View style={[styles.searchBar, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
           <Search size={18} color={colors.gold} />
           <TextInput
             style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}

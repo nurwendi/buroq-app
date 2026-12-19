@@ -419,7 +419,7 @@ export default function CustomerFormScreen() {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.78) : '#ffffff', borderColor: GOLD_BORDER }]}>
+          <View style={[styles.formCard, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
             
             <SectionHeader title={t('users.pppoeCredentials')} icon={Key} />
             

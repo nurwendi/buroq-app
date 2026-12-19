@@ -592,7 +592,7 @@ export default function PendingRegistrationsScreen() {
     }
 
     return (
-      <View style={[styles.card, { backgroundColor: isDark ? alpha(palette.neutral900, 0.75) : '#ffffff', borderColor: GOLD_BORDER }, isEdit && styles.cardEdit, isDelete && styles.cardDelete]}>
+      <View style={[styles.card, { backgroundColor: colors.card, borderColor: GOLD_BORDER }, isEdit && styles.cardEdit, isDelete && styles.cardDelete]}>
         {/* Card Header */}
         <View style={styles.cardHeader}>
           <View style={[

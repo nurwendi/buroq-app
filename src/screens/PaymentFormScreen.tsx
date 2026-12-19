@@ -419,7 +419,7 @@ export default function PaymentFormScreen() {
           <View style={styles.section}>
             <Text style={[styles.sectionTitle, { color: colors.text }, { color: colors.text }]}>{t('billing.selectCustomer')}</Text>
             {selectedCustomer ? (
-              <View style={[styles.selectedCustomerCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.75) : '#ffffff', borderColor: isDark ? alpha(palette.brand500, 0.35) : GOLD_BORDER, borderRadius: 8 }]}>
+              <View style={[styles.selectedCustomerCard, { backgroundColor: colors.card, borderColor: isDark ? alpha(palette.brand500, 0.35) : GOLD_BORDER, borderRadius: 8 }]}>
                  <View style={[styles.customerIcon, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : COLORS.white }]}>
                    <User size={24} color={colors.gold} />
                  </View>
@@ -433,7 +433,7 @@ export default function PaymentFormScreen() {
               </View>
             ) : (
               <View style={styles.searchContainer}>
-                <View style={[styles.searchInputWrapper, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
+                <View style={[styles.searchInputWrapper, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderRadius: 8 }]}>
                   <Search size={20} color={COLORS.slate[500]} style={{ marginLeft: 15 }} />
                   <TextInput 
                     style={[styles.searchInput, { color: colors.text }, { color: colors.text }]}
@@ -487,7 +487,7 @@ export default function PaymentFormScreen() {
           {/* Payment Details */}
           {selectedCustomer && (
             <>
-              <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER, borderRadius: 8 }]}>
+              <View style={[styles.formCard, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderRadius: 8 }]}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
                   <Text style={[styles.sectionTitle, { color: colors.text }, { marginBottom: 0, color: colors.text }]}>{t('billing.paymentDetails')}</Text>
                   {billingStatus === 'paid' && (

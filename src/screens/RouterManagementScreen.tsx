@@ -59,7 +59,7 @@ export default function RouterManagementScreen({ navigation }: any) {
         style={[
           styles.card,
           {
-            backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff',
+            backgroundColor: colors.card,
             borderColor: GOLD_BORDER,
           },
         ]}

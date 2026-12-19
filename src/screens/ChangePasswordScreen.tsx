@@ -88,7 +88,7 @@ export default function ChangePasswordScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <View style={[styles.infoCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : palette.neutral100, borderColor: isDark ? alpha(palette.brand500, 0.3) : palette.brand200 }]}>
-            <View style={[styles.iconCircle, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+            <View style={[styles.iconCircle, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
               <ShieldCheck size={24} color={colors.gold} />
             </View>
             <View style={styles.infoTextContainer}>
@@ -99,7 +99,7 @@ export default function ChangePasswordScreen() {
             </View>
           </View>
 
-          <View style={[styles.formCard, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]}>
+          <View style={[styles.formCard, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]}>
             <View style={styles.formGroup}>
               <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('auth.currentPassword') || 'Password Saat Ini'}</Text>
               <View style={[styles.inputWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : palette.neutral50, borderColor: GOLD_BORDER }]}>
@@ -115,7 +115,7 @@ export default function ChangePasswordScreen() {
               </View>
             </View>
 
-            <View style={[styles.divider, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]} />
+            <View style={[styles.divider, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]} />
 
             <View style={styles.formGroup}>
               <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('auth.newPassword') || 'Password Baru'}</Text>
@@ -132,7 +132,7 @@ export default function ChangePasswordScreen() {
               </View>
             </View>
 
-            <View style={[styles.divider, { backgroundColor: isDark ? alpha(palette.neutral900, 0.72) : '#ffffff', borderColor: GOLD_BORDER }]} />
+            <View style={[styles.divider, { backgroundColor: colors.card, borderColor: GOLD_BORDER }]} />
 
             <View style={styles.formGroup}>
               <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('auth.confirmNewPassword') || 'Konfirmasi Password Baru'}</Text>
