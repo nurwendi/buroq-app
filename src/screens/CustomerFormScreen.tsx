@@ -99,6 +99,10 @@ const SectionHeader = ({ title, icon: Icon }: any) => {
   );
 };
 
+// Nama paket bisa datang sebagai teks (akun router) atau objek (relasi database)
+const profileNameOf = (c: any): string =>
+  c?.profileName || (typeof c?.profile === 'string' ? c.profile : c?.profile?.name) || '';
+
 export default function CustomerFormScreen() {
   const { isDark, colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -121,7 +125,7 @@ export default function CustomerFormScreen() {
     identityNumber: customer?.identityNumber || '',
     address: customer?.address || '',
     password: '',
-    profile: customer?.profileName || customer?.profile?.name || customer?.profileId || '',
+    profile: profileNameOf(customer),
     agentId: customer?.agentId || '',
     technicianId: customer?.technicianId || '',
     coordinates: customer?.coordinates || '',
@@ -131,10 +135,10 @@ export default function CustomerFormScreen() {
     service: 'pppoe',
   });
 
-  const [originalCustomer] = useState({
+  const [originalCustomer, setOriginalCustomer] = useState({
     username: customer?.username || '',
     password: customer?.password || '',
-    profile: customer?.profileName || customer?.profile?.name || customer?.profileId || '',
+    profile: profileNameOf(customer),
     service: 'pppoe',
   });
 
@@ -158,6 +162,18 @@ export default function CustomerFormScreen() {
       ]);
       
       setProfiles(profilesRes.data);
+      // Edit: kalau nama paket belum diketahui, cocokkan dari profileId atau ambil dari data pelanggan
+      if (customer && !profileNameOf(customer)) {
+        const byId = (profilesRes.data || []).find((p: any) => p.id === customer.profileId || p['.id'] === customer.profileId);
+        let name = byId?.name || '';
+        if (!name && customer.username) {
+          try { name = (await apiClient.get(`/api/customers/${encodeURIComponent(customer.username)}`)).data?.profileName || ''; } catch { /* abaikan */ }
+        }
+        if (name) {
+          setFormData((f: any) => (f.profile ? f : { ...f, profile: name }));
+          setOriginalCustomer((o) => ({ ...o, profile: name }));
+        }
+      }
       // Sales & teknisi disatukan: satu daftar "Teknisi"
       const field = usersRes.data.filter((u: any) => u.isAgent || u.isTechnician || ['staff', 'agent', 'technician', 'partner'].includes(u.role));
       setAgents(field);
