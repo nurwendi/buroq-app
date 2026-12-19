@@ -43,3 +43,10 @@ yarn-error.*
 # APK files
 *.apk
 apk/
+
+# IDE & alat AI
+.idea/
+.agent/
+.claude/
+.gemini/
+.cursor/
