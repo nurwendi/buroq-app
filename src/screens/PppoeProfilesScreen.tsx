@@ -406,8 +406,9 @@ export default function PppoeProfilesScreen() {
               <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('pppoe.price')}</Text>
               <TextInput
                 style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
-                value={formData.price}
-                onChangeText={(text) => setFormData({...formData, price: text})}
+                // Tampilkan titik ribuan (50.000 vs 500.000); yang disimpan tetap angka saja
+                value={formData.price ? Number(String(formData.price).replace(/\D/g, '')).toLocaleString('id-ID') : ''}
+                onChangeText={(text) => setFormData({...formData, price: text.replace(/\D/g, '')})}
                 keyboardType="numeric"
               />
               
