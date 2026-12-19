@@ -162,7 +162,7 @@ function CustomerItemComponent({ customer, onPress, index = 0 }: CustomerItemPro
             return (
               <View style={styles.statusItem}>
                 <Receipt size={12} color={c} style={{ marginRight: 4 }} />
-                <Text style={[styles.statusFooterText, { color: c, fontWeight: '700' }]}>{n > 0 ? `${n} bln belum bayar` : 'Lunas'}</Text>
+                <Text style={[styles.statusFooterText, { color: c, fontWeight: '700' }]}>{n > 0 ? `Tunggakan ${n} bulan` : 'Lunas'}</Text>
               </View>
             );
          })()}
