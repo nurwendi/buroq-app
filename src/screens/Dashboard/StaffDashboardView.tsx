@@ -272,7 +272,7 @@ export default function StaffDashboardView() {
               commission={stats?.staffCommission || 0}
               netRevenue={stats?.netRevenue || 0}
               totalUnpaid={stats?.totalUnpaid || 0}
-              commissionLabel={t('financial.myCommission') || 'Insentif Saya'}
+              commissionLabel={t('financial.myCommission') || 'Fee Saya'}
               title={t('financial.thisMonth') || 'Keuangan Bulan Ini'}
               grossLabel={t('financial.grossRevenue') || 'Total Pendapatan'}
               netLabel={t('financial.netRevenue') || 'Net Income'}

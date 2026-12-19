@@ -309,7 +309,7 @@ export default function AdminDashboardView() {
               commission={stats?.staffCommission || 0}
               netRevenue={stats?.netRevenue || 0}
               totalUnpaid={stats?.totalUnpaid || 0}
-              commissionLabel={t('financial.agentCommission') || 'Insentif Teknisi'}
+              commissionLabel={t('financial.agentCommission') || 'Fee Teknisi'}
               title={t('financial.thisMonth') || 'Keuangan Bulan Ini'}
               grossLabel={t('financial.grossRevenue') || 'Total Pendapatan'}
               netLabel={t('financial.netRevenue') || 'Net Income'}

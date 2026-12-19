@@ -168,7 +168,7 @@ export default function FinancialReportScreen() {
             
             <div class="summary-grid">
               <div class="card">
-                <div class="card-label">${data?.isAgentView ? 'INSENTIF SAYA' : 'NET OWNER'}</div>
+                <div class="card-label">${data?.isAgentView ? 'FEE SAYA' : 'NET OWNER'}</div>
                 <div class="card-value">${formatCurrency(data?.summary?.netIncome)}</div>
               </div>
               <div class="card">
@@ -182,7 +182,7 @@ export default function FinancialReportScreen() {
                 </div>
               ` : `
                 <div class="card">
-                  <div class="card-label">INSENTIF TEKNISI</div>
+                  <div class="card-label">FEE TEKNISI</div>
                   <div class="card-value">${formatCurrency(data?.summary?.totalCommissions)}</div>
                 </div>
               `}
@@ -286,7 +286,7 @@ export default function FinancialReportScreen() {
       <View style={styles.summaryGrid}>
         <View style={{ width: '100%', marginBottom: 12 }}>
           <SummaryCard 
-            title={data?.isAgentView ? 'INSENTIF SAYA' : 'NET OWNER'} 
+            title={data?.isAgentView ? 'FEE SAYA' : 'NET OWNER'} 
             amount={data?.summary?.netIncome} 
             color="#ffffff" 
             icon={TrendingUp}
@@ -323,7 +323,7 @@ export default function FinancialReportScreen() {
           <>
             <View style={{ width: '100%', marginTop: 12 }}>
                <SummaryCard 
-                  title={t('financial.expenses') || 'PENGELUARAN (INSENTIF)'} 
+                  title={t('financial.expenses') || 'PENGELUARAN (FEE)'} 
                   amount={data?.summary?.totalCommissions} 
                   color={COLORS.error} 
                   icon={ArrowDownRight}

@@ -261,8 +261,8 @@ const _printReport = async (monthName: string, year: number, data: any) => {
 <L>${data?.isAgentView ? 'Nama Petugas' : 'Nama Owner'} : ${data?.ownerName || '-'}
 <L>Billing/Rev : Rp ${(summary.totalRevenue || 0).toLocaleString('id-ID')}
 <L>Belum Bayar : Rp ${(summary.totalUnpaid || 0).toLocaleString('id-ID')}
-${data?.isAgentView ? `<L>Pend. Admin : Rp ${((summary.totalRevenue || 0) - (summary.totalCommissions || 0)).toLocaleString('id-ID')}\n` : ''}${data?.isAgentView ? '' : `<L>Insentif Tek. : Rp ${(summary.totalCommissions || 0).toLocaleString('id-ID')}\n`}${(!data?.isAgentView && summary.totalExpenses > 0) ? `<L>Pengeluaran : Rp ${(summary.totalExpenses || 0).toLocaleString('id-ID')}\n` : ''}<C>${divider}
-<L>${data?.isAgentView ? 'INSENTIF SAYA' : 'NET OWNER'}  : Rp ${(summary.netIncome || 0).toLocaleString('id-ID')}
+${data?.isAgentView ? `<L>Pend. Admin : Rp ${((summary.totalRevenue || 0) - (summary.totalCommissions || 0)).toLocaleString('id-ID')}\n` : ''}${data?.isAgentView ? '' : `<L>Fee Tek. : Rp ${(summary.totalCommissions || 0).toLocaleString('id-ID')}\n`}${(!data?.isAgentView && summary.totalExpenses > 0) ? `<L>Pengeluaran : Rp ${(summary.totalExpenses || 0).toLocaleString('id-ID')}\n` : ''}<C>${divider}
+<L>${data?.isAgentView ? 'FEE SAYA' : 'NET OWNER'}  : Rp ${(summary.netIncome || 0).toLocaleString('id-ID')}
 <C>${divider}
 ${!data?.isAgentView && data?.staffBreakdown?.length > 0 ? '<C><B>PERFORMA STAFF</B>\n' : ''}`;
 
