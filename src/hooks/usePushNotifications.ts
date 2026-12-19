@@ -82,13 +82,13 @@ export const usePushNotifications = (): PushNotificationState => {
         name: 'default',
         importance: Notifications.AndroidImportance.MAX,
         vibrationPattern: [0, 250, 250, 250],
-        lightColor: alpha(palette.danger500, 0.49),
-      }).then(() => setupChatNotifications());
+        lightColor: '#EF4444', // Android hanya menerima format #RRGGBB / #AARRGGBB (bukan rgba)
+      }).catch((e) => console.warn('Channel default gagal dibuat', e)).then(() => setupChatNotifications());
       Notifications.setNotificationChannelAsync('pppoe_monitor', {
         name: 'Monitoring PPPoE',
         importance: Notifications.AndroidImportance.DEFAULT,
         vibrationPattern: [0, 250, 250, 250],
-        lightColor: palette.success500,
+        lightColor: '#22C55E',
         sound: 'pppoe_notify.mp3',
       });
     }
