@@ -36,7 +36,6 @@ import NasManagementScreen from '../screens/NasManagementScreen';
 import ChangePasswordScreen from '../screens/ChangePasswordScreen';
 import ServerSettingsScreen from '../screens/ServerSettingsScreen';
 import AboutScreen from '../screens/AboutScreen';
-import LogsScreen from '../screens/LogsScreen';
 import PppoeProfilesScreen from '../screens/PppoeProfilesScreen';
 import NotificationScreen from '../screens/NotificationScreen';
 import BroadcastScreen from '../screens/BroadcastScreen';
@@ -283,7 +282,6 @@ export default function MainStack() {
       <Stack.Screen name="PaymentForm" component={PaymentFormScreen} />
       <Stack.Screen name="PaymentHistory" component={PaymentHistoryScreen} />
       <Stack.Screen name="BillingSummary" component={BillingSummaryScreen} />
-      <Stack.Screen name="Logs" component={LogsScreen} />
       <Stack.Screen name="PppoeNotify" component={PppoeNotifyScreen} />
       <Stack.Screen name="RouterManagement" component={RouterManagementScreen} />
       <Stack.Screen name="PppoeProfiles" component={PppoeProfilesScreen} />
