@@ -153,14 +153,14 @@ export default function FinancialReportScreen() {
             
             <div class="summary-grid">
               <div class="card">
-                <div class="card-label">${data?.isAgentView ? 'FEE SAYA' : 'NET OWNER'}</div>
+                <div class="card-label">${data?.isStaffView ? 'FEE SAYA' : 'NET OWNER'}</div>
                 <div class="card-value">${formatCurrency(data?.summary?.netIncome)}</div>
               </div>
               <div class="card">
-                <div class="card-label">${data?.isAgentView ? (t('financial.totalBilling') || 'TOTAL PENAGIHAN') : (t('financial.revenue') || 'TOTAL REVENUE')}</div>
+                <div class="card-label">${data?.isStaffView ? (t('financial.totalBilling') || 'TOTAL PENAGIHAN') : (t('financial.revenue') || 'TOTAL REVENUE')}</div>
                 <div class="card-value">${formatCurrency(data?.summary?.totalRevenue)}</div>
               </div>
-              ${data?.isAgentView ? `
+              ${data?.isStaffView ? `
                 <div class="card">
                   <div class="card-label">PENDAPATAN ADMIN</div>
                   <div class="card-value">${formatCurrency((data?.summary?.totalRevenue || 0) - (data?.summary?.totalCommissions || 0))}</div>
@@ -173,7 +173,7 @@ export default function FinancialReportScreen() {
               `}
             </div>
 
-            ${!data?.isAgentView && data?.staffBreakdown?.length > 0 ? `
+            ${!data?.isStaffView && data?.staffBreakdown?.length > 0 ? `
               <h2 class="section-title">${t('financial.staffPerformance') || 'Performa Staff'}</h2>
               <table>
                 <thead>
@@ -271,7 +271,7 @@ export default function FinancialReportScreen() {
       <View style={styles.summaryGrid}>
         <View style={{ width: '100%', marginBottom: 12 }}>
           <SummaryCard 
-            title={data?.isAgentView ? 'FEE SAYA' : 'NET OWNER'} 
+            title={data?.isStaffView ? 'FEE SAYA' : 'NET OWNER'} 
             amount={data?.summary?.netIncome} 
             color="#ffffff" 
             icon={TrendingUp}
@@ -280,7 +280,7 @@ export default function FinancialReportScreen() {
         </View>
         <View style={{ width: '48%' }}>
           <SummaryCard 
-            title={data?.isAgentView ? (t('financial.totalBilling') || 'TOTAL PENAGIHAN') : (t('financial.revenue') || 'TOTAL REVENUE')} 
+            title={data?.isStaffView ? (t('financial.totalBilling') || 'TOTAL PENAGIHAN') : (t('financial.revenue') || 'TOTAL REVENUE')} 
             amount={data?.summary?.totalRevenue} 
             color={COLORS.primary} 
             icon={DollarSign}
@@ -294,7 +294,7 @@ export default function FinancialReportScreen() {
             icon={Clock}
           />
         </View>
-        {data?.isAgentView && (
+        {data?.isStaffView && (
           <View style={{ width: '100%', marginTop: 12 }}>
              <SummaryCard 
                 title={'PENDAPATAN ADMIN'} 
@@ -304,7 +304,7 @@ export default function FinancialReportScreen() {
              />
           </View>
         )}
-        {!data?.isAgentView && (
+        {!data?.isStaffView && (
           <>
             <View style={{ width: '100%', marginTop: 12 }}>
                <SummaryCard 
@@ -347,7 +347,7 @@ export default function FinancialReportScreen() {
         </TouchableOpacity>
       </View>
 
-      {!data?.isAgentView && data?.staffBreakdown?.length > 0 && (
+      {!data?.isStaffView && data?.staffBreakdown?.length > 0 && (
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Users size={18} color={colors.text} />

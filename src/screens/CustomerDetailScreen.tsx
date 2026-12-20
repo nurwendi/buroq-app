@@ -785,7 +785,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
              <View style={styles.infoContent}>
                <Text style={[styles.infoLabel, { color: colors.gold }, { color: colors.gold }]}>{t('users.technician')}</Text>
                <Text style={[styles.infoValue, { color: colors.text }, { color: colors.text }]}>
-                 {stats?.technician?.fullName || stats?.technician?.username || stats?.agent?.fullName || stats?.agent?.username || '-'}
+                 {stats?.technician?.fullName || stats?.technician?.username || '-'}
                </Text>
              </View>
           </View>

@@ -60,8 +60,7 @@ export default function AllUsersScreen() {
     role: 'technician',
     radiusPool: '',
     prefix: '',
-    agentNumber: '',
-    agentRate: '0',
+    staffNumber: '',
     technicianRate: '0'
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -116,7 +115,7 @@ export default function AllUsersScreen() {
 
   const handleOpenModal = (user: any = null) => {
     if (user) {
-      const rateStr = String(user.technicianRate ?? user.agentRate ?? 0);
+      const rateStr = String(user.technicianRate ?? 0);
       setEditingUser(user);
       setFormData({
         username: user.username,
@@ -126,8 +125,7 @@ export default function AllUsersScreen() {
         role: normalizeRole(user.role),
         radiusPool: user.radiusPool || '',
         prefix: user.prefix || '',
-        agentNumber: user.agentNumber || '',
-        agentRate: rateStr,
+        staffNumber: user.staffNumber || '',
         technicianRate: rateStr
       });
     } else {
@@ -140,8 +138,7 @@ export default function AllUsersScreen() {
         role: 'technician',
         radiusPool: '',
         prefix: '',
-        agentNumber: '',
-        agentRate: '0',
+        staffNumber: '',
         technicianRate: '0'
       });
     }
@@ -160,9 +157,7 @@ export default function AllUsersScreen() {
       const isTech = formData.role === 'technician';
       const payloadBase: any = {
         ...formData,
-        agentRate: isTech ? parsedRate : 0,
         technicianRate: isTech ? parsedRate : 0,
-        isAgent: isTech,
         isTechnician: isTech,
       };
       if (editingUser) {
@@ -250,11 +245,11 @@ export default function AllUsersScreen() {
           <Text style={[styles.infoLabel, { color: colors.gold }, { color: colors.gold }]}>{t('users.phone')}:</Text>
           <Text style={[styles.infoValue, { color: colors.gold }, { color: colors.text }]}>{item.phone || '-'}</Text>
         </View>
-        {item.agentNumber && (
+        {item.staffNumber && (
           <View style={styles.infoRow}>
             <Hash size={14} color={colors.gold} />
             <Text style={[styles.infoLabel, { color: colors.gold }, { color: colors.gold }]}>{t('users.agentId')}:</Text>
-            <Text style={[styles.infoValue, { color: colors.gold }, { color: colors.text }]}>{item.agentNumber}</Text>
+            <Text style={[styles.infoValue, { color: colors.gold }, { color: colors.text }]}>{item.staffNumber}</Text>
           </View>
         )}
       </View>
@@ -380,8 +375,8 @@ export default function AllUsersScreen() {
                   <Text style={[styles.label, { color: colors.gold }, { color: colors.text }]}>{t('users.agentId')}</Text>
                   <TextInput
                     style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
-                    value={formData.agentNumber}
-                    onChangeText={(text) => setFormData({...formData, agentNumber: text})}
+                    value={formData.staffNumber}
+                    onChangeText={(text) => setFormData({...formData, staffNumber: text})}
                     placeholder="Otomatis (01001)"
                     placeholderTextColor={palette.neutral500}
                   />
@@ -392,7 +387,7 @@ export default function AllUsersScreen() {
                     <TextInput
                       style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
                       value={formData.technicianRate}
-                      onChangeText={(text) => setFormData({...formData, technicianRate: text, agentRate: text})}
+                      onChangeText={(text) => setFormData({...formData, technicianRate: text})}
                       keyboardType="numeric"
                     />
                   </View>

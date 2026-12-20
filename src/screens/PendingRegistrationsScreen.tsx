@@ -48,7 +48,6 @@ interface Registration {
   password?: string;
   service?: string;
   newValues?: string;      // JSON string
-  agentId?: string;
   technicianId?: string;
   routerIds?: string;      // JSON string
   coordinates?: string;
@@ -60,7 +59,6 @@ interface SystemUser {
   id: string;
   username: string;
   fullName?: string;
-  isAgent: boolean;
   isTechnician: boolean;
   role?: string;
 }
@@ -78,7 +76,6 @@ interface ReviewFormData {
   name?: string;
   address?: string;
   phone?: string;
-  agentId?: string;
   technicianId?: string;
   coordinates?: string;
   comment?: string;
@@ -198,7 +195,6 @@ export default function PendingRegistrationsScreen() {
         name:         values.name         || reg.name        || '',
         address:      values.address      || reg.address     || '',
         phone:        values.phone        || reg.phone       || '',
-        agentId:      values.agentId      || reg.agentId     || '',
         technicianId: values.technicianId || reg.technicianId || '',
         coordinates:  values.coordinates  || reg.coordinates || '',
         comment:      values.comment      || reg.comment     || '',
@@ -223,8 +219,7 @@ export default function PendingRegistrationsScreen() {
         name:         reg.name         || '',
         address:      reg.address      || '',
         phone:        reg.phone        || '',
-        agentId:      reg.agentId      || '',
-        technicianId: reg.technicianId || reg.agentId || '', // data lama mungkin hanya punya sales
+        technicianId: reg.technicianId || '', // data lama mungkin hanya punya sales
         coordinates:  reg.coordinates  || '',
         comment:      reg.comment      || '',
         routerIds,
@@ -296,10 +291,10 @@ export default function PendingRegistrationsScreen() {
 
   // ─── Helpers ─────────────────────────────────────────────────────────────
 
-  const getAgentName = (agentId?: string) => {
-    if (!agentId) return '-';
-    const found = systemUsers.find(u => u.id === agentId);
-    return found ? (found.fullName || found.username) : agentId;
+  const getStaffName = (staffId?: string) => {
+    if (!staffId) return '-';
+    const found = systemUsers.find(u => u.id === staffId);
+    return found ? (found.fullName || found.username) : staffId;
   };
 
   const formatDate = (dateStr: string) =>
@@ -503,7 +498,7 @@ export default function PendingRegistrationsScreen() {
 
                     <Text style={[styles.fieldLabel, { color: colors.textSecondary }, { color: colors.textSecondary }]}>Teknisi penanggung jawab</Text>
                     <View style={[styles.dropdownWrapper, { backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : '#ffffff', borderColor: GOLD_BORDER }]}>
-                      {systemUsers.filter(u => u.isTechnician || u.isAgent || ['technician'].includes(u.role || '')).map(u => (
+                      {systemUsers.filter(u => u.isTechnician || ['technician'].includes(u.role || '')).map(u => (
                         <TouchableOpacity
                           key={u.id}
                           style={[
@@ -511,13 +506,13 @@ export default function PendingRegistrationsScreen() {
                             { borderBottomColor: GOLD_DIVIDER },
                             reviewForm.technicianId === u.id && { backgroundColor: isDark ? alpha(palette.brand500, 0.16) : palette.neutral100 }
                           ]}
-                          onPress={() => setReviewForm(f => { const id = f.technicianId === u.id ? '' : u.id; return { ...f, technicianId: id, agentId: id }; })}
+                          onPress={() => setReviewForm(f => { const id = f.technicianId === u.id ? '' : u.id; return { ...f, technicianId: id }; })}
                         >
                           <View style={[styles.assignRadio, { borderColor: isDark ? palette.brand600 : GOLD_BORDER }, reviewForm.technicianId === u.id && [styles.assignRadioActive, { backgroundColor: colors.primary, borderColor: colors.primary }]]} />
                           <Text style={[styles.assignLabel, { color: colors.text }, { color: colors.text }]}>{u.fullName || u.username}</Text>
                         </TouchableOpacity>
                       ))}
-                      {systemUsers.filter(u => u.isTechnician || u.isAgent || ['technician'].includes(u.role || '')).length === 0 && (
+                      {systemUsers.filter(u => u.isTechnician || ['technician'].includes(u.role || '')).length === 0 && (
                         <Text style={[styles.emptyAgents, { color: colors.textMuted }, { color: colors.textSecondary }]}>{t('registrations.noTechs')}</Text>
                       )}
                     </View>
@@ -608,8 +603,8 @@ export default function PendingRegistrationsScreen() {
           {displayName && displayUser && displayName !== displayUser && (
             <Text style={[styles.subtitleText, { color: colors.textSecondary }, { color: colors.textSecondary }]}>{displayUser}</Text>
           )}
-          {(item.technicianId || item.agentId) && (
-            <Text style={[styles.agentText, { color: colors.textMuted }, { color: colors.textSecondary }]}>Teknisi: {getAgentName(item.technicianId || item.agentId)}</Text>
+          {(item.technicianId) && (
+            <Text style={[styles.agentText, { color: colors.textMuted }, { color: colors.textSecondary }]}>Teknisi: {getStaffName(item.technicianId)}</Text>
           )}
         </View>
 

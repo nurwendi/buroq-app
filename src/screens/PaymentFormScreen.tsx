@@ -320,7 +320,7 @@ export default function PaymentFormScreen() {
 
   // Data struk yang sama untuk cetak thermal dan gambar yang dibagikan
   const buildReceipt = async () => {
-      // Fetch enriched payment data to get the customer's assigned agent name (even if Admin records payment)
+      // Fetch enriched payment data to get the customer's assigned technician name (even if Admin records payment)
       const res = await apiClient.get(`/api/billing/payments?username=${selectedCustomer.username}`);
       const enrichedPayment = Array.isArray(res.data) ? res.data.find((p: any) => p.invoiceNumber === lastPayment.invoiceNumber) : null;
       

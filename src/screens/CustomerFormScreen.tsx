@@ -114,7 +114,6 @@ export default function CustomerFormScreen() {
     address: customer?.address || '',
     password: '',
     profile: profileNameOf(customer),
-    agentId: customer?.agentId || '',
     technicianId: customer?.technicianId || '',
     coordinates: customer?.coordinates || '',
     comment: customer?.comment || '',
@@ -163,7 +162,7 @@ export default function CustomerFormScreen() {
         }
       }
       // Sales & teknisi disatukan: satu daftar "Teknisi"
-      const field = usersRes.data.filter((u: any) => u.isAgent || u.isTechnician || ['technician'].includes(u.role));
+      const field = usersRes.data.filter((u: any) => u.isTechnician || ['technician'].includes(u.role));
       setAgents(field);
       setTechnicians(field);
       setRouters(settingsRes.data.connections || []);
@@ -174,8 +173,7 @@ export default function CustomerFormScreen() {
             updates.routerIds = [settingsRes.data.connections[0].id];
         }
         
-        if (user?.isAgent || user?.isTechnician || ['technician'].includes(user?.role)) {
-            updates.agentId = user.id;
+        if (user?.isTechnician || ['technician'].includes(user?.role)) {
             updates.technicianId = user.id;
         }
 
@@ -204,7 +202,7 @@ export default function CustomerFormScreen() {
     if (!formData.address) missingFields.push(t('users.address'));
     
     if (['technician'].includes(user?.role)) {
-       if (!formData.technicianId && !formData.agentId) missingFields.push('Teknisi');
+       if (!formData.technicianId) missingFields.push('Teknisi');
     }
 
     if (missingFields.length > 0) {
@@ -228,7 +226,6 @@ export default function CustomerFormScreen() {
           customerPhone: formData.phone,
           customerEmail: formData.email,
           identityNumber: formData.identityNumber,
-          agentId: formData.agentId,
           technicianId: formData.technicianId
         };
         const res = await apiClient.post('/api/pppoe/users', pppoePayload);
@@ -276,10 +273,8 @@ export default function CustomerFormScreen() {
                     identityNumber: formData.identityNumber,
                     coordinates: formData.coordinates,
                     comment: formData.comment,
-                    agentId: formData.agentId,
                     technicianId: formData.technicianId
                 },
-                agentId: user.id
             });
             showAlert({ title: t('common.info'), message: t('messages.editRequestSubmitted') || 'Perubahan PPPoE menunggu persetujuan', type: 'info', onConfirm: () => navigation.goBack() });
             return;
@@ -584,11 +579,11 @@ export default function CustomerFormScreen() {
                       style={[
                         styles.chip,
                         { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER },
-                        !(formData.technicianId || formData.agentId) && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
+                        !formData.technicianId && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
                       ]}
-                      onPress={() => setFormData({ ...formData, technicianId: '', agentId: '' })}
+                      onPress={() => setFormData({ ...formData, technicianId: '' })}
                    >
-                      <Text style={[styles.chipText, { color: colors.textSecondary }, { color: colors.textSecondary }, !(formData.technicianId || formData.agentId) && styles.chipTextActive]}>{t('users.noTechnician')}</Text>
+                      <Text style={[styles.chipText, { color: colors.textSecondary }, { color: colors.textSecondary }, !formData.technicianId && styles.chipTextActive]}>{t('users.noTechnician')}</Text>
                   </TouchableOpacity>
                   {technicians.map((t) => (
                    <TouchableOpacity 
@@ -596,11 +591,11 @@ export default function CustomerFormScreen() {
                       style={[
                         styles.chip,
                         { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER },
-                        (formData.technicianId || formData.agentId) === t.id && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
+                        (formData.technicianId) === t.id && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
                       ]}
-                      onPress={() => setFormData({ ...formData, technicianId: t.id, agentId: t.id })}
+                      onPress={() => setFormData({ ...formData, technicianId: t.id })}
                    >
-                      <Text style={[styles.chipText, { color: colors.textSecondary }, { color: colors.textSecondary }, (formData.technicianId || formData.agentId) === t.id && styles.chipTextActive]}>{t.fullName || t.username}</Text>
+                      <Text style={[styles.chipText, { color: colors.textSecondary }, { color: colors.textSecondary }, (formData.technicianId) === t.id && styles.chipTextActive]}>{t.fullName || t.username}</Text>
                    </TouchableOpacity>
                  ))}
               </ScrollView>

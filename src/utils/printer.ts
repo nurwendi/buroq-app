@@ -258,15 +258,15 @@ const _printReport = async (monthName: string, year: number, data: any) => {
 <C>LAPORAN KEUANGAN
 <C>${safeMonth} ${safeYear}
 <C>${divider}
-<L>${data?.isAgentView ? 'Nama Petugas' : 'Nama Owner'} : ${data?.ownerName || '-'}
+<L>${data?.isStaffView ? 'Nama Petugas' : 'Nama Owner'} : ${data?.ownerName || '-'}
 <L>Billing/Rev : Rp ${(summary.totalRevenue || 0).toLocaleString('id-ID')}
 <L>Belum Bayar : Rp ${(summary.totalUnpaid || 0).toLocaleString('id-ID')}
-${data?.isAgentView ? `<L>Pend. Admin : Rp ${((summary.totalRevenue || 0) - (summary.totalCommissions || 0)).toLocaleString('id-ID')}\n` : ''}${data?.isAgentView ? '' : `<L>Fee Tek. : Rp ${(summary.totalCommissions || 0).toLocaleString('id-ID')}\n`}${(!data?.isAgentView && summary.totalExpenses > 0) ? `<L>Pengeluaran : Rp ${(summary.totalExpenses || 0).toLocaleString('id-ID')}\n` : ''}<C>${divider}
-<L>${data?.isAgentView ? 'FEE SAYA' : 'NET OWNER'}  : Rp ${(summary.netIncome || 0).toLocaleString('id-ID')}
+${data?.isStaffView ? `<L>Pend. Admin : Rp ${((summary.totalRevenue || 0) - (summary.totalCommissions || 0)).toLocaleString('id-ID')}\n` : ''}${data?.isStaffView ? '' : `<L>Fee Tek. : Rp ${(summary.totalCommissions || 0).toLocaleString('id-ID')}\n`}${(!data?.isStaffView && summary.totalExpenses > 0) ? `<L>Pengeluaran : Rp ${(summary.totalExpenses || 0).toLocaleString('id-ID')}\n` : ''}<C>${divider}
+<L>${data?.isStaffView ? 'FEE SAYA' : 'NET OWNER'}  : Rp ${(summary.netIncome || 0).toLocaleString('id-ID')}
 <C>${divider}
-${!data?.isAgentView && data?.staffBreakdown?.length > 0 ? '<C><B>PERFORMA STAFF</B>\n' : ''}`;
+${!data?.isStaffView && data?.staffBreakdown?.length > 0 ? '<C><B>PERFORMA STAFF</B>\n' : ''}`;
 
-  if (!data?.isAgentView && data?.staffBreakdown?.length > 0) {
+  if (!data?.isStaffView && data?.staffBreakdown?.length > 0) {
     data.staffBreakdown.forEach((s: any) => {
       const net = (s.revenue || 0) - (s.commission || 0);
       const nameCol = config.paperWidth === '80mm' ? 16 : 10;

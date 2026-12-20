@@ -56,9 +56,7 @@ export default function SystemUsersScreen() {
     role: 'technician',
     radiusPool: '',
     prefix: '',
-    agentNumber: '',
-    isAgent: false,
-    agentRate: '0',
+    staffNumber: '',
     isTechnician: false,
     technicianRate: '0'
   });
@@ -131,11 +129,9 @@ export default function SystemUsersScreen() {
         role: user.role || 'technician',
         radiusPool: user.radiusPool || '',
         prefix: user.prefix || '',
-        agentNumber: user.agentNumber || '',
-        isAgent: Boolean(user.isAgent || user.isTechnician),
-        agentRate: (user.technicianRate || user.agentRate || 0).toString(),
-        isTechnician: Boolean(user.isTechnician || user.isAgent),
-        technicianRate: (user.technicianRate || user.agentRate || 0).toString()
+        staffNumber: user.staffNumber || '',
+        isTechnician: Boolean(user.isTechnician),
+        technicianRate: (user.technicianRate || 0).toString()
       });
     } else {
       setEditingUser(null);
@@ -148,9 +144,7 @@ export default function SystemUsersScreen() {
         role: 'technician',
         radiusPool: '',
         prefix: currentUser?.prefix || '',
-        agentNumber: '',
-        isAgent: false,
-        agentRate: '0',
+        staffNumber: '',
         isTechnician: false,
         technicianRate: '0'
       });
@@ -168,9 +162,8 @@ export default function SystemUsersScreen() {
     try {
       const body = {
         ...formData,
-        agentRate: parseFloat(formData.role === 'technician' ? formData.technicianRate : formData.agentRate) || 0,
         technicianRate: parseFloat(formData.technicianRate) || 0,
-        ...(formData.role === 'technician' ? { isAgent: true, isTechnician: true } : {})
+        ...(formData.role === 'technician' ? { isTechnician: true } : {})
       };
 
       if (editingUser) {
@@ -263,10 +256,10 @@ export default function SystemUsersScreen() {
             </View>
           )}
           <View style={styles.roleCapabilities}>
-            {(item.isTechnician || item.isAgent || ['technician'].includes(item.role)) && (
+            {(item.isTechnician || ['technician'].includes(item.role)) && (
               <View style={[styles.capabilityBadge, { backgroundColor: isDark ? alpha(palette.brand600, 0.22) : palette.brand100 }]}>
                 <Text style={{ fontSize: 12, color: colors.gold, fontWeight: '700' }}>
-                  FEE TEKNISI ({item.technicianRate ?? item.agentRate ?? 0}%)
+                  FEE TEKNISI ({item.technicianRate ?? 0}%)
                 </Text>
               </View>
             )}
@@ -399,8 +392,8 @@ export default function SystemUsersScreen() {
                   <Text style={[styles.label, { color: colors.textMuted }, { color: colors.text }]}>{t('users.agentId')}</Text>
                   <TextInput
                     style={[styles.modalInput, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.06)' : palette.neutral50, borderColor: GOLD_BORDER, color: colors.text }]}
-                    value={formData.agentNumber}
-                    onChangeText={(text) => setFormData({...formData, agentNumber: text})}
+                    value={formData.staffNumber}
+                    onChangeText={(text) => setFormData({...formData, staffNumber: text})}
                     placeholder="Otomatis (01001)"
                     placeholderTextColor={palette.neutral500}
                   />
@@ -433,7 +426,7 @@ export default function SystemUsersScreen() {
                   <TextInput
                     style={[styles.modalInputSmall, { color: colors.text }, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER, color: colors.text }]}
                     value={formData.technicianRate}
-                    onChangeText={(text) => setFormData({ ...formData, technicianRate: text, agentRate: text })}
+                    onChangeText={(text) => setFormData({ ...formData, technicianRate: text })}
                     keyboardType="numeric"
                     placeholder="0"
                     placeholderTextColor={palette.neutral500}

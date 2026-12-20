@@ -10,7 +10,6 @@ export interface Customer {
   address?: string;
   avatar?: string;
   email?: string;
-  agentId?: string;
   technicianId?: string;
   ownerId?: string;
   owner?: {
