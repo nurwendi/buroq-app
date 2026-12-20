@@ -2,6 +2,7 @@ import { goBackSafe } from '../utils/goBackSafe';
 import Modal from '../components/SafeModal';
 import React, { useMemo, useState, useEffect } from 'react';
 import { StyleSheet, View, Text, ScrollView, TextInput, ActivityIndicator, KeyboardAvoidingView, Platform, Linking, StatusBar, FlatList } from 'react-native';
+import TechnicianDropdown from '../components/TechnicianDropdown';
 import TouchableOpacity from '../components/TouchableScale';
 import { 
   User, 
@@ -546,26 +547,12 @@ export default function CustomerFormScreen() {
 
             <SectionHeader title={t('users.targetRouter')} icon={Server} />
             <View style={styles.inputGroupSpecial}>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll}>
-                 {routers.map((r) => {
-                   const active = formData.routerIds?.includes(r.id);
-                   return (
-                   <TouchableOpacity 
-                      key={r.id} 
-                      style={[
-                        styles.chip,
-                        { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : COLORS.slate[50], borderColor: GOLD_BORDER },
-                        active && [styles.chipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]
-                      ]}
-                      onPress={() => {
-                        setFormData({ ...formData, routerIds: [r.id] });
-                      }}
-                   >
-                      <Text style={[styles.chipText, { color: colors.textSecondary }, { color: colors.textSecondary }, active && styles.chipTextActive]}>{r.name}</Text>
-                      {active && <Check size={14} color="#ffffff" style={{ marginLeft: 4 }} />}
-                   </TouchableOpacity>
-                 )})}
-              </ScrollView>
+              <TechnicianDropdown
+                value={formData.technicianId || ''}
+                options={technicians}
+                emptyLabel={t('users.noTechnician')}
+                onChange={(id) => setFormData({ ...formData, technicianId: id })}
+              />
             </View>
 
             <View style={[styles.divider, { backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : COLORS.slate[100] }]} />

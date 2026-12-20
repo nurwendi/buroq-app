@@ -2,6 +2,7 @@ import { goBackSafe } from '../utils/goBackSafe';
 import Modal from '../components/SafeModal';
 import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import { StyleSheet, View, Text, FlatList, ActivityIndicator, RefreshControl, Platform, Alert, SafeAreaView, ScrollView, TextInput, KeyboardAvoidingView, Linking } from 'react-native';
+import TechnicianDropdown from '../components/TechnicianDropdown';
 import TouchableOpacity from '../components/TouchableScale';
 import {
   UserPlus,
@@ -497,25 +498,12 @@ export default function PendingRegistrationsScreen() {
                     </View>
 
                     <Text style={[styles.fieldLabel, { color: colors.textSecondary }, { color: colors.textSecondary }]}>Teknisi penanggung jawab</Text>
-                    <View style={[styles.dropdownWrapper, { backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : '#ffffff', borderColor: GOLD_BORDER }]}>
-                      {systemUsers.filter(u => u.isTechnician || ['technician'].includes(u.role || '')).map(u => (
-                        <TouchableOpacity
-                          key={u.id}
-                          style={[
-                            styles.assignRow,
-                            { borderBottomColor: GOLD_DIVIDER },
-                            reviewForm.technicianId === u.id && { backgroundColor: isDark ? alpha(palette.brand500, 0.16) : palette.neutral100 }
-                          ]}
-                          onPress={() => setReviewForm(f => { const id = f.technicianId === u.id ? '' : u.id; return { ...f, technicianId: id }; })}
-                        >
-                          <View style={[styles.assignRadio, { borderColor: isDark ? palette.brand600 : GOLD_BORDER }, reviewForm.technicianId === u.id && [styles.assignRadioActive, { backgroundColor: colors.primary, borderColor: colors.primary }]]} />
-                          <Text style={[styles.assignLabel, { color: colors.text }, { color: colors.text }]}>{u.fullName || u.username}</Text>
-                        </TouchableOpacity>
-                      ))}
-                      {systemUsers.filter(u => u.isTechnician || ['technician'].includes(u.role || '')).length === 0 && (
-                        <Text style={[styles.emptyAgents, { color: colors.textMuted }, { color: colors.textSecondary }]}>{t('registrations.noTechs')}</Text>
-                      )}
-                    </View>
+                    <TechnicianDropdown
+                      value={reviewForm.technicianId || ''}
+                      options={systemUsers.filter(u => u.isTechnician || ['technician'].includes(u.role || '')) as any}
+                      allowEmpty={false}
+                      onChange={(id) => setReviewForm(f => ({ ...f, technicianId: id }))}
+                    />
                   </View>
                 </>
               )}
