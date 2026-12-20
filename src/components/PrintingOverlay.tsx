@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Modal, StyleSheet, Text, View, AccessibilityInfo } from 'react-native';
+import Modal from './SafeModal';
+import { Animated, Easing, StyleSheet, Text, View, AccessibilityInfo } from 'react-native';
 import { Printer, Check } from 'lucide-react-native';
 import { subscribePrinting, PrintingPhase } from '../utils/printingState';
 import { useTheme } from '../context/ThemeContext';

@@ -1,17 +1,6 @@
 import React, { useMemo, useState, useEffect } from 'react';
-import {
-  StyleSheet,
-  View,
-  Text,
-  Modal,
-  FlatList,
-  ActivityIndicator,
-  Alert,
-  Platform,
-  PermissionsAndroid,
-  ScrollView,
-  Switch,
-} from 'react-native';
+import Modal from './SafeModal';
+import { StyleSheet, View, Text, FlatList, ActivityIndicator, Alert, Platform, PermissionsAndroid, ScrollView, Switch } from 'react-native';
 import TouchableOpacity from './TouchableScale';
 import { 
   Bluetooth, 

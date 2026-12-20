@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
-import { Modal, View, Text, StyleSheet, Share, Linking, Pressable } from 'react-native';
+import Modal from './SafeModal';
+import { View, Text, StyleSheet, Share, Linking, Pressable } from 'react-native';
 import { MessageCircle, Share2, X, KeyRound } from 'lucide-react-native';
 import TouchableOpacity from './TouchableScale';
 import { useTheme } from '../context/ThemeContext';

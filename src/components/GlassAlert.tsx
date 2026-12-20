@@ -1,13 +1,6 @@
 import React from 'react';
-import {
-  StyleSheet,
-  View,
-  Text,
-  Dimensions,
-  Modal,
-  Platform,
-  useColorScheme,
-} from 'react-native';
+import Modal from './SafeModal';
+import { StyleSheet, View, Text, Dimensions, Platform, useColorScheme } from 'react-native';
 import TouchableOpacity from './TouchableScale';
 import { BlurView } from './LiteBlur';
 import Animated, { 

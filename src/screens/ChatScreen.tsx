@@ -1,26 +1,8 @@
 import { onLiveEvent } from '../utils/liveEvents';
+import Modal from '../components/SafeModal';
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import * as Notifications from 'expo-notifications';
-import {
-  View,
-  Text,
-  StyleSheet,
-  FlatList,
-  Pressable,
-  TextInput,
-  KeyboardAvoidingView,
-  Platform,
-  ActivityIndicator,
-  Image,
-  Keyboard,
-  BackHandler,
-  Modal,
-  StatusBar,
-  RefreshControl,
-  AppState,
-  LayoutAnimation,
-  UIManager,
-} from 'react-native';
+import { View, Text, StyleSheet, FlatList, Pressable, TextInput, KeyboardAvoidingView, Platform, ActivityIndicator, Image, Keyboard, BackHandler, StatusBar, RefreshControl, AppState, LayoutAnimation, UIManager } from 'react-native';
 import TouchableOpacity from '../components/TouchableScale';
 import * as ImagePicker from 'expo-image-picker';
 import * as ImageManipulator from 'expo-image-manipulator';

@@ -1,7 +1,8 @@
 import { goBackSafe } from '../utils/goBackSafe';
+import Modal from '../components/SafeModal';
 import React, { useEffect, useState } from 'react';
 import { getWidgetTheme, setWidgetTheme, isWidgetSupported, WidgetThemeMode } from '../utils/widgetSync';
-import { View, Text, StyleSheet, ScrollView, Platform, Modal } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Platform } from 'react-native';
 import TouchableOpacity from '../components/TouchableScale';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';

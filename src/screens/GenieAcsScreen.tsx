@@ -1,17 +1,7 @@
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Modal from '../components/SafeModal';
 import React, { useMemo, useState, useEffect } from 'react';
-import {
-  StyleSheet,
-  View,
-  Text,
-  FlatList,
-  TextInput,
-  ActivityIndicator,
-  RefreshControl,
-  Modal,
-  SafeAreaView,
-  Platform,
-} from 'react-native';
+import { StyleSheet, View, Text, FlatList, TextInput, ActivityIndicator, RefreshControl, SafeAreaView, Platform } from 'react-native';
 import TouchableOpacity from '../components/TouchableScale';
 import { 
   Router, 

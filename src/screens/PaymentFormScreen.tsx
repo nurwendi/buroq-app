@@ -1,19 +1,7 @@
 import { goBackSafe } from '../utils/goBackSafe';
+import Modal from '../components/SafeModal';
 import React, { useMemo, useState, useEffect } from 'react';
-import {
-  StyleSheet,
-  View,
-  Text,
-  ScrollView,
-  TextInput,
-  ActivityIndicator,
-  StatusBar,
-  KeyboardAvoidingView,
-  Modal,
-  TouchableWithoutFeedback,
-  Platform,
-  FlatList,
-} from 'react-native';
+import { StyleSheet, View, Text, ScrollView, TextInput, ActivityIndicator, StatusBar, KeyboardAvoidingView, TouchableWithoutFeedback, Platform, FlatList } from 'react-native';
 import TouchableOpacity from '../components/TouchableScale';
 import { 
   ArrowLeft, 

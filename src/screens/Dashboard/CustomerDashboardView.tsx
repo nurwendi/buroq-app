@@ -1,21 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  StyleSheet, 
-  View, 
-  Text, 
-  ScrollView, 
-  RefreshControl, 
-  Dimensions,
-  TextInput,
-  Modal,
-  ActivityIndicator,
-  Platform,
-  Image,
-  StatusBar,
-  KeyboardAvoidingView,
-  Keyboard,
-  Linking
-} from 'react-native';
+import Modal from '../../components/SafeModal';
+import { StyleSheet, View, Text, ScrollView, RefreshControl, Dimensions, TextInput, ActivityIndicator, Platform, Image, StatusBar, KeyboardAvoidingView, Keyboard, Linking } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { 
   CreditCard, 

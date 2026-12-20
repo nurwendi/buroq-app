@@ -1,13 +1,6 @@
 import React, { useMemo, useEffect, useState } from 'react';
-import {
-  Modal,
-  View,
-  Text,
-  StyleSheet,
-  Linking,
-  ActivityIndicator,
-  Platform,
-} from 'react-native';
+import Modal from './SafeModal';
+import { View, Text, StyleSheet, Linking, ActivityIndicator, Platform } from 'react-native';
 import TouchableOpacity from './TouchableScale';
 import * as Application from 'expo-application';
 import { Download, Sparkles, X } from 'lucide-react-native';

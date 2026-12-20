@@ -1,22 +1,8 @@
 import BottomSearchDock from '../components/BottomSearchDock';
+import Modal from '../components/SafeModal';
 import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState, useEffect } from 'react';
-import {
-  StyleSheet,
-  View,
-  Text,
-  FlatList,
-  ActivityIndicator,
-  RefreshControl,
-  TextInput,
-  SafeAreaView,
-  Platform,
-  Modal,
-  ScrollView,
-  StatusBar,
-  Keyboard,
-  KeyboardAvoidingView,
-} from 'react-native';
+import { StyleSheet, View, Text, FlatList, ActivityIndicator, RefreshControl, TextInput, SafeAreaView, Platform, ScrollView, StatusBar, Keyboard, KeyboardAvoidingView } from 'react-native';
 import TouchableOpacity from '../components/TouchableScale';
 import { 
   ArrowLeft, 
