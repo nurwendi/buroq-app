@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 import { View, Text, Image, StyleSheet } from 'react-native';
-import Svg, { Path, Defs, LinearGradient, Stop } from 'react-native-svg';
+import Svg, { Path, Circle, G, Defs, LinearGradient, Stop } from 'react-native-svg';
 import { ReceiptData, formatReceiptDateTime, formatPeriod } from '../utils/printer';
 
 /**
@@ -19,7 +19,8 @@ const C = {
   text: '#0e2533',
   label: '#5b6b78',
   line: '#e3e9ef',
-  sub: '#d6e8f6',
+  sub: '#e3d3b4',
+  bronze: '#c9a46a',
 };
 
 const LOGO = require('../../assets/buroq-logo-full.png');
@@ -29,23 +30,62 @@ const MARK_RATIO = 231 / 180;
 
 const rp = (n: number) => `Rp ${(Number(n) || 0).toLocaleString('id-ID')}`;
 
+/** Awan mega mendung (garis berlapis) berpusat di 0,0, lebar sekitar 90. */
+const CLOUD = 'M-45 10 C-52 -2 -38 -13 -28 -6 C-26 -19 -9 -23 -3 -12 C3 -25 23 -22 24 -8 C37 -13 49 0 40 10 Z';
+
+function Cloud({ x, y, k = 1 }: { x: number; y: number; k?: number }) {
+  return (
+    <G transform={`translate(${x} ${y}) scale(${k})`} fill="none" stroke={C.bronze} strokeLinejoin="round">
+      <Path d={CLOUD} strokeWidth={1.6} strokeOpacity={0.55} fill="#0c1a26" fillOpacity={0.6} />
+      <Path d={CLOUD} transform="scale(0.72) translate(0 2)" strokeWidth={1.4} strokeOpacity={0.45} />
+      <Path d={CLOUD} transform="scale(0.45) translate(0 4)" strokeWidth={1.2} strokeOpacity={0.35} />
+    </G>
+  );
+}
+
+/** Latar atas: gelap bergradasi, awan mega mendung, menara pemancar, jalur sirkuit, garis gelombang (warna perunggu). */
 function TopBand() {
   return (
     <Svg style={s.band} viewBox="0 0 360 300" preserveAspectRatio="none">
       <Defs>
         <LinearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-          <Stop offset="0" stopColor={C.navy} />
-          <Stop offset="1" stopColor={C.blue} />
+          <Stop offset="0" stopColor="#050607" />
+          <Stop offset="1" stopColor="#0f2638" />
         </LinearGradient>
         <LinearGradient id="or" x1="0" y1="0" x2="1" y2="0">
-          <Stop offset="0" stopColor="#ffb347" />
-          <Stop offset="1" stopColor="#ff7a00" />
+          <Stop offset="0" stopColor="#c9a46a" />
+          <Stop offset="1" stopColor="#ff8a00" />
         </LinearGradient>
       </Defs>
       <Path d="M0 0 H360 V286 C280 306 220 256 140 274 C80 288 40 296 0 292 Z" fill="url(#bg)" />
-      <Path d="M0 100 C80 40 170 180 360 70" fill="none" stroke="#ffffff" strokeOpacity={0.12} strokeWidth={1.5} />
-      <Path d="M140 0 C170 100 260 170 360 150" fill="none" stroke="#ffffff" strokeOpacity={0.12} strokeWidth={1.5} />
-      <Path d="M0 210 C100 160 200 240 360 190 V0 H270 C300 100 140 140 0 130 Z" fill="#ffffff" fillOpacity={0.05} />
+      {/* garis gelombang pojok kanan atas */}
+      <G fill="none" stroke={C.bronze} strokeOpacity={0.3} strokeWidth={1}>
+        {[0, 6, 12, 18, 24].map((d) => <Path key={d} d={`M${250 + d} 0 C${280 + d} ${30 + d} ${320 + d} ${20 + d} 360 ${50 + d}`} />)}
+      </G>
+      {/* jalur sirkuit kiri atas */}
+      <G fill="none" stroke={C.bronze} strokeOpacity={0.45} strokeWidth={1.4}>
+        <Path d="M0 28 H40 C50 28 50 46 40 46 H22 V70 H50" />
+        <Path d="M0 54 H14 C24 54 24 84 14 84 H0" />
+      </G>
+      <G fill={C.bronze} fillOpacity={0.6}>
+        <Circle cx={40} cy={28} r={2.6} /><Circle cx={50} cy={70} r={2.6} />
+      </G>
+      {/* menara pemancar kanan */}
+      <G fill="none" stroke={C.bronze} strokeOpacity={0.38} strokeWidth={1.4}>
+        <Path d="M300 280 L320 120 L340 280 M306 236 H334 M311 196 H329 M315 160 H325 M306 236 L329 196 M334 236 L311 196 M311 196 L325 160 M329 196 L315 160" />
+        <Path d="M320 120 V100" />
+        <Path d="M310 112 a14 14 0 0 1 20 0" /><Path d="M304 104 a22 22 0 0 1 32 0" /><Path d="M298 96 a30 30 0 0 1 44 0" />
+      </G>
+      <Circle cx={320} cy={100} r={2.6} fill={C.orange} />
+      {/* awan mega mendung */}
+      <Cloud x={64} y={128} k={0.9} />
+      <Cloud x={250} y={60} k={0.7} />
+      <Cloud x={40} y={232} k={0.8} />
+      <Cloud x={270} y={214} k={0.6} />
+      {/* bintang kecil */}
+      <G fill={C.bronze} fillOpacity={0.55}>
+        <Path d="M120 210 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" /><Path d="M286 150 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z" />
+      </G>
       <Path d="M0 274 C70 256 140 290 220 270 C280 256 330 272 360 266" fill="none" stroke="url(#or)" strokeWidth={3} />
     </Svg>
   );
@@ -173,7 +213,7 @@ const s = StyleSheet.create({
   page: { width: RECEIPT_WIDTH, backgroundColor: C.page, overflow: 'hidden' },
   band: { position: 'absolute', top: 0, left: 0, width: RECEIPT_WIDTH, height: 300 },
   head: { alignItems: 'center', paddingTop: 30, paddingBottom: 22 },
-  iconHalo: { width: 76, height: 76, borderRadius: 38, backgroundColor: 'rgba(255,255,255,0.25)', alignItems: 'center', justifyContent: 'center' },
+  iconHalo: { width: 76, height: 76, borderRadius: 38, backgroundColor: 'rgba(201,164,106,0.3)', alignItems: 'center', justifyContent: 'center' },
   iconCircle: { width: 56, height: 56, borderRadius: 28, backgroundColor: '#ffffff', alignItems: 'center', justifyContent: 'center' },
   headTitle: { color: '#ffffff', fontSize: 20, fontWeight: '800', marginTop: 14 },
   headSub: { color: C.sub, fontSize: 12, marginTop: 4 },
