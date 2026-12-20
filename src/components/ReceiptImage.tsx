@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 import { View, Text, Image, StyleSheet } from 'react-native';
-import Svg, { Path, Circle, G } from 'react-native-svg';
+import Svg, { Path, Circle, G, Defs, LinearGradient, Stop } from 'react-native-svg';
 import { ReceiptData, formatReceiptDateTime, formatPeriod } from '../utils/printer';
 
 /**
@@ -61,15 +61,58 @@ function Background() {
   );
 }
 
-function FooterCircuit({ flip }: { flip?: boolean }) {
+function Grad({ id, from, to, x2 = 1, y2 = 0, o1 = 1, o2 = 1 }: { id: string; from: string; to: string; x2?: number; y2?: number; o1?: number; o2?: number }) {
   return (
-    <Svg style={[StyleSheet.absoluteFill, flip && { transform: [{ scaleX: -1 }, { scaleY: -1 }] }]} viewBox="0 0 360 80" preserveAspectRatio="none">
-      <G fill="none" stroke="#ffffff" strokeOpacity={0.1} strokeWidth={1.2}>
-        <Path d="M0 58 h30 l10 -10 h20" /><Path d="M360 18 h-26 l-10 10 h-18" /><Path d="M360 70 h-40 l-8 -8" /><Path d="M0 12 h18 l8 8" />
+    <LinearGradient id={id} x1="0" y1="0" x2={String(x2)} y2={String(y2)}>
+      <Stop offset="0" stopColor={from} stopOpacity={o1} />
+      <Stop offset="1" stopColor={to} stopOpacity={o2} />
+    </LinearGradient>
+  );
+}
+
+/** Latar header: biru muda ke putih, ombak biru bergradasi di atas, ombak oranye-biru di bawah. */
+function HeaderWaves() {
+  return (
+    <Svg style={StyleSheet.absoluteFill} viewBox="0 0 360 190" preserveAspectRatio="none">
+      <Defs>
+        <Grad id="hBg" from="#dcecf8" to="#ffffff" x2={0} y2={1} />
+        <Grad id="hTop1" from="#062f4d" to="#2a86c7" />
+        <Grad id="hTop2" from="#4aa3e0" to="#0b4a75" o1={0.7} o2={0.5} />
+        <Grad id="hOr" from="#ffd08a" to="#ff7a00" />
+        <Grad id="hNv" from="#2a86c7" to="#062f4d" />
+        <Grad id="hLt" from="#9fd0f2" to="#4aa3e0" o1={0.6} o2={0.4} />
+      </Defs>
+      <Path d="M0 0 H360 V190 H0 Z" fill="url(#hBg)" />
+      <Path d="M0 0 H360 V40 C310 62 270 22 220 34 C170 46 140 12 90 22 C50 30 25 22 0 28 Z" fill="url(#hTop1)" />
+      <Path d="M0 0 H360 V22 C310 42 260 8 210 18 C160 28 130 2 80 10 C45 16 22 10 0 14 Z" fill="url(#hTop2)" />
+      <Path d="M0 46 C40 40 70 52 110 44 C150 36 190 56 240 48" fill="none" stroke="#ff9a1a" strokeOpacity={0.45} strokeWidth={1.5} />
+      <Path d="M0 160 C50 140 90 182 150 166 C210 150 250 186 300 170 C330 160 345 164 360 168 V190 H0 Z" fill="url(#hOr)" />
+      <Path d="M0 170 C60 156 100 190 160 176 C220 162 260 192 310 178 C335 172 348 174 360 176 V190 H0 Z" fill="url(#hLt)" />
+      <Path d="M0 176 C60 162 100 194 160 182 C220 170 260 196 310 184 C335 178 348 180 360 182 V190 H0 Z" fill="url(#hNv)" />
+      <Path d="M0 186 C70 176 110 196 170 188 C230 180 280 198 360 186 V190 H0 Z" fill="#ffffff" />
+      <G fill="none" stroke={C.navy} strokeOpacity={0.2} strokeWidth={2}>
+        <Path d="M318 84 a12 12 0 0 1 12 12" /><Path d="M318 74 a22 22 0 0 1 22 22" /><Path d="M318 64 a32 32 0 0 1 32 32" />
       </G>
-      <G fill={C.orange} fillOpacity={0.45}>
-        <Circle cx={60} cy={48} r={2.5} /><Circle cx={306} cy={28} r={2.5} /><Circle cx={312} cy={62} r={2.5} /><Circle cx={26} cy={20} r={2.5} />
-      </G>
+      <Circle cx={318} cy={96} r={2.6} fill={C.orange} />
+    </Svg>
+  );
+}
+
+/** Latar footer: lapisan ombak oranye, biru tua, biru muda bergradasi. */
+function FooterWaves() {
+  return (
+    <Svg style={StyleSheet.absoluteFill} viewBox="0 0 360 130" preserveAspectRatio="none">
+      <Defs>
+        <Grad id="fOr" from="#ff7a00" to="#ffd08a" />
+        <Grad id="fLt" from="#4aa3e0" to="#9fd0f2" o1={0.6} o2={0.4} />
+        <Grad id="fNv" from="#0b4a75" to="#041f33" x2={0.3} y2={1} />
+        <Grad id="fHi" from="#2a86c7" to="#4aa3e0" o1={0.45} o2={0.15} />
+      </Defs>
+      <Path d="M0 8 C50 -6 100 22 160 10 C220 -2 270 24 320 12 C340 8 350 9 360 10 V130 H0 Z" fill="url(#fOr)" />
+      <Path d="M0 16 C60 0 110 32 170 18 C230 4 280 34 360 16 V130 H0 Z" fill="url(#fLt)" />
+      <Path d="M0 22 C60 6 110 38 170 24 C230 10 280 40 360 22 V130 H0 Z" fill="url(#fNv)" />
+      <Path d="M0 60 C70 46 130 76 190 62 C250 48 300 72 360 58 V130 H0 Z" fill="url(#fHi)" />
+      <Path d="M0 96 C80 84 140 108 200 98 C260 88 310 106 360 96" fill="none" stroke="#ff9a1a" strokeOpacity={0.35} strokeWidth={1.2} />
     </Svg>
   );
 }
@@ -98,10 +141,8 @@ const ReceiptImage = forwardRef<View, { data: ReceiptData }>(({ data }, ref) => 
     <View ref={ref} collapsable={false} style={s.card}>
       <Background />
       <View style={s.header}>
-        <FooterCircuit flip />
-        <View style={s.logoPlate}>
-          <Image source={LOGO} style={s.logo} resizeMode="contain" />
-        </View>
+        <HeaderWaves />
+        <Image source={LOGO} style={s.logo} resizeMode="contain" />
         <Text style={s.title}>BUKTI PEMBAYARAN</Text>
         <Text style={s.asn}>ASN-140390</Text>
       </View>
@@ -149,7 +190,7 @@ const ReceiptImage = forwardRef<View, { data: ReceiptData }>(({ data }, ref) => 
 
       <View style={{ height: 40 }} />
       <View style={s.footer}>
-        <FooterCircuit />
+        <FooterWaves />
         <Text style={s.footerTitle}>TERIMA KASIH</Text>
         <Text style={s.footerSub}>Telah berlangganan internet Buroq</Text>
       </View>
@@ -163,11 +204,10 @@ const s = StyleSheet.create({
   card: { width: RECEIPT_WIDTH, backgroundColor: C.paper, borderWidth: 1.5, borderColor: 'rgba(11,74,117,0.35)', borderRadius: 22, overflow: 'hidden' },
   wmWrap: { position: 'absolute', top: -120, left: -140, width: RECEIPT_WIDTH + 280, transform: [{ rotate: '-22deg' }] },
   wmRow: { flexDirection: 'row', marginBottom: 30 },
-  header: { alignItems: 'center', backgroundColor: C.navy, borderBottomWidth: 4, borderBottomColor: C.orange, paddingTop: 18, paddingBottom: 14, paddingHorizontal: 20, overflow: 'hidden' },
-  logoPlate: { backgroundColor: '#ffffff', borderRadius: 14, paddingHorizontal: 16, paddingVertical: 10 },
-  logo: { width: 170, height: 170 / LOGO_RATIO },
-  title: { color: '#ffffff', fontSize: 15, fontWeight: '800', letterSpacing: 2, marginTop: 12 },
-  asn: { color: C.footerSub, fontSize: 11, marginTop: 2 },
+  header: { alignItems: 'center', paddingTop: 52, paddingBottom: 34, paddingHorizontal: 20, overflow: 'hidden' },
+  logo: { width: 196, height: 196 / LOGO_RATIO },
+  title: { color: C.navy, fontSize: 15, fontWeight: '800', letterSpacing: 2, marginTop: 12 },
+  asn: { color: C.muted, fontSize: 11, marginTop: 2 },
   totalBox: { alignItems: 'center', paddingVertical: 16, paddingHorizontal: 20 },
   pill: { borderRadius: 999, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 4, marginBottom: 10 },
   pillOk: { backgroundColor: '#e7f6ee', borderColor: '#1f9d63' },
@@ -185,7 +225,7 @@ const s = StyleSheet.create({
   unpaidText: { color: '#9a2b2b', fontSize: 13 },
   lunas: { backgroundColor: '#e7f6ee', borderWidth: 1, borderColor: '#1f9d63', borderRadius: 999, paddingHorizontal: 18, paddingVertical: 6 },
   lunasText: { color: '#14774a', fontSize: 14, fontWeight: '700', letterSpacing: 1 },
-  footer: { backgroundColor: C.navy, borderTopWidth: 4, borderTopColor: C.orange, alignItems: 'center', paddingVertical: 18, paddingHorizontal: 20, overflow: 'hidden' },
+  footer: { alignItems: 'center', paddingTop: 34, paddingBottom: 22, paddingHorizontal: 20, overflow: 'hidden' },
   footerTitle: { color: C.footerText, fontSize: 17, fontWeight: '800', letterSpacing: 2 },
   footerSub: { color: C.footerSub, fontSize: 12, marginTop: 4 },
 });
