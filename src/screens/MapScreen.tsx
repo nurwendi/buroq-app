@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { View, StyleSheet, Text, Platform, ActivityIndicator, ScrollView, Linking } from 'react-native';
 import TouchableOpacity from '../components/TouchableScale';
-import { ArrowLeft, RefreshCw, AlertCircle, Wifi, WifiOff, Layers } from 'lucide-react-native';
-import MapView, { Marker, Callout, PROVIDER_GOOGLE } from 'react-native-maps';
+import { ArrowLeft, RefreshCw, AlertCircle } from 'lucide-react-native';
+import { WebView } from 'react-native-webview';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLanguage } from '../context/LanguageContext';
 import { customerService } from '../services/customerService';
@@ -13,20 +13,31 @@ import { useTheme } from '../context/ThemeContext';
 import CyberGlowBackground from '../components/CyberGlowBackground';
 
 import { palette, GOLD_BORDER, GOLD_DIVIDER, TEXT_ON_PRIMARY } from '../theme/palette';
-// Warna status (sama dengan peta web): hijau online, merah offline, oranye isolir, ungu redaman buruk
-const SIGNAL_COLORS: Record<string, string> = { emerald: '#10b981', rose: '#f43f5e', orange: '#f97316', weak: '#a855f7' };
-type Kind = 'emerald' | 'rose' | 'orange' | 'weak';
-const KIND_LABEL: Record<Kind, string> = { emerald: 'Online', rose: 'Offline', orange: 'Isolir', weak: 'Redaman buruk' };
+const escapeHtml = (value: any): string =>
+  String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .replace(/`/g, '&#96;')
+    .replace(/\$/g, '&#36;')
+    .replace(/\\/g, '&#92;');
 
-/** Penanda berupa ikon SINYAL besar (bukan pin). */
-const SignalMarker = React.memo(function SignalMarker({ kind, size = 44 }: { kind: Kind; size?: number }) {
-  const Icon = kind === 'rose' ? WifiOff : Wifi;
-  return (
-    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: SIGNAL_COLORS[kind], borderWidth: 3, borderColor: '#fff', alignItems: 'center', justifyContent: 'center', opacity: 1, elevation: 4 }}>
-      <Icon size={size * 0.5} color="#fff" strokeWidth={2.6} style={kind === 'weak' ? { opacity: 0.55 } : undefined} />
-    </View>
-  );
-});
+// Ikon sinyal (sama dengan peta web). kind: emerald | rose | orange | weak
+const SIGNAL_COLORS: Record<string, string> = { emerald: '#10b981', rose: '#f43f5e', orange: '#f97316', weak: '#a855f7' };
+function signalSvg(kind: string, size = 26) {
+  const op = kind === 'weak' ? ' opacity=".35"' : '';
+  const slash = kind === 'rose' ? '<path d="M3 3l18 18" stroke-width="2.6"/>' : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M8.5 16.5a5 5 0 0 1 7 0"${op}/><path d="M5 13a10 10 0 0 1 14 0"${op}/><path d="M1.5 9.5a15 15 0 0 1 21 0"${op}/><circle cx="12" cy="20" r="1.6" fill="#fff" stroke="none"/>${slash}</svg>`;
+}
+function signalMarkerHtml(kind: string) {
+  const color = SIGNAL_COLORS[kind] || SIGNAL_COLORS.emerald;
+  const pulse = kind === 'emerald' || kind === 'weak'
+    ? `<span style="position:absolute;inset:0;border-radius:50%;background:${color};opacity:.28;animation:ping 2.6s cubic-bezier(0,0,.2,1) infinite"></span>`
+    : '';
+  return `<div style="position:relative;width:52px;height:52px;display:flex;align-items:center;justify-content:center">${pulse}<span style="position:relative;width:46px;height:46px;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center">${signalSvg(kind)}</span></div>`;
+}
 
 export default function MapScreen({ navigation }: any) {
   const { isDark, colors } = useTheme();
@@ -74,46 +85,142 @@ export default function MapScreen({ navigation }: any) {
     return { all, online, offline, isolir, weak_signal };
   }, [rawCustomers]);
 
-  // Titik pelanggan untuk Google Maps (sudah difilter sesuai pilihan status)
-  const points = useMemo(() => {
-    const out: { id: string; lat: number; lng: number; kind: Kind; name: string; username: string; address: string; rx: string }[] = [];
+  const mapHtml = useMemo(() => {
+    const markers: string[] = [];
+    // Ringkasan berupa kalimat + legenda ikon sinyal (bukan sekadar angka)
+    const pct = counts.all ? Math.round((counts.online / counts.all) * 100) : 0;
+    const extra = [
+      counts.offline > 0 ? `${counts.offline} pelanggan offline perlu dicek` : 'Tidak ada pelanggan offline',
+      counts.isolir > 0 ? `${counts.isolir} terisolir` : '',
+      counts.weak_signal > 0 ? `${counts.weak_signal} redamannya buruk (di bawah -25 dBm)` : '',
+    ].filter(Boolean).join(', ');
+    const legend = ([['emerald', 'Online', counts.online], ['rose', 'Offline', counts.offline], ['orange', 'Terisolir', counts.isolir], ['weak', 'Redaman buruk', counts.weak_signal]] as [string, string, number][])
+      .map(([k, l, n]) => `<span><span class="dot" style="background:${SIGNAL_COLORS[k]}">${signalSvg(k, 14)}</span>${l} <b>${n}</b></span>`).join('');
+    const summaryHtml = counts.all > 0
+      ? `<div class="sum"><b class="t">${counts.all} pelanggan di peta · ${pct}% sedang online</b><p>${extra}.</p><div class="lg">${legend}</div></div>`
+      : '';
+    let centerLat = -6.200000;
+    let centerLng = 106.816666;
+
     for (const c of rawCustomers) {
       if (!c?.coordinates) continue;
       const parts = String(c.coordinates).split(',');
       if (parts.length !== 2) continue;
-      let lat = parseFloat(parts[0]);
-      let lng = parseFloat(parts[1]);
+      const lat = parseFloat(parts[0].trim());
+      const lng = parseFloat(parts[1].trim());
       if (isNaN(lat) || isNaN(lng)) continue;
-      if (Math.abs(lat) > 90 && Math.abs(lng) <= 90) { const tmp = lat; lat = lng; lng = tmp; }
+
       const isOnline = Boolean(c.isOnline);
       const isIsolir = Boolean(c.isIsolir || c.disabled);
       const isWeak = c.rx_power !== null && c.rx_power !== undefined && c.rx_power !== '-' && parseFloat(c.rx_power) < -25;
+
       if (statusFilter === 'online' && (isIsolir || !isOnline)) continue;
       if (statusFilter === 'offline' && (isIsolir || isOnline)) continue;
       if (statusFilter === 'isolir' && !isIsolir) continue;
       if (statusFilter === 'weak_signal' && !isWeak) continue;
-      const kind: Kind = isIsolir ? 'orange' : !isOnline ? 'rose' : isWeak ? 'weak' : 'emerald';
-      out.push({ id: String(c.id || c.username), lat, lng, kind, name: c.name || c.username || '-', username: c.username || '-', address: c.address || '-', rx: c.rx_power || '-' });
+
+      let statusColor = 'emerald';
+      let statusText = 'Aktif';
+      let colorClass = 'fill-emerald-500';
+      let badgeClass = 'bg-green-100 text-green-700';
+
+      if (isIsolir) {
+        statusColor = 'orange';
+        statusText = 'Isolir';
+        colorClass = 'fill-orange-500';
+        badgeClass = 'bg-orange-100 text-orange-700';
+      } else if (!isOnline) {
+        statusColor = 'rose';
+        statusText = 'Offline';
+        colorClass = 'fill-rose-500';
+        badgeClass = 'bg-red-100 text-red-700';
+      }
+
+      const safeName = escapeHtml(c.name || '-');
+      const safeUser = escapeHtml(c.username || '-');
+      const safeAddr = escapeHtml(c.address || '-');
+      const safeRx = escapeHtml(c.rx_power || '-');
+
+      // Penanda berupa ikon SINYAL besar (sama dengan web): hijau online, merah offline (dicoret), oranye isolir, ungu redaman buruk
+      const kind = statusColor === 'emerald' && isWeak ? 'weak' : statusColor;
+      const markerHtml = signalMarkerHtml(kind);
+
+      const popupHtml = `
+        <div class="popup-container">
+          <h3>${safeName}</h3>
+          <div class="popup-content">
+            <p><strong>PPPoE:</strong> ${safeUser}</p>
+            <p><strong>Status:</strong> <span class="px-2 py-0.5 rounded text-xs font-bold ${badgeClass}">${statusText}</span></p>
+            <p><strong>Redaman:</strong> ${safeRx} dBm</p>
+            <p><strong>Alamat:</strong> ${safeAddr}</p>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}" style="display:inline-block;margin-top:8px;padding:6px 10px;background:#8a6a1f;color:#fff;border-radius:6px;text-decoration:none;font-weight:bold;font-size:11px;">Buka Google Maps</a>
+          </div>
+        </div>
+      `;
+
+      markers.push(`
+        var customIcon = L.divIcon({
+          className: 'custom-leaflet-marker-wrapper',
+          html: ${JSON.stringify(markerHtml)},
+          iconSize: [52, 52],
+          iconAnchor: [26, 26],
+          popupAnchor: [0, -26]
+        });
+        var marker = L.marker([${lat}, ${lng}], {icon: customIcon}).bindPopup(${JSON.stringify(popupHtml)});
+        markersGroup.addLayer(marker);
+      `);
+      centerLat = lat;
+      centerLng = lng;
     }
-    return out;
-  }, [rawCustomers, statusFilter]);
 
-  const mapRef = useRef<MapView>(null);
-  const [mapType, setMapType] = useState<'hybrid' | 'standard'>('hybrid');
-  const fitAll = () => {
-    if (!mapRef.current || points.length === 0) return;
-    mapRef.current.fitToCoordinates(points.map((p) => ({ latitude: p.lat, longitude: p.lng })), {
-      edgePadding: { top: 80, right: 60, bottom: 220, left: 60 }, animated: true,
-    });
-  };
-  useEffect(() => { const tm = setTimeout(fitAll, 400); return () => clearTimeout(tm); }, [points.length]);
-
-  const pct = counts.all ? Math.round((counts.online / counts.all) * 100) : 0;
-  const summaryDetail = [
-    counts.offline > 0 ? `${counts.offline} pelanggan offline perlu dicek` : 'Tidak ada pelanggan offline',
-    counts.isolir > 0 ? `${counts.isolir} terisolir` : '',
-    counts.weak_signal > 0 ? `${counts.weak_signal} redamannya buruk (di bawah -25 dBm)` : '',
-  ].filter(Boolean).join(', ') + '.';
+    return `
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+        <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+        <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <style>
+          body { padding: 0; margin: 0; }
+          #map { height: 100vh; width: 100vw; }
+          .sum { position: absolute; left: 10px; right: 10px; bottom: 12px; z-index: 600; background: ${isDark ? 'rgba(0,0,0,.88)' : 'rgba(255,253,248,.94)'}; color: ${isDark ? '#efe9dc' : '#1c1a16'}; border: 1px solid rgba(201,162,78,.35); border-radius: 16px; padding: 12px 14px; font-family: sans-serif; }
+          .sum b.t { font-size: 14px; } .sum p { margin: 4px 0 0; font-size: 12px; opacity: .8; }
+          .sum .lg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-top: 10px; font-size: 12px; }
+          .sum .lg span { display: flex; align-items: center; gap: 8px; }
+          .sum .dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; }
+          .custom-leaflet-marker-wrapper { background: transparent; border: none; }
+          @keyframes ping { 75%, 100% { transform: scale(1.8); opacity: 0; } }
+          .leaflet-popup-content { margin: 12px 16px !important; }
+          .popup-container h3 { font-weight: bold; font-size: 14px; margin: 0 0 4px 0; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0; }
+          .popup-content { font-size: 12px; margin-top: 8px; }
+          .popup-content p { margin: 4px 0; }
+        </style>
+      </head>
+      <body>
+        <div id="map"></div>
+        ${summaryHtml}
+        <script>
+          var map = L.map('map', { maxZoom: 20 }).setView([${centerLat}, ${centerLng}], 13);
+          var osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxNativeZoom:19,maxZoom:20,attribution:'© OpenStreetMap'});var sat=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:17,maxZoom:20,attribution:'Citra © Esri'}),L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:17,maxZoom:20})]);sat.addTo(map);L.control.layers({'Peta':osm,'Satelit':sat},null,{position:'topright'}).addTo(map);
+          var markersGroup = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 35, iconCreateFunction: function (cl) {
+            var n = cl.getChildCount(); var sz = n < 10 ? 54 : n < 50 ? 62 : 70;
+            return L.divIcon({ className: 'custom-leaflet-marker-wrapper', iconSize: [sz, sz], html: '<div style="width:' + sz + 'px;height:' + sz + 'px;border-radius:50%;background:#b8892f;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.45);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center">' + ${JSON.stringify(signalSvg('emerald', 18))} + '<span style="font:700 13px/1 sans-serif;margin-top:1px">' + n + '</span></div>' });
+          } });
+          ${markers.join('\n')}
+          map.addLayer(markersGroup);
+          if (markersGroup.getLayers().length > 0) {
+            map.fitBounds(markersGroup.getBounds(), { padding: [30, 30], maxZoom: 16 });
+          }
+        </script>
+      </body>
+      </html>
+    `;
+  }, [rawCustomers, statusFilter, counts, isDark]);
 
   return (
     <CyberGlowBackground style={styles.container}>
@@ -174,58 +281,21 @@ export default function MapScreen({ navigation }: any) {
             </TouchableOpacity>
           </View>
         ) : (
-          <View style={{ flex: 1 }}>
-            <MapView
-              ref={mapRef}
-              provider={PROVIDER_GOOGLE}
-              style={StyleSheet.absoluteFill}
-              mapType={mapType}
-              onMapReady={fitAll}
-              toolbarEnabled={false}
-              showsCompass
-              initialRegion={{ latitude: points[0]?.lat ?? -8.1894, longitude: points[0]?.lng ?? 111.4852, latitudeDelta: 0.05, longitudeDelta: 0.05 }}
-            >
-              {points.map((p) => (
-                <Marker key={p.id} coordinate={{ latitude: p.lat, longitude: p.lng }} anchor={{ x: 0.5, y: 0.5 }} tracksViewChanges={false}
-                  onCalloutPress={() => Linking.openURL(`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`).catch(() => {})}>
-                  <SignalMarker kind={p.kind} />
-                  <Callout tooltip={false}>
-                    <View style={{ maxWidth: 240, padding: 4 }}>
-                      <Text style={{ fontWeight: '700', fontSize: 14, color: '#111' }}>{p.name}</Text>
-                      <Text style={{ fontSize: 12, color: '#444', marginTop: 2 }}>PPPoE: {p.username}</Text>
-                      <Text style={{ fontSize: 12, color: SIGNAL_COLORS[p.kind], fontWeight: '700', marginTop: 2 }}>{KIND_LABEL[p.kind]}</Text>
-                      <Text style={{ fontSize: 12, color: '#444', marginTop: 2 }}>Redaman: {p.rx} dBm</Text>
-                      <Text style={{ fontSize: 12, color: '#444', marginTop: 2 }}>Alamat: {p.address}</Text>
-                      <Text style={{ fontSize: 12, color: '#8a6a1f', fontWeight: '700', marginTop: 6 }}>Ketuk untuk navigasi Google Maps</Text>
-                    </View>
-                  </Callout>
-                </Marker>
-              ))}
-            </MapView>
-
-            {/* Ganti tampilan satelit / peta jalan */}
-            <TouchableOpacity onPress={() => setMapType((m) => (m === 'hybrid' ? 'standard' : 'hybrid'))}
-              style={{ position: 'absolute', top: 12, right: 12, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 12, backgroundColor: isDark ? 'rgba(0,0,0,0.8)' : 'rgba(255,255,255,0.95)', borderWidth: 1, borderColor: GOLD_BORDER }}>
-              <Layers size={16} color={colors.gold} />
-              <Text style={{ color: colors.text, fontSize: 12, fontWeight: '700' }}>{mapType === 'hybrid' ? 'Peta jalan' : 'Satelit'}</Text>
-            </TouchableOpacity>
-
-            {/* Ringkasan berupa kalimat + legenda ikon sinyal */}
-            {counts.all > 0 && (
-              <View style={{ position: 'absolute', left: 12, right: 12, bottom: 12, padding: 14, borderRadius: 16, backgroundColor: isDark ? 'rgba(0,0,0,0.88)' : 'rgba(255,253,248,0.95)', borderWidth: 1, borderColor: GOLD_BORDER }}>
-                <Text style={{ color: colors.text, fontSize: 14, fontWeight: '700' }}>{counts.all} pelanggan di peta · {pct}% sedang online</Text>
-                <Text style={{ color: colors.textSecondary, fontSize: 12, marginTop: 4 }}>{summaryDetail}</Text>
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 10, rowGap: 8 }}>
-                  {([['emerald', counts.online], ['rose', counts.offline], ['orange', counts.isolir], ['weak', counts.weak_signal]] as [Kind, number][]).map(([k, n]) => (
-                    <View key={k} style={{ width: '50%', flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                      <SignalMarker kind={k} size={26} />
-                      <Text style={{ color: colors.text, fontSize: 12 }}>{KIND_LABEL[k]} <Text style={{ fontWeight: '700' }}>{n}</Text></Text>
-                    </View>
-                  ))}
-                </View>
-              </View>
-            )}
-          </View>
+          <WebView
+            source={{ html: mapHtml, baseUrl: 'https://bbs.buroqnet.id' }}
+            mixedContentMode="always"
+            style={styles.webview}
+            javaScriptEnabled={true}
+            domStorageEnabled={true}
+            originWhitelist={['*']}
+            onShouldStartLoadWithRequest={(req) => {
+              if (req.url && req.url.includes('google.com/maps')) {
+                Linking.openURL(req.url).catch(() => {});
+                return false;
+              }
+              return true;
+            }}
+          />
         )}
       </View>
     </CyberGlowBackground>
