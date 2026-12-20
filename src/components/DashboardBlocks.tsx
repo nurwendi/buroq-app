@@ -1,0 +1,146 @@
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import {
+  Users, UserPlus, Clock, CreditCard, Wallet, MapPin, MessageSquare, Activity, Network, Server,
+  BarChart3, Shield, Settings, ChevronRight, Receipt,
+} from 'lucide-react-native';
+import GlassCard from './GlassCard';
+import AnimatedPressable from './AnimatedPressable';
+import { useTheme } from '../context/ThemeContext';
+import { palette, alpha, GOLD_BORDER } from '../theme/palette';
+
+const rp = (n: number) => `Rp ${(Number(n) || 0).toLocaleString('id-ID')}`;
+
+/** Status pelanggan: bar bersegmen online/offline + angka (pengganti diagram donat). */
+export function CustomerStatusCard({ total, online, offline }: { total: number; online: number; offline: number }) {
+  const { colors } = useTheme();
+  const navigation = useNavigation<any>();
+  const sum = Math.max(1, online + offline);
+  const pct = Math.round((online / sum) * 100);
+  const Item = ({ color, label, value, filter }: { color: string; label: string; value: number; filter: string }) => (
+    <AnimatedPressable style={s.legend} onPress={() => navigation.navigate('CustomerList', { filter })}>
+      <View style={[s.dot, { backgroundColor: color }]} />
+      <Text style={[s.legendLabel, { color: colors.textSecondary }]}>{label}</Text>
+      <Text style={[s.legendValue, { color: colors.text }]}>{value}</Text>
+    </AnimatedPressable>
+  );
+  return (
+    <GlassCard interactive onPress={() => navigation.navigate('CustomerList', { filter: 'all' })} borderGlowColor={alpha(palette.brand500, 0.35)}>
+      <View style={s.headRow}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <Users size={18} color={colors.gold} />
+          <Text style={[s.title, { color: colors.text }]}>Status pelanggan</Text>
+        </View>
+        <Text style={[s.link, { color: colors.gold }]}>Detail ›</Text>
+      </View>
+      <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8, marginTop: 10 }}>
+        <Text style={[s.big, { color: colors.text }]}>{total}</Text>
+        <Text style={[s.sub, { color: colors.textSecondary, marginBottom: 6 }]}>pelanggan terdaftar</Text>
+      </View>
+      <View style={[s.bar, { backgroundColor: offline > 0 ? palette.danger400 : alpha(palette.neutral500, 0.25) }]}>
+        {online > 0 && <View style={[s.barFill, { width: `${(online / sum) * 100}%`, backgroundColor: palette.success400 }]} />}
+      </View>
+      <View style={{ flexDirection: 'row', gap: 16, marginTop: 12 }}>
+        <Item color={palette.success400} label="Online" value={online} filter="online" />
+        <Item color={palette.danger400} label="Offline" value={offline} filter="offline" />
+      </View>
+      <Text style={[s.sub, { color: colors.textSecondary, marginTop: 8 }]}>{online + offline > 0 ? `${pct}% pelanggan sedang online` : 'Belum ada data koneksi'}</Text>
+    </GlassCard>
+  );
+}
+
+/** Tagihan belum dibayar bulan ini + progres penagihan. */
+export function UnpaidBillsCard({ totalUnpaid, count, collected }: { totalUnpaid: number; count?: number; collected?: number }) {
+  const { colors, isDark } = useTheme();
+  const navigation = useNavigation<any>();
+  const all = (collected || 0) + (totalUnpaid || 0);
+  const pct = all > 0 ? Math.round(((collected || 0) / all) * 100) : 0;
+  return (
+    <GlassCard interactive onPress={() => navigation.navigate('UnpaidBills')} borderGlowColor={alpha(palette.brand500, 0.55)} style={{ backgroundColor: isDark ? '#221b0f' : alpha(palette.brand500, 0.08) }}>
+      <View style={s.headRow}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <Receipt size={18} color={colors.gold} />
+          <Text style={[s.title, { color: colors.text }]}>Tagihan belum dibayar</Text>
+        </View>
+        <Text style={[s.link, { color: colors.gold }]}>Lihat ›</Text>
+      </View>
+      <Text style={[s.money, { color: colors.gold }]}>{rp(totalUnpaid)}</Text>
+      <View style={[s.headRow, { marginTop: 2 }]}>
+        <Text style={[s.sub, { color: colors.textSecondary }]}>{count ? `${count} tagihan` : ' '}</Text>
+        {all > 0 ? <Text style={[s.sub, { color: colors.gold, fontWeight: '700' }]}>{pct}% terkumpul</Text> : null}
+      </View>
+      {all > 0 && (
+        <View style={[s.progress, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral200 }]}>
+          <View style={[s.progressFill, { width: `${pct}%`, backgroundColor: palette.brand500 }]} />
+        </View>
+      )}
+    </GlassCard>
+  );
+}
+
+type QuickItem = { label: string; icon: any; screen: string; params?: any; roles?: string[]; badge?: number };
+
+/** Grid ikon menu kecil (4 kolom), tanpa judul. Item disaring sesuai peran. */
+export function QuickMenu({ role, pendingRegistrations = 0 }: { role: string; pendingRegistrations?: number }) {
+  const { colors, isDark } = useTheme();
+  const navigation = useNavigation<any>();
+  const STAFF = ['admin', 'manager', 'staff', 'technician', 'agent', 'partner', 'editor'];
+  const items: QuickItem[] = [
+    { label: 'Pelanggan', icon: Users, screen: 'CustomerList', params: { filter: 'all' } },
+    { label: 'Pendaftaran baru', icon: Clock, screen: 'PendingRegistrations', roles: ['admin', 'manager', 'staff', 'technician'], badge: pendingRegistrations },
+    { label: 'Tambah pelanggan', icon: UserPlus, screen: 'CustomerForm', params: { mode: 'add' }, roles: STAFF },
+    { label: 'Bayar', icon: Wallet, screen: 'PaymentForm', roles: STAFF },
+    { label: 'Tagihan', icon: CreditCard, screen: 'BillingTab', roles: STAFF },
+    { label: 'Peta', icon: MapPin, screen: 'MapScreen', roles: ['superadmin', ...STAFF] },
+    { label: 'Komunikasi', icon: MessageSquare, screen: 'Communication' },
+    { label: 'Monitor', icon: Activity, screen: 'PppoeNotify', roles: ['superadmin', ...STAFF] },
+    { label: 'Profil PPPoE', icon: Network, screen: 'PppoeProfiles', roles: ['admin', 'manager'] },
+    { label: 'Router', icon: Server, screen: 'RouterManagement', roles: ['admin', 'manager'] },
+    { label: 'Laporan', icon: BarChart3, screen: 'FinancialReport', roles: ['admin', 'manager'] },
+    { label: 'Pengguna', icon: Shield, screen: 'SystemUsers', roles: ['admin'] },
+    { label: 'Pengaturan', icon: Settings, screen: 'SettingsTab' },
+  ].filter((i) => !i.roles || i.roles.includes(role));
+
+  return (
+    <View style={s.grid}>
+      {items.map((it) => {
+        const Icon = it.icon;
+        return (
+          <AnimatedPressable key={it.label} style={s.cell} onPress={() => navigation.navigate(it.screen, it.params)}>
+            <View style={[s.iconBox, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : colors.card, borderColor: isDark ? GOLD_BORDER : colors.border }]}>
+              <Icon size={20} color={colors.gold} />
+              {(it.badge || 0) > 0 && (
+                <View style={s.badge}><Text style={s.badgeText}>{(it.badge || 0) > 99 ? '99+' : it.badge}</Text></View>
+              )}
+            </View>
+            <Text style={[s.cellLabel, { color: colors.text }]} numberOfLines={2}>{it.label}</Text>
+          </AnimatedPressable>
+        );
+      })}
+    </View>
+  );
+}
+
+const s = StyleSheet.create({
+  headRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  title: { fontSize: 15, fontWeight: '800' },
+  link: { fontSize: 12, fontWeight: '800' },
+  big: { fontSize: 30, fontWeight: '800' },
+  sub: { fontSize: 12 },
+  bar: { height: 14, borderRadius: 7, overflow: 'hidden', marginTop: 10 },
+  barFill: { height: '100%', borderRadius: 7 },
+  legend: { flexDirection: 'row', alignItems: 'center', gap: 6, flex: 1 },
+  dot: { width: 10, height: 10, borderRadius: 5 },
+  legendLabel: { fontSize: 13, flex: 1 },
+  legendValue: { fontSize: 15, fontWeight: '800' },
+  money: { fontSize: 26, fontWeight: '800', marginTop: 10 },
+  progress: { height: 6, borderRadius: 3, overflow: 'hidden', marginTop: 8 },
+  progressFill: { height: '100%', borderRadius: 3 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 4 },
+  cell: { width: '25%', alignItems: 'center', paddingVertical: 8, paddingHorizontal: 2 },
+  iconBox: { width: 50, height: 50, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  badge: { position: 'absolute', top: -5, right: -6, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4, backgroundColor: palette.danger500, alignItems: 'center', justifyContent: 'center' },
+  badgeText: { color: '#ffffff', fontSize: 10, fontWeight: '800' },
+  cellLabel: { fontSize: 11, fontWeight: '600', textAlign: 'center', marginTop: 6 },
+});

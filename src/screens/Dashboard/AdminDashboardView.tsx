@@ -54,7 +54,7 @@ import AnimatedPressable from '../../components/AnimatedPressable';
 
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../../theme/palette';
 import { markAppReady } from '../../utils/appReady';
-import RegisterCustomerCard from '../../components/RegisterCustomerCard';
+import { CustomerStatusCard, UnpaidBillsCard, QuickMenu } from '../../components/DashboardBlocks';
 export default function AdminDashboardView() {
   const { user, logout } = useAuth();
   const { isDark, colors } = useTheme();
@@ -214,93 +214,11 @@ export default function AdminDashboardView() {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.gold} />}
         showsVerticalScrollIndicator={false}
       >
-        {/* Filter Pills Row */}
-        <View style={styles.pillsContainer}>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.pillsScroll}>
-            <NeonPill
-              label={t('users.all') || 'Semua'}
-              active={true}
-              badge={stats.totalCustomers}
-              onPress={() => navigation.navigate('CustomerList', { filter: 'all' })}
-              gradientColors={[palette.brand500, palette.brand600]}
-            />
-            <NeonPill
-              label={t('dashboard.pppoeActive') || 'Online'}
-              badge={stats.pppoeActive}
-              onPress={() => navigation.navigate('CustomerList', { filter: 'online' })}
-            />
-            <NeonPill
-              label={t('dashboard.pppoeOffline') || 'Offline'}
-              badge={stats.pppoeOffline}
-              onPress={() => navigation.navigate('CustomerList', { filter: 'offline' })}
-            />
-            {(stats.pendingRegistrationsCount > 0) && (
-              <NeonPill
-                label={t('sidebar.approvals') || 'Persetujuan'}
-                badge={stats.pendingRegistrationsCount}
-                onPress={() => navigation.navigate('PendingRegistrations')}
-              />
-            )}
-            <NeonPill
-              label={t('financial.unpaid') || 'Tagihan'}
-              badge={stats.totalUnpaid > 0 ? '!' : 0}
-              onPress={() => navigation.navigate('UnpaidBills')}
-            />
-            <NeonPill
-              label={t('monitor.title') || 'Monitor'}
-              icon={Activity}
-              onPress={() => navigation.navigate('PppoeNotify')}
-            />
-          </ScrollView>
-        </View>
-
         <StaggerIn style={styles.bodyContent}>
           {!loadingStats && <GettingStartedCard totalCustomers={stats.totalCustomers} systemUserCount={(stats as any).systemUserCount} />}
 
-          {/* Pendaftaran pelanggan baru */}
-          <RegisterCustomerCard pendingCount={stats.pendingRegistrationsCount || 0} />
-
-          {/* CENTERPIECE: Donut Chart Hero in Cyber-Aurora Glow Frame */}
-          <GlassCard
-            interactive
-            onPress={() => navigation.navigate('CustomerList', { filter: 'all' })}
-            borderGlowColor={isDark ? alpha(palette.brand500, 0.35) : undefined}
-            style={styles.chartCardWrapper}
-          >
-            {/* Ambient Halo behind the chart */}
-            <View style={styles.chartGlowAura} pointerEvents="none">
-              <LinearGradient
-                colors={[alpha(palette.brand500, 0.22), alpha(palette.accent500, 0.15), 'transparent']}
-                style={StyleSheet.absoluteFill}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-              />
-            </View>
-
-            <View style={styles.chartHeaderRow}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                <Users size={18} color={colors.gold} />
-                <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('dashboard.customerStatus')}</Text>
-              </View>
-              <Text style={{ fontSize: 12, color: colors.gold, fontWeight: '800' }}>
-                {t('dashboard.seeAll') || 'Detail'}
-              </Text>
-            </View>
-
-            <View style={{ alignItems: 'center', marginVertical: 8 }}>
-              <DonutChart
-                size={160}
-                strokeWidth={24}
-                centerValue={stats?.totalCustomers || 0}
-                centerLabel={t('users.all') || 'Semua'}
-                darkBackground={isDark}
-                segments={[
-                  { value: stats?.pppoeActive  || 0, color: palette.success400, label: t('dashboard.pppoeActive')  || 'Online' },
-                  { value: stats?.pppoeOffline || 0, color: palette.danger400, label: t('dashboard.pppoeOffline') || 'Offline' },
-                ]}
-              />
-            </View>
-          </GlassCard>
+          {/* 1. Status pelanggan */}
+          <CustomerStatusCard total={stats?.totalCustomers || 0} online={stats?.pppoeActive || 0} offline={stats?.pppoeOffline || 0} />
 
           {/* Financial Widget & Pending Stats */}
           <View style={styles.cardSpacing}>
@@ -316,35 +234,15 @@ export default function AdminDashboardView() {
               unpaidLabel={t('financial.unpaid') || 'Belum Bayar'}
             />
 
-            {((stats?.pendingRegistrationsCount || 0) > 0 || (stats?.pendingPaymentsCount || 0) > 0) && (
-              <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
-                {(stats?.pendingRegistrationsCount || 0) > 0 && (
-                  <View style={{ flex: 1 }}>
-                    <StatCard
-                      title={t('dashboard.pendingApproval') || 'Persetujuan User'}
-                      value={stats?.pendingRegistrationsCount || 0}
-                      icon={UserPlus}
-                      color={palette.warning500}
-                      subtitle={t('dashboard.awaitingValidation') || 'Menunggu Validasi'}
-                      onPress={() => navigation.navigate('PendingRegistrations')}
-                    />
-                  </View>
-                )}
-                {(stats?.pendingPaymentsCount || 0) > 0 && (
-                  <View style={{ flex: 1 }}>
-                    <StatCard
-                      title={t('dashboard.pendingPayments') || 'Tagihan Pending'}
-                      value={stats?.pendingPaymentsCount || 0}
-                      icon={CreditCard}
-                      color={colors.gold}
-                      subtitle={t('dashboard.invoicesWaiting') || 'Menunggu Bayar'}
-                      onPress={() => navigation.navigate('UnpaidBills')}
-                    />
-                  </View>
-                )}
-              </View>
-            )}
           </View>
+
+          {/* 3. Tagihan belum dibayar */}
+          <View style={styles.cardSpacing}>
+            <UnpaidBillsCard totalUnpaid={stats?.totalUnpaid || 0} count={(stats as any)?.unpaidBillsCount || 0} collected={stats?.grossRevenue || 0} />
+          </View>
+
+          {/* 4. Menu ikon (tanpa judul) */}
+          <QuickMenu role={String(user?.role || '').toLowerCase()} pendingRegistrations={stats?.pendingRegistrationsCount || 0} />
 
           {/* Grafik pendapatan bulanan */}
           <View style={styles.cardSpacing}>
@@ -465,22 +363,6 @@ export default function AdminDashboardView() {
 
           {/* Settings & Logout */}
           <View style={{ gap: 10, marginTop: 6 }}>
-            <GlassCard
-              interactive
-              onPress={() => navigation.navigate('SettingsTab')}
-            >
-              <View style={styles.listRow}>
-                <View style={[styles.menuListIconWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)' }]}>
-                  <Settings size={20} color={colors.text} />
-                </View>
-                <View style={{ flex: 1, marginLeft: 12 }}>
-                  <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('sidebar.settings')}</Text>
-                  <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('dashboard.systemAppConfig')}</Text>
-                </View>
-                <ChevronRight size={18} color={colors.gold} />
-              </View>
-            </GlassCard>
-
             <GlassCard
               interactive
               borderGlowColor={alpha(palette.danger500, 0.3)}

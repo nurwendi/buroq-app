@@ -46,7 +46,7 @@ import AnimatedPressable from '../../components/AnimatedPressable';
 
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../../theme/palette';
 import { markAppReady } from '../../utils/appReady';
-import RegisterCustomerCard from '../../components/RegisterCustomerCard';
+import { CustomerStatusCard, UnpaidBillsCard, QuickMenu } from '../../components/DashboardBlocks';
 export default function StaffDashboardView() {
   const { user, logout } = useAuth();
   const { isDark, colors } = useTheme();
@@ -189,39 +189,6 @@ export default function StaffDashboardView() {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.gold} />}
         showsVerticalScrollIndicator={false}
       >
-        {/* Pills row */}
-        <View style={styles.pillsContainer}>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.pillsScroll}>
-            <NeonPill
-              label={t('sidebar.users')}
-              active={true}
-              badge={stats.totalCustomers}
-              onPress={() => navigation.navigate('CustomerList', { filter: 'all' })}
-              gradientColors={[palette.brand500, palette.brand600]}
-            />
-            <NeonPill
-              label={t('users.online')}
-              badge={stats.pppoeActive}
-              onPress={() => navigation.navigate('CustomerList', { filter: 'online' })}
-            />
-            <NeonPill
-              label={t('users.offline')}
-              badge={stats.pppoeOffline}
-              onPress={() => navigation.navigate('CustomerList', { filter: 'offline' })}
-            />
-            <NeonPill
-              label={t('menu.customerMap')}
-              icon={Map}
-              onPress={() => navigation.navigate('MapScreen')}
-            />
-            <NeonPill
-              label={t('monitor.title') || 'Monitor'}
-              icon={Activity}
-              onPress={() => navigation.navigate('PppoeNotify')}
-            />
-          </ScrollView>
-        </View>
-
         {/* Panduan singkat untuk teknisi (manager/editor tidak perlu) */}
         {['technician', 'staff', 'agent'].includes(String(user?.role)) && (
           <View style={{ paddingHorizontal: 20 }}>
@@ -230,40 +197,8 @@ export default function StaffDashboardView() {
         )}
 
         <StaggerIn style={styles.bodyContent}>
-          {/* Pendaftaran pelanggan baru */}
-          <RegisterCustomerCard pendingCount={stats?.pendingRegistrationsCount || 0} />
-
-          {/* Customer Status Donut Chart */}
-          <GlassCard
-            interactive
-            onPress={() => navigation.navigate('CustomerList', { filter: 'all' })}
-            borderGlowColor={isDark ? alpha(palette.brand500, 0.35) : undefined}
-            style={styles.chartCardWrapper}
-          >
-            <View style={styles.chartHeaderRow}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                <Users size={18} color={colors.gold} />
-                <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('dashboard.customerStatus')}</Text>
-              </View>
-              <Text style={{ fontSize: 12, color: colors.gold, fontWeight: '800' }}>
-                {t('dashboard.seeAll') || 'Detail'}
-              </Text>
-            </View>
-
-            <View style={{ alignItems: 'center', marginVertical: 8 }}>
-              <DonutChart
-                size={160}
-                strokeWidth={24}
-                centerValue={stats?.totalCustomers || 0}
-                centerLabel={t('users.all') || 'Semua'}
-                darkBackground={isDark}
-                segments={[
-                  { value: stats?.pppoeActive  || 0, color: palette.success400, label: t('dashboard.pppoeActive')  || 'Online' },
-                  { value: stats?.pppoeOffline || 0, color: palette.danger400, label: t('dashboard.pppoeOffline') || 'Offline' },
-                ]}
-              />
-            </View>
-          </GlassCard>
+          {/* 1. Status pelanggan */}
+          <CustomerStatusCard total={stats?.totalCustomers || 0} online={stats?.pppoeActive || 0} offline={stats?.pppoeOffline || 0} />
 
           {/* Financial Widget & Pending Stats */}
           <View style={styles.cardSpacing}>
@@ -279,35 +214,15 @@ export default function StaffDashboardView() {
               unpaidLabel={t('financial.unpaid') || 'Belum Bayar'}
             />
 
-            {((stats?.pendingRegistrationsCount || 0) > 0 || (stats?.pendingPaymentsCount || 0) > 0) && (
-              <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
-                {(stats?.pendingRegistrationsCount || 0) > 0 && (
-                  <View style={{ flex: 1 }}>
-                    <StatCard
-                      title={t('dashboard.pendingApproval') || 'Persetujuan'}
-                      value={stats?.pendingRegistrationsCount || 0}
-                      icon={UserPlus}
-                      color={palette.warning500}
-                      subtitle={t('dashboard.awaitingValidation') || 'Menunggu Validasi'}
-                      onPress={() => navigation.navigate('PendingRegistrations')}
-                    />
-                  </View>
-                )}
-                {(stats?.pendingPaymentsCount || 0) > 0 && (
-                  <View style={{ flex: 1 }}>
-                    <StatCard
-                      title={t('dashboard.pendingPayments') || 'Tagihan'}
-                      value={stats?.pendingPaymentsCount || 0}
-                      icon={CreditCard}
-                      color={colors.gold}
-                      subtitle={t('dashboard.invoicesWaiting') || 'Menunggu Bayar'}
-                      onPress={() => navigation.navigate('UnpaidBills')}
-                    />
-                  </View>
-                )}
-              </View>
-            )}
           </View>
+
+          {/* 3. Tagihan belum dibayar */}
+          <View style={styles.cardSpacing}>
+            <UnpaidBillsCard totalUnpaid={stats?.totalUnpaid || 0} count={(stats as any)?.unpaidBillsCount || 0} collected={stats?.grossRevenue || 0} />
+          </View>
+
+          {/* 4. Menu ikon (tanpa judul) */}
+          <QuickMenu role={String(user?.role || '').toLowerCase()} pendingRegistrations={stats?.pendingRegistrationsCount || 0} />
           {/* Grafik pendapatan bulanan */}
           <View style={styles.cardSpacing}>
             <RevenueChartCard data={(stats as any).revenueChart || []} />
