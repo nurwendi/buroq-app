@@ -12,7 +12,7 @@ import {
   ScrollView,
   TextInput,
 } from 'react-native';
-import { CreditCard, Printer, Clock, PauseCircle, Banknote, RotateCcw, Search, Share2 } from 'lucide-react-native';
+import { CreditCard, Printer, Clock, PauseCircle, Banknote, RotateCcw, Search, Share2, MessageCircle } from 'lucide-react-native';
 import { useReceiptShare } from '../components/ReceiptShareHost';
 import type { ReceiptData } from '../utils/printer';
 import { useFocusEffect } from '@react-navigation/native';
@@ -85,7 +85,7 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
     await fetchPayments();
   };
 
-  const { shareReceipt, receiptHost } = useReceiptShare();
+  const { shareReceipt, sendReceiptWhatsApp, receiptHost } = useReceiptShare();
 
   // Data struk yang sama untuk cetak thermal dan gambar yang dibagikan
   const buildReceipt = async (item: any): Promise<ReceiptData> => ({
@@ -108,6 +108,14 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
       await shareReceipt(await buildReceipt(item));
     } catch (error: any) {
       showAlert({ title: t('common.error'), message: error?.message || 'Gagal membagikan struk', type: 'error' });
+    }
+  };
+
+  const handleWhatsApp = async (item: any) => {
+    try {
+      await sendReceiptWhatsApp(await buildReceipt(item), item.phone || item.customerPhone);
+    } catch (error: any) {
+      showAlert({ title: t('common.error'), message: error?.message || 'Gagal mengirim ke WhatsApp', type: 'error' });
     }
   };
 
@@ -335,6 +343,16 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
             >
               <Share2 size={15} color={colors.text} />
               <Text style={[styles.printButtonText, { color: colors.text }]}>Bagikan</Text>
+            </AnimatedPressable>
+            <AnimatedPressable
+              style={[
+                styles.printButton,
+                { flex: 1, backgroundColor: 'rgba(31,168,85,0.14)', borderColor: 'rgba(31,168,85,0.5)' },
+              ]}
+              onPress={() => handleWhatsApp(item)}
+            >
+              <MessageCircle size={15} color="#1fa855" />
+              <Text style={[styles.printButtonText, { color: '#1fa855' }]}>WhatsApp</Text>
             </AnimatedPressable>
           </View>
         ) : !closed ? (

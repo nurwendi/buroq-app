@@ -61,9 +61,9 @@ function Background() {
   );
 }
 
-function FooterCircuit() {
+function FooterCircuit({ flip }: { flip?: boolean }) {
   return (
-    <Svg style={StyleSheet.absoluteFill} viewBox="0 0 360 80" preserveAspectRatio="none">
+    <Svg style={[StyleSheet.absoluteFill, flip && { transform: [{ scaleX: -1 }, { scaleY: -1 }] }]} viewBox="0 0 360 80" preserveAspectRatio="none">
       <G fill="none" stroke="#ffffff" strokeOpacity={0.1} strokeWidth={1.2}>
         <Path d="M0 58 h30 l10 -10 h20" /><Path d="M360 18 h-26 l-10 10 h-18" /><Path d="M360 70 h-40 l-8 -8" /><Path d="M0 12 h18 l8 8" />
       </G>
@@ -97,9 +97,11 @@ const ReceiptImage = forwardRef<View, { data: ReceiptData }>(({ data }, ref) => 
   return (
     <View ref={ref} collapsable={false} style={s.card}>
       <Background />
-      <View style={s.topBar} />
       <View style={s.header}>
-        <Image source={LOGO} style={s.logo} resizeMode="contain" />
+        <FooterCircuit flip />
+        <View style={s.logoPlate}>
+          <Image source={LOGO} style={s.logo} resizeMode="contain" />
+        </View>
         <Text style={s.title}>BUKTI PEMBAYARAN</Text>
         <Text style={s.asn}>ASN-140390</Text>
       </View>
@@ -161,11 +163,11 @@ const s = StyleSheet.create({
   card: { width: RECEIPT_WIDTH, backgroundColor: C.paper, borderWidth: 1.5, borderColor: 'rgba(11,74,117,0.35)', borderRadius: 22, overflow: 'hidden' },
   wmWrap: { position: 'absolute', top: -120, left: -140, width: RECEIPT_WIDTH + 280, transform: [{ rotate: '-22deg' }] },
   wmRow: { flexDirection: 'row', marginBottom: 30 },
-  topBar: { height: 6, backgroundColor: C.navy, borderBottomWidth: 3, borderBottomColor: C.orange },
-  header: { alignItems: 'center', paddingTop: 18, paddingBottom: 14, paddingHorizontal: 20, borderBottomWidth: 1, borderStyle: 'dashed', borderBottomColor: C.orangeSoft },
-  logo: { width: 190, height: 190 / LOGO_RATIO },
-  title: { color: C.navy, fontSize: 15, fontWeight: '800', letterSpacing: 2, marginTop: 12 },
-  asn: { color: C.muted, fontSize: 11, marginTop: 2 },
+  header: { alignItems: 'center', backgroundColor: C.navy, borderBottomWidth: 4, borderBottomColor: C.orange, paddingTop: 18, paddingBottom: 14, paddingHorizontal: 20, overflow: 'hidden' },
+  logoPlate: { backgroundColor: '#ffffff', borderRadius: 14, paddingHorizontal: 16, paddingVertical: 10 },
+  logo: { width: 170, height: 170 / LOGO_RATIO },
+  title: { color: '#ffffff', fontSize: 15, fontWeight: '800', letterSpacing: 2, marginTop: 12 },
+  asn: { color: C.footerSub, fontSize: 11, marginTop: 2 },
   totalBox: { alignItems: 'center', paddingVertical: 16, paddingHorizontal: 20 },
   pill: { borderRadius: 999, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 4, marginBottom: 10 },
   pillOk: { backgroundColor: '#e7f6ee', borderColor: '#1f9d63' },

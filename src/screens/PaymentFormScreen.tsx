@@ -19,7 +19,8 @@ import {
   ChevronDown,
   PauseCircle,
   RotateCcw,
-  Share2
+  Share2,
+  MessageCircle
 } from 'lucide-react-native';
 import { useReceiptShare } from '../components/ReceiptShareHost';
 import { useNavigation, useRoute } from '@react-navigation/native';
@@ -315,7 +316,7 @@ export default function PaymentFormScreen() {
     }
   };
 
-  const { shareReceipt, receiptHost } = useReceiptShare();
+  const { shareReceipt, sendReceiptWhatsApp, receiptHost } = useReceiptShare();
 
   // Data struk yang sama untuk cetak thermal dan gambar yang dibagikan
   const buildReceipt = async () => {
@@ -348,6 +349,18 @@ export default function PaymentFormScreen() {
       await shareReceipt(await buildReceipt());
     } catch (e: any) {
       showAlert({ title: t('common.error'), message: e?.message || 'Gagal membagikan struk', type: 'error' });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleWhatsApp = async () => {
+    if (!lastPayment || !selectedCustomer) return;
+    try {
+      setLoading(true);
+      await sendReceiptWhatsApp(await buildReceipt(), selectedCustomer.phone);
+    } catch (e: any) {
+      showAlert({ title: t('common.error'), message: e?.message || 'Gagal mengirim ke WhatsApp', type: 'error' });
     } finally {
       setLoading(false);
     }
@@ -697,6 +710,11 @@ export default function PaymentFormScreen() {
                    <TouchableOpacity style={[styles.printBtnAction, { backgroundColor: colors.primary, shadowColor: colors.primary }]} onPress={handleShare}>
                       <Share2 size={20} color={COLORS.white} />
                       <Text style={styles.printBtnText}>Bagikan struk</Text>
+                   </TouchableOpacity>
+
+                   <TouchableOpacity style={[styles.printBtnAction, { backgroundColor: '#1fa855', shadowColor: '#1fa855' }]} onPress={handleWhatsApp}>
+                      <MessageCircle size={20} color={COLORS.white} />
+                      <Text style={styles.printBtnText}>Kirim ke WhatsApp</Text>
                    </TouchableOpacity>
                    
                    <TouchableOpacity 
