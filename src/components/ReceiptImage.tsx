@@ -75,7 +75,7 @@ function HeaderWaves() {
   return (
     <Svg style={StyleSheet.absoluteFill} viewBox="0 0 360 190" preserveAspectRatio="none">
       <Defs>
-        <Grad id="hBg" from="#dcecf8" to="#ffffff" x2={0} y2={1} />
+        <Grad id="hBg" from="#a9d4f3" to="#e3f1fb" x2={0.4} y2={1} />
         <Grad id="hTop1" from="#062f4d" to="#2a86c7" />
         <Grad id="hTop2" from="#4aa3e0" to="#0b4a75" o1={0.7} o2={0.5} />
         <Grad id="hOr" from="#ffd08a" to="#ff7a00" />
@@ -89,7 +89,6 @@ function HeaderWaves() {
       <Path d="M0 160 C50 140 90 182 150 166 C210 150 250 186 300 170 C330 160 345 164 360 168 V190 H0 Z" fill="url(#hOr)" />
       <Path d="M0 170 C60 156 100 190 160 176 C220 162 260 192 310 178 C335 172 348 174 360 176 V190 H0 Z" fill="url(#hLt)" />
       <Path d="M0 176 C60 162 100 194 160 182 C220 170 260 196 310 184 C335 178 348 180 360 182 V190 H0 Z" fill="url(#hNv)" />
-      <Path d="M0 186 C70 176 110 196 170 188 C230 180 280 198 360 186 V190 H0 Z" fill="#ffffff" />
       <G fill="none" stroke={C.navy} strokeOpacity={0.2} strokeWidth={2}>
         <Path d="M318 84 a12 12 0 0 1 12 12" /><Path d="M318 74 a22 22 0 0 1 22 22" /><Path d="M318 64 a32 32 0 0 1 32 32" />
       </G>
