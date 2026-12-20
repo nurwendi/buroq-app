@@ -66,14 +66,13 @@ export default function AllUsersScreen() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const roles = ['admin', 'technician', 'manager', 'editor'];
-  const normalizeRole = (r?: string) => (['staff', 'agent', 'partner'].includes(r || '') ? 'technician' : (r || 'technician'));
+  const roles = ['admin', 'technician', 'manager'];
+  const normalizeRole = (r?: string) => r || 'technician';
   const roleDisplayLabel = (r?: string) => {
     const norm = normalizeRole(r);
     if (norm === 'technician') return 'TEKNISI';
     if (norm === 'admin') return 'ADMIN';
     if (norm === 'manager') return 'MANAGER';
-    if (norm === 'editor') return 'EDITOR';
     return norm.toUpperCase();
   };
 
@@ -205,9 +204,6 @@ export default function AllUsersScreen() {
       case 'superadmin': return palette.danger500;
       case 'admin': return palette.brand500;
       case 'manager': return palette.brand600;
-      case 'editor': return palette.accent500;
-      case 'staff': return palette.success500;
-      case 'agent': return palette.warning500;
       case 'technician': return palette.brand500;
       case 'viewer': return palette.brand600;
       default: return palette.brand400;

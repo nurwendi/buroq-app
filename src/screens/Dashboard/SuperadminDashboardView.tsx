@@ -41,6 +41,7 @@ import StatCard from '../../components/StatCard';
 import { resolveUrl } from '../../utils/url';
 import CyberGlowBackground from '../../components/CyberGlowBackground';
 import NeonPill from '../../components/NeonPill';
+import { CustomerStatusCard, QuickMenu } from '../../components/DashboardBlocks';
 import GlassCard from '../../components/GlassCard';
 import AnimatedPressable from '../../components/AnimatedPressable';
 
@@ -217,40 +218,12 @@ export default function SuperadminDashboardView() {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.gold} />}
         showsVerticalScrollIndicator={false}
       >
-        {/* Pills row */}
-        <View style={styles.pillsContainer}>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.pillsScroll}>
-            <NeonPill
-              label={t('dashboard.allCustomers')}
-              active={true}
-              badge={stats.totalCustomers}
-              onPress={() => navigation.navigate('CustomerList', { filter: 'all' })}
-              gradientColors={[palette.brand500, palette.brand600]}
-            />
-            <NeonPill
-              label={t('users.online')}
-              badge={stats.pppoeActive}
-              onPress={() => navigation.navigate('CustomerList', { filter: 'online' })}
-            />
-            <NeonPill
-              label={t('users.offline')}
-              badge={stats.pppoeOffline}
-              onPress={() => navigation.navigate('CustomerList', { filter: 'offline' })}
-            />
-            <NeonPill
-              label={t('menu.customerMap')}
-              icon={Map}
-              onPress={() => navigation.navigate('MapScreen')}
-            />
-            <NeonPill
-              label={t('menu.allUsers')}
-              icon={Shield}
-              onPress={() => navigation.navigate('AllUsers')}
-            />
-          </ScrollView>
-        </View>
-
         <StaggerIn style={styles.bodyContent}>
+          {/* 1. Status pelanggan (semua pemilik) */}
+          <View style={styles.cardSpacing}>
+            <CustomerStatusCard total={stats?.totalCustomers || 0} online={stats?.pppoeActive || 0} offline={stats?.pppoeOffline || 0} />
+          </View>
+
           {/* Server Status Hero Card */}
           <GlassCard style={styles.cardSpacing}>
             <View style={styles.sectionHeaderBetween}>
@@ -292,37 +265,6 @@ export default function SuperadminDashboardView() {
             )}
           </GlassCard>
 
-          {/* Customer Status Donut Chart with Cyber Aurora Frame */}
-          <GlassCard
-            interactive
-            onPress={() => navigation.navigate('CustomerList', { filter: 'all' })}
-            borderGlowColor={isDark ? alpha(palette.brand500, 0.35) : undefined}
-            style={styles.chartCardWrapper}
-          >
-            <View style={styles.chartHeaderRow}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                <Users size={18} color={colors.gold} />
-                <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('dashboard.customerStatus')}</Text>
-              </View>
-              <Text style={{ fontSize: 12, color: colors.gold, fontWeight: '800' }}>
-                {t('dashboard.seeAll') || 'Detail'}
-              </Text>
-            </View>
-
-            <View style={{ alignItems: 'center', marginVertical: 8 }}>
-              <DonutChart
-                size={160}
-                strokeWidth={24}
-                centerValue={stats?.totalCustomers || 0}
-                centerLabel={t('users.all') || 'Semua'}
-                darkBackground={isDark}
-                segments={[
-                  { value: stats?.pppoeActive  || 0, color: palette.success400, label: t('dashboard.pppoeActive')  || 'Online' },
-                  { value: stats?.pppoeOffline || 0, color: palette.danger400, label: t('dashboard.pppoeOffline') || 'Offline' },
-                ]}
-              />
-            </View>
-          </GlassCard>
 
           {/* Quick Stats Grid */}
           <View style={{ flexDirection: 'row', gap: 10, marginBottom: 14 }}>
@@ -345,145 +287,11 @@ export default function SuperadminDashboardView() {
             </View>
           </View>
 
-          {/* Main Menu List with AnimatedPressable */}
-          <View style={styles.cardSpacing}>
-            <View style={styles.sectionHeader}>
-              <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('dashboard.mainMenu')}</Text>
-            </View>
-
-            <View style={{ gap: 10 }}>
-              <GlassCard
-                interactive
-                onPress={() => navigation.navigate('PppoeNotify')}
-              >
-                <View style={styles.listRow}>
-                  <View style={[styles.menuListIconWrapper, { backgroundColor: alpha(palette.success500, 0.15) }]}>
-                    <Activity size={20} color={palette.success500} />
-                  </View>
-                  <View style={{ flex: 1, marginLeft: 12 }}>
-                    <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('monitor.title')}</Text>
-                    <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('monitor.subtitle')}</Text>
-                  </View>
-                  <ChevronRight size={18} color={colors.gold} />
-                </View>
-              </GlassCard>
-
-              <GlassCard
-                interactive
-                onPress={() => navigation.navigate('SuperadminCustomerList')}
-              >
-                <View style={styles.listRow}>
-                  <View style={[styles.menuListIconWrapper, { backgroundColor: alpha(palette.brand500, 0.15) }]}>
-                    <Users size={20} color={colors.gold} />
-                  </View>
-                  <View style={{ flex: 1, marginLeft: 12 }}>
-                    <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('sidebar.users') || 'Pelanggan'}</Text>
-                    <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('dashboard.viewManageCustomers')}</Text>
-                  </View>
-                  <ChevronRight size={18} color={colors.gold} />
-                </View>
-              </GlassCard>
-
-              <GlassCard
-                interactive
-                onPress={() => navigation.navigate('MapScreen')}
-              >
-                <View style={styles.listRow}>
-                  <View style={[styles.menuListIconWrapper, { backgroundColor: alpha(palette.accent500, 0.15) }]}>
-                    <Map size={20} color={palette.accent500} />
-                  </View>
-                  <View style={{ flex: 1, marginLeft: 12 }}>
-                    <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('dashboard.customerMap') || 'Peta Pelanggan'}</Text>
-                    <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('dashboard.customerMapSubtitle')}</Text>
-                  </View>
-                  <ChevronRight size={18} color={colors.gold} />
-                </View>
-              </GlassCard>
-
-              <GlassCard
-                interactive
-                onPress={() => navigation.navigate('AllUsers')}
-              >
-                <View style={styles.listRow}>
-                  <View style={[styles.menuListIconWrapper, { backgroundColor: alpha(palette.success500, 0.15) }]}>
-                    <Shield size={20} color={palette.success500} />
-                  </View>
-                  <View style={{ flex: 1, marginLeft: 12 }}>
-                    <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('sidebar.allUsers') || 'Semua Pengguna'}</Text>
-                    <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('dashboard.allSystemUsers')}</Text>
-                  </View>
-                  <ChevronRight size={18} color={colors.gold} />
-                </View>
-              </GlassCard>
-
-              <GlassCard
-                interactive
-                onPress={() => navigation.navigate('Broadcast')}
-              >
-                <View style={styles.listRow}>
-                  <View style={[styles.menuListIconWrapper, { backgroundColor: alpha(palette.brand500, 0.15) }]}>
-                    <Megaphone size={20} color={colors.gold} />
-                  </View>
-                  <View style={{ flex: 1, marginLeft: 12 }}>
-                    <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('sidebar.broadcast') || 'Broadcast Pesan'}</Text>
-                    <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('dashboard.broadcastMassMessage')}</Text>
-                  </View>
-                  <ChevronRight size={18} color={colors.gold} />
-                </View>
-              </GlassCard>
-
-              <GlassCard
-                interactive
-                onPress={() => navigation.navigate('PendingRegistrations')}
-              >
-                <View style={styles.listRow}>
-                  <View style={[styles.menuListIconWrapper, { backgroundColor: alpha(palette.warning500, 0.15) }]}>
-                    <ClipboardCheck size={20} color={palette.warning500} />
-                  </View>
-                  <View style={{ flex: 1, marginLeft: 12 }}>
-                    <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('sidebar.approvals') || 'Persetujuan User'}</Text>
-                    <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('dashboard.awaitingValidation')}</Text>
-                  </View>
-                  <ChevronRight size={18} color={colors.gold} />
-                </View>
-              </GlassCard>
-
-              <GlassCard
-                interactive
-                onPress={() => navigation.navigate('Ticket')}
-              >
-                <View style={styles.listRow}>
-                  <View style={[styles.menuListIconWrapper, { backgroundColor: alpha(palette.danger500, 0.15) }]}>
-                    <HelpCircle size={20} color={palette.danger500} />
-                  </View>
-                  <View style={{ flex: 1, marginLeft: 12 }}>
-                    <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('tickets.title')}</Text>
-                    <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('tickets.subtitle')}</Text>
-                  </View>
-                  <ChevronRight size={18} color={colors.gold} />
-                </View>
-              </GlassCard>
-            </View>
-          </View>
+          {/* Menu ikon (tanpa judul) */}
+          <QuickMenu role="superadmin" />
 
           {/* Settings & Logout */}
           <View style={{ gap: 10, marginTop: 4 }}>
-            <GlassCard
-              interactive
-              onPress={() => navigation.navigate('SettingsTab')}
-            >
-              <View style={styles.listRow}>
-                <View style={[styles.menuListIconWrapper, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0,0,0,0.05)' }]}>
-                  <Settings size={20} color={colors.text} />
-                </View>
-                <View style={{ flex: 1, marginLeft: 12 }}>
-                  <Text style={[styles.menuListTitle, { color: colors.text }]}>{t('sidebar.settings')}</Text>
-                  <Text style={[styles.menuListSubtitle, { color: colors.textSecondary }]}>{t('dashboard.mainSystemConfig')}</Text>
-                </View>
-                <ChevronRight size={18} color={colors.gold} />
-              </View>
-            </GlassCard>
-
             <GlassCard
               interactive
               borderGlowColor={alpha(palette.danger500, 0.3)}

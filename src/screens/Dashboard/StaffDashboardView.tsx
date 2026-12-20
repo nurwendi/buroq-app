@@ -190,7 +190,7 @@ export default function StaffDashboardView() {
         showsVerticalScrollIndicator={false}
       >
         {/* Panduan singkat untuk teknisi (manager/editor tidak perlu) */}
-        {['technician', 'staff', 'agent'].includes(String(user?.role)) && (
+        {['technician'].includes(String(user?.role)) && (
           <View style={{ paddingHorizontal: 20 }}>
             <GettingStartedCard steps={TECHNICIAN_STEPS} storageKey="buroq.gettingStarted.technician" title="Panduan teknisi" />
           </View>

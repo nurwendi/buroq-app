@@ -163,7 +163,7 @@ export default function CustomerFormScreen() {
         }
       }
       // Sales & teknisi disatukan: satu daftar "Teknisi"
-      const field = usersRes.data.filter((u: any) => u.isAgent || u.isTechnician || ['staff', 'agent', 'technician', 'partner'].includes(u.role));
+      const field = usersRes.data.filter((u: any) => u.isAgent || u.isTechnician || ['technician'].includes(u.role));
       setAgents(field);
       setTechnicians(field);
       setRouters(settingsRes.data.connections || []);
@@ -174,7 +174,7 @@ export default function CustomerFormScreen() {
             updates.routerIds = [settingsRes.data.connections[0].id];
         }
         
-        if (user?.isAgent || user?.isTechnician || ['staff', 'agent', 'partner', 'technician'].includes(user?.role)) {
+        if (user?.isAgent || user?.isTechnician || ['technician'].includes(user?.role)) {
             updates.agentId = user.id;
             updates.technicianId = user.id;
         }
@@ -203,7 +203,7 @@ export default function CustomerFormScreen() {
     if (!formData.name) missingFields.push(t('users.fullName'));
     if (!formData.address) missingFields.push(t('users.address'));
     
-    if (['staff', 'agent', 'technician'].includes(user?.role)) {
+    if (['technician'].includes(user?.role)) {
        if (!formData.technicianId && !formData.agentId) missingFields.push('Teknisi');
     }
 
@@ -233,7 +233,7 @@ export default function CustomerFormScreen() {
         };
         const res = await apiClient.post('/api/pppoe/users', pppoePayload);
         
-        if ((res.data?.message && res.data.message.includes('approval')) || ['staff', 'agent', 'partner', 'technician'].includes(user?.role)) {
+        if ((res.data?.message && res.data.message.includes('approval')) || ['technician'].includes(user?.role)) {
             showAlert({
               title: t('common.info'),
               message: res.data?.message || t('messages.editRequestSubmitted') || 'Pendaftaran masuk ke antrean persetujuan',
@@ -247,7 +247,7 @@ export default function CustomerFormScreen() {
         
       } else {
         // Edit Mode Logic
-        if (['staff', 'agent', 'technician', 'partner', 'editor'].includes(user?.role)) {
+        if (['technician'].includes(user?.role)) {
             const hasPppoeChanges = (
                 formData.username !== originalCustomer.username ||
                 (formData.password && formData.password !== '') ||

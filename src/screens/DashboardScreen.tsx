@@ -29,7 +29,7 @@ export default function DashboardScreen() {
         <SuperadminDashboardView />
       ) : role === 'admin' ? (
         <AdminDashboardView />
-      ) : (role === 'manager' || role === 'staff' || role === 'agent' || role === 'partner' || role === 'technician' || role === 'editor' || role === 'viewer') ? (
+      ) : (role === 'manager' || role === 'technician' || role === 'viewer') ? (
         <StaffDashboardView />
       ) : (
         <CustomerDashboardView />

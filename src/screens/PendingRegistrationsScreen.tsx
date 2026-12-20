@@ -503,7 +503,7 @@ export default function PendingRegistrationsScreen() {
 
                     <Text style={[styles.fieldLabel, { color: colors.textSecondary }, { color: colors.textSecondary }]}>Teknisi penanggung jawab</Text>
                     <View style={[styles.dropdownWrapper, { backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : '#ffffff', borderColor: GOLD_BORDER }]}>
-                      {systemUsers.filter(u => u.isTechnician || u.isAgent || ['technician', 'staff', 'agent'].includes(u.role || '')).map(u => (
+                      {systemUsers.filter(u => u.isTechnician || u.isAgent || ['technician'].includes(u.role || '')).map(u => (
                         <TouchableOpacity
                           key={u.id}
                           style={[
@@ -517,7 +517,7 @@ export default function PendingRegistrationsScreen() {
                           <Text style={[styles.assignLabel, { color: colors.text }, { color: colors.text }]}>{u.fullName || u.username}</Text>
                         </TouchableOpacity>
                       ))}
-                      {systemUsers.filter(u => u.isTechnician || u.isAgent || ['technician', 'staff', 'agent'].includes(u.role || '')).length === 0 && (
+                      {systemUsers.filter(u => u.isTechnician || u.isAgent || ['technician'].includes(u.role || '')).length === 0 && (
                         <Text style={[styles.emptyAgents, { color: colors.textMuted }, { color: colors.textSecondary }]}>{t('registrations.noTechs')}</Text>
                       )}
                     </View>

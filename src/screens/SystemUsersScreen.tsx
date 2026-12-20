@@ -128,7 +128,7 @@ export default function SystemUsersScreen() {
         fullName: user.fullName || '',
         phone: user.phone || '',
         address: user.address || '',
-        role: (!user.role || ['staff', 'agent'].includes(user.role)) ? 'technician' : user.role,
+        role: user.role || 'technician',
         radiusPool: user.radiusPool || '',
         prefix: user.prefix || '',
         agentNumber: user.agentNumber || '',
@@ -211,10 +211,9 @@ export default function SystemUsersScreen() {
     admin: { label: 'Admin (Pemilik)', hint: 'Pemilik usaha: akses penuh & kelola user.' },
     technician: { label: 'Teknisi', hint: 'Pasang, tagih & tangani pelanggan miliknya. Mendapat fee.' },
     manager: { label: 'Manager', hint: 'Melihat semua data & laporan, tidak bisa menambah user.' },
-    editor: { label: 'Editor', hint: 'Bisa mengubah data pelanggan & tagihan.' },
   };
   const roleLabel = (role?: string) => {
-    const r = ['staff', 'agent', 'partner'].includes(role || '') ? 'technician' : (role || '');
+    const r = role || '';
     return ROLE_INFO[r]?.label || r;
   };
 
@@ -224,8 +223,6 @@ export default function SystemUsersScreen() {
       case 'admin': return COLORS.primary;
       case 'owner': return COLORS.primary;
       case 'manager': return palette.brand500; // Violet-500
-      case 'staff': return COLORS.success;
-      case 'agent': return COLORS.warning;
       case 'technician': return palette.brand600; // Indigo-500
       default: return COLORS.slate[500];
     }
@@ -266,7 +263,7 @@ export default function SystemUsersScreen() {
             </View>
           )}
           <View style={styles.roleCapabilities}>
-            {(item.isTechnician || item.isAgent || ['technician', 'staff', 'agent'].includes(item.role)) && (
+            {(item.isTechnician || item.isAgent || ['technician'].includes(item.role)) && (
               <View style={[styles.capabilityBadge, { backgroundColor: isDark ? alpha(palette.brand600, 0.22) : palette.brand100 }]}>
                 <Text style={{ fontSize: 12, color: colors.gold, fontWeight: '700' }}>
                   FEE TEKNISI ({item.technicianRate ?? item.agentRate ?? 0}%)
@@ -474,7 +471,7 @@ export default function SystemUsersScreen() {
           <View style={styles.roleModalOverlay}>
             <View style={[styles.roleSelectionBox, { backgroundColor: isDark ? palette.neutral900 : COLORS.white, borderWidth: 1, borderColor: isDark ? alpha(palette.brand500, 0.4) : GOLD_BORDER }]}>
               <Text style={[styles.roleModalTitle, { color: colors.text }, { color: colors.text }]}>{t('systemUsers.selectRole') || 'Select System Role'}</Text>
-              {['admin', 'technician', 'manager', 'editor'].filter(r => {
+              {['admin', 'technician', 'manager'].filter(r => {
                 if (currentUser?.role === 'superadmin') return true;
                 if (currentUser?.role === 'admin') return r !== 'admin' && r !== 'superadmin';
                 return false;

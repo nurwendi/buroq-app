@@ -45,20 +45,20 @@ export default function AppLauncherModal({ visible, onClose }: Props) {
 
   // Similar to Web version launcher items
   const allItems = [
-    { name: t('sidebar.dashboard'), icon: Home, nav: 'Home', roles: ['superadmin', 'admin', 'manager', 'partner', 'viewer', 'customer', 'staff', 'technician', 'agent'] },
-    { name: t('monitor.title'), icon: Activity, nav: 'PppoeNotify', roles: ['superadmin', 'admin', 'manager', 'partner', 'staff', 'technician', 'agent'] },
-    { name: t('menu.chat'), icon: ClipboardList, nav: 'Chat', roles: ['superadmin', 'admin', 'manager', 'partner', 'staff', 'technician', 'agent'] },
-    { name: t('sidebar.billing'), icon: CreditCard, nav: 'BillingTab', roles: ['admin', 'manager', 'partner', 'staff', 'technician'] },
+    { name: t('sidebar.dashboard'), icon: Home, nav: 'Home', roles: ['superadmin', 'admin', 'manager', 'viewer', 'customer', 'technician'] },
+    { name: t('monitor.title'), icon: Activity, nav: 'PppoeNotify', roles: ['superadmin', 'admin', 'manager', 'technician'] },
+    { name: t('menu.chat'), icon: ClipboardList, nav: 'Chat', roles: ['superadmin', 'admin', 'manager', 'technician'] },
+    { name: t('sidebar.billing'), icon: CreditCard, nav: 'BillingTab', roles: ['admin', 'manager', 'technician'] },
     { name: t('sidebar.reports'), icon: Activity, nav: 'FinancialReport', roles: ['superadmin', 'admin'] },
-    { name: t('sidebar.users'), icon: Users, nav: 'CustomerList', roles: ['admin', 'manager', 'partner', 'viewer', 'staff', 'technician'] },
+    { name: t('sidebar.users'), icon: Users, nav: 'CustomerList', roles: ['admin', 'manager', 'viewer', 'technician'] },
     { name: t('menu.allUsers'), icon: Globe, nav: 'AllUsers', roles: ['superadmin', 'admin'] },
     { name: t('menu.pppoeProfiles'), icon: Server, nav: 'PppoeProfiles', roles: ['admin', 'manager', 'superadmin'] },
     { name: t('menu.routerManagement'), icon: Server, nav: 'RouterManagement', roles: ['admin', 'manager', 'superadmin'] },
     { name: t('menu.systemUsers'), icon: Shield, nav: 'SystemUsers', roles: ['superadmin', 'admin'] },
     { name: t('menu.backupDb'), icon: Database, nav: null, roles: ['superadmin'] },
     { name: t('menu.invoice'), icon: FileText, nav: 'BillingTab', roles: ['superadmin'] },
-    { name: t('sidebar.settings'), icon: Settings, nav: 'SettingsTab', roles: ['superadmin', 'admin', 'manager', 'partner', 'staff', 'technician'] },
-    { name: t('sidebar.notification'), icon: Bell, nav: 'Notification', roles: ['superadmin', 'admin', 'manager', 'partner', 'staff', 'technician', 'customer'] },
+    { name: t('sidebar.settings'), icon: Settings, nav: 'SettingsTab', roles: ['superadmin', 'admin', 'manager', 'technician'] },
+    { name: t('sidebar.notification'), icon: Bell, nav: 'Notification', roles: ['superadmin', 'admin', 'manager', 'technician', 'customer'] },
   ];
 
   const visibleItems = allItems.filter(item => item.roles.includes(role));

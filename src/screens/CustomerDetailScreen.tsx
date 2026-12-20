@@ -335,7 +335,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
             >
               <Edit size={22} color={isDark ? '#ffffff' : palette.brand600} />
             </TouchableOpacity>
-            {(['admin', 'manager', 'staff', 'agent', 'technician', 'superadmin'].includes(currentUser?.role)) && (
+            {(['admin', 'manager', 'technician', 'superadmin'].includes(currentUser?.role)) && (
 
               <TouchableOpacity
                 style={[styles.iconButton, { borderColor: isDark ? alpha(palette.danger500, 0.4) : GOLD_BORDER, backgroundColor: isDark ? alpha(palette.danger500, 0.18) : palette.neutral100 }]}
@@ -883,7 +883,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
           <ChevronRight size={20} color={palette.neutral300} />
         </TouchableOpacity>
 
-        {['superadmin', 'admin', 'manager', 'editor', 'staff', 'agent', 'technician'].includes(currentUser?.role || '') && (
+        {['superadmin', 'admin', 'manager', 'technician'].includes(currentUser?.role || '') && (
           <TouchableOpacity
              style={[styles.menuItem, { backgroundColor: colors.card, borderColor: GOLD_BORDER, borderRadius: 8, marginTop: 10 }]}
              onPress={() => {

@@ -17,7 +17,7 @@ export default function CommunicationScreen() {
   const { t } = useLanguage();
   const { colors, isDark } = useTheme();
   const { user } = useAuth();
-  const role = String(user?.role || 'staff').toLowerCase();
+  const role = String(user?.role || 'technician').toLowerCase();
 
   const items = [
     {

@@ -3,7 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import {
   Users, UserPlus, Clock, CreditCard, Wallet, MapPin, MessageSquare, Activity, Network, Server,
-  BarChart3, Shield, Settings, ChevronRight, Receipt,
+  BarChart3, Shield, Settings, Receipt, Globe, HelpCircle, Megaphone, Router,
 } from 'lucide-react-native';
 import GlassCard from './GlassCard';
 import AnimatedPressable from './AnimatedPressable';
@@ -85,18 +85,24 @@ type QuickItem = { label: string; icon: any; screen: string; params?: any; roles
 export function QuickMenu({ role, pendingRegistrations = 0 }: { role: string; pendingRegistrations?: number }) {
   const { colors, isDark } = useTheme();
   const navigation = useNavigation<any>();
-  const STAFF = ['admin', 'manager', 'staff', 'technician', 'agent', 'partner', 'editor'];
+  const STAFF = ['admin', 'manager', 'technician'];
   const items: QuickItem[] = [
-    { label: 'Pelanggan', icon: Users, screen: 'CustomerList', params: { filter: 'all' } },
-    { label: 'Pendaftaran baru', icon: Clock, screen: 'PendingRegistrations', roles: ['admin', 'manager', 'staff', 'technician'], badge: pendingRegistrations },
+    { label: 'Pelanggan', icon: Users, screen: 'CustomerList', params: { filter: 'all' }, roles: ['admin', 'manager', 'technician', 'viewer'] },
+    { label: 'Semua pelanggan', icon: Users, screen: 'SuperadminCustomerList', roles: ['superadmin'] },
+    { label: 'Semua user', icon: Globe, screen: 'AllUsers', roles: ['superadmin'] },
+    { label: 'Pendaftaran baru', icon: Clock, screen: 'PendingRegistrations', roles: ['superadmin'] },
+    { label: 'Pendaftaran baru', icon: Clock, screen: 'PendingRegistrations', roles: ['admin', 'manager', 'technician'], badge: pendingRegistrations },
     { label: 'Tambah pelanggan', icon: UserPlus, screen: 'CustomerForm', params: { mode: 'add' }, roles: STAFF },
     { label: 'Bayar', icon: Wallet, screen: 'PaymentForm', roles: STAFF },
     { label: 'Tagihan', icon: CreditCard, screen: 'BillingTab', roles: STAFF },
     { label: 'Peta', icon: MapPin, screen: 'MapScreen', roles: ['superadmin', ...STAFF] },
-    { label: 'Komunikasi', icon: MessageSquare, screen: 'Communication' },
+    { label: 'Komunikasi', icon: MessageSquare, screen: 'Communication', roles: STAFF },
+    { label: 'Tiket', icon: HelpCircle, screen: 'Ticket', roles: ['superadmin'] },
+    { label: 'Broadcast', icon: Megaphone, screen: 'Broadcast', roles: ['superadmin'] },
     { label: 'Monitor', icon: Activity, screen: 'PppoeNotify', roles: ['superadmin', ...STAFF] },
     { label: 'Profil PPPoE', icon: Network, screen: 'PppoeProfiles', roles: ['admin', 'manager'] },
     { label: 'Router', icon: Server, screen: 'RouterManagement', roles: ['admin', 'manager'] },
+    { label: 'Buroq ACS', icon: Router, screen: 'GenieACS', roles: ['superadmin'] },
     { label: 'Laporan', icon: BarChart3, screen: 'FinancialReport', roles: ['admin', 'manager'] },
     { label: 'Pengguna', icon: Shield, screen: 'SystemUsers', roles: ['admin'] },
     { label: 'Pengaturan', icon: Settings, screen: 'SettingsTab' },
