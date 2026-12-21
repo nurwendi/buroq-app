@@ -201,6 +201,7 @@ export default function StaffDashboardView() {
           {/* Financial Widget & Pending Stats */}
           <View style={styles.cardSpacing}>
             <FinancialWidget
+              showUnpaid={false}
               grossRevenue={stats?.grossRevenue || 0}
               commission={stats?.staffCommission || 0}
               netRevenue={stats?.netRevenue || 0}

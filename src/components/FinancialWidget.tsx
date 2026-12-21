@@ -18,6 +18,8 @@ interface FinancialWidgetProps {
   grossLabel: string;
   netLabel: string;
   unpaidLabel: string;
+  /** false = kolom belum bayar disembunyikan (sudah ada kartu tersendiri) */
+  showUnpaid?: boolean;
 }
 
 const fmt = (v: number) =>
@@ -33,6 +35,7 @@ export default function FinancialWidget({
   grossLabel,
   netLabel,
   unpaidLabel,
+  showUnpaid = true,
 }: FinancialWidgetProps) {
   const navigation = useNavigation<any>();
   const { t } = useLanguage();
@@ -82,7 +85,7 @@ export default function FinancialWidget({
           </View>
 
           {/* Net */}
-          <View style={[styles.col, styles.colMiddle]}>
+          <View style={[styles.col, showUnpaid && styles.colMiddle]}>
             <View style={[styles.colIcon, { backgroundColor: alpha(palette.accent500, 0.25) }]}>
               <DollarSign size={14} color={palette.accent400} />
             </View>
@@ -91,13 +94,13 @@ export default function FinancialWidget({
           </View>
 
           {/* Unpaid */}
-          <View style={styles.col}>
+          {showUnpaid && <View style={styles.col}>
             <View style={[styles.colIcon, { backgroundColor: alpha(palette.warning500, 0.25) }]}>
               <AlertCircle size={14} color={palette.warning300} />
             </View>
             <Text style={[styles.colValue, { color: palette.warning300 }]}>{fmt(totalUnpaid)}</Text>
             <Text style={styles.colLabel} numberOfLines={1}>{unpaidLabel}</Text>
-          </View>
+          </View>}
         </View>
       </LinearGradient>
     </TouchableOpacity>
