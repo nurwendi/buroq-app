@@ -1,7 +1,9 @@
 import React, { forwardRef } from 'react';
 import { View, Text, Image, StyleSheet } from 'react-native';
 import Svg, { Path, Circle, G, Defs, LinearGradient, Stop } from 'react-native-svg';
+import QRCode from 'react-native-qrcode-svg';
 import { ReceiptData, formatReceiptDateTime, formatPeriod } from '../utils/printer';
+import { customerQrValue } from '../utils/customerQr';
 
 /**
  * Gambar struk bergaya tiket (warna logo Buroq) untuk dibagikan:
@@ -189,6 +191,16 @@ const ReceiptImage = forwardRef<View, { data: ReceiptData }>(({ data }, ref) => 
           </View>
         ) : null}
 
+        {data.customerId ? (
+          <View style={s.qrRow}>
+            <View style={s.qrBox}><QRCode value={customerQrValue(String(data.customerId))} size={64} color={C.navy} backgroundColor="#ffffff" /></View>
+            <View style={{ flex: 1 }}>
+              <Text style={s.qrTitle}>Kode pelanggan</Text>
+              <Text style={s.qrText}>Tunjukkan kode ini ke petugas untuk pembayaran atau pengecekan.</Text>
+            </View>
+          </View>
+        ) : null}
+
         <View style={{ height: 34 }} />
         {/* takik samping */}
         <View style={[s.notch, { left: -11 }]} />
@@ -241,6 +253,10 @@ const s = StyleSheet.create({
   notch: { position: 'absolute', top: 200, width: 22, height: 22, borderRadius: 11, backgroundColor: C.page, borderWidth: 1, borderColor: '#dde5ec' },
   scallops: { position: 'absolute', left: 0, right: 0, bottom: -11, flexDirection: 'row', justifyContent: 'space-around' },
   scallop: { width: 20, height: 20, borderRadius: 10, backgroundColor: C.page },
+  qrRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 16, borderTopWidth: 1, borderStyle: 'dashed', borderTopColor: C.line, paddingTop: 14 },
+  qrBox: { padding: 4, backgroundColor: '#ffffff', borderRadius: 8, borderWidth: 1, borderColor: C.line },
+  qrTitle: { color: C.text, fontSize: 12, fontWeight: '700' },
+  qrText: { color: C.label, fontSize: 11, marginTop: 2 },
   foot: { alignItems: 'center', paddingTop: 20, paddingBottom: 24 },
   footTitle: { color: C.text, fontSize: 13, fontWeight: '700' },
   footSub: { color: C.label, fontSize: 11, marginTop: 3 },

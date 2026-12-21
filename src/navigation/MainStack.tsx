@@ -8,7 +8,9 @@ import { useNavigation } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Home, Users, LayoutGrid, MessageSquare, Settings, LucideIcon } from 'lucide-react-native';
+import { Home, Users, LayoutGrid, MessageSquare, Settings, ScanLine, LucideIcon } from 'lucide-react-native';
+import { View } from 'react-native';
+import ScanScreen from '../screens/ScanScreen';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -93,6 +95,7 @@ const Tab = createBottomTabNavigator();
 // Daftar pelanggan tidak dibungkus: di sana geser kiri/kanan sudah dipakai untuk pindah filter.
 const DashboardTabScreen = DashboardScreen;
 const MenuTabScreen = MenuScreen;
+const EmptyTab = () => null;
 const ChatTabScreen = ChatScreen;
 const SettingsTabScreen = SettingsScreen;
 
@@ -174,16 +177,35 @@ function MainTabs() {
           }}
         />
       )}
-      <Tab.Screen
-        name="MenuTab"
-        component={MenuTabScreen}
-        options={{
-          tabBarLabel: t('sidebar.menu'),
-          tabBarIcon: ({ color, size, focused }) => (
-            <AnimatedTabIcon Icon={LayoutGrid} color={color} size={size} focused={focused} />
-          ),
-        }}
-      />
+      {isCustomer ? (
+        <Tab.Screen
+          name="MenuTab"
+          component={MenuTabScreen}
+          options={{
+            tabBarLabel: t('sidebar.menu'),
+            tabBarIcon: ({ color, size, focused }) => (
+              <AnimatedTabIcon Icon={LayoutGrid} color={color} size={size} focused={focused} />
+            ),
+          }}
+        />
+      ) : (
+        /* Tombol tengah: scan kode QR pelanggan (membuka kamera layar penuh) */
+        <Tab.Screen
+          name="ScanTab"
+          component={EmptyTab}
+          listeners={({ navigation }: any) => ({
+            tabPress: (e: any) => { e.preventDefault(); navigation.navigate('Scan'); },
+          })}
+          options={{
+            tabBarLabel: 'Scan',
+            tabBarIcon: () => (
+              <View style={{ width: 52, height: 52, borderRadius: 26, marginTop: -18, backgroundColor: colors.gold, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: isDark ? '#0b0a08' : '#ffffff', elevation: 6 }}>
+                <ScanLine size={26} color={isDark ? '#1c160c' : '#ffffff'} />
+              </View>
+            ),
+          }}
+        />
+      )}
       {!isCustomer && (
         <Tab.Screen
           name="ChatTab"
@@ -280,6 +302,7 @@ export default function MainStack() {
       <Stack.Screen name="SystemUsers" component={SystemUsersScreen} />
       <Stack.Screen name="AllUsers" component={AllUsersScreen} />
       <Stack.Screen name="PaymentForm" component={PaymentFormScreen} />
+      <Stack.Screen name="Scan" component={ScanScreen} options={{ animation: 'slide_from_bottom' }} />
       <Stack.Screen name="PaymentHistory" component={PaymentHistoryScreen} />
       <Stack.Screen name="BillingSummary" component={BillingSummaryScreen} />
       <Stack.Screen name="PppoeNotify" component={PppoeNotifyScreen} />
