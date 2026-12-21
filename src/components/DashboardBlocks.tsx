@@ -3,7 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import {
   Users, UserPlus, Clock, CreditCard, Wallet, MapPin, MessageSquare, Activity, Network, Server,
-  BarChart3, Shield, Settings, Receipt, Globe, HelpCircle, Megaphone, Router,
+  BarChart3, Shield, Receipt, ClipboardCheck, Globe, HelpCircle, Megaphone, Router,
 } from 'lucide-react-native';
 import GlassCard from './GlassCard';
 import AnimatedPressable from './AnimatedPressable';
@@ -50,32 +50,46 @@ export function CustomerStatusCard({ total, online, offline }: { total: number; 
   );
 }
 
-/** Tagihan belum dibayar bulan ini + progres penagihan. */
-export function UnpaidBillsCard({ totalUnpaid, count, collected }: { totalUnpaid: number; count?: number; collected?: number }) {
+/** Dua kartu berdampingan: tagihan belum dibayar (kiri) + persetujuan admin (kanan). */
+export function UnpaidAndApprovalRow({ totalUnpaid, count, collected, pendingApprovals = 0, showApprovals = true }: {
+  totalUnpaid: number; count?: number; collected?: number; pendingApprovals?: number; showApprovals?: boolean;
+}) {
   const { colors, isDark } = useTheme();
   const navigation = useNavigation<any>();
   const all = (collected || 0) + (totalUnpaid || 0);
   const pct = all > 0 ? Math.round(((collected || 0) / all) * 100) : 0;
   return (
-    <GlassCard interactive onPress={() => navigation.navigate('UnpaidBills')} borderGlowColor={alpha(palette.brand500, 0.55)} style={{ backgroundColor: isDark ? '#221b0f' : alpha(palette.brand500, 0.08) }}>
-      <View style={s.headRow}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-          <Receipt size={18} color={colors.gold} />
-          <Text style={[s.title, { color: colors.text }]}>Tagihan belum dibayar</Text>
+    <View style={{ flexDirection: 'row', gap: 10 }}>
+      <GlassCard interactive onPress={() => navigation.navigate('UnpaidBills')} borderGlowColor={alpha(palette.brand500, 0.55)} padding={14}
+        style={{ flex: 1, backgroundColor: isDark ? '#221b0f' : alpha(palette.brand500, 0.08) }}>
+        <View style={s.cardHead}>
+          <Receipt size={16} color={colors.gold} />
+          <Text style={[s.cardTitle, { color: colors.text }]} numberOfLines={2}>Tagihan belum dibayar</Text>
         </View>
-        <Text style={[s.link, { color: colors.gold }]}>Lihat ›</Text>
-      </View>
-      <Text style={[s.money, { color: colors.gold }]}>{rp(totalUnpaid)}</Text>
-      <View style={[s.headRow, { marginTop: 2 }]}>
+        <Text style={[s.moneySm, { color: colors.gold }]} numberOfLines={1} adjustsFontSizeToFit>{rp(totalUnpaid)}</Text>
         <Text style={[s.sub, { color: colors.textSecondary }]}>{count ? `${count} tagihan` : ' '}</Text>
-        {all > 0 ? <Text style={[s.sub, { color: colors.gold, fontWeight: '700' }]}>{pct}% terkumpul</Text> : null}
-      </View>
-      {all > 0 && (
-        <View style={[s.progress, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral200 }]}>
-          <View style={[s.progressFill, { width: `${pct}%`, backgroundColor: palette.brand500 }]} />
-        </View>
+        {all > 0 && (
+          <>
+            <View style={[s.progress, { backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : palette.neutral200 }]}>
+              <View style={[s.progressFill, { width: `${pct}%`, backgroundColor: palette.brand500 }]} />
+            </View>
+            <Text style={[s.sub, { color: colors.gold, fontWeight: '700', marginTop: 4 }]}>{pct}% terkumpul</Text>
+          </>
+        )}
+      </GlassCard>
+      {showApprovals && (
+        <GlassCard interactive onPress={() => navigation.navigate('PendingRegistrations')} padding={14}
+          borderGlowColor={pendingApprovals > 0 ? alpha(palette.danger500, 0.5) : undefined} style={{ flex: 1 }}>
+          <View style={s.cardHead}>
+            <ClipboardCheck size={16} color={pendingApprovals > 0 ? palette.danger500 : colors.gold} />
+            <Text style={[s.cardTitle, { color: colors.text }]} numberOfLines={2}>Persetujuan</Text>
+          </View>
+          <Text style={[s.bigSm, { color: pendingApprovals > 0 ? palette.danger500 : colors.text }]}>{pendingApprovals}</Text>
+          <Text style={[s.sub, { color: colors.textSecondary }]}>{pendingApprovals > 0 ? 'menunggu persetujuan' : 'tidak ada yang menunggu'}</Text>
+          <Text style={[s.sub, { color: colors.gold, fontWeight: '700', marginTop: 8 }]}>Lihat ›</Text>
+        </GlassCard>
       )}
-    </GlassCard>
+    </View>
   );
 }
 
@@ -87,11 +101,8 @@ export function QuickMenu({ role, pendingRegistrations = 0 }: { role: string; pe
   const navigation = useNavigation<any>();
   const STAFF = ['admin', 'manager', 'technician'];
   const items: QuickItem[] = [
-    { label: 'Pelanggan', icon: Users, screen: 'CustomerList', params: { filter: 'all' }, roles: ['admin', 'manager', 'technician', 'viewer'] },
     { label: 'Semua pelanggan', icon: Users, screen: 'SuperadminCustomerList', roles: ['superadmin'] },
     { label: 'Semua user', icon: Globe, screen: 'AllUsers', roles: ['superadmin'] },
-    { label: 'Pendaftaran baru', icon: Clock, screen: 'PendingRegistrations', roles: ['superadmin'] },
-    { label: 'Pendaftaran baru', icon: Clock, screen: 'PendingRegistrations', roles: ['admin', 'manager', 'technician'], badge: pendingRegistrations },
     { label: 'Tambah pelanggan', icon: UserPlus, screen: 'CustomerForm', params: { mode: 'add' }, roles: STAFF },
     { label: 'Bayar', icon: Wallet, screen: 'PaymentForm', roles: STAFF },
     { label: 'Tagihan', icon: CreditCard, screen: 'BillingTab', roles: STAFF },
@@ -105,7 +116,6 @@ export function QuickMenu({ role, pendingRegistrations = 0 }: { role: string; pe
     { label: 'Buroq ACS', icon: Router, screen: 'GenieACS', roles: ['superadmin'] },
     { label: 'Laporan', icon: BarChart3, screen: 'FinancialReport', roles: ['admin', 'manager'] },
     { label: 'Pengguna', icon: Shield, screen: 'SystemUsers', roles: ['admin'] },
-    { label: 'Pengaturan', icon: Settings, screen: 'SettingsTab' },
   ].filter((i) => !i.roles || i.roles.includes(role));
 
   return (
@@ -141,6 +151,10 @@ const s = StyleSheet.create({
   legendLabel: { fontSize: 13, flex: 1 },
   legendValue: { fontSize: 15, fontWeight: '800' },
   money: { fontSize: 26, fontWeight: '800', marginTop: 10 },
+  moneySm: { fontSize: 19, fontWeight: '800', marginTop: 10 },
+  bigSm: { fontSize: 26, fontWeight: '800', marginTop: 8 },
+  cardHead: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  cardTitle: { fontSize: 13, fontWeight: '800', flex: 1 },
   progress: { height: 6, borderRadius: 3, overflow: 'hidden', marginTop: 8 },
   progressFill: { height: '100%', borderRadius: 3 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 4 },

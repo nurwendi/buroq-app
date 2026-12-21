@@ -46,7 +46,7 @@ import AnimatedPressable from '../../components/AnimatedPressable';
 
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../../theme/palette';
 import { markAppReady } from '../../utils/appReady';
-import { CustomerStatusCard, UnpaidBillsCard, QuickMenu } from '../../components/DashboardBlocks';
+import { CustomerStatusCard, UnpaidAndApprovalRow, QuickMenu } from '../../components/DashboardBlocks';
 export default function StaffDashboardView() {
   const { user, logout } = useAuth();
   const { isDark, colors } = useTheme();
@@ -216,9 +216,9 @@ export default function StaffDashboardView() {
 
           </View>
 
-          {/* 3. Tagihan belum dibayar */}
+          {/* 3. Tagihan belum dibayar + persetujuan */}
           <View style={styles.cardSpacing}>
-            <UnpaidBillsCard totalUnpaid={stats?.totalUnpaid || 0} count={(stats as any)?.unpaidBillsCount || 0} collected={stats?.grossRevenue || 0} />
+            <UnpaidAndApprovalRow totalUnpaid={stats?.totalUnpaid || 0} count={(stats as any)?.unpaidBillsCount || 0} collected={stats?.grossRevenue || 0} pendingApprovals={stats?.pendingRegistrationsCount || 0} />
           </View>
 
           {/* 4. Menu ikon (tanpa judul) */}
