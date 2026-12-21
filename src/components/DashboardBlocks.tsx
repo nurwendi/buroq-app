@@ -6,6 +6,7 @@ import {
   BarChart3, Shield, Receipt, ClipboardCheck, Globe, HelpCircle, Megaphone, Router,
 } from 'lucide-react-native';
 import GlassCard from './GlassCard';
+import apiClient from '../api/client';
 import AnimatedPressable from './AnimatedPressable';
 import { useTheme } from '../context/ThemeContext';
 import { palette, alpha, GOLD_BORDER } from '../theme/palette';
@@ -90,6 +91,28 @@ export function UnpaidAndApprovalRow({ totalUnpaid, count, collected, pendingApp
         </GlassCard>
       )}
     </View>
+  );
+}
+
+/** Kartu persetujuan tunggal (superadmin): memuat jumlah sendiri. */
+export function ApprovalCard() {
+  const { colors } = useTheme();
+  const navigation = useNavigation<any>();
+  const [n, setN] = React.useState(0);
+  React.useEffect(() => {
+    apiClient.get('/api/registrations?count=1').then((r) => setN(Number(r.data?.count) || 0)).catch(() => {});
+  }, []);
+  return (
+    <GlassCard interactive onPress={() => navigation.navigate('PendingRegistrations')} padding={14} borderGlowColor={n > 0 ? alpha(palette.danger500, 0.5) : undefined}>
+      <View style={[s.headRow]}>
+        <View style={s.cardHead}>
+          <ClipboardCheck size={16} color={n > 0 ? palette.danger500 : colors.gold} />
+          <Text style={[s.cardTitle, { color: colors.text }]}>Persetujuan</Text>
+        </View>
+        <Text style={[s.bigSm, { color: n > 0 ? palette.danger500 : colors.text, marginTop: 0 }]}>{n}</Text>
+      </View>
+      <Text style={[s.sub, { color: colors.textSecondary }]}>{n > 0 ? 'pendaftaran menunggu persetujuan' : 'tidak ada yang menunggu'}</Text>
+    </GlassCard>
   );
 }
 

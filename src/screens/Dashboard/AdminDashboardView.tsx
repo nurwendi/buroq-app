@@ -18,7 +18,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { 
   Users, 
   UserPlus,
-  ClipboardCheck,
   Megaphone,
   CreditCard,
   Clock,
@@ -31,11 +30,9 @@ import {
   Wifi,
   ArrowUpRight,
   HelpCircle,
-  Map,
   DollarSign
 } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import DonutChart from '../../components/DonutChart';
 import FinancialWidget from '../../components/FinancialWidget';
 import { useNavigation } from '@react-navigation/native';
 import GettingStartedCard from '../../components/GettingStartedCard';
@@ -48,7 +45,6 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useAlert } from '../../context/AlertContext';
 import { resolveUrl } from '../../utils/url';
 import CyberGlowBackground from '../../components/CyberGlowBackground';
-import NeonPill from '../../components/NeonPill';
 import GlassCard from '../../components/GlassCard';
 import AnimatedPressable from '../../components/AnimatedPressable';
 

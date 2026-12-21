@@ -16,18 +16,15 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { 
   CreditCard, 
   Users, 
-  UserPlus, 
-  ClipboardCheck, 
+  UserPlus,  
   Settings, 
   ChevronRight, 
   LogOut, 
   ArrowUpRight, 
-  HelpCircle, 
-  Map, 
+  HelpCircle,  
   Bell,
   Activity
 } from 'lucide-react-native';
-import DonutChart from '../../components/DonutChart';
 import FinancialWidget from '../../components/FinancialWidget';
 import { useTheme } from '../../context/ThemeContext';
 import { useNavigation } from '@react-navigation/native';
@@ -40,7 +37,6 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useAlert } from '../../context/AlertContext';
 import { resolveUrl } from '../../utils/url';
 import CyberGlowBackground from '../../components/CyberGlowBackground';
-import NeonPill from '../../components/NeonPill';
 import GlassCard from '../../components/GlassCard';
 import AnimatedPressable from '../../components/AnimatedPressable';
 

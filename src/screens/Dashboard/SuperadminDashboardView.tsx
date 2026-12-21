@@ -23,13 +23,10 @@ import {
   AlertCircle,
   UserPlus,
   Wifi,
-  ClipboardCheck,
   HelpCircle,
-  Map,
   Bell
 } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import DonutChart from '../../components/DonutChart';
 import { useNavigation } from '@react-navigation/native';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -40,8 +37,7 @@ import { syncWidgetStats } from '../../utils/widgetSync';
 import StatCard from '../../components/StatCard';
 import { resolveUrl } from '../../utils/url';
 import CyberGlowBackground from '../../components/CyberGlowBackground';
-import NeonPill from '../../components/NeonPill';
-import { CustomerStatusCard, QuickMenu } from '../../components/DashboardBlocks';
+import { CustomerStatusCard, QuickMenu, ApprovalCard } from '../../components/DashboardBlocks';
 import GlassCard from '../../components/GlassCard';
 import AnimatedPressable from '../../components/AnimatedPressable';
 
@@ -288,6 +284,9 @@ export default function SuperadminDashboardView() {
           </View>
 
           {/* Menu ikon (tanpa judul) */}
+          <View style={styles.cardSpacing}>
+            <ApprovalCard />
+          </View>
           <View style={styles.cardSpacing}>
             <QuickMenu role="superadmin" />
           </View>
