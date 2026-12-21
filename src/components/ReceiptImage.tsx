@@ -27,8 +27,8 @@ const C = {
 
 const LOGO = require('../../assets/buroq-logo-full.png');
 const LOGO_RATIO = 858 / 226;
-const MARK = require('../../assets/buroq-mark.png');
-const MARK_RATIO = 231 / 180;
+const MARK = require('../../assets/buroq-icon.png');
+const MARK_RATIO = 1;
 
 const rp = (n: number) => `Rp ${(Number(n) || 0).toLocaleString('id-ID')}`;
 
