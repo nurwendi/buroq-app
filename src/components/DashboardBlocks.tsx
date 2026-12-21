@@ -119,6 +119,7 @@ export function QuickMenu({ role, pendingRegistrations = 0 }: { role: string; pe
   ].filter((i) => !i.roles || i.roles.includes(role));
 
   return (
+    <GlassCard padding={8}>
     <View style={s.grid}>
       {items.map((it) => {
         const Icon = it.icon;
@@ -135,6 +136,7 @@ export function QuickMenu({ role, pendingRegistrations = 0 }: { role: string; pe
         );
       })}
     </View>
+    </GlassCard>
   );
 }
 
@@ -157,7 +159,7 @@ const s = StyleSheet.create({
   cardTitle: { fontSize: 13, fontWeight: '800', flex: 1 },
   progress: { height: 6, borderRadius: 3, overflow: 'hidden', marginTop: 8 },
   progressFill: { height: '100%', borderRadius: 3 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 4 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap' },
   cell: { width: '25%', alignItems: 'center', paddingVertical: 8, paddingHorizontal: 2 },
   iconBox: { width: 50, height: 50, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   badge: { position: 'absolute', top: -5, right: -6, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4, backgroundColor: palette.danger500, alignItems: 'center', justifyContent: 'center' },

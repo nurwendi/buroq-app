@@ -218,7 +218,9 @@ export default function AdminDashboardView() {
           {!loadingStats && <GettingStartedCard totalCustomers={stats.totalCustomers} systemUserCount={(stats as any).systemUserCount} />}
 
           {/* 1. Status pelanggan */}
-          <CustomerStatusCard total={stats?.totalCustomers || 0} online={stats?.pppoeActive || 0} offline={stats?.pppoeOffline || 0} />
+          <View style={styles.cardSpacing}>
+            <CustomerStatusCard total={stats?.totalCustomers || 0} online={stats?.pppoeActive || 0} offline={stats?.pppoeOffline || 0} />
+          </View>
 
           {/* Financial Widget & Pending Stats */}
           <View style={styles.cardSpacing}>
@@ -242,7 +244,9 @@ export default function AdminDashboardView() {
           </View>
 
           {/* 4. Menu ikon (tanpa judul) */}
-          <QuickMenu role={String(user?.role || '').toLowerCase()} pendingRegistrations={stats?.pendingRegistrationsCount || 0} />
+          <View style={styles.cardSpacing}>
+            <QuickMenu role={String(user?.role || '').toLowerCase()} pendingRegistrations={stats?.pendingRegistrationsCount || 0} />
+          </View>
 
           {/* Grafik pendapatan bulanan */}
           <View style={styles.cardSpacing}>

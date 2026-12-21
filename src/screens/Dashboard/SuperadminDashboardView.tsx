@@ -288,7 +288,9 @@ export default function SuperadminDashboardView() {
           </View>
 
           {/* Menu ikon (tanpa judul) */}
-          <QuickMenu role="superadmin" />
+          <View style={styles.cardSpacing}>
+            <QuickMenu role="superadmin" />
+          </View>
 
           {/* Settings & Logout */}
           <View style={{ gap: 10, marginTop: 4 }}>
