@@ -36,8 +36,8 @@ export default function ScanScreen() {
       const list: any[] = Array.isArray(res.data) ? res.data : (res.data?.customers || []);
       const found = list.find((c) => String(c.customerId) === id || String(c.username) === id);
       if (found) {
-        // Langsung buka halaman pelanggan
-        navigation.replace('CustomerDetail', { customer: found });
+        // Langsung ke Catat Pembayaran untuk pelanggan ini
+        navigation.replace('PaymentForm', { customer: found });
         return;
       }
       else setError(`Pelanggan ${id} tidak ditemukan atau bukan pelanggan Anda.`);
