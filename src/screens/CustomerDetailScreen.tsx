@@ -898,7 +898,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                </View>
                <View>
                  <Text style={[styles.menuLabel, { color: colors.text }, { color: colors.text }]}>{t('users.resetCustomerPassword') || 'Reset Password Akun'}</Text>
-                 <Text style={{ fontSize: 12, color: colors.gold, marginTop: 2 }}>Reset ke buroq atau buat password baru</Text>
+                 <Text style={{ fontSize: 12, color: colors.gold, marginTop: 2 }}>Ganti password atau buat kode aktivasi baru</Text>
                </View>
              </View>
             <ChevronRight size={20} color={palette.neutral300} />
@@ -996,9 +996,9 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
                 onPress={() => {
                   showAlert({
                     title: t('users.resetPasswordTitle') || 'Reset Password',
-                    message: t('users.confirmResetToBuroq') || 'Yakin ingin mereset password akun pelanggan ini ke "buroq"?',
+                    message: t('users.confirmResetToBuroq'),
                     type: 'warning',
-                    confirmText: 'Reset ke buroq',
+                    confirmText: 'Buat kode',
                     onConfirm: () => handleResetPassword(true)
                   });
                 }}

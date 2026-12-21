@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import {
   Users, UserPlus, Clock, CreditCard, Wallet, MapPin, MessageSquare, Activity, Network, Server,
   BarChart3, Shield, Receipt, ClipboardCheck, Globe, HelpCircle, Megaphone, Router,
@@ -51,12 +51,30 @@ export function CustomerStatusCard({ total, online, offline }: { total: number; 
   );
 }
 
+
+/** Jumlah pendaftaran menunggu persetujuan, sama persis dengan halaman Persetujuan. Diperbarui tiap layar dibuka. */
+function usePendingApprovals(fallback = 0) {
+  const [n, setN] = React.useState<number>(fallback);
+  useFocusEffect(React.useCallback(() => {
+    let alive = true;
+    apiClient.get('/api/registrations?count=1').then((r) => { if (alive) setN(Number(r.data?.count) || 0); }).catch(() => {});
+    return () => { alive = false; };
+  }, []));
+  return n;
+}
+
+function CountBadge({ n }: { n: number }) {
+  if (!n) return null;
+  return <View style={s.cardBadge}><Text style={s.badgeText}>{n > 99 ? '99+' : n}</Text></View>;
+}
+
 /** Dua kartu berdampingan: tagihan belum dibayar (kiri) + persetujuan admin (kanan). */
 export function UnpaidAndApprovalRow({ totalUnpaid, count, collected, pendingApprovals = 0, showApprovals = true }: {
   totalUnpaid: number; count?: number; collected?: number; pendingApprovals?: number; showApprovals?: boolean;
 }) {
   const { colors, isDark } = useTheme();
   const navigation = useNavigation<any>();
+  pendingApprovals = usePendingApprovals(pendingApprovals);
   const all = (collected || 0) + (totalUnpaid || 0);
   const pct = all > 0 ? Math.round(((collected || 0) / all) * 100) : 0;
   return (
@@ -84,6 +102,7 @@ export function UnpaidAndApprovalRow({ totalUnpaid, count, collected, pendingApp
           <View style={s.cardHead}>
             <ClipboardCheck size={16} color={pendingApprovals > 0 ? palette.danger500 : colors.gold} />
             <Text style={[s.cardTitle, { color: colors.text }]} numberOfLines={2}>Persetujuan</Text>
+            <CountBadge n={pendingApprovals} />
           </View>
           <Text style={[s.bigSm, { color: pendingApprovals > 0 ? palette.danger500 : colors.text }]}>{pendingApprovals}</Text>
           <Text style={[s.sub, { color: colors.textSecondary }]}>{pendingApprovals > 0 ? 'menunggu persetujuan' : 'tidak ada yang menunggu'}</Text>
@@ -98,16 +117,14 @@ export function UnpaidAndApprovalRow({ totalUnpaid, count, collected, pendingApp
 export function ApprovalCard() {
   const { colors } = useTheme();
   const navigation = useNavigation<any>();
-  const [n, setN] = React.useState(0);
-  React.useEffect(() => {
-    apiClient.get('/api/registrations?count=1').then((r) => setN(Number(r.data?.count) || 0)).catch(() => {});
-  }, []);
+  const n = usePendingApprovals(0);
   return (
     <GlassCard interactive onPress={() => navigation.navigate('PendingRegistrations')} padding={14} borderGlowColor={n > 0 ? alpha(palette.danger500, 0.5) : undefined}>
       <View style={[s.headRow]}>
         <View style={s.cardHead}>
           <ClipboardCheck size={16} color={n > 0 ? palette.danger500 : colors.gold} />
           <Text style={[s.cardTitle, { color: colors.text }]}>Persetujuan</Text>
+          <CountBadge n={n} />
         </View>
         <Text style={[s.bigSm, { color: n > 0 ? palette.danger500 : colors.text, marginTop: 0 }]}>{n}</Text>
       </View>
@@ -186,6 +203,7 @@ const s = StyleSheet.create({
   cell: { width: '25%', alignItems: 'center', paddingVertical: 8, paddingHorizontal: 2 },
   iconBox: { width: 50, height: 50, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   badge: { position: 'absolute', top: -5, right: -6, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4, backgroundColor: palette.danger500, alignItems: 'center', justifyContent: 'center' },
+  cardBadge: { minWidth: 20, height: 20, borderRadius: 10, paddingHorizontal: 5, backgroundColor: palette.danger500, alignItems: 'center', justifyContent: 'center' },
   badgeText: { color: '#ffffff', fontSize: 10, fontWeight: '800' },
   cellLabel: { fontSize: 11, fontWeight: '600', textAlign: 'center', marginTop: 6 },
 });

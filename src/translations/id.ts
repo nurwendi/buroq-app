@@ -401,7 +401,7 @@ export const id = {
         setCustomPassword: 'Buat Password Baru',
         enterNewPassword: 'Password Baru',
         resetPasswordSuccess: 'Password akun pelanggan berhasil diperbarui!',
-        confirmResetToBuroq: 'Yakin ingin mereset password akun pelanggan ini ke password default "buroq"?',
+        confirmResetToBuroq: 'Buat kode aktivasi baru untuk pelanggan ini? Password lama tidak berlaku lagi. Pelanggan masuk dengan ID Pelanggan + kode aktivasi 4 angka (berlaku 7 hari).',
         saveCustomerData: 'Simpan Data Pelanggan',
         loadingForm: 'Memuat formulir...',
         usernameNameRequired: 'Username dan Nama wajib diisi.',

@@ -35,7 +35,11 @@ export default function ScanScreen() {
       const res = await apiClient.get(`/api/customers?search=${encodeURIComponent(id)}&limit=10`);
       const list: any[] = Array.isArray(res.data) ? res.data : (res.data?.customers || []);
       const found = list.find((c) => String(c.customerId) === id || String(c.username) === id);
-      if (found) setCustomer(found);
+      if (found) {
+        // Langsung buka halaman pelanggan
+        navigation.replace('CustomerDetail', { customer: found });
+        return;
+      }
       else setError(`Pelanggan ${id} tidak ditemukan atau bukan pelanggan Anda.`);
     } catch (e: any) {
       setError(e?.response?.data?.error || 'Gagal memuat data pelanggan.');
