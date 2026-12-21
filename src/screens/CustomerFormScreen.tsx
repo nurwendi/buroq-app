@@ -231,7 +231,7 @@ export default function CustomerFormScreen() {
         };
         const res = await apiClient.post('/api/pppoe/users', pppoePayload);
         
-        if ((res.data?.message && res.data.message.includes('approval')) || ['technician'].includes(user?.role)) {
+        if ((res.data?.message && /approval|persetujuan/i.test(res.data.message)) || ['technician'].includes(user?.role)) {
             showAlert({
               title: t('common.info'),
               message: res.data?.message || t('messages.editRequestSubmitted') || 'Pendaftaran masuk ke antrean persetujuan',

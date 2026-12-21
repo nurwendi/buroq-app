@@ -122,7 +122,7 @@ export default function CustomerDashboardView() {
 
   const handleUpdateWifi = async () => {
     if (password && password.length < 8) {
-      showAlert({ title: 'Error', message: t('dashboard.wifiMin8'), type: 'error' });
+      showAlert({ title: 'Gagal', message: t('dashboard.wifiMin8'), type: 'error' });
       return;
     }
 

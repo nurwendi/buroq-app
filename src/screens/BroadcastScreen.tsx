@@ -1,5 +1,6 @@
 import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState, useEffect } from 'react';
+import { roleLabel } from '../utils/roleLabel';
 import {
   View,
   Text,
@@ -107,7 +108,7 @@ export default function BroadcastScreen({ embedded = false }: { embedded?: boole
       {!embedded && (
         <GradientHeader 
           title={t('broadcast.title')}
-          role={role.toUpperCase()}
+          role={roleLabel(role, true)}
           userAvatar={resolveUrl(user?.avatar)}
           onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
         />

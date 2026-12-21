@@ -132,7 +132,7 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
         setPrinterModalVisible(true);
       } else {
         showAlert({
-          title: 'Error Printer',
+          title: 'Printer bermasalah',
           message: error.message || t('billing.printError') || 'Gagal mencetak struk',
           type: 'error',
         });

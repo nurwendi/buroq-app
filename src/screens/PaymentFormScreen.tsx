@@ -1,5 +1,6 @@
 import { goBackSafe } from '../utils/goBackSafe';
 import Modal from '../components/SafeModal';
+import { roleLabel } from '../utils/roleLabel';
 import React, { useMemo, useState, useEffect } from 'react';
 import { StyleSheet, View, Text, ScrollView, TextInput, ActivityIndicator, StatusBar, KeyboardAvoidingView, TouchableWithoutFeedback, Platform, FlatList } from 'react-native';
 import TouchableOpacity from '../components/TouchableScale';
@@ -400,7 +401,7 @@ export default function PaymentFormScreen() {
       <GradientHeader 
         title={t('billing.recordPayment')}
         subtitle={selectedCustomer ? `${t('billing.selected')}: ${selectedCustomer.name}` : t('billing.selectCustomer')}
-        role={user?.role?.toUpperCase()}
+        role={roleLabel(user?.role, true)}
         userAvatar={resolveUrl(user?.avatar)}
         onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
         rightElement={

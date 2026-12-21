@@ -144,7 +144,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
         type: 'success'
       });
     } catch (e) {
-      showAlert({ title: 'Error', message: 'Gagal menyimpan printer.', type: 'error' });
+      showAlert({ title: t('common.error') || 'Gagal', message: 'Gagal menyimpan printer.', type: 'error' });
     }
   };
 
@@ -178,7 +178,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
       await printTest();
       showAlert({ title: 'Sukses', message: 'Test print struk berhasil dikirim ke printer.', type: 'success' });
     } catch (e: any) {
-      showAlert({ title: 'Error', message: e.message || 'Gagal melakukan test print.', type: 'error' });
+      showAlert({ title: t('common.error') || 'Gagal', message: e.message || 'Gagal melakukan test print.', type: 'error' });
     } finally {
       setLoading(false);
     }

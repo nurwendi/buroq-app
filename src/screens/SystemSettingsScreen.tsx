@@ -1,5 +1,6 @@
 import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState, useEffect } from 'react';
+import { roleLabel } from '../utils/roleLabel';
 import {
   View,
   Text,
@@ -124,7 +125,7 @@ export default function SystemSettingsScreen() {
       <GradientHeader 
         title={t('systemSettings.title')}
         subtitle={user?.fullName || user?.username}
-        role={user?.role?.toUpperCase()}
+        role={roleLabel(user?.role, true)}
         userAvatar={resolveUrl(user?.avatar)}
         onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
         rightElement={

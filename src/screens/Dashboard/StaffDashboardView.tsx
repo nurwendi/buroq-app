@@ -1,5 +1,6 @@
 import StaggerIn from '../../components/StaggerIn';
 import { loadScreenCache, saveScreenCache } from '../../utils/screenCache';
+import { roleLabel } from '../../utils/roleLabel';
 import RevenueChartCard from '../../components/RevenueChartCard';
 import React, { useState, useEffect } from 'react';
 import { 
@@ -158,7 +159,7 @@ export default function StaffDashboardView() {
 
         <View style={styles.navTitleBox}>
           <Text style={[styles.navSubtitle, { color: colors.gold }]}>
-            TEKNISI
+            {roleLabel(user?.role, true) || 'TEKNISI'}{(user as any)?.staffNumber ? ` · ID ${(user as any).staffNumber}` : ''}
           </Text>
           <Text style={[styles.navTitle, { color: colors.text }]} numberOfLines={1}>
             {user?.fullName || user?.username}

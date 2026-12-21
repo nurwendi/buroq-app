@@ -153,7 +153,7 @@ export default function FinancialReportScreen() {
             
             <div class="summary-grid">
               <div class="card">
-                <div class="card-label">${data?.isStaffView ? 'FEE SAYA' : 'NET OWNER'}</div>
+                <div class="card-label">${data?.isStaffView ? 'FEE SAYA' : 'BERSIH PEMILIK'}</div>
                 <div class="card-value">${formatCurrency(data?.summary?.netIncome)}</div>
               </div>
               <div class="card">
@@ -178,11 +178,11 @@ export default function FinancialReportScreen() {
               <table>
                 <thead>
                   <tr>
-                    <th>Staff</th>
+                    <th>Teknisi</th>
                     <th class="text-right">Trx</th>
-                    <th class="text-right">Gross</th>
-                    <th class="text-right">Comm</th>
-                    <th class="text-right">Net</th>
+                    <th class="text-right">Kotor</th>
+                    <th class="text-right">Fee</th>
+                    <th class="text-right">Bersih</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -271,7 +271,7 @@ export default function FinancialReportScreen() {
       <View style={styles.summaryGrid}>
         <View style={{ width: '100%', marginBottom: 12 }}>
           <SummaryCard 
-            title={data?.isStaffView ? 'FEE SAYA' : 'NET OWNER'} 
+            title={data?.isStaffView ? 'FEE SAYA' : 'BERSIH PEMILIK'} 
             amount={data?.summary?.netIncome} 
             color="#ffffff" 
             icon={TrendingUp}
@@ -359,7 +359,7 @@ export default function FinancialReportScreen() {
               <Text style={[styles.tableHeadText, { color: colors.textMuted }, { flex: 0.6, textAlign: 'center' }]}>Trx</Text>
               <Text style={[styles.tableHeadText, { color: colors.textMuted }, { flex: 1.2, textAlign: 'right' }]}>{t('financial.gross') || 'Gross'}</Text>
               <Text style={[styles.tableHeadText, { color: colors.textMuted }, { flex: 1.2, textAlign: 'right' }]}>{t('financial.commission') || 'Comm'}</Text>
-              <Text style={[styles.tableHeadText, { color: colors.textMuted }, { flex: 1.2, textAlign: 'right' }]}>Net</Text>
+              <Text style={[styles.tableHeadText, { color: colors.textMuted }, { flex: 1.2, textAlign: 'right' }]}>Bersih</Text>
             </View>
             {(data?.staffBreakdown || []).map((s: any, i: number) => (
               <View key={i} style={[styles.tableRow, i === (data?.staffBreakdown?.length || 0) - 1 && { borderBottomWidth: 0 }]}>

@@ -285,7 +285,7 @@ export default function SystemUsersScreen() {
       <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
       <GradientHeader 
         title={t('systemUsers.title')}
-        role={currentUser?.role?.toUpperCase()}
+        role={(roleLabel(currentUser?.role) || '').toUpperCase()}
         userAvatar={resolveUrl(currentUser?.avatar)}
         onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
       />

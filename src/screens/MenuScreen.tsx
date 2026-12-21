@@ -1,5 +1,6 @@
 import React, { useRef, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView, Animated } from 'react-native';
+import { roleLabel } from '../utils/roleLabel';
 import { useFocusEffect } from '@react-navigation/native';
 import {
   Activity,
@@ -91,7 +92,7 @@ export default function MenuScreen({ navigation }: any) {
       <GradientHeader
         title={t('menu.title')}
         subtitle={user?.fullName || user?.username}
-        role={user?.role?.toUpperCase()}
+        role={roleLabel(user?.role, true)}
         userAvatar={resolveUrl(user?.avatar)}
       />
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>

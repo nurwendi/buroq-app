@@ -1,5 +1,6 @@
 import { goBackSafe } from '../utils/goBackSafe';
 import Modal from '../components/SafeModal';
+import { roleLabel } from '../utils/roleLabel';
 import React, { useMemo, useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, ActivityIndicator, FlatList, TextInput, Platform, StatusBar, KeyboardAvoidingView } from 'react-native';
 import TouchableOpacity from '../components/TouchableScale';
@@ -122,7 +123,7 @@ export default function NasManagementScreen() {
       <GradientHeader 
         title={t('nas.title')}
         subtitle={nasList.length > 0 ? `${nasList.length} ${t('nas.countSuffix') || 'Routers'}` : t('nas.subtitle')}
-        role={user?.role?.toUpperCase()}
+        role={roleLabel(user?.role, true)}
         userAvatar={resolveUrl(user?.avatar)}
         onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
         rightElement={

@@ -1,5 +1,6 @@
 import { goBackSafe } from '../utils/goBackSafe';
 import React, { useMemo, useState } from 'react';
+import { roleLabel } from '../utils/roleLabel';
 import {
   View,
   Text,
@@ -118,7 +119,7 @@ export default function ProfileScreen() {
       <GradientHeader 
         title={t('sidebar.profile')}
         subtitle={user?.fullName || user?.username}
-        role={user?.role?.toUpperCase()}
+        role={roleLabel(user?.role, true)}
         userAvatar={resolveUrl(user?.avatar)}
         onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
       />
@@ -148,7 +149,7 @@ export default function ProfileScreen() {
           <Text style={[styles.name, { color: colors.text }, { color: colors.text }]}>{user?.fullName || user?.username}</Text>
           <View style={[styles.roleBadge, isDark && { backgroundColor: alpha(palette.brand500, 0.16), borderColor: alpha(palette.brand500, 0.35) }]}>
             <Shield size={14} color={colors.gold} />
-            <Text style={[styles.roleText, { color: colors.gold }, { color: colors.gold }]}>{user?.role?.toUpperCase() || t('sidebar.users').toUpperCase()}</Text>
+            <Text style={[styles.roleText, { color: colors.gold }, { color: colors.gold }]}>{roleLabel(user?.role, true) || t('sidebar.users').toUpperCase()}</Text>
           </View>
         </View>
 

@@ -277,7 +277,7 @@ const _printReport = async (monthName: string, year: number, data: any) => {
 <L>Billing/Rev : Rp ${(summary.totalRevenue || 0).toLocaleString('id-ID')}
 <L>Belum Bayar : Rp ${(summary.totalUnpaid || 0).toLocaleString('id-ID')}
 ${data?.isStaffView ? `<L>Pend. Admin : Rp ${((summary.totalRevenue || 0) - (summary.totalCommissions || 0)).toLocaleString('id-ID')}\n` : ''}${data?.isStaffView ? '' : `<L>Fee Tek. : Rp ${(summary.totalCommissions || 0).toLocaleString('id-ID')}\n`}${(!data?.isStaffView && summary.totalExpenses > 0) ? `<L>Pengeluaran : Rp ${(summary.totalExpenses || 0).toLocaleString('id-ID')}\n` : ''}<C>${divider}
-<L>${data?.isStaffView ? 'FEE SAYA' : 'NET OWNER'}  : Rp ${(summary.netIncome || 0).toLocaleString('id-ID')}
+<L>${data?.isStaffView ? 'FEE SAYA' : 'BERSIH PEMILIK'}  : Rp ${(summary.netIncome || 0).toLocaleString('id-ID')}
 <C>${divider}
 ${!data?.isStaffView && data?.staffBreakdown?.length > 0 ? '<C><B>PERFORMA STAFF</B>\n' : ''}`;
 

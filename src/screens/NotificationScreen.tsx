@@ -1,5 +1,6 @@
 import BottomSearchDock from '../components/BottomSearchDock';
 import React, { useMemo, useState, useEffect } from 'react';
+import { roleLabel } from '../utils/roleLabel';
 import {
   StyleSheet,
   View,
@@ -176,7 +177,7 @@ export default function NotificationScreen() {
       <GradientHeader 
         title={t('notifications.title')}
         subtitle={unreadCount > 0 ? `${unreadCount} ${t('notifications.unreadSuffix') || 'unread'}` : t('notifications.allCaughtUp')}
-        role={user?.role?.toUpperCase()}
+        role={roleLabel(user?.role, true)}
         userAvatar={resolveUrl(user?.avatar)}
         onBackPress={navigation.canGoBack() ? () => navigation.goBack() : undefined}
         rightElement={

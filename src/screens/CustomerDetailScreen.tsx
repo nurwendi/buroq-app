@@ -1,5 +1,6 @@
 import { goBackSafe } from '../utils/goBackSafe';
 import Modal from '../components/SafeModal';
+import { roleLabel } from '../utils/roleLabel';
 import React, { useMemo, useState, useEffect } from 'react';
 import { StyleSheet, View, Text, ScrollView, ActivityIndicator, Linking, Platform, TextInput, Image, RefreshControl, KeyboardAvoidingView, Keyboard } from 'react-native';
 import TouchableOpacity from '../components/TouchableScale';
@@ -321,7 +322,7 @@ export default function CustomerDetailScreen({ route, navigation }: any) {
       <GradientHeader 
         title={t('users.profileTitle')}
         subtitle={customer.name || customer.username}
-        role={currentUser?.role?.toUpperCase()}
+        role={roleLabel(currentUser?.role, true)}
         userAvatar={resolveUrl(currentUser?.avatar)}
         onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
         rightElement={

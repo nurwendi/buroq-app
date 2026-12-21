@@ -1,5 +1,6 @@
 import { goBackSafe } from '../utils/goBackSafe';
 import Modal from '../components/SafeModal';
+import { roleLabel } from '../utils/roleLabel';
 import React, { useEffect, useState } from 'react';
 import { getWidgetTheme, setWidgetTheme, isWidgetSupported, WidgetThemeMode } from '../utils/widgetSync';
 import { View, Text, StyleSheet, ScrollView, Platform } from 'react-native';
@@ -114,7 +115,7 @@ export default function SettingsScreen() {
       <GradientHeader 
         title={t('sidebar.settings') || 'Pengaturan'}
         subtitle={user?.fullName || user?.username}
-        role={user?.role?.toUpperCase()}
+        role={roleLabel(user?.role, true)}
         userAvatar={resolveUrl(user?.avatar)}
         onBackPress={() => goBackSafe(navigation, { name: 'Home', params: { screen: 'DashboardTab' } })}
       />
@@ -148,7 +149,7 @@ export default function SettingsScreen() {
               }
             ]}>
               <Text style={[styles.roleText, { color: colors.gold }]}>
-                {user?.role?.toUpperCase() || (t('sidebar.users') || 'USER').toUpperCase()}
+                {roleLabel(user?.role, true) || (t('sidebar.users') || 'USER').toUpperCase()}
               </Text>
             </View>
           </View>
