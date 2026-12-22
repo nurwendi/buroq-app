@@ -27,8 +27,7 @@ const C = {
 
 const LOGO = require('../../assets/buroq-logo-full.png');
 const LOGO_RATIO = 858 / 226;
-const MARK = require('../../assets/buroq-icon.png');
-const MARK_RATIO = 1;
+const LOGO_WHITE = require('../../assets/buroq-logo-white.png'); // teks putih untuk latar gelap
 
 const rp = (n: number) => `Rp ${(Number(n) || 0).toLocaleString('id-ID')}`;
 
@@ -133,7 +132,7 @@ const ReceiptImage = forwardRef<View, { data: ReceiptData }>(({ data }, ref) => 
     <View ref={ref} collapsable={false} style={s.page}>
       <TopBand />
       <View style={s.head}>
-        <Image source={MARK} style={{ width: 64, height: 64 / MARK_RATIO }} resizeMode="contain" />
+        <Image source={LOGO_WHITE} style={{ width: 190, height: 190 / LOGO_RATIO }} resizeMode="contain" />
         <Text style={s.headTitle}>{isPaid ? 'Pembayaran Berhasil' : 'Belum Dibayar'}</Text>
         <Text style={s.headSub}>{when.date}{when.time ? `, ${when.time}` : ''}</Text>
       </View>
