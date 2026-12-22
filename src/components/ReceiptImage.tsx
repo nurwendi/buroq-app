@@ -191,7 +191,7 @@ const ReceiptImage = forwardRef<View, { data: ReceiptData }>(({ data }, ref) => 
           </View>
         ) : null}
 
-        {data.customerId ? (
+        {data.customerId && /^\d+$/.test(String(data.customerId)) ? (
           <View style={s.qrRow}>
             <View style={s.qrBox}><QRCode value={customerQrValue(String(data.customerId))} size={64} color={C.navy} backgroundColor="#ffffff" /></View>
             <View style={{ flex: 1 }}>

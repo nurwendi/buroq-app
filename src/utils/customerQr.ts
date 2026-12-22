@@ -1,4 +1,4 @@
-/** Isi kode QR pelanggan: hanya ID pelanggan (tanpa data rahasia). */
+/** Isi kode QR pelanggan: hanya ID pelanggan berupa angka (tanpa data rahasia). */
 export const CUSTOMER_QR_PREFIX = 'BUROQ:';
 
 export function customerQrValue(customerId: string) {
@@ -10,5 +10,6 @@ export function parseCustomerQr(raw: string): string | null {
   const v = String(raw || '').trim();
   if (!v) return null;
   const id = v.toUpperCase().startsWith(CUSTOMER_QR_PREFIX) ? v.slice(CUSTOMER_QR_PREFIX.length) : v;
-  return /^[^\s:]{1}[^:]{0,63}$/.test(id.trim()) && id.trim().length >= 2 ? id.trim() : null;
+  // ID pelanggan selalu berupa angka
+  return /^\d{3,15}$/.test(id.trim()) ? id.trim() : null;
 }

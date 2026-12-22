@@ -330,7 +330,7 @@ export default function PaymentFormScreen() {
         invoiceNumber: allPaid.map((p: any) => p.invoiceNumber).join(', '),
         customerName: selectedCustomer.name,
         username: selectedCustomer.username,
-        customerId: selectedCustomer.customerId || selectedCustomer.username,
+        customerId: selectedCustomer.customerId || undefined,
         status: 'PAID',
         date: lastPayment.date || new Date().toISOString(),
         amount: Number(lastPayment._total ?? lastPayment.amount),

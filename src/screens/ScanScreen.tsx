@@ -29,7 +29,7 @@ export default function ScanScreen() {
     if (locked.current) return;
     locked.current = true;
     const id = parseCustomerQr(data);
-    if (!id) { setError('Kode ini bukan kode pelanggan Buroq.'); return; }
+    if (!id) { setError('Kode ini bukan kode pelanggan Buroq (ID pelanggan harus berupa angka).'); return; }
     setBusy(true); setError('');
     try {
       // Pencarian server memakai "mengandung" (juga nomor HP), jadi ID 7 digit bisa cocok dengan banyak
@@ -38,7 +38,7 @@ export default function ScanScreen() {
       const list: any[] = Array.isArray(res.data) ? res.data : (res.data?.customers || []);
       const key = id.trim().toLowerCase();
       const same = (v: any) => String(v ?? '').trim().toLowerCase() === key;
-      const found = list.find((c) => same(c.customerId)) || list.find((c) => same(c.username));
+      const found = list.find((c) => same(c.customerId));
       if (found) {
         // Langsung ke Catat Pembayaran untuk pelanggan ini
         navigation.replace('PaymentForm', { customer: found });
