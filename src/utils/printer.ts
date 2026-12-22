@@ -201,8 +201,7 @@ const _printReceipt = async (data: ReceiptData) => {
 <L>Pelanggan : ${displayCustomer}
 ${data.customerId ? `<L>ID Pel.   : ${data.customerId}\n` : ''}<L>Tanggal   : ${when.date}${when.time ? ` ${when.time.replace(/ WIB$/, '')}` : ''}
 <L>Metode    : ${data.paymentMethod}
-${periodLines}${data.agentFullName ? `<L>Petugas   : ${data.agentFullName}\n` : ''}${data.agentPhone ? `<L>No HP     : ${data.agentPhone}\n` : ''}${amountLine}${unpaidBlock}<C>${divider}
-`;
+${periodLines}${data.agentFullName ? `<L>Petugas   : ${data.agentFullName}\n` : ''}${data.agentPhone ? `<L>No HP     : ${data.agentPhone}\n` : ''}${amountLine}${unpaidBlock}`;
   // Penutup dicetak setelah QR cek keaslian (QR kecil, sama dengan struk digital)
   const closing = `<C>Buroq Sarana Informatika
 <C>ASN-140390
@@ -235,7 +234,8 @@ ${periodLines}${data.agentFullName ? `<L>Petugas   : ${data.agentFullName}\n` : 
     }
     return new Promise((resolve, reject) => {
       BLEPrinter.printText(
-        withQr ? closing : payload + closing,
+        // Tanpa QR: garis pemisah sebelum penutup; dengan QR: QR langsung di bawah status (tanpa garis)
+        withQr ? closing : `${payload}<C>${divider}\n${closing}`,
         { 
           beep: config.enableBeep, 
           cut: config.enableCut, 
