@@ -207,8 +207,9 @@ const ReceiptImage = forwardRef<View, { data: ReceiptData }>(({ data }, ref) => 
       </View>
 
       <View style={s.foot}>
+        <Image source={LOGO} style={{ width: 130, height: 130 / LOGO_RATIO, marginBottom: 10 }} resizeMode="contain" />
         <Text style={s.footTitle}>Terima kasih telah berlangganan</Text>
-        <Text style={s.footSub}>Buroq Sarana Informatika · ASN-140390</Text>
+        <Text style={s.footSub}>ASN-140390</Text>
       </View>
     </View>
   );
