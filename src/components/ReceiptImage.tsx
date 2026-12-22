@@ -228,7 +228,7 @@ const s = StyleSheet.create({
   head: { alignItems: 'center', paddingTop: 30, paddingBottom: 22 },
   iconHalo: { width: 76, height: 76, borderRadius: 38, backgroundColor: 'rgba(201,164,106,0.3)', alignItems: 'center', justifyContent: 'center' },
   iconCircle: { width: 56, height: 56, borderRadius: 28, backgroundColor: '#ffffff', alignItems: 'center', justifyContent: 'center' },
-  headTitle: { color: '#ffffff', fontSize: 20, fontWeight: '800', marginTop: 14 },
+  headTitle: { color: '#ffffff', fontSize: 20, fontWeight: '800', marginTop: 4 },
   headSub: { color: C.sub, fontSize: 12, marginTop: 4 },
   card: { zIndex: 2, elevation: 2, marginHorizontal: 12, backgroundColor: '#ffffff', borderRadius: 12, paddingHorizontal: 18, paddingTop: 18, overflow: 'hidden' },
   wmWrap: { position: 'absolute', top: -80, left: -120, width: RECEIPT_WIDTH + 240, transform: [{ rotate: '-30deg' }] },
