@@ -201,7 +201,7 @@ const _printReceipt = async (data: ReceiptData) => {
 <L>Pelanggan : ${displayCustomer}
 ${data.customerId ? `<L>ID Pel.   : ${data.customerId}\n` : ''}<L>Tanggal   : ${when.date}${when.time ? ` ${when.time.replace(/ WIB$/, '')}` : ''}
 <L>Metode    : ${data.paymentMethod}
-${periodLines}${data.agentFullName ? `<L>Petugas   : ${data.agentFullName}\n` : ''}${data.agentPhone ? `<L>No HP     : ${data.agentPhone}\n` : ''}${amountLine}${unpaidBlock}`;
+${periodLines}${data.agentFullName ? `<L>Teknisi   : ${data.agentFullName}\n` : ''}${data.agentPhone ? `<L>No HP     : ${data.agentPhone}\n` : ''}${amountLine}${unpaidBlock}`;
   // Penutup dicetak setelah QR cek keaslian (QR kecil, sama dengan struk digital)
   const closing = `<C>Buroq Sarana Informatika
 <C>ASN-140390
@@ -271,7 +271,7 @@ const _printReport = async (monthName: string, year: number, data: any) => {
 <C>LAPORAN KEUANGAN
 <C>${safeMonth} ${safeYear}
 <C>${divider}
-<L>${data?.isStaffView ? 'Nama Petugas' : 'Nama Owner'} : ${data?.ownerName || '-'}
+<L>${data?.isStaffView ? 'Nama Teknisi' : 'Nama Owner'} : ${data?.ownerName || '-'}
 <L>Billing/Rev : Rp ${(summary.totalRevenue || 0).toLocaleString('id-ID')}
 <L>Belum Bayar : Rp ${(summary.totalUnpaid || 0).toLocaleString('id-ID')}
 ${data?.isStaffView ? `<L>Pend. Admin : Rp ${((summary.totalRevenue || 0) - (summary.totalCommissions || 0)).toLocaleString('id-ID')}\n` : ''}${data?.isStaffView ? '' : `<L>Fee Tek. : Rp ${(summary.totalCommissions || 0).toLocaleString('id-ID')}\n`}${(!data?.isStaffView && summary.totalExpenses > 0) ? `<L>Pengeluaran : Rp ${(summary.totalExpenses || 0).toLocaleString('id-ID')}\n` : ''}<C>${divider}

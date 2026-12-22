@@ -158,7 +158,7 @@ const ReceiptImage = forwardRef<View, { data: ReceiptData }>(({ data }, ref) => 
             <View style={{ flex: 1 }}>
               <Text style={s.custName}>{customer.toUpperCase()}</Text>
               {data.customerId ? <Text style={s.custSub}>ID: {String(data.customerId)}</Text> : null}
-              {data.agentFullName ? <Text style={s.custSub}>Petugas: {data.agentFullName}</Text> : null}
+              {data.agentFullName ? <Text style={s.custSub}>Teknisi: {data.agentFullName}</Text> : null}
             </View>
           </View>
         </View>
@@ -196,7 +196,7 @@ const ReceiptImage = forwardRef<View, { data: ReceiptData }>(({ data }, ref) => 
             <View style={s.qrBox}><QRCode value={data.verifyUrl || customerQrValue(String(data.customerId))} size={64} color={C.navy} backgroundColor="#ffffff" /></View>
             <View style={{ flex: 1 }}>
               <Text style={s.qrTitle}>{data.verifyUrl ? 'Cek keaslian struk' : 'Kode pelanggan'}</Text>
-              <Text style={s.qrText}>{data.verifyUrl ? 'Pindai dengan kamera HP untuk memastikan pembayaran ini tercatat di sistem Buroq.' : 'Tunjukkan kode ini ke petugas untuk pembayaran atau pengecekan.'}</Text>
+              <Text style={s.qrText}>{data.verifyUrl ? 'Pindai dengan kamera HP untuk memastikan pembayaran ini tercatat di sistem Buroq.' : 'Tunjukkan kode ini ke teknisi untuk pembayaran atau pengecekan.'}</Text>
             </View>
           </View>
         ) : null}

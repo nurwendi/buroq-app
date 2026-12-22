@@ -105,7 +105,7 @@ export default function BillingSummaryScreen({ route, navigation }: any) {
       if (res?.redirect_url) {
         await Linking.openURL(res.redirect_url);
       } else {
-        showAlert({ title: 'Pembayaran', message: 'Pembayaran online belum tersedia. Silakan hubungi petugas.', type: 'info' });
+        showAlert({ title: 'Pembayaran', message: 'Pembayaran online belum tersedia. Silakan hubungi teknisi.', type: 'info' });
       }
     } catch (e: any) {
       showAlert({ title: 'Pembayaran', message: e?.response?.data?.error || 'Gagal memulai pembayaran.', type: 'error' });
@@ -180,7 +180,7 @@ export default function BillingSummaryScreen({ route, navigation }: any) {
                     ? 'Semua tagihan sudah lunas. Terima kasih!'
                     : summary.isolationRisk
                       ? 'Ada tagihan yang belum dibayar. Segera lunasi agar layanan tidak terganggu.'
-                      : 'Tagihan sedang ditunda sesuai konfirmasi dengan petugas.'}
+                      : 'Tagihan sedang ditunda sesuai konfirmasi dengan teknisi.'}
                 </Text>
               </View>
 
