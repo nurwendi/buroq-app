@@ -94,6 +94,7 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
         username: item.username,
         amount: item.amount,
         customerId: item.customerId || undefined,
+        verifyUrl: item.verifyUrl || undefined,
         period: item.month !== undefined && item.year ? `${(item.month ?? 0) + 1}/${item.year}` : undefined,
         unpaid: item.username ? await fetchUnpaid(item.username) : null,
         date: item.date || item.createdAt,

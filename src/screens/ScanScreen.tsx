@@ -28,7 +28,13 @@ export default function ScanScreen() {
   const onScanned = async ({ data }: { data: string }) => {
     if (locked.current) return;
     locked.current = true;
-    const id = parseCustomerQr(data);
+    let id = parseCustomerQr(data);
+    // QR struk digital (tautan cek keaslian) -> ambil ID pelanggan dari server
+    const vm = /\/v\/([A-Za-z0-9._-]+)/.exec(String(data || ''));
+    if (!id && vm) {
+      try { const r = await apiClient.get(`/api/verify/${vm[1]}`); id = r.data?.customerId ? String(r.data.customerId) : null; } catch { id = null; }
+      if (!id) { setError('Struk ini tidak dikenali sistem (kemungkinan palsu atau sudah diubah).'); return; }
+    }
     if (!id) { setError('Kode ini bukan kode pelanggan Buroq (ID pelanggan harus berupa angka).'); return; }
     setBusy(true); setError('');
     try {

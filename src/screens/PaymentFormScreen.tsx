@@ -331,6 +331,7 @@ export default function PaymentFormScreen() {
         customerName: selectedCustomer.name,
         username: selectedCustomer.username,
         customerId: selectedCustomer.customerId || undefined,
+        verifyUrl: enrichedPayment?.verifyUrl || undefined,
         status: 'PAID',
         date: lastPayment.date || new Date().toISOString(),
         amount: Number(lastPayment._total ?? lastPayment.amount),

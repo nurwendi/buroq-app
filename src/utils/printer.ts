@@ -14,6 +14,7 @@ export interface ReceiptData {
   customerName: string;
   username?: string; // Fallback if name is unknown
   customerId?: string;
+  verifyUrl?: string; // tautan cek keaslian struk (QR di struk digital)
   date: string | Date; // waktu pembayaran (ISO/Date); dicetak sebagai tanggal dd-Mmm-yyyy + jam
   amount: number;
   paymentMethod: string;
