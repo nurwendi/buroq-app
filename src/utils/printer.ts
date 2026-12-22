@@ -3,8 +3,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { BLEPrinter } from '@poriyaalar/react-native-thermal-receipt-printer';
 import { requestBluetoothPermissions } from './permissions';
 import { BUROQ_LOGO_BASE64 } from '../constants/logo';
-import { NativeModules } from 'react-native';
-import { customerQrValue } from './customerQr';
 import { 
   PrinterProfile, 
   THERMAL_PRINTER_DATABASE, 
@@ -185,30 +183,25 @@ const _printReceipt = async (data: ReceiptData) => {
   const periodLines = periodList.length
     ? periodList.map((p, i) => `<L>${i === 0 ? 'Periode   : ' : '            '}${p}\n`).join('')
     : '';
-  // Status: LUNAS bila tidak ada tunggakan lagi; selain itu tampilkan daftar yang belum dibayar
+  // Hemat kertas: nominal + status satu baris, tanggal & jam satu baris, tanpa QR & tanpa baris ucapan
   const unpaid = Array.isArray(data.unpaid) ? data.unpaid : null;
   const rp = (n: number) => `Rp ${(Number(n) || 0).toLocaleString('id-ID')}`;
-  const statusBlock = unpaid === null
-    ? (data.status ? `<L>Status    : ${data.status.toUpperCase() === 'PAID' ? 'LUNAS' : 'BELUM BAYAR'}\n` : '')
-    : unpaid.length === 0
-      ? `<C><B>STATUS: LUNAS</B>\n`
-      : `<L>Belum dibayar:\n${unpaid.map((u) => `<L>  ${formatPeriod(u.period)}  ${rp(u.amount)}\n`).join('')}<L>Total sisa: ${rp(unpaid.reduce((t, u) => t + (Number(u.amount) || 0), 0))}\n`;
+  const isPaid = unpaid ? unpaid.length === 0 : (!data.status || data.status.toUpperCase() === 'PAID');
+  const amountLine = `<C><B>${rp(data.amount)} ${isPaid ? 'LUNAS' : 'BELUM LUNAS'}</B>\n`;
+  const unpaidBlock = unpaid && unpaid.length > 0
+    ? `<L>Belum dibayar:\n${unpaid.map((u) => `<L> ${formatPeriod(u.period)}  ${rp(u.amount)}\n`).join('')}<L>Total sisa: ${rp(unpaid.reduce((t, u) => t + (Number(u.amount) || 0), 0))}\n`
+    : '';
   const payload = `<C>STRUK PEMBAYARAN
 <C>${data.invoiceNumber}
 <C>${divider}
 <L>Pelanggan : ${displayCustomer}
-${data.customerId ? `<L>ID Pel.   : ${data.customerId}\n` : ''}<L>Tanggal   : ${when.date}
-${when.time ? `<L>Waktu     : ${when.time}\n` : ''}<L>Metode    : ${data.paymentMethod}
-${periodLines}<C>${divider}
-<C><B>Rp ${(Number(data.amount) || 0).toLocaleString('id-ID')}</B>
-<C>${divider}
-${statusBlock ? `${statusBlock}<C>${divider}\n` : ''}${data.agentFullName ? `<L>Petugas   : ${data.agentFullName}\n` : ''}${data.agentPhone ? `<L>No HP     : ${data.agentPhone}\n` : ''}<C>${divider}
-`;
-  // Bagian penutup dicetak setelah kode QR pelanggan
-  const closing = `<C>Terima kasih telah berlangganan
+${data.customerId ? `<L>ID Pel.   : ${data.customerId}\n` : ''}<L>Tanggal   : ${when.date}${when.time ? ` ${when.time.replace(/ WIB$/, '')}` : ''}
+<L>Metode    : ${data.paymentMethod}
+${periodLines}${data.agentFullName ? `<L>Petugas   : ${data.agentFullName}\n` : ''}${data.agentPhone ? `<L>No HP     : ${data.agentPhone}\n` : ''}<C>${divider}
+${amountLine}${unpaidBlock}<C>${divider}
 <C>Buroq Sarana Informatika
 <C>ASN-140390
-\n\n\n`;
+\n\n`;
 
   try {
     await BLEPrinter.init();
@@ -224,20 +217,9 @@ ${statusBlock ? `${statusBlock}<C>${divider}\n` : ''}${data.agentFullName ? `<L>
       await new Promise(r => setTimeout(r, 700));
     }
 
-    const qrNative = (NativeModules as any).RNBLEPrinter;
-    const withQr = Boolean(data.customerId && qrNative?.printQrCode);
-    if (withQr) {
-      // 1) isi struk, 2) kode QR pelanggan, 3) penutup + potong kertas
-      await new Promise((resolve, reject) => BLEPrinter.printText(payload, { beep: false, cut: false, tailingLine: false, encoding: 'UTF8', keepConnection: true } as any, () => resolve(true), (err: any) => reject(new Error(err?.message || 'Gagal cetak teks'))));
-      await new Promise((r) => setTimeout(r, 300));
-      await new Promise((resolve) => {
-        try { qrNative.printQrCode(customerQrValue(String(data.customerId)), (err: any) => { console.warn('QR gagal dicetak', err); resolve(false); }); } catch { resolve(false); }
-        setTimeout(() => resolve(true), 1200);
-      });
-    }
     return new Promise((resolve, reject) => {
       BLEPrinter.printText(
-        withQr ? closing : payload + closing,
+        payload,
         { 
           beep: config.enableBeep, 
           cut: config.enableCut, 
