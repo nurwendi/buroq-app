@@ -72,7 +72,8 @@ export default function ScanScreen() {
   // Cari pelanggan dengan ID persis (pencarian server memakai "mengandung", jadi ambil banyak lalu saring)
   async function findCustomer(id: string) {
     const res = await apiClient.get(`/api/customers?search=${encodeURIComponent(id)}&limit=500`);
-    const list: any[] = Array.isArray(res.data) ? res.data : (res.data?.customers || []);
+    // Server mengirim objek { username: pelanggan }, bukan array
+    const list: any[] = Array.isArray(res.data) ? res.data : Array.isArray(res.data?.customers) ? res.data.customers : Object.values(res.data || {});
     const key = id.trim().toLowerCase();
     return list.find((c) => String(c.customerId ?? '').trim().toLowerCase() === key) || null;
   }
