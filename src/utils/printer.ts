@@ -201,8 +201,7 @@ const _printReceipt = async (data: ReceiptData) => {
 <L>Pelanggan : ${displayCustomer}
 ${data.customerId ? `<L>ID Pel.   : ${data.customerId}\n` : ''}<L>Tanggal   : ${when.date}${when.time ? ` ${when.time.replace(/ WIB$/, '')}` : ''}
 <L>Metode    : ${data.paymentMethod}
-${periodLines}${data.agentFullName ? `<L>Petugas   : ${data.agentFullName}\n` : ''}${data.agentPhone ? `<L>No HP     : ${data.agentPhone}\n` : ''}<C>${divider}
-${amountLine}${unpaidBlock}<C>${divider}
+${periodLines}${data.agentFullName ? `<L>Petugas   : ${data.agentFullName}\n` : ''}${data.agentPhone ? `<L>No HP     : ${data.agentPhone}\n` : ''}${amountLine}${unpaidBlock}<C>${divider}
 `;
   // Penutup dicetak setelah QR cek keaslian (QR kecil, sama dengan struk digital)
   const closing = `<C>Buroq Sarana Informatika
