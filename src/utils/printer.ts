@@ -143,9 +143,9 @@ export const getAvailablePrinters = async () => {
 };
 
 const printLogo = async (paperWidth: '58mm' | '80mm' = '58mm') => {
-  // Adjust logo dimensions: 58mm -> 360x130, 80mm -> 500x180
-  const width = paperWidth === '80mm' ? 480 : 360;
-  const height = paperWidth === '80mm' ? 170 : 130;
+  // Logo sudah dipangkas tanpa ruang kosong; tinggi kelipatan 24 titik agar tidak ada sisa baris kosong
+  const width = paperWidth === '80mm' ? 400 : 320;
+  const height = paperWidth === '80mm' ? 120 : 96;
 
   return new Promise((resolve) => {
     BLEPrinter.printImageBase64(
@@ -191,7 +191,7 @@ const _printReceipt = async (data: ReceiptData) => {
   const rp = (n: number) => `Rp ${(Number(n) || 0).toLocaleString('id-ID')}`;
   const isPaid = unpaid ? unpaid.length === 0 : (!data.status || data.status.toUpperCase() === 'PAID');
   // Nominal lalu status tepat di bawahnya (satu blok, tanpa garis pemisah di antaranya)
-  const amountLine = `<C><B>${rp(data.amount)}</B>\n<C><B>${isPaid ? 'LUNAS' : 'BELUM LUNAS'}</B>\n`;
+  const amountLine = `<C><B>${rp(data.amount)}</B>\n<C>Status : ${isPaid ? 'LUNAS' : 'BELUM LUNAS'}\n`;
   const unpaidBlock = unpaid && unpaid.length > 0
     ? `<L>Belum dibayar:\n${unpaid.map((u) => `<L> ${formatPeriod(u.period)}  ${rp(u.amount)}\n`).join('')}<L>Total sisa: ${rp(unpaid.reduce((t, u) => t + (Number(u.amount) || 0), 0))}\n`
     : '';
