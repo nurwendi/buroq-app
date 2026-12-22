@@ -133,11 +133,7 @@ const ReceiptImage = forwardRef<View, { data: ReceiptData }>(({ data }, ref) => 
     <View ref={ref} collapsable={false} style={s.page}>
       <TopBand />
       <View style={s.head}>
-        <View style={s.iconHalo}>
-          <View style={s.iconCircle}>
-            <Image source={MARK} style={{ width: 34, height: 34 / MARK_RATIO }} resizeMode="contain" />
-          </View>
-        </View>
+        <Image source={MARK} style={{ width: 64, height: 64 / MARK_RATIO }} resizeMode="contain" />
         <Text style={s.headTitle}>{isPaid ? 'Pembayaran Berhasil' : 'Belum Dibayar'}</Text>
         <Text style={s.headSub}>{when.date}{when.time ? `, ${when.time}` : ''}</Text>
       </View>
