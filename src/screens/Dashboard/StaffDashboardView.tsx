@@ -43,7 +43,7 @@ import AnimatedPressable from '../../components/AnimatedPressable';
 
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../../theme/palette';
 import { markAppReady } from '../../utils/appReady';
-import { CustomerStatusCard, UnpaidAndApprovalRow, QuickMenu } from '../../components/DashboardBlocks';
+import { CustomerStatusCard, UnpaidAndApprovalRow, QuickMenu, PhoneReminder } from '../../components/DashboardBlocks';
 export default function StaffDashboardView() {
   const { user, logout } = useAuth();
   const { isDark, colors } = useTheme();
@@ -194,6 +194,11 @@ export default function StaffDashboardView() {
         )}
 
         <StaggerIn style={styles.bodyContent}>
+          {/* Nomor HP sendiri belum diisi (hanya bila server sudah mengirim field phone) */}
+          {user && 'phone' in (user as any) && !String((user as any).phone || '').trim() && (
+            <View style={styles.cardSpacing}><PhoneReminder self /></View>
+          )}
+
           {/* 1. Status pelanggan */}
           <View style={styles.cardSpacing}>
             <CustomerStatusCard total={stats?.totalCustomers || 0} online={stats?.pppoeActive || 0} offline={stats?.pppoeOffline || 0} />

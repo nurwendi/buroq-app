@@ -50,7 +50,7 @@ import AnimatedPressable from '../../components/AnimatedPressable';
 
 import { palette, alpha, GOLD_BORDER, GOLD_DIVIDER } from '../../theme/palette';
 import { markAppReady } from '../../utils/appReady';
-import { CustomerStatusCard, UnpaidAndApprovalRow, QuickMenu } from '../../components/DashboardBlocks';
+import { CustomerStatusCard, UnpaidAndApprovalRow, QuickMenu, PhoneReminder } from '../../components/DashboardBlocks';
 export default function AdminDashboardView() {
   const { user, logout } = useAuth();
   const { isDark, colors } = useTheme();
@@ -212,6 +212,10 @@ export default function AdminDashboardView() {
       >
         <StaggerIn style={styles.bodyContent}>
           {!loadingStats && <GettingStartedCard totalCustomers={stats.totalCustomers} systemUserCount={(stats as any).systemUserCount} />}
+
+          {Array.isArray((stats as any).staffWithoutPhone) && (stats as any).staffWithoutPhone.length > 0 && (
+            <View style={styles.cardSpacing}><PhoneReminder names={(stats as any).staffWithoutPhone} /></View>
+          )}
 
           {/* 1. Status pelanggan */}
           <View style={styles.cardSpacing}>

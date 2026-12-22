@@ -207,3 +207,39 @@ const s = StyleSheet.create({
   badgeText: { color: '#ffffff', fontSize: 10, fontWeight: '800' },
   cellLabel: { fontSize: 11, fontWeight: '600', textAlign: 'center', marginTop: 6 },
 });
+
+/**
+ * Pengingat nomor HP teknisi (nomor dicetak di struk pembayaran).
+ * Admin: daftar teknisi tanpa nomor (ketuk -> halaman pengguna). Teknisi: nomornya sendiri belum diisi.
+ */
+export function PhoneReminder({ names, self }: { names?: { fullName?: string; username: string }[]; self?: boolean }) {
+  const navigation = useNavigation<any>();
+  const { colors } = useTheme();
+  const list = names || [];
+  if (!self && list.length === 0) return null;
+  const tone = palette.warning500;
+  const title = self ? 'Nomor HP Anda belum diisi' : `${list.length} teknisi belum mengisi nomor HP`;
+  const sub = self
+    ? 'Nomor HP teknisi dicetak di struk pembayaran. Minta admin melengkapinya.'
+    : `Nomor HP dicetak di struk. Lengkapi: ${list.slice(0, 3).map((u) => u.fullName || u.username).join(', ')}${list.length > 3 ? ` dan ${list.length - 3} lainnya` : ''}`;
+  const body = (
+    <View style={[phoneStyles.box, { borderColor: alpha(tone, 0.5), backgroundColor: alpha(tone, 0.08) }]}>
+      <View style={[phoneStyles.dot, { backgroundColor: alpha(tone, 0.2) }]}><Text style={{ color: tone, fontWeight: '800' }}>!</Text></View>
+      <View style={{ flex: 1 }}>
+        <Text style={[phoneStyles.title, { color: colors.text }]}>{title}</Text>
+        <Text style={[phoneStyles.sub, { color: colors.textSecondary }]} numberOfLines={2}>{sub}</Text>
+      </View>
+      {!self ? <Text style={{ color: colors.gold, fontWeight: '700', fontSize: 13 }}>Lengkapi ›</Text> : null}
+    </View>
+  );
+  return self ? body : (
+    <AnimatedPressable onPress={() => navigation.navigate('SystemUsers')}>{body}</AnimatedPressable>
+  );
+}
+
+const phoneStyles = StyleSheet.create({
+  box: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 18, padding: 14 },
+  dot: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  title: { fontSize: 14, fontWeight: '700' },
+  sub: { fontSize: 12, marginTop: 2 },
+});
