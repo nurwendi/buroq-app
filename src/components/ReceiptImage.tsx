@@ -27,6 +27,8 @@ const C = {
 
 const LOGO = require('../../assets/buroq-logo-full.png');
 const LOGO_RATIO = 858 / 226;
+// Latar penuh struk; ganti file ini untuk memperbarui latar (rasio bebas, ditampilkan 'cover').
+const BG = require('../../assets/receipt-bg.jpg');
 const LOGO_WHITE = require('../../assets/buroq-logo-white.png'); // teks putih untuk latar gelap
 
 const rp = (n: number) => `Rp ${(Number(n) || 0).toLocaleString('id-ID')}`;
@@ -133,7 +135,7 @@ const ReceiptImage = forwardRef<View, { data: ReceiptData }>(({ data }, ref) => 
 
   return (
     <View ref={ref} collapsable={false} style={s.page}>
-      <TopBand />
+      <Image source={BG} style={s.bg} resizeMode="cover" />
       <View style={s.head}>
         <Image source={LOGO_WHITE} style={{ width: 190, height: 190 / LOGO_RATIO }} resizeMode="contain" />
         <Text style={s.headTitle}>{isPaid ? 'Pembayaran Berhasil' : 'Belum Dibayar'}</Text>
@@ -220,7 +222,8 @@ const ReceiptImage = forwardRef<View, { data: ReceiptData }>(({ data }, ref) => 
 export default ReceiptImage;
 
 const s = StyleSheet.create({
-  page: { width: RECEIPT_WIDTH, backgroundColor: C.page, overflow: 'hidden' },
+  page: { width: RECEIPT_WIDTH, backgroundColor: '#000000', overflow: 'hidden' },
+  bg: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%' },
   band: { position: 'absolute', top: 0, left: 0, width: RECEIPT_WIDTH, height: 300 },
   head: { alignItems: 'center', paddingTop: 30, paddingBottom: 22 },
   iconHalo: { width: 76, height: 76, borderRadius: 38, backgroundColor: 'rgba(201,164,106,0.3)', alignItems: 'center', justifyContent: 'center' },
@@ -248,15 +251,15 @@ const s = StyleSheet.create({
   unpaidText: { color: '#9a2b2b', fontSize: 13 },
   lunas: { backgroundColor: '#e7f6ee', borderWidth: 1, borderColor: '#1f9d63', borderRadius: 999, paddingHorizontal: 18, paddingVertical: 6 },
   lunasText: { color: '#14774a', fontSize: 14, fontWeight: '700', letterSpacing: 1 },
-  notch: { position: 'absolute', top: 200, width: 22, height: 22, borderRadius: 11, backgroundColor: C.page, borderWidth: 1, borderColor: '#dde5ec' },
+  notch: { position: 'absolute', top: 200, width: 22, height: 22, borderRadius: 11, backgroundColor: '#0a0a0a', borderWidth: 1, borderColor: '#dde5ec' },
   scallops: { position: 'absolute', left: 0, right: 0, bottom: -11, flexDirection: 'row', justifyContent: 'space-around' },
-  scallop: { width: 20, height: 20, borderRadius: 10, backgroundColor: C.page },
+  scallop: { width: 20, height: 20, borderRadius: 10, backgroundColor: '#0a0a0a' },
   qrRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 16, borderTopWidth: 1, borderStyle: 'dashed', borderTopColor: C.line, paddingTop: 14 },
   qrBox: { padding: 4, backgroundColor: '#ffffff', borderRadius: 8, borderWidth: 1, borderColor: C.line },
   qrTitle: { color: C.text, fontSize: 12, fontWeight: '700' },
   qrText: { color: C.label, fontSize: 11, marginTop: 2 },
   foot: { alignItems: 'center', paddingTop: 20, paddingBottom: 24 },
   fband: { position: 'absolute', left: 0, bottom: 0, width: RECEIPT_WIDTH, height: 190 },
-  footTitle: { color: C.text, fontSize: 13, fontWeight: '700' },
-  footSub: { color: C.label, fontSize: 11, marginTop: 3 },
+  footTitle: { color: '#ffffff', fontSize: 13, fontWeight: '700' },
+  footSub: { color: C.sub, fontSize: 11, marginTop: 3 },
 });
