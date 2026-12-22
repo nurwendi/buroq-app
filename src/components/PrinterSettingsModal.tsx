@@ -164,7 +164,7 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
     showAlert({ title: 'Profil Disimpan', message: `Profil printer diubah menjadi: ${profile.name}`, type: 'success' });
   };
 
-  const handleToggleOption = async (key: 'enableLogo' | 'enableBeep' | 'enableCut', val: boolean) => {
+  const handleToggleOption = async (key: 'enableLogo' | 'enableBeep' | 'enableCut' | 'enableQr', val: boolean) => {
     if (!config) return;
     const updated = { ...config, [key]: val };
     await savePrinterConfig(updated);
@@ -424,6 +424,21 @@ export default function PrinterSettingsModal({ visible, onClose }: PrinterSettin
                       onValueChange={(val) => handleToggleOption('enableLogo', val)}
                       trackColor={{ false: isDark ? palette.brand900 : palette.neutral200, true: palette.brand300 }}
                       thumbColor={(config?.enableLogo ?? true) ? palette.brand600 : palette.brand400}
+                    />
+                  </View>
+
+                  <View style={[styles.settingDivider, { backgroundColor: colors.border }]} />
+
+                  <View style={styles.settingRow}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={[styles.settingLabel, { color: colors.text }]}>Cetak QR Cek Keaslian</Text>
+                      <Text style={[styles.settingSub, { color: colors.textSecondary }]}>QR kecil di bawah nominal untuk memastikan struk asli. Matikan agar lebih hemat kertas</Text>
+                    </View>
+                    <Switch
+                      value={config?.enableQr ?? true}
+                      onValueChange={(val) => handleToggleOption('enableQr', val)}
+                      trackColor={{ false: isDark ? palette.brand900 : palette.neutral200, true: palette.brand300 }}
+                      thumbColor={(config?.enableQr ?? true) ? palette.brand600 : palette.brand400}
                     />
                   </View>
 

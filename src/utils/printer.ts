@@ -59,6 +59,7 @@ export interface PrinterConfig {
   enableLogo: boolean;
   enableBeep: boolean;
   enableCut: boolean;
+  enableQr?: boolean; // cetak QR cek keaslian (default: ya)
 }
 
 const PRINTER_MAC_KEY = '@buroq_printer_mac';
@@ -223,7 +224,7 @@ ${amountLine}${unpaidBlock}<C>${divider}
     }
 
     const qrNative = (NativeModules as any).RNBLEPrinter;
-    const withQr = Boolean(data.verifyUrl && qrNative?.printQrCode);
+    const withQr = Boolean((config.enableQr ?? true) && data.verifyUrl && qrNative?.printQrCode);
     if (withQr) {
       // 1) isi struk, 2) QR cek keaslian (kecil), 3) penutup + potong kertas
       await new Promise((resolve, reject) => BLEPrinter.printText(payload, { beep: false, cut: false, tailingLine: false, encoding: 'UTF8', keepConnection: true } as any, () => resolve(true), (err: any) => reject(new Error(err?.message || 'Gagal cetak teks'))));
