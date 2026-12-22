@@ -183,11 +183,12 @@ const _printReceipt = async (data: ReceiptData) => {
   const periodLines = periodList.length
     ? periodList.map((p, i) => `<L>${i === 0 ? 'Periode   : ' : '            '}${p}\n`).join('')
     : '';
-  // Hemat kertas: nominal + status satu baris, tanggal & jam satu baris, tanpa QR & tanpa baris ucapan
+  // Hemat kertas: nominal & status satu blok, tanggal & jam satu baris, tanpa QR & tanpa baris ucapan
   const unpaid = Array.isArray(data.unpaid) ? data.unpaid : null;
   const rp = (n: number) => `Rp ${(Number(n) || 0).toLocaleString('id-ID')}`;
   const isPaid = unpaid ? unpaid.length === 0 : (!data.status || data.status.toUpperCase() === 'PAID');
-  const amountLine = `<C><B>${rp(data.amount)} ${isPaid ? 'LUNAS' : 'BELUM LUNAS'}</B>\n`;
+  // Nominal lalu status tepat di bawahnya (satu blok, tanpa garis pemisah di antaranya)
+  const amountLine = `<C><B>${rp(data.amount)}</B>\n<C><B>${isPaid ? 'LUNAS' : 'BELUM LUNAS'}</B>\n`;
   const unpaidBlock = unpaid && unpaid.length > 0
     ? `<L>Belum dibayar:\n${unpaid.map((u) => `<L> ${formatPeriod(u.period)}  ${rp(u.amount)}\n`).join('')}<L>Total sisa: ${rp(unpaid.reduce((t, u) => t + (Number(u.amount) || 0), 0))}\n`
     : '';
