@@ -45,9 +45,11 @@ function Cloud({ x, y, k = 1 }: { x: number; y: number; k?: number }) {
 }
 
 /** Latar atas: gelap bergradasi, awan mega mendung, menara pemancar, jalur sirkuit, garis gelombang (warna perunggu). */
-function TopBand() {
+function TopBand({ flip = false }: { flip?: boolean }) {
+  // flip = dicerminkan atas-bawah untuk latar footer
   return (
-    <Svg style={s.band} viewBox="0 0 360 300" preserveAspectRatio="none">
+    <Svg style={flip ? s.fband : s.band} viewBox="0 0 360 300" preserveAspectRatio="none">
+      <G transform={flip ? 'translate(0 300) scale(1 -1)' : undefined}>
       <Defs>
         <LinearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
           <Stop offset="0" stopColor="#050607" />
@@ -88,6 +90,7 @@ function TopBand() {
         <Path d="M120 210 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" /><Path d="M286 150 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z" />
       </G>
       <Path d="M0 274 C70 256 140 290 220 270 C280 256 330 272 360 266" fill="none" stroke="url(#or)" strokeWidth={3} />
+      </G>
     </Svg>
   );
 }
@@ -207,9 +210,9 @@ const ReceiptImage = forwardRef<View, { data: ReceiptData }>(({ data }, ref) => 
       </View>
 
       <View style={s.foot}>
-        <Image source={LOGO} style={{ width: 130, height: 130 / LOGO_RATIO, marginBottom: 10 }} resizeMode="contain" />
+        <TopBand flip />
         <Text style={s.footTitle}>Terima kasih telah berlangganan</Text>
-        <Text style={s.footSub}>ASN-140390</Text>
+        <Text style={s.footSub}>Buroq Sarana Informatika · ASN-140390</Text>
       </View>
     </View>
   );
@@ -225,7 +228,7 @@ const s = StyleSheet.create({
   iconCircle: { width: 56, height: 56, borderRadius: 28, backgroundColor: '#ffffff', alignItems: 'center', justifyContent: 'center' },
   headTitle: { color: '#ffffff', fontSize: 20, fontWeight: '800', marginTop: 14 },
   headSub: { color: C.sub, fontSize: 12, marginTop: 4 },
-  card: { marginHorizontal: 12, backgroundColor: '#ffffff', borderRadius: 12, borderWidth: 1, borderColor: '#dde5ec', paddingHorizontal: 18, paddingTop: 18, overflow: 'hidden' },
+  card: { zIndex: 2, elevation: 2, marginHorizontal: 12, backgroundColor: '#ffffff', borderRadius: 12, borderWidth: 1, borderColor: '#dde5ec', paddingHorizontal: 18, paddingTop: 18, overflow: 'hidden' },
   wmWrap: { position: 'absolute', top: -80, left: -120, width: RECEIPT_WIDTH + 240, transform: [{ rotate: '-30deg' }] },
   wmRow: { flexDirection: 'row', marginBottom: 22 },
   small: { color: C.label, fontSize: 12, textAlign: 'center' },
@@ -253,7 +256,8 @@ const s = StyleSheet.create({
   qrBox: { padding: 4, backgroundColor: '#ffffff', borderRadius: 8, borderWidth: 1, borderColor: C.line },
   qrTitle: { color: C.text, fontSize: 12, fontWeight: '700' },
   qrText: { color: C.label, fontSize: 11, marginTop: 2 },
-  foot: { alignItems: 'center', paddingTop: 20, paddingBottom: 24 },
-  footTitle: { color: C.text, fontSize: 13, fontWeight: '700' },
-  footSub: { color: C.label, fontSize: 11, marginTop: 3 },
+  foot: { alignItems: 'center', paddingTop: 84, paddingBottom: 34, marginTop: -40 },
+  fband: { position: 'absolute', left: 0, bottom: 0, width: RECEIPT_WIDTH, height: 190 },
+  footTitle: { color: '#ffffff', fontSize: 13, fontWeight: '700' },
+  footSub: { color: C.sub, fontSize: 11, marginTop: 3 },
 });
