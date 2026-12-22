@@ -338,8 +338,8 @@ const _printTest = async () => {
   const matched = THERMAL_PRINTER_DATABASE.find(p => p.id === config.profileId) || matchPrinterProfile(config.deviceName);
 
   const payload = `<C>${divider}
-<C><B>BUROQ BILLING</B>
-<C><B>PRINTER TEST SUKSES</B>
+<C>BUROQ BILLING
+<C>PRINTER TEST SUKSES
 <C>${divider}
 <L>Perangkat : ${config.deviceName || 'Thermal Printer'}
 <L>Alamat MAC: ${config.mac}
