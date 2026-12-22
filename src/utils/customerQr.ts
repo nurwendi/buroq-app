@@ -10,5 +10,5 @@ export function parseCustomerQr(raw: string): string | null {
   const v = String(raw || '').trim();
   if (!v) return null;
   const id = v.toUpperCase().startsWith(CUSTOMER_QR_PREFIX) ? v.slice(CUSTOMER_QR_PREFIX.length) : v;
-  return /^[A-Za-z0-9._@-]{2,64}$/.test(id) ? id : null;
+  return /^[^\s:]{1}[^:]{0,63}$/.test(id.trim()) && id.trim().length >= 2 ? id.trim() : null;
 }

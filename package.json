@@ -8,7 +8,8 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "shared:sync": "node scripts/sync-shared.mjs",
-    "shared:check": "node scripts/sync-shared.mjs --check"
+    "shared:check": "node scripts/sync-shared.mjs --check",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@poriyaalar/react-native-thermal-receipt-printer": "^1.4.0",
@@ -54,6 +55,7 @@
   "devDependencies": {
     "@types/react": "~19.2.2",
     "babel-preset-expo": "^55.0.10",
+    "patch-package": "^8.0.1",
     "typescript": "~5.9.2"
   },
   "overrides": {

@@ -32,9 +32,13 @@ export default function ScanScreen() {
     if (!id) { setError('Kode ini bukan kode pelanggan Buroq.'); return; }
     setBusy(true); setError('');
     try {
-      const res = await apiClient.get(`/api/customers?search=${encodeURIComponent(id)}&limit=10`);
+      // Pencarian server memakai "mengandung" (juga nomor HP), jadi ID 7 digit bisa cocok dengan banyak
+      // pelanggan lain; ambil cukup banyak lalu pilih yang ID/username-nya sama persis (tanpa beda huruf).
+      const res = await apiClient.get(`/api/customers?search=${encodeURIComponent(id)}&limit=500`);
       const list: any[] = Array.isArray(res.data) ? res.data : (res.data?.customers || []);
-      const found = list.find((c) => String(c.customerId) === id || String(c.username) === id);
+      const key = id.trim().toLowerCase();
+      const same = (v: any) => String(v ?? '').trim().toLowerCase() === key;
+      const found = list.find((c) => same(c.customerId)) || list.find((c) => same(c.username));
       if (found) {
         // Langsung ke Catat Pembayaran untuk pelanggan ini
         navigation.replace('PaymentForm', { customer: found });
