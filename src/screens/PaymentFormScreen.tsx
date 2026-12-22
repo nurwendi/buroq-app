@@ -337,7 +337,7 @@ export default function PaymentFormScreen() {
         amount: Number(lastPayment._total ?? lastPayment.amount),
         paymentMethod: lastPayment.method === 'cash' ? t('billing.cash') : t('billing.transfer'),
         agentFullName: enrichedPayment?.agentFullName || user?.fullName || user?.name || user?.username,
-        agentPhone: enrichedPayment?.agentFullName ? '' : user?.phone,
+        agentPhone: enrichedPayment?.agentPhone || (enrichedPayment?.agentFullName && enrichedPayment.agentFullName !== '-' ? '' : user?.phone),
         // Periode diambil dari tagihan yang benar-benar tercatat lunas (satu baris per bulan)
         periods: allPaid.map((p: any) => `${months[p.month]} ${p.year}`),
         unpaid: await fetchUnpaid(selectedCustomer.username),

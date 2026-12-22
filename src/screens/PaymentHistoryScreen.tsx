@@ -101,6 +101,7 @@ export default function PaymentHistoryScreen({ route, navigation }: any) {
         status: ['completed', 'paid'].includes(String(item.status)) ? 'PAID' : 'UNPAID',
         paymentMethod: String(item.method || 'cash').toLowerCase() === 'cash' ? 'Tunai' : String(item.method).toLowerCase() === 'transfer' ? 'Transfer' : String(item.method || 'Tunai'),
         // Petugas: teknisi/agen yang menangani pelanggan (data dari server)
+        agentPhone: item.agentPhone || undefined,
         agentFullName: (item.agentFullName && item.agentFullName !== '-') ? item.agentFullName : (item.technicianName && item.technicianName !== '-') ? item.technicianName : 'Petugas',
   });
 
