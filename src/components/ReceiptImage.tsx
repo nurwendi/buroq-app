@@ -210,7 +210,6 @@ const ReceiptImage = forwardRef<View, { data: ReceiptData }>(({ data }, ref) => 
       </View>
 
       <View style={s.foot}>
-        <TopBand flip />
         <Text style={s.footTitle}>Terima kasih telah berlangganan</Text>
         <Text style={s.footSub}>Buroq Sarana Informatika · ASN-140390</Text>
       </View>
@@ -256,8 +255,8 @@ const s = StyleSheet.create({
   qrBox: { padding: 4, backgroundColor: '#ffffff', borderRadius: 8, borderWidth: 1, borderColor: C.line },
   qrTitle: { color: C.text, fontSize: 12, fontWeight: '700' },
   qrText: { color: C.label, fontSize: 11, marginTop: 2 },
-  foot: { alignItems: 'center', paddingTop: 84, paddingBottom: 34, marginTop: -40 },
+  foot: { alignItems: 'center', paddingTop: 20, paddingBottom: 24 },
   fband: { position: 'absolute', left: 0, bottom: 0, width: RECEIPT_WIDTH, height: 190 },
-  footTitle: { color: '#ffffff', fontSize: 13, fontWeight: '700' },
-  footSub: { color: C.sub, fontSize: 11, marginTop: 3 },
+  footTitle: { color: C.text, fontSize: 13, fontWeight: '700' },
+  footSub: { color: C.label, fontSize: 11, marginTop: 3 },
 });
